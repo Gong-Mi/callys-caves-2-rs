@@ -184,5 +184,53 @@
     "__aeabi_unwind_cpp_pr0 (compiler EHABI; final-link obligation)"
   ],
   "phase_complete": false,
-  "original_executed": false
+  "original_executed": false,
+  "js_put_helpers_batch": {
+    "scope": "Static ARM32 C++ candidates for JSThrowTypeError and JS_Array_Put, plus their observed JS_Object_Put call-site edges; no executable harness or final link.",
+    "base_head": "5adb93cc7817586d904f06edbb94b578039d675f",
+    "image_sha256": "3bbedd09ad0cc60f3f3cad86a257275f841d3910c11f05985bcaecc6bc0fbe3a",
+    "input_sha256": {
+      "reconstruction/reverse-v1/cpp/object_base/js_put_helpers.cpp": "4962f43e4ebd9519db97a6a3ee012e291f7a9cebe39d66af88160134c17a224a",
+      "reconstruction/reverse-v1/cpp/object_base/object_helpers.hpp": "e07966d7766628bff4104b11f28ecf2df6752882b78a40b6a2d0d7bf1692576f",
+      "reconstruction/reverse-v1/cpp/object_base/functions.json": "e8c06f6ee5bfdd425d43cb0c4f0ea57abe253bb6a1cb7e222be999dbb706dcd1",
+      "reconstruction/reverse-v1/cpp/object_base/layout-evidence.json": "9390fdfa0fcdd8efee036001a7af08ad9ceda3060162ae34b89786be25b96562",
+      "reconstruction/reverse-v1/cpp/object_base/original-words.tsv": "b41f25b7c69161e7e696a507547ad50f7b0fbbf09d9f8899303b22ac91181595",
+      "reconstruction/reverse-v1/STATUS.md": "8782ca57fa9fa6bd4a314a1bb36dc5d195a2223dc732a37b92a877f17fde795a"
+    },
+    "entries": [
+      {"symbol": "_Z16JSThrowTypeErrorPKc", "entry": "0x24e58c", "size": 284, "body_sha256": "254ca4515b2c00b33ab255cc111aa2f86b168527d6ca09d195f1555d353ac6e6", "word_rows": 71, "pool_words": 0},
+      {"symbol": "_Z12JS_Array_PutP12YYObjectBaseP6RValuePKc", "entry": "0x24861c", "size": 156, "body_sha256": "ed23324d6094014bc66676dcae37fe61e20f9ec4e9048b51ddc2de06161135d5", "word_rows": 39, "pool_words": 1}
+    ],
+    "static_checks": {
+      "original_word_rows": 110,
+      "llvm_objdump_row_and_byte_match": true,
+      "functions_json_valid": true,
+      "layout_evidence_json_valid": true,
+      "both_targets_defined_dynsym_global_arm": true,
+      "object_direct_call_relocations_match_named_providers": true,
+      "object_executed": false,
+      "original_executed": false,
+      "harness_or_tests_run": false,
+      "final_link_performed": false
+    },
+    "compiler": {
+      "driver": "clang++",
+      "common_flags": ["--target=armv7a-linux-androideabi", "-nostdinc++", "-march=armv7-a", "-marm", "-mfpu=vfpv3", "-mfloat-abi=softfp", "-std=c++17", "-ffreestanding", "-fno-builtin", "-ffp-contract=off", "-fno-sized-deallocation", "-Wall", "-Wextra", "-Werror", "-c"],
+      "builds": [
+        {"configuration": "O0", "object": "/data/data/com.termux/files/home/.hermes/cache/scratch/wl67-js-put/js_put_helpers-O0.o", "object_sha256": "314389adf2ae76ccd7b5bd59b349edf48c61ba3504a16dd8e454e410beccf043", "format": "ELF32 little-endian ARM ET_REL"},
+        {"configuration": "O2", "object": "/data/data/com.termux/files/home/.hermes/cache/scratch/wl67-js-put/js_put_helpers-O2.o", "object_sha256": "af256d37e4f6b165f623512df79b590858ccf0d69b2aff1eccbcbb8d74b7f084", "format": "ELF32 little-endian ARM ET_REL"}
+      ]
+    },
+    "unresolved_direct_providers": [
+      "_Z14YYCreateStringP6RValuePKc@0xe5258",
+      "_Z17F_JSTypeErrorCallR6RValueP9CInstanceS2_iPS_@0x244134",
+      "_Z9F_JSThrowR6RValueP9CInstanceS2_iPS_@0x24e33c",
+      "_Z16FREE_RValue__PreP6RValue@0xc0a7c (STB_WEAK)",
+      "_Z10JSArrayPutP6RValueS0_S0_@0x247c68",
+      "_Z20JS_DefineOwnPropertyP12YYObjectBasePKcP6RValueb@0x248394"
+    ],
+    "equivalence_axis_4": "not_measured",
+    "phase_complete": false,
+    "original_executed": false
+  }
 }

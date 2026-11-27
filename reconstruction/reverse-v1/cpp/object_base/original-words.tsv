@@ -3588,3 +3588,113 @@ f2c9c	f2d04	002fb164	.word	0x002fb164
 247d44	248388	eb00d390	bl	#0x27d1d0
 247d44	24838c	eaffffd0	b	#0x2482d4
 247d44	248390	0010dbb8	.word	0x0010dbb8
+24e58c	24e58c	e92d40f0	push	{r4, r5, r6, r7, lr}
+24e58c	24e590	e24dd03c	sub	sp, sp, #60
+24e58c	24e594	e28d6008	add	r6, sp, #8
+24e58c	24e598	e28d5018	add	r5, sp, #24
+24e58c	24e59c	e3a04000	mov	r4, #0
+24e58c	24e5a0	e1a01000	mov	r1, r0
+24e58c	24e5a4	e28d7028	add	r7, sp, #40
+24e58c	24e5a8	e1a00006	mov	r0, r6
+24e58c	24e5ac	e58d4008	str	r4, [sp, #0x8]
+24e58c	24e5b0	e58d400c	str	r4, [sp, #0xc]
+24e58c	24e5b4	e58d4010	str	r4, [sp, #0x10]
+24e58c	24e5b8	e58d4014	str	r4, [sp, #0x14]
+24e58c	24e5bc	e58d4018	str	r4, [sp, #0x18]
+24e58c	24e5c0	e58d401c	str	r4, [sp, #0x1c]
+24e58c	24e5c4	e58d4020	str	r4, [sp, #0x20]
+24e58c	24e5c8	e58d4024	str	r4, [sp, #0x24]
+24e58c	24e5cc	ebfa5b21	bl	0xe5258 <_Z14YYCreateStringP6RValuePKc>
+24e58c	24e5d0	e1a01004	mov	r1, r4
+24e58c	24e5d4	e1a02004	mov	r2, r4
+24e58c	24e5d8	e1a00005	mov	r0, r5
+24e58c	24e5dc	e3a03001	mov	r3, #1
+24e58c	24e5e0	e58d6000	str	r6, [sp]
+24e58c	24e5e4	ebffd6d2	bl	0x244134 <_Z17F_JSTypeErrorCallR6RValueP9CInstanceS2_iPS_>
+24e58c	24e5e8	e3a03001	mov	r3, #1
+24e58c	24e5ec	e1a01004	mov	r1, r4
+24e58c	24e5f0	e58d5000	str	r5, [sp]
+24e58c	24e5f4	e1a02004	mov	r2, r4
+24e58c	24e5f8	e1a00007	mov	r0, r7
+24e58c	24e5fc	e58d4028	str	r4, [sp, #0x28]
+24e58c	24e600	e58d402c	str	r4, [sp, #0x2c]
+24e58c	24e604	e58d4030	str	r4, [sp, #0x30]
+24e58c	24e608	e58d4034	str	r4, [sp, #0x34]
+24e58c	24e60c	ebffff4a	bl	0x24e33c <_Z9F_JSThrowR6RValueP9CInstanceS2_iPS_>
+24e58c	24e610	e59d3014	ldr	r3, [sp, #0x14]
+24e58c	24e614	e2433001	sub	r3, r3, #1
+24e58c	24e618	e3c334ff	bic	r3, r3, #-16777216
+24e58c	24e61c	e3c33003	bic	r3, r3, #3
+24e58c	24e620	e1530004	cmp	r3, r4
+24e58c	24e624	0a00001c	beq	0x24e69c <_Z16JSThrowTypeErrorPKc+0x110>
+24e58c	24e628	e59d1024	ldr	r1, [sp, #0x24]
+24e58c	24e62c	e3a03000	mov	r3, #0
+24e58c	24e630	e58d3010	str	r3, [sp, #0x10]
+24e58c	24e634	e3a02005	mov	r2, #5
+24e58c	24e638	e2411001	sub	r1, r1, #1
+24e58c	24e63c	e58d3008	str	r3, [sp, #0x8]
+24e58c	24e640	e3c134ff	bic	r3, r1, #-16777216
+24e58c	24e644	e58d2014	str	r2, [sp, #0x14]
+24e58c	24e648	e3c33003	bic	r3, r3, #3
+24e58c	24e64c	e3530000	cmp	r3, #0
+24e58c	24e650	0a00000e	beq	0x24e690 <_Z16JSThrowTypeErrorPKc+0x104>
+24e58c	24e654	e59d1034	ldr	r1, [sp, #0x34]
+24e58c	24e658	e3a03000	mov	r3, #0
+24e58c	24e65c	e58d3020	str	r3, [sp, #0x20]
+24e58c	24e660	e3a02005	mov	r2, #5
+24e58c	24e664	e2411001	sub	r1, r1, #1
+24e58c	24e668	e58d3018	str	r3, [sp, #0x18]
+24e58c	24e66c	e3c134ff	bic	r3, r1, #-16777216
+24e58c	24e670	e58d2024	str	r2, [sp, #0x24]
+24e58c	24e674	e3c33003	bic	r3, r3, #3
+24e58c	24e678	e3530000	cmp	r3, #0
+24e58c	24e67c	1a000001	bne	0x24e688 <_Z16JSThrowTypeErrorPKc+0xfc>
+24e58c	24e680	e1a00007	mov	r0, r7
+24e58c	24e684	ebf9c8fc	bl	0xc0a7c <_Z16FREE_RValue__PreP6RValue>
+24e58c	24e688	e28dd03c	add	sp, sp, #60
+24e58c	24e68c	e8bd80f0	pop	{r4, r5, r6, r7, pc}
+24e58c	24e690	e1a00005	mov	r0, r5
+24e58c	24e694	ebf9c8f8	bl	0xc0a7c <_Z16FREE_RValue__PreP6RValue>
+24e58c	24e698	eaffffed	b	0x24e654 <_Z16JSThrowTypeErrorPKc+0xc8>
+24e58c	24e69c	e1a00006	mov	r0, r6
+24e58c	24e6a0	ebf9c8f5	bl	0xc0a7c <_Z16FREE_RValue__PreP6RValue>
+24e58c	24e6a4	eaffffdf	b	0x24e628 <_Z16JSThrowTypeErrorPKc+0x9c>
+24861c	24861c	e59f3090	ldr	r3, [pc, #0x90]
+24861c	248620	e1a0c002	mov	r12, r2
+24861c	248624	e92d4070	push	{r4, r5, r6, lr}
+24861c	248628	e79f3003	ldr	r3, [pc, r3]
+24861c	24862c	e24dd020	sub	sp, sp, #32
+24861c	248630	e1a05000	mov	r5, r0
+24861c	248634	e593e000	ldr	lr, [r3]
+24861c	248638	e1a06001	mov	r6, r1
+24861c	24863c	e4dc4001	ldrb	r4, [r12], #1
+24861c	248640	e3540000	cmp	r4, #0
+24861c	248644	e08e3004	add	r3, lr, r4
+24861c	248648	1a00000f	bne	0x24868c <_Z12JS_Array_PutP12YYObjectBaseP6RValuePKc+0x70>
+24861c	24864c	e1a00002	mov	r0, r2
+24861c	248650	ebf9b81b	bl	0xb66c4 <atol@plt>
+24861c	248654	e28d3020	add	r3, sp, #32
+24861c	248658	e1a02006	mov	r2, r6
+24861c	24865c	e1a0100d	mov	r1, sp
+24861c	248660	e5235010	str	r5, [r3, #-0x10]!
+24861c	248664	e3a0c006	mov	r12, #6
+24861c	248668	e58d400c	str	r4, [sp, #0xc]
+24861c	24866c	e58dc01c	str	r12, [sp, #0x1c]
+24861c	248670	ee060a90	vmov	s13, r0
+24861c	248674	e1a00003	mov	r0, r3
+24861c	248678	eeb87be6	vcvt.f64.s32	d7, s13
+24861c	24867c	ed8d7b00	vstr	d7, [sp]
+24861c	248680	ebfffd78	bl	0x247c68 <_Z10JSArrayPutP6RValueS0_S0_>
+24861c	248684	e28dd020	add	sp, sp, #32
+24861c	248688	e8bd8070	pop	{r4, r5, r6, pc}
+24861c	24868c	e5d33001	ldrb	r3, [r3, #0x1]
+24861c	248690	e2033004	and	r3, r3, #4
+24861c	248694	e21330ff	ands	r3, r3, #255
+24861c	248698	1affffe7	bne	0x24863c <_Z12JS_Array_PutP12YYObjectBaseP6RValuePKc+0x20>
+24861c	24869c	e1a01002	mov	r1, r2
+24861c	2486a0	e1a00005	mov	r0, r5
+24861c	2486a4	e1a02006	mov	r2, r6
+24861c	2486a8	ebffff39	bl	0x248394 <_Z20JS_DefineOwnPropertyP12YYObjectBasePKcP6RValueb>
+24861c	2486ac	e28dd020	add	sp, sp, #32
+24861c	2486b0	e8bd8070	pop	{r4, r5, r6, pc}
+24861c	2486b4	001a5358	.word	0x001a5358

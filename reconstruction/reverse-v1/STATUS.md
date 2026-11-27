@@ -1,6 +1,39 @@
 # 状态与定性
 
-## 当前断点：Code_Variable_Find_Name（静态 ARM32 C++）
+## 当前断点：JSThrowTypeError 与 JS_Array_Put（JS_Object_Put 依赖链，静态 ARM32 C++）
+
+恢复 `_Z16JSThrowTypeErrorPKc@0x24e58c`（284B/71 词，GLOBAL FUNC，ARM）与
+`_Z12JS_Array_PutP12YYObjectBaseP6RValuePKc@0x24861c`（156B/39 词，GLOBAL FUNC，ARM）为
+`cpp/object_base/js_put_helpers.cpp` 中的可编译 C++ 静态候选；两条边界均以
+`defined_dynsym` 和完整符号名登记。原 body SHA256 分别为
+`254ca4515b2c00b33ab255cc111aa2f86b168527d6ca09d195f1555d353ac6e6` 与
+`ed23324d6094014bc66676dcae37fe61e20f9ec4e9048b51ddc2de06161135d5`；原字 71+39=110 行
+全部加入 `cpp/object_base/original-words.tsv`，其中 Array_Put 的末字 `0x2486b4` 是一池字。
+候选源 SHA256 `4962f43e4ebd9519db97a6a3ee012e291f7a9cebe39d66af88160134c17a224a`。
+
+`JSThrowTypeError` 按序创建消息 RValue、调用 `F_JSTypeErrorCall` 与 `F_JSThrow`，随后按原
+`((kind-1)&0x00fffffc)==0` 条件和时序清理三个本地 RValue；两个 helper 的两个空指针实参均保留。
+`JS_Array_Put` 先从 GOT 读 `_ctype_` 基址，扫描 `name` 字节并读取 `_ctype_[byte+1] & 4`；
+非置位走 `JS_DefineOwnProperty(..., false)`，NUL 收束后走 `atol(name)`、int32→binary64，
+再调用 `JSArrayPut`。对应 `_ctype_` 槽 `0x3ed988` 是 `R_ARM_GLOB_DAT`（文件偏移
+`0x3ec988`，原字零）；`atol` 槽 `0x3f1cfc` 是 `R_ARM_JUMP_SLOT`（文件偏移 `0x3f0cfc`，
+原字 `0x000b64e8`）。池字 `0x001a5358` 经 0x248628 的 PC-base 访问落到 `_ctype_` 槽。
+
+`JS_Object_Put@0x24f118` 的 `0x24f200→JSThrowTypeError` 与 `0x24f29c→JS_Array_Put` 两条边已
+登记。O0/O2 指定 ARMv7 freestanding C++17 `-Werror` 编译成功，均为 ELF32/ARM little-endian；
+对象 SHA256 分别为 `314389adf2ae76ccd7b5bd59b349edf48c61ba3504a16dd8e454e410beccf043` 与
+`af256d37e4f6b165f623512df79b590858ccf0d69b2aff1eccbcbb8d74b7f084`。`functions.json` 与
+`layout-evidence.json` 记录直接外调、pool/GOT relocation 与已观察 caller；Capstone detail 扫描
+defined-dynsym 函数体得到 JSThrowTypeError 116 个、JS_Array_Put 9 个直接 call sites，匿名段
+caller census 不完整。
+
+未恢复且按 dynsym 全名保留为 extern、未造桩的内部 provider：`YYCreateString@0xe5258`、
+`F_JSTypeErrorCall@0x244134`、`F_JSThrow@0x24e33c`、弱 `FREE_RValue__Pre@0xc0a7c`、
+`JSArrayPut@0x247c68`、`JS_DefineOwnProperty@0x248394`。`JS_Object_Put` 本体（408B）及其
+`JS_Argument_Put`、`Call_Accessor_Set` 等剩余写路径仍 open。本批未运行 verifier/harness/测试，
+未做组合链接，未执行原件或候选；EHABI 与运行等价未测。
+
+## 上一批：Code_Variable_Find_Name（静态 ARM32 C++）
 
 恢复 `_Z23Code_Variable_Find_NamePKcii@0xd25fc`（28B/7 词，GLOBAL FUNC，ARM）为
 `cpp/scripting/code_variable_find_slot_from_name_helpers.cpp` 中的可编译 C++ 静态候选。

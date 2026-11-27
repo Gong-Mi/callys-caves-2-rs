@@ -1169,5 +1169,96 @@
     ],
     "original_executed": false,
     "review_correction": "The first parent scratch binding placed the first dispatch table one word early. Independent raw-ELF/Capstone recomputation confirms CMP at 0x247ee0, ADDLS at 0x247ee4, default branch at 0x247ee8, and table base PC+8 at 0x247eec; the worker source and corrected r2 ledger use this map. A relative .got slot points to the entry, but its consumer remains open."
+  },
+  "js_put_helpers": {
+    "image_sha256": "3bbedd09ad0cc60f3f3cad86a257275f841d3910c11f05985bcaecc6bc0fbe3a",
+    "targets": [
+      {
+        "symbol": "_Z16JSThrowTypeErrorPKc",
+        "entry": "0x24e58c",
+        "size": 284,
+        "boundary": "defined_dynsym",
+        "binding": "STB_GLOBAL",
+        "isa": "arm",
+        "body_sha256": "254ca4515b2c00b33ab255cc111aa2f86b168527d6ca09d195f1555d353ac6e6",
+        "word_count": 71,
+        "instruction_words": 71,
+        "pool_words": 0,
+        "pool_addresses": [],
+        "direct_calls": [
+          {"site": "0x24e5cc", "target": "_Z14YYCreateStringP6RValuePKc", "va": "0xe5258"},
+          {"site": "0x24e5e4", "target": "_Z17F_JSTypeErrorCallR6RValueP9CInstanceS2_iPS_", "va": "0x244134"},
+          {"site": "0x24e60c", "target": "_Z9F_JSThrowR6RValueP9CInstanceS2_iPS_", "va": "0x24e33c"},
+          {"site": "0x24e684", "target": "_Z16FREE_RValue__PreP6RValue", "va": "0xc0a7c", "binding": "STB_WEAK"},
+          {"site": "0x24e694", "target": "_Z16FREE_RValue__PreP6RValue", "va": "0xc0a7c", "binding": "STB_WEAK"},
+          {"site": "0x24e6a0", "target": "_Z16FREE_RValue__PreP6RValue", "va": "0xc0a7c", "binding": "STB_WEAK"}
+        ],
+        "got_relocations": []
+      },
+      {
+        "symbol": "_Z12JS_Array_PutP12YYObjectBaseP6RValuePKc",
+        "entry": "0x24861c",
+        "size": 156,
+        "boundary": "defined_dynsym",
+        "binding": "STB_GLOBAL",
+        "isa": "arm",
+        "body_sha256": "ed23324d6094014bc66676dcae37fe61e20f9ec4e9048b51ddc2de06161135d5",
+        "word_count": 39,
+        "instruction_words": 38,
+        "pool_words": 1,
+        "pool_addresses": ["0x2486b4"],
+        "direct_calls": [
+          {"site": "0x248650", "target": "atol@plt", "symbol": "atol", "plt_va": "0xb66c4"},
+          {"site": "0x248680", "target": "_Z10JSArrayPutP6RValueS0_S0_", "va": "0x247c68"},
+          {"site": "0x2486a8", "target": "_Z20JS_DefineOwnPropertyP12YYObjectBasePKcP6RValueb", "va": "0x248394"}
+        ]
+      }
+    ],
+    "js_object_put_dependency_chain": [
+      {"caller": "_Z13JS_Object_PutP12YYObjectBaseP6RValuePKcb", "caller_va": "0x24f118", "site": "0x24f200", "callee": "_Z16JSThrowTypeErrorPKc", "callee_va": "0x24e58c"},
+      {"caller": "_Z13JS_Object_PutP12YYObjectBaseP6RValuePKcb", "caller_va": "0x24f118", "site": "0x24f29c", "callee": "_Z12JS_Array_PutP12YYObjectBaseP6RValuePKc", "callee_va": "0x24861c"}
+    ],
+    "jsthrow_type_error": {
+      "local_images": ["SP+0x08", "SP+0x18", "SP+0x28"],
+      "local_image_size": 16,
+      "call_order": ["YYCreateString(message)", "F_JSTypeErrorCall(callValue, null, null, 1, messageValue)", "F_JSThrow(thrownValue, null, null, 1, callValue)"],
+      "cleanup_predicate": "((kind - 1) & 0x00fffffc) == 0",
+      "cleanup_order": "conditionally free first; read second kind then clear first low/aux and set first kind=5; conditionally free second; read third kind then clear second low/aux and set second kind=5; conditionally free third without clearing third",
+      "caller_scan": {
+        "method": "Capstone 5.0.7, ISA from defined dynsym st_value bit0, detail=True, direct call group and immediate operands",
+        "defined_dynsym_call_sites": 116,
+        "recorded_path_site": "0x24f200",
+        "complete_caller_census": false
+      }
+    },
+    "js_array_put": {
+      "pool_add_pairs": [
+        {"pool": "0x2486b4", "word": "0x001a5358", "load_site": "0x24861c", "add_site": "0x248628", "add_site_mnemonic": "ldr r3, [pc, r3] (PC-base plus loaded GOT delta; not an ADD opcode)", "pc_base": "0x248630", "resolved_slot": "0x3ed988"}
+      ],
+      "got_relocations": [
+        {"slot": "0x3ed988", "file_offset": "0x3ec988", "relocation": "R_ARM_GLOB_DAT", "symbol": "_ctype_", "raw_word": "0x00000000"},
+        {"slot": "0x3f1cfc", "file_offset": "0x3f0cfc", "relocation": "R_ARM_JUMP_SLOT", "symbol": "atol", "raw_word": "0x000b64e8", "plt_va": "0xb66c4"}
+      ],
+      "ctype_access": "The GOT-resolved _ctype_ object is loaded as a base pointer; the body reads byte at base + keyByte + 1 and tests bit 2 (value 4). Source declaration type is not established.",
+      "observed_callers": [
+        {"symbol": "_Z31JS_String_prototype_split_RegExR6RValueP12YYObjectBasePKciiPS_", "va": "0x2486b8", "call_sites": ["0x248a8c"]},
+        {"symbol": "_Z13JS_Object_PutP12YYObjectBaseP6RValuePKcb", "va": "0x24f118", "call_sites": ["0x24f29c"]},
+        {"symbol": "_Z22JS_Array_prototype_mapR6RValueP9CInstanceS2_iPS_", "va": "0x2518a8", "call_sites": ["0x251a28", "0x251a94"]},
+        {"symbol": "_Z25JS_Array_prototype_filterR6RValueP9CInstanceS2_iPS_", "va": "0x251b00", "call_sites": ["0x251cfc"]},
+        {"symbol": "_Z25JS_String_prototype_splitR6RValueP9CInstanceS2_iPS_", "va": "0x25883c", "call_sites": ["0x258a50", "0x258bd0", "0x258d2c", "0x258e0c"]}
+      ],
+      "defined_dynsym_direct_call_sites": 9,
+      "anonymous_region_callers_exhaustively_scanned": false
+    },
+    "unresolved_named_providers": [
+      "_Z14YYCreateStringP6RValuePKc@0xe5258",
+      "_Z17F_JSTypeErrorCallR6RValueP9CInstanceS2_iPS_@0x244134",
+      "_Z9F_JSThrowR6RValueP9CInstanceS2_iPS_@0x24e33c",
+      "_Z16FREE_RValue__PreP6RValue@0xc0a7c (STB_WEAK)",
+      "_Z10JSArrayPutP6RValueS0_S0_@0x247c68",
+      "_Z20JS_DefineOwnPropertyP12YYObjectBasePKcP6RValueb@0x248394"
+    ],
+    "original_executed": false,
+    "runtime_equivalence": "not_measured"
   }
 }
