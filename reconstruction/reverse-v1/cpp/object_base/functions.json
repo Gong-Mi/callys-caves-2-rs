@@ -2845,7 +2845,7 @@
       "isa": "arm",
       "language": "C++",
       "translation_source": "js_put_helpers.cpp",
-      "translation_source_sha256": "4962f43e4ebd9519db97a6a3ee012e291f7a9cebe39d66af88160134c17a224a",
+      "translation_source_sha256": "ce7e9ca0410c0e7fbfd7d336cb39bbb5df0c154830b9b9e0718905e524f129a1",
       "translation": "complete_compiled_candidate",
       "semantics": "local_contract_recovered",
       "tier": "bytecode_anchored",
@@ -2865,6 +2865,43 @@
       "gap": "The named helper bodies remain unresolved and are not stubbed. Capstone 5.0.7 detail-enabled scan over defined dynsym function windows found 116 direct call sites to this entry; this registration records the JS_Object_Put dependency-chain site, not a complete caller census. No execution, full link, EHABI, or runtime equivalence is claimed."
     },
     {
+      "entry": "0x248394",
+      "size": 72,
+      "symbols": ["_Z20JS_DefineOwnPropertyP12YYObjectBasePKcP6RValueb"],
+      "boundary": "defined_dynsym",
+      "binding": "STB_GLOBAL",
+      "body_sha256": "bf8ea55f58e4a2c77d80f84266bdf833b74b24ffa5c25110f454e9cbb8682751",
+      "isa": "arm",
+      "language": "C++",
+      "translation_source": "js_put_helpers.cpp",
+      "translation_source_sha256": "ce7e9ca0410c0e7fbfd7d336cb39bbb5df0c154830b9b9e0718905e524f129a1",
+      "translation": "complete_compiled_candidate",
+      "semantics": "local_contract_recovered",
+      "tier": "bytecode_anchored",
+      "phase_complete": false,
+      "original_executed": false,
+      "pool_addresses": [],
+      "local_contract": "Read object+0x54 once. If nonzero, invoke that raw callback with the original object/name/value/bool arguments. Otherwise walk the live +0x18 link chain, testing each cursor's +0x54 word and invoking the first nonzero callback with the original object (not the cursor). If the chain ends, tail-branch to JS_DefineOwnProperty_Internal with the original four arguments. No callback source type, +0x54 field name, complete class layout, or status meaning is inferred.",
+      "direct_dependencies": [
+        {"name": "_Z29JS_DefineOwnProperty_InternalP12YYObjectBasePKcP6RValueb", "va": "0x247d44", "call_sites": ["0x2483d8"], "edge": "tail_branch", "provider": "js_define_own_property_internal.cpp"}
+      ],
+      "indirect_calls": [
+        {"site": "0x2483cc", "form": "blx r4", "loaded_from_object_offset": "0x54", "arguments": "original r0-r3 (object, name, value, bool)"}
+      ],
+      "observed_consumers": [
+        {"symbol": "_Z13JS_Object_PutP12YYObjectBaseP6RValuePKcb", "va": "0x24f118", "call_sites": ["0x24f274", "0x24f288"]},
+        {"symbol": "_Z21CreateArgumentsObjectR6RValueP12YYObjectBaseiPS_b", "va": "0x248b58", "call_sites": ["0x248d88"]},
+        {"symbol": "_Z24JS_Array_prototype_sliceR6RValueP9CInstanceS2_iPS_", "va": "0x24bb00", "call_sites": ["0x24bcc4"]},
+        {"symbol": "_Z25JS_Array_prototype_spliceR6RValueP9CInstanceS2_iPS_", "va": "0x250064", "call_sites": ["0x250214"]},
+        {"symbol": "_Z27F_JS_FromPropertyDescriptorP6RValueS0_", "va": "0x2483e0", "call_sites": ["0x2484a4", "0x2484d8", "0x248520", "0x248548", "0x248594", "0x2485cc"]},
+        {"symbol": "_Z12JS_Array_PutP12YYObjectBaseP6RValuePKc", "va": "0x24861c", "call_sites": ["0x2486a8"]},
+        {"symbol": "_Z15JS_Argument_PutP12YYObjectBaseP6RValuePKc", "va": "0x2499cc", "call_sites": ["0x249b08"]}
+      ],
+      "direct_call_scan": {"method": "Capstone ARM detail-enabled scan over defined dynsym function windows", "direct_bl_sites": 13, "anonymous_region_callers_exhaustively_scanned": false},
+      "return_surface": "The restored C++ candidate uses the existing void declaration; every observed direct caller ignores r0. The raw callback/internal return word is not assigned a semantic status.",
+      "gap": "The +0x54 callback field's producer/type and complete prototype/class layout are unknown; indirect callback targets and anonymous-region callers are not enumerated. No execution, combined link, EHABI or runtime equivalence is claimed."
+    },
+    {
       "entry": "0x24861c",
       "size": 156,
       "symbols": ["_Z12JS_Array_PutP12YYObjectBaseP6RValuePKc"],
@@ -2874,7 +2911,7 @@
       "isa": "arm",
       "language": "C++",
       "translation_source": "js_put_helpers.cpp",
-      "translation_source_sha256": "4962f43e4ebd9519db97a6a3ee012e291f7a9cebe39d66af88160134c17a224a",
+      "translation_source_sha256": "ce7e9ca0410c0e7fbfd7d336cb39bbb5df0c154830b9b9e0718905e524f129a1",
       "translation": "complete_compiled_candidate",
       "semantics": "local_contract_recovered",
       "tier": "bytecode_anchored",
@@ -2885,7 +2922,7 @@
       "direct_dependencies": [
         {"name": "atol", "va": "0xb66c4", "call_sites": ["0x248650"], "provider_state": "external_libc_plt"},
         {"name": "_Z10JSArrayPutP6RValueS0_S0_", "va": "0x247c68", "call_sites": ["0x248680"], "provider_state": "named_unrestored_internal"},
-        {"name": "_Z20JS_DefineOwnPropertyP12YYObjectBasePKcP6RValueb", "va": "0x248394", "call_sites": ["0x2486a8"], "provider_state": "named_unrestored_internal"}
+        {"name": "_Z20JS_DefineOwnPropertyP12YYObjectBasePKcP6RValueb", "va": "0x248394", "call_sites": ["0x2486a8"], "provider_state": "same_translation_unit_real_definition"}
       ],
       "data_dependencies": [
         {"name": "_ctype_", "slot": "0x3ed988", "relocation": "R_ARM_GLOB_DAT"}
@@ -2897,11 +2934,57 @@
         {"symbol": "_Z25JS_Array_prototype_filterR6RValueP9CInstanceS2_iPS_", "va": "0x251b00", "call_sites": ["0x251cfc"]},
         {"symbol": "_Z25JS_String_prototype_splitR6RValueP9CInstanceS2_iPS_", "va": "0x25883c", "call_sites": ["0x258a50", "0x258bd0", "0x258d2c", "0x258e0c"]}
       ],
-      "gap": "The one inline word is the PC-relative _ctype_ GOT delta at 0x2486b4; its paired PC-base consumer is 0x248628. All nine observed direct callers in defined dynsym function windows are listed; anonymous-region callers were not exhaustively scanned. The named JSArrayPut/JS_DefineOwnProperty bodies remain unresolved and are not stubbed; no execution or runtime equivalence is claimed."
+      "gap": "The one inline word is the PC-relative _ctype_ GOT delta at 0x2486b4; its paired PC-base consumer is 0x248628. All nine observed direct callers in defined dynsym function windows are listed; anonymous-region callers were not exhaustively scanned. JS_DefineOwnProperty now has a real same-TU definition; JSArrayPut remains named and unresolved. No execution or runtime equivalence is claimed."
+    },
+    {
+      "entry": "0x2499cc",
+      "size": 784,
+      "symbols": ["_Z15JS_Argument_PutP12YYObjectBaseP6RValuePKc"],
+      "boundary": "defined_dynsym",
+      "binding": "STB_GLOBAL",
+      "body_sha256": "555f73fd5abe24b7e1d9f569807f9250a6be7d85ca4478808159fc78bcbb331e",
+      "isa": "arm",
+      "language": "C++",
+      "translation_source": "js_put_helpers.cpp",
+      "translation_source_sha256": "ce7e9ca0410c0e7fbfd7d336cb39bbb5df0c154830b9b9e0718905e524f129a1",
+      "translation": "complete_compiled_candidate",
+      "semantics": "local_contract_recovered",
+      "tier": "bytecode_anchored",
+      "phase_complete": false,
+      "original_executed": false,
+      "pool_addresses": ["0x249cd8"],
+      "local_contract": "Push the object context; load the _ctype_ base and scan unsigned name bytes, testing table[byte+1]&4. The first clear bit calls JS_DefineOwnProperty(object,name,value,false) and pops once. Otherwise call atol(name), then preserve two separate live reads of object+0x04: each selects a low word through +0x10 and pushes it; the second value's +0x04 word is only tested for zero, with nonzero used as the base of the wrapping index*16 slot address and zero calling InternalGetYYVar(index). Retire old kind 1 through the original nested refcount/YYFree/LOCK/UNLOCK/_RefThing::dec/operator-delete paths; kind 2 uses ((rawKind-1)&0x00fffffc)==0 before FREE_RValue__Pre and writes +0x08 then +0x0c. Then snapshot input kind and auxiliary, write destination low=0 and kind, re-read input kind before auxiliary write, and dispatch masked kinds 0..14 through the original branch table. Preserve pair copies only for 0/10/13, distinct pointer/refcount paths for 1/2/6, live source reloads around GetContextStackTop, and two context pops on the numeric path. All offsets/roles remain raw observations; no full arguments-object, map, or RValue layout is claimed.",
+      "direct_dependencies": [
+        {"name": "_Z16PushContextStackP12YYObjectBase", "va": "0xd3968", "call_sites": ["0x2499dc", "0x249a20"], "provider": "../scripting/context_stack.cpp"},
+        {"name": "atol", "va": "0xb66c4", "call_sites": ["0x249a04"], "provider_state": "external_libc_plt", "slot": "0x3f1cfc"},
+        {"name": "_Z20JS_DefineOwnPropertyP12YYObjectBasePKcP6RValueb", "va": "0x248394", "call_sites": ["0x249b08"], "provider": "same_translation_unit_real_definition"},
+        {"name": "_Z15PopContextStackv", "va": "0xd3a34", "call_sites": ["0x249b1c", "0x249b30"], "tail_branch_sites": ["0x249b10", "0x249b24"], "provider": "../scripting/context_stack.cpp"},
+        {"name": "_Z18GetContextStackTopv", "va": "0xd3a54", "call_sites": ["0x249b4c"], "provider": "../scripting/context_stack.cpp"},
+        {"name": "_Z22DeterminePotentialRootP12YYObjectBaseS0_", "va": "0x191710", "call_sites": ["0x249b54"], "provider": "../vm_exec/vm_value_helpers.cpp"},
+        {"name": "_Z17LOCK_RVALUE_MUTEXv", "va": "0x190f2c", "call_sites": ["0x249bac", "0x249be4", "0x249c2c", "0x249c90"], "provider": "../vm_exec/vm_value_helpers.cpp"},
+        {"name": "_Z19UNLOCK_RVALUE_MUTEXv", "va": "0x190f30", "call_sites": ["0x249bc4", "0x249bfc", "0x249c44", "0x249cc8"], "provider": "../vm_exec/vm_value_helpers.cpp"},
+        {"name": "_Z6YYFreePKv", "va": "0xcef90", "call_sites": ["0x249bd8", "0x249c20", "0x249c84", "0x249cac"], "provider": "../vm_exec/vm_value_helpers.cpp"},
+        {"name": "_ZdlPv", "va": "0x27d1d0", "call_sites": ["0x249c04", "0x249c4c", "0x249cc4", "0x249cd0"], "provider": "../memory_manager/memory_operators.cpp"},
+        {"name": "_ZN12YYObjectBase16InternalGetYYVarEi", "va": "0x196a70", "call_sites": ["0x249c14", "0x249c68", "0x249c74"], "provider": "object_allocation.cpp"},
+        {"name": "_Z16FREE_RValue__PreP6RValue", "va": "0xc0a7c", "call_sites": ["0x249c58"], "binding": "STB_WEAK", "provider": "unresolved C++ body; declaration only"},
+        {"name": "_ZN9_RefThingIPKcE3decEv", "va": "0xc09f8", "call_sites": ["0x249cbc"], "provider": "../vm_exec/vm_value_helpers.cpp; weak default symbol"}
+      ],
+      "pool_add_pairs": [
+        {"pool": "0x249cd8", "word": "0x001a3f98", "load_site": "0x2499e0", "add_site": "0x2499e8", "add_site_mnemonic": "ldr r3, [pc, r3] (PC-base plus loaded GOT delta; not an ADD opcode)", "pc_base": "0x2499f0", "resolved_slot": "0x3ed988"}
+      ],
+      "got_relocations": [
+        {"slot": "0x3ed988", "file_offset": "0x3ec988", "relocation": "R_ARM_GLOB_DAT", "symbol": "_ctype_", "raw_word": "0x00000000"},
+        {"slot": "0x3f1cfc", "file_offset": "0x3f0cfc", "relocation": "R_ARM_JUMP_SLOT", "symbol": "atol", "raw_word": "0x000b64e8", "plt_va": "0xb66c4"}
+      ],
+      "observed_consumers": [
+        {"symbol": "_Z13JS_Object_PutP12YYObjectBaseP6RValuePKcb", "va": "0x24f118", "call_sites": ["0x24f1f0"]}
+      ],
+      "direct_call_scan": {"method": "Capstone 5.0.7 ARM mode, detail=True, immediate call group over defined dynsym function windows", "direct_bl_sites": 1, "anonymous_region_callers_exhaustively_scanned": false},
+      "gap": "FREE_RValue__Pre remains an unresolved weak provider; object+0x04, its +0x10 low-word path, the inner +0x04 base, and RValue payload words are not named as complete fields. Other direct helpers are registered in their owning modules, but no combined link, EHABI/fault certification, original execution, or runtime equivalence is claimed."
     }
   ],
   "not_whole_library_completion": true,
-  "scope": "YYObjectBase Free/FreeVars/IsExtensible, RValue page-pool recycle, JS property eligibility/data+accessor+generic descriptor predicates/SameValue/callability, JS_DefineOwnProperty_Internal, and script-ref forwarding; added JSThrowTypeError and JS_Array_Put static bodies on the JS_Object_Put dependency path. Wire views only; not full class/ownership/unwind or property-runtime certification.",
+  "scope": "YYObjectBase Free/FreeVars/IsExtensible, RValue page-pool recycle, JS property eligibility/data+accessor+generic descriptor predicates/SameValue/callability, JS_DefineOwnProperty_Internal, and script-ref forwarding; added JSThrowTypeError, JS_Array_Put, JS_DefineOwnProperty, and JS_Argument_Put static bodies on the JS_Object_Put dependency path. Wire views only; not full class/ownership/unwind or property-runtime certification.",
   "remaining_internal_dependencies": [
     "YYObjectBase constructor C1/C2",
     "YYObjectBase::Add@0x199b84",
@@ -2914,13 +2997,13 @@
     "F_JSTypeErrorCall@0x244134",
     "F_JSThrow@0x24e33c",
     "JSArrayPut@0x247c68",
-    "JS_DefineOwnProperty@0x248394"
+    "Call_Accessor_Set@0x24931c"
   ],
   "remaining_scope": [
     "original source field/API spellings",
     "object lifetime/fault/concurrency/unwind domains",
     "slot-table and variable-map producers",
-    "JS_Object_Put@0x24f118 body and remaining direct write-path dependencies"
+    "JS_Object_Put@0x24f118 body and Call_Accessor_Set@0x24931c direct provider; external strcmp linkage remains outside the restored body"
   ],
   "original_executed": false,
   "additional_headers_sha256": {

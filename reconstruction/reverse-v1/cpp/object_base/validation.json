@@ -232,5 +232,78 @@
     "equivalence_axis_4": "not_measured",
     "phase_complete": false,
     "original_executed": false
+  },
+  "js_put_helpers_followup_batch": {
+    "scope": "Static ARM32 C++ candidates for JS_DefineOwnProperty and JS_Argument_Put in object_base, plus the observed JS_Object_Put/JS_Array_Put edges and same-module provider update; no harness, combined link or original/rebuilt execution.",
+    "base_head": "8a52a51aeef1d117b27f499e6d799fe394cec8ab",
+    "image_sha256": "3bbedd09ad0cc60f3f3cad86a257275f841d3910c11f05985bcaecc6bc0fbe3a",
+    "input_sha256": {
+      "reconstruction/reverse-v1/cpp/object_base/js_put_helpers.cpp": "ce7e9ca0410c0e7fbfd7d336cb39bbb5df0c154830b9b9e0718905e524f129a1",
+      "reconstruction/reverse-v1/cpp/object_base/object_helpers.hpp": "e07966d7766628bff4104b11f28ecf2df6752882b78a40b6a2d0d7bf1692576f",
+      "reconstruction/reverse-v1/cpp/vm_exec/vm_exec.hpp": "1887d564102a65dfe45a5f1127044d9db5069460e31af0a2643f70fc99b2dec0",
+      "reconstruction/reverse-v1/cpp/scripting/context_stack.hpp": "a7df98e62c556e170e868600f3221a9501d2a5345b0bc018175cada666afff61",
+      "reconstruction/reverse-v1/cpp/vm_exec/vm_entry_runtime.hpp": "c1bcb06562ee96f51542853dea50dc775a52bf96f9121ba4c861a1dc85fbb7ee",
+      "reconstruction/reverse-v1/cpp/scripting/script_runtime.hpp": "b2243ad0b88c073855c0a8c9721c5803d2133526769fb5942ae3458b5377304d",
+      "reconstruction/reverse-v1/cpp/vm_buffer/vm_buffer.hpp": "b768327c3d07accf4f0824b6e70c229831225af339cab593fe9c357fd274ad12",
+      "reconstruction/reverse-v1/cpp/memory_manager/cbucket_classes.hpp": "40923b744ecd55952b038fef0bc07af137ef3a7adefa6b25382c8fd415727554",
+      "reconstruction/reverse-v1/cpp/object_base/functions.json": "e48af0cb39eac37c82885ee7268a3e345a265701cf901fc24c7577c46f00802d",
+      "reconstruction/reverse-v1/cpp/object_base/layout-evidence.json": "d03f9548d45f00be0bb8df44caf39e55bdc9e12143deb23f9ac72b40214effa9",
+      "reconstruction/reverse-v1/cpp/object_base/original-words.tsv": "710008a487d02c58d4928a4c348dfc9c5802ca87d5b587fc559fd4f3c5689cf7",
+      "reconstruction/reverse-v1/STATUS.md": "b2c510c4bc7ceeb3a7dacc89807bc0f8742666637292b036c317c4ac5b540bf3",
+      "reconstruction/reverse-v1/cpp/object_base/object_alloc_internal.hpp": "ec19f83b512234e753b0e1376f39c56300778095e34fc621f4c9036dbc0eb3c8",
+      "reconstruction/reverse-v1/cpp/object_base/value_map_producers.hpp": "d7c20042695cc5b36cfe9d33c2843b2738ecdcc775e81eb89e228b15357fa25d",
+      "reconstruction/reverse-v1/cpp/object_base/gc_generation.hpp": "2db7a09d85abcd618dc283a1b093d19bda76fb1a1767fed94d83859ba696f8c2",
+      "reconstruction/reverse-v1/cpp/object_base/gc_instance_hash.hpp": "0040536acf0b4381376a54c7980e1e3f6cda494de08158c2295ddea2a5750b4d",
+      "reconstruction/reverse-v1/cpp/object_base/gc_reset_runtime.hpp": "b66000d263b922422ea81575f84a447a5475239ba59ad86d6a5c5a8e763aae66",
+      "reconstruction/reverse-v1/cpp/object_base/gc_object_lifecycle.hpp": "5b1eb736fa5e224db0caafd66211e9a53c6ddf88e799cbfc9b9be800e54220f8",
+      "reconstruction/reverse-v1/cpp/host_lifecycle/quit_runtime.hpp": "27c9a57345aecbdfc12e1018d24674ae1fdb1150d6bdb8417899e704af59446f",
+      "reconstruction/reverse-v1/cpp/ccode/ccode.hpp": "a0de43f2d3a8a1c329e54a87e9115521c35301c2a662dea36c72a349cd4b2642"
+    },
+    "entries": [
+      {"symbol": "_Z20JS_DefineOwnPropertyP12YYObjectBasePKcP6RValueb", "entry": "0x248394", "size": 72, "body_sha256": "bf8ea55f58e4a2c77d80f84266bdf833b74b24ffa5c25110f454e9cbb8682751", "word_rows": 18, "pool_words": 0},
+      {"symbol": "_Z15JS_Argument_PutP12YYObjectBaseP6RValuePKc", "entry": "0x2499cc", "size": 784, "body_sha256": "555f73fd5abe24b7e1d9f569807f9250a6be7d85ca4478808159fc78bcbb331e", "word_rows": 196, "pool_words": 1}
+    ],
+    "edges_updated": [
+      "JS_Object_Put@0x24f118 -> JS_Argument_Put@0x2499cc at 0x24f1f0",
+      "JS_Object_Put@0x24f118 -> JS_DefineOwnProperty@0x248394 at 0x24f274 and 0x24f288",
+      "JS_Array_Put@0x24861c -> JS_DefineOwnProperty@0x248394 at 0x2486a8 (same-TU real provider)",
+      "JS_Argument_Put@0x2499cc -> JS_DefineOwnProperty@0x248394 at 0x249b08 (same-TU real provider)",
+      "JS_DefineOwnProperty@0x248394 -> JS_DefineOwnProperty_Internal@0x247d44 at 0x2483d8 (tail branch; same module provider)"
+    ],
+    "static_checks": {
+      "original_word_rows": 214,
+      "llvm_objdump_row_and_byte_match": true,
+      "functions_json_valid": true,
+      "layout_evidence_json_valid": true,
+      "targets_defined_dynsym_global_arm": true,
+      "same_tu_JS_DefineOwnProperty_symbol_defined_O0_O2": true,
+      "JS_Array_Put_and_JS_Argument_Put_relocations_target_same_tu_definition_O0_O2": true,
+      "module_cpp_translation_units": 27,
+      "O0_compiled_translation_units": 27,
+      "O2_compiled_translation_units": 27,
+      "output_path_count_matches_tu_count_each_level": true,
+      "header_touched": false,
+      "object_executed": false,
+      "original_executed": false,
+      "harness_or_tests_run": false,
+      "verifier_run": false,
+      "final_link_performed": false
+    },
+    "compiler": {
+      "driver": "clang++",
+      "common_flags": ["--target=armv7a-linux-androideabi", "-nostdinc++", "-march=armv7-a", "-marm", "-mfpu=vfpv3", "-mfloat-abi=softfp", "-std=c++17", "-ffreestanding", "-fno-builtin", "-ffp-contract=off", "-fno-sized-deallocation", "-Wall", "-Wextra", "-Werror", "-c"],
+      "module_translation_units_per_configuration": 27,
+      "builds": [
+        {"configuration": "O0", "object": "/data/data/com.termux/files/home/.hermes/cache/scratch/wl67_object_base_batch2_verified/object_base-js_put_helpers-O0.o", "object_sha256": "859566c1a1402730e57599a14ccd8091943b63767489167491f99df7ca0c47aa", "format": "ELF32 little-endian ARM ET_REL"},
+        {"configuration": "O2", "object": "/data/data/com.termux/files/home/.hermes/cache/scratch/wl67_object_base_batch2_verified/object_base-js_put_helpers-O2.o", "object_sha256": "0e2f42273aaf7076db9dac8819837e1a2e92bcb31d9864653649669d532d3d74", "format": "ELF32 little-endian ARM ET_REL"}
+      ]
+    },
+    "unresolved_direct_providers": [
+      "_Z16FREE_RValue__PreP6RValue@0xc0a7c (STB_WEAK; declaration-only provider)",
+      "_Z10JSArrayPutP6RValueS0_S0_@0x247c68 (outside this TU; still unresolved in scoped source registry)"
+    ],
+    "equivalence_axis_4": "not_measured",
+    "phase_complete": false,
+    "original_executed": false
   }
 }

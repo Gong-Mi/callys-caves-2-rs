@@ -1,6 +1,46 @@
 # 状态与定性
 
-## 当前断点：JSThrowTypeError 与 JS_Array_Put（JS_Object_Put 依赖链，静态 ARM32 C++）
+## 当前断点：JS_DefineOwnProperty 与 JS_Argument_Put（JS_Object_Put 依赖链，静态 ARM32 C++）
+
+恢复 `_Z20JS_DefineOwnPropertyP12YYObjectBasePKcP6RValueb@0x248394`（72B/18 词）与
+`_Z15JS_Argument_PutP12YYObjectBaseP6RValuePKc@0x2499cc`（784B/196 词）为
+`cpp/object_base/js_put_helpers.cpp` 中的 C++ 静态候选；均为 `defined_dynsym`、GLOBAL、ARM。
+body SHA256 分别为 `bf8ea55f58e4a2c77d80f84266bdf833b74b24ffa5c25110f454e9cbb8682751` 与
+`555f73fd5abe24b7e1d9f569807f9250a6be7d85ca4478808159fc78bcbb331e`；新增 214 原字行，
+其中 DefineOwnProperty 18 条指令、无池字；Argument_Put 195 条指令 + `0x249cd8` 一池字
+`0x001a3f98`。源码 SHA256 `ce7e9ca0410c0e7fbfd7d336cb39bbb5df0c154830b9b9e0718905e524f129a1`。
+
+`JS_DefineOwnProperty` 先读原对象 `+0x54`；空时沿 `+0x18` 逐个 live 重读，遇 callback
+通过 `blx r4` 仍传原 object/name/value/bool，链耗尽后 tail-branch 到已恢复的
+`JS_DefineOwnProperty_Internal@0x247d44`。`+0x54` 字段角色及 indirect callback 类型不作完整类声明。
+`JS_Argument_Put` 先 `PushContextStack(object)`，只读一次 `_ctype_` base 并逐 unsigned byte
+检 `table[byte+1]&4`；遇 clear bit 调 `JS_DefineOwnProperty(..., false)` 后只 pop 一次。
+数字路径再 `atol(name)`，保留两次对 object `+0x04` 和低字的 live read、嵌套 context push、
+inner `+0x04` 零门与 `InternalGetYYVar(index)` 回退；非零地址按 32-bit 回绕的 `index<<4`
+计算。旧 kind 1 的四次按序引用计数递减及其 conditional free/delete/unlock 层、kind 2 的
+`((rawKind-1)&0x00fffffc)==0` 闸、写低字→kind→重读 kind→aux，以及 kind 0..14 分派
+和 numeric 路径双 pop 均按原控制流保留；所有未定字段仍写 `+0xNN`，不推断完整
+arguments object、RValue 或字段所有权。
+
+GOT/池字逐槽绑定：`0x249cd8` 的 `0x001a3f98` 经 PC base `0x2499f0` 指向
+`.got 0x3ed988`（文件 `0x3ec988`，`R_ARM_GLOB_DAT`→`_ctype_`，原字零）；
+`atol@plt 0xb66c4` 槽 `0x3f1cfc`（文件 `0x3f0cfc`，`R_ARM_JUMP_SLOT`，原字 `0x000b64e8`）。
+`JS_Array_Put@0x24861c` 的 `0x2486a8` 与新 `JS_Argument_Put@0x2499cc` 的 `0x249b08`
+现由本 TU 的真实 `JS_DefineOwnProperty` 定义提供；`JS_Object_Put@0x24f118` 的
+`0x24f1f0→JS_Argument_Put`、`0x24f274/0x24f288→JS_DefineOwnProperty` 及
+`JS_DefineOwnProperty@0x248394` 的 `0x2483d8→JS_DefineOwnProperty_Internal` 均列入登记。
+caller 扫描仅覆盖有界 defined-dynsym 函数体，不覆盖匿名区域/间接调用。
+
+指定 ARMv7 freestanding C++17 `-Werror` 命令下，`cpp/object_base/*.cpp` 全部 27 个 TU
+分别 O0/O2 复编通过；完整模块各 27 个不同对象路径，目标均 ELF32/ARM little-endian。
+本 TU 对象 SHA256：O0 `859566c1a1402730e57599a14ccd8091943b63767489167491f99df7ca0c47aa`，
+O2 `0e2f42273aaf7076db9dac8819837e1a2e92bcb31d9864653649669d532d3d74`。未改
+`object_helpers.hpp`，故无头文件 hash ripple；本批未运行 harness、verifier 或测试，未做
+组合链接，未执行原件/候选，EHABI 与运行等价未测。盘上原件 SHA256 为
+`3bbedd09ad0cc60f3f3cad86a257275f841d3910c11f05985bcaecc6bc0fbe3a`；brief 给出的串在
+`...cad862572...` 处不同，所有新增登记绑定盘上实测值。
+
+## 上一批：JSThrowTypeError 与 JS_Array_Put（JS_Object_Put 依赖链，静态 ARM32 C++）
 
 恢复 `_Z16JSThrowTypeErrorPKc@0x24e58c`（284B/71 词，GLOBAL FUNC，ARM）与
 `_Z12JS_Array_PutP12YYObjectBaseP6RValuePKc@0x24861c`（156B/39 词，GLOBAL FUNC，ARM）为

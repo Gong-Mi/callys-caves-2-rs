@@ -1210,13 +1210,89 @@
         "direct_calls": [
           {"site": "0x248650", "target": "atol@plt", "symbol": "atol", "plt_va": "0xb66c4"},
           {"site": "0x248680", "target": "_Z10JSArrayPutP6RValueS0_S0_", "va": "0x247c68"},
-          {"site": "0x2486a8", "target": "_Z20JS_DefineOwnPropertyP12YYObjectBasePKcP6RValueb", "va": "0x248394"}
+          {"site": "0x2486a8", "target": "_Z20JS_DefineOwnPropertyP12YYObjectBasePKcP6RValueb", "va": "0x248394", "provider": "same translation unit real definition"}
+        ]
+      },
+      {
+        "symbol": "_Z20JS_DefineOwnPropertyP12YYObjectBasePKcP6RValueb",
+        "entry": "0x248394",
+        "size": 72,
+        "boundary": "defined_dynsym",
+        "binding": "STB_GLOBAL",
+        "isa": "arm",
+        "body_sha256": "bf8ea55f58e4a2c77d80f84266bdf833b74b24ffa5c25110f454e9cbb8682751",
+        "word_count": 18,
+        "instruction_words": 18,
+        "pool_words": 0,
+        "pool_addresses": [],
+        "direct_calls": [
+          {"site": "0x2483d8", "target": "_Z29JS_DefineOwnProperty_InternalP12YYObjectBasePKcP6RValueb", "va": "0x247d44", "edge": "tail branch"}
+        ],
+        "indirect_calls": [
+          {"site": "0x2483cc", "form": "blx r4", "callback_word_offset": "0x54", "arguments": "original r0-r3"}
+        ]
+      },
+      {
+        "symbol": "_Z15JS_Argument_PutP12YYObjectBaseP6RValuePKc",
+        "entry": "0x2499cc",
+        "size": 784,
+        "boundary": "defined_dynsym",
+        "binding": "STB_GLOBAL",
+        "isa": "arm",
+        "body_sha256": "555f73fd5abe24b7e1d9f569807f9250a6be7d85ca4478808159fc78bcbb331e",
+        "word_count": 196,
+        "instruction_words": 195,
+        "pool_words": 1,
+        "pool_addresses": ["0x249cd8"],
+        "direct_calls": [
+          {"site": "0x2499dc", "target": "_Z16PushContextStackP12YYObjectBase", "va": "0xd3968"},
+          {"site": "0x249a04", "target": "atol@plt", "symbol": "atol", "plt_va": "0xb66c4"},
+          {"site": "0x249a20", "target": "_Z16PushContextStackP12YYObjectBase", "va": "0xd3968"},
+          {"site": "0x249b08", "target": "_Z20JS_DefineOwnPropertyP12YYObjectBasePKcP6RValueb", "va": "0x248394", "provider": "same translation unit real definition"},
+          {"site": "0x249b1c", "target": "_Z15PopContextStackv", "va": "0xd3a34"},
+          {"site": "0x249b30", "target": "_Z15PopContextStackv", "va": "0xd3a34"},
+          {"site": "0x249b4c", "target": "_Z18GetContextStackTopv", "va": "0xd3a54"},
+          {"site": "0x249b54", "target": "_Z22DeterminePotentialRootP12YYObjectBaseS0_", "va": "0x191710"},
+          {"site": "0x249bac", "target": "_Z17LOCK_RVALUE_MUTEXv", "va": "0x190f2c"},
+          {"site": "0x249bc4", "target": "_Z19UNLOCK_RVALUE_MUTEXv", "va": "0x190f30"},
+          {"site": "0x249bd8", "target": "_Z6YYFreePKv", "va": "0xcef90"},
+          {"site": "0x249be4", "target": "_Z17LOCK_RVALUE_MUTEXv", "va": "0x190f2c"},
+          {"site": "0x249bfc", "target": "_Z19UNLOCK_RVALUE_MUTEXv", "va": "0x190f30"},
+          {"site": "0x249c04", "target": "_ZdlPv", "va": "0x27d1d0"},
+          {"site": "0x249c14", "target": "_ZN12YYObjectBase16InternalGetYYVarEi", "va": "0x196a70"},
+          {"site": "0x249c20", "target": "_Z6YYFreePKv", "va": "0xcef90"},
+          {"site": "0x249c2c", "target": "_Z17LOCK_RVALUE_MUTEXv", "va": "0x190f2c"},
+          {"site": "0x249c44", "target": "_Z19UNLOCK_RVALUE_MUTEXv", "va": "0x190f30"},
+          {"site": "0x249c4c", "target": "_ZdlPv", "va": "0x27d1d0"},
+          {"site": "0x249c58", "target": "_Z16FREE_RValue__PreP6RValue", "va": "0xc0a7c", "binding": "STB_WEAK"},
+          {"site": "0x249c68", "target": "_ZN12YYObjectBase16InternalGetYYVarEi", "va": "0x196a70"},
+          {"site": "0x249c74", "target": "_ZN12YYObjectBase16InternalGetYYVarEi", "va": "0x196a70"},
+          {"site": "0x249c84", "target": "_Z6YYFreePKv", "va": "0xcef90"},
+          {"site": "0x249c90", "target": "_Z17LOCK_RVALUE_MUTEXv", "va": "0x190f2c"},
+          {"site": "0x249cac", "target": "_Z6YYFreePKv", "va": "0xcef90"},
+          {"site": "0x249cbc", "target": "_ZN9_RefThingIPKcE3decEv", "va": "0xc09f8", "binding": "STB_WEAK"},
+          {"site": "0x249cc4", "target": "_ZdlPv", "va": "0x27d1d0"},
+          {"site": "0x249cc8", "target": "_Z19UNLOCK_RVALUE_MUTEXv", "va": "0x190f30"},
+          {"site": "0x249cd0", "target": "_ZdlPv", "va": "0x27d1d0"}
+        ],
+        "tail_branch_sites": [
+          {"site": "0x249b10", "target": "_Z15PopContextStackv", "va": "0xd3a34"},
+          {"site": "0x249b24", "target": "_Z15PopContextStackv", "va": "0xd3a34"}
+        ],
+        "got_relocations": [
+          {"slot": "0x3ed988", "file_offset": "0x3ec988", "relocation": "R_ARM_GLOB_DAT", "symbol": "_ctype_", "raw_word": "0x00000000"},
+          {"slot": "0x3f1cfc", "file_offset": "0x3f0cfc", "relocation": "R_ARM_JUMP_SLOT", "symbol": "atol", "raw_word": "0x000b64e8", "plt_va": "0xb66c4"}
         ]
       }
     ],
     "js_object_put_dependency_chain": [
+      {"caller": "_Z13JS_Object_PutP12YYObjectBaseP6RValuePKcb", "caller_va": "0x24f118", "site": "0x24f1f0", "callee": "_Z15JS_Argument_PutP12YYObjectBaseP6RValuePKc", "callee_va": "0x2499cc"},
       {"caller": "_Z13JS_Object_PutP12YYObjectBaseP6RValuePKcb", "caller_va": "0x24f118", "site": "0x24f200", "callee": "_Z16JSThrowTypeErrorPKc", "callee_va": "0x24e58c"},
-      {"caller": "_Z13JS_Object_PutP12YYObjectBaseP6RValuePKcb", "caller_va": "0x24f118", "site": "0x24f29c", "callee": "_Z12JS_Array_PutP12YYObjectBaseP6RValuePKc", "callee_va": "0x24861c"}
+      {"caller": "_Z13JS_Object_PutP12YYObjectBaseP6RValuePKcb", "caller_va": "0x24f118", "sites": ["0x24f274", "0x24f288"], "callee": "_Z20JS_DefineOwnPropertyP12YYObjectBasePKcP6RValueb", "callee_va": "0x248394"},
+      {"caller": "_Z13JS_Object_PutP12YYObjectBaseP6RValuePKcb", "caller_va": "0x24f118", "site": "0x24f29c", "callee": "_Z12JS_Array_PutP12YYObjectBaseP6RValuePKc", "callee_va": "0x24861c"},
+      {"caller": "_Z12JS_Array_PutP12YYObjectBaseP6RValuePKc", "caller_va": "0x24861c", "site": "0x2486a8", "callee": "_Z20JS_DefineOwnPropertyP12YYObjectBasePKcP6RValueb", "callee_va": "0x248394"},
+      {"caller": "_Z15JS_Argument_PutP12YYObjectBaseP6RValuePKc", "caller_va": "0x2499cc", "site": "0x249b08", "callee": "_Z20JS_DefineOwnPropertyP12YYObjectBasePKcP6RValueb", "callee_va": "0x248394"},
+      {"caller": "_Z20JS_DefineOwnPropertyP12YYObjectBasePKcP6RValueb", "caller_va": "0x248394", "site": "0x2483d8", "callee": "_Z29JS_DefineOwnProperty_InternalP12YYObjectBasePKcP6RValueb", "callee_va": "0x247d44", "edge": "tail branch"}
     ],
     "jsthrow_type_error": {
       "local_images": ["SP+0x08", "SP+0x18", "SP+0x28"],
@@ -1250,13 +1326,62 @@
       "defined_dynsym_direct_call_sites": 9,
       "anonymous_region_callers_exhaustively_scanned": false
     },
+    "js_define_own_property": {
+      "tier": "bytecode_anchored",
+      "entry": "0x248394",
+      "size": 72,
+      "body_sha256": "bf8ea55f58e4a2c77d80f84266bdf833b74b24ffa5c25110f454e9cbb8682751",
+      "word_count": 18,
+      "instruction_words": 18,
+      "pool_words": 0,
+      "callback_walk": "First object+0x54; if zero, live +0x18 cursor chain and per-cursor +0x54 tests. blx r4 at 0x2483cc passes original r0-r3 even when the callback was found on an ancestor.",
+      "internal_fallback": {"site": "0x2483d8", "target": "_Z29JS_DefineOwnProperty_InternalP12YYObjectBasePKcP6RValueb", "binding": "direct tail branch", "provider": "same object_base module; separate source TU"},
+      "defined_dynsym_direct_call_sites": 13,
+      "observed_callers": [
+        {"symbol": "_Z13JS_Object_PutP12YYObjectBaseP6RValuePKcb", "va": "0x24f118", "call_sites": ["0x24f274", "0x24f288"]},
+        {"symbol": "_Z21CreateArgumentsObjectR6RValueP12YYObjectBaseiPS_b", "va": "0x248b58", "call_sites": ["0x248d88"]},
+        {"symbol": "_Z24JS_Array_prototype_sliceR6RValueP9CInstanceS2_iPS_", "va": "0x24bb00", "call_sites": ["0x24bcc4"]},
+        {"symbol": "_Z25JS_Array_prototype_spliceR6RValueP9CInstanceS2_iPS_", "va": "0x250064", "call_sites": ["0x250214"]},
+        {"symbol": "_Z27F_JS_FromPropertyDescriptorP6RValueS0_", "va": "0x2483e0", "call_sites": ["0x2484a4", "0x2484d8", "0x248520", "0x248548", "0x248594", "0x2485cc"]},
+        {"symbol": "_Z12JS_Array_PutP12YYObjectBaseP6RValuePKc", "va": "0x24861c", "call_sites": ["0x2486a8"]},
+        {"symbol": "_Z15JS_Argument_PutP12YYObjectBaseP6RValuePKc", "va": "0x2499cc", "call_sites": ["0x249b08"]}
+      ],
+      "caller_scan_complete": false,
+      "full_object_layout_claim": false,
+      "original_executed": false
+    },
+    "js_argument_put": {
+      "tier": "bytecode_anchored",
+      "entry": "0x2499cc",
+      "size": 784,
+      "body_sha256": "555f73fd5abe24b7e1d9f569807f9250a6be7d85ca4478808159fc78bcbb331e",
+      "word_count": 196,
+      "instruction_words": 195,
+      "pool_words": 1,
+      "pool_add_pairs": [
+        {"pool": "0x249cd8", "word": "0x001a3f98", "load_site": "0x2499e0", "add_site": "0x2499e8", "add_site_mnemonic": "ldr r3, [pc, r3] (PC-base plus loaded GOT delta; not an ADD opcode)", "pc_base": "0x2499f0", "resolved_slot": "0x3ed988"}
+      ],
+      "got_relocations": [
+        {"slot": "0x3ed988", "file_offset": "0x3ec988", "relocation": "R_ARM_GLOB_DAT", "symbol": "_ctype_", "raw_word": "0x00000000"},
+        {"slot": "0x3f1cfc", "file_offset": "0x3f0cfc", "relocation": "R_ARM_JUMP_SLOT", "symbol": "atol", "raw_word": "0x000b64e8", "plt_va": "0xb66c4"}
+      ],
+      "kind_dispatch": {"compare": "0x249aa4 cmp kind,#14", "dispatch": "0x249aa8 addls pc,pc,kind,lsl #2", "pc_base": "0x249ab0", "default_branch": "0x249aac -> 0x249b1c", "targets_0_to_14": ["0x249b28", "0x249b88", "0x249b5c", "0x249b14", "0x249b1c", "0x249b1c", "0x249b38", "0x249b14", "0x249b1c", "0x249b1c", "0x249b28", "0x249b1c", "0x249b1c", "0x249b28", "0x249b14"]},
+      "raw_access_contract": "The input key scan uses unsigned bytes and one _ctype_ base load. On numeric-key paths object+0x04 is re-read around PushContextStack; +0x10 yields a low word, whose +0x04 word selects either InternalGetYYVar(index) or 16-byte wrapped slot arithmetic. No source field names/layout are claimed.",
+      "retirement_call_sites": {"FREE_RValue__Pre": ["0x249c58"], "YYFree": ["0x249bd8", "0x249c20", "0x249c84", "0x249cac"], "LOCK_RVALUE_MUTEX": ["0x249bac", "0x249be4", "0x249c2c", "0x249c90"], "UNLOCK_RVALUE_MUTEX": ["0x249bc4", "0x249bfc", "0x249c44", "0x249cc8"], "_RefThing_const_char_dec": ["0x249cbc"], "operator_delete": ["0x249c04", "0x249c4c", "0x249cc4", "0x249cd0"]},
+      "observed_callers": [{"symbol": "_Z13JS_Object_PutP12YYObjectBaseP6RValuePKcb", "va": "0x24f118", "call_sites": ["0x24f1f0"]}],
+      "defined_dynsym_direct_call_sites": 1,
+      "anonymous_region_callers_exhaustively_scanned": false,
+      "unresolved_provider": "_Z16FREE_RValue__PreP6RValue@0xc0a7c (STB_WEAK)",
+      "full_object_layout_claim": false,
+      "original_executed": false
+    },
     "unresolved_named_providers": [
       "_Z14YYCreateStringP6RValuePKc@0xe5258",
       "_Z17F_JSTypeErrorCallR6RValueP9CInstanceS2_iPS_@0x244134",
       "_Z9F_JSThrowR6RValueP9CInstanceS2_iPS_@0x24e33c",
       "_Z16FREE_RValue__PreP6RValue@0xc0a7c (STB_WEAK)",
       "_Z10JSArrayPutP6RValueS0_S0_@0x247c68",
-      "_Z20JS_DefineOwnPropertyP12YYObjectBasePKcP6RValueb@0x248394"
+      "_Z17Call_Accessor_SetP12YYObjectBaseP6RValueS2_@0x24931c (JS_Object_Put path; body unrecovered)"
     ],
     "original_executed": false,
     "runtime_equivalence": "not_measured"
