@@ -1,6 +1,43 @@
 # 状态与定性
 
-## 当前断点：CHashMap<char const*,int,7>::Insert 与 cARRAY_OF_POINTERS::setLength（静态 ARM32 C++）
+## 当前断点：Variable_BuiltIn_Find / Variable_BuiltIn_Find_Name（静态 ARM32 C++）
+
+恢复 `_Z21Variable_BuiltIn_FindPKc@0x1f3a5c`（220B/55词，GLOBAL FUNC，ARM）与
+`_Z26Variable_BuiltIn_Find_Namei@0x1f3b38`（84B/21词，GLOBAL FUNC，ARM）为
+`cpp/scripting/code_variable_find_slot_from_name_helpers.cpp` 中的可编译 C++ 静态候选。
+body SHA256 分别为 `3f9cf24247c917a2ea1a1cb333ad628f09116ac0fa5c54759151cc8d91c5c085`、
+`ac4a59606854a824d30da47f64082b5c5545bd186c7deb9f15470980489ce7d5`；原字登记新增
+55+21=76 行（54+17 指令、1+4 池字）。源 SHA256 为
+`dfabe9c53bbfdf7c7f9121c7fefa58ddea486567b8a2019ecbe029a2b6429926`。
+
+`Variable_BuiltIn_Find` 通过 `g_builtinVarLookup` 的 4B 指针 cell 取 map，只读 map
+`+0x00/+0x08/+0x10` 与 12B record 的 `+0x08/+0x04`；调用同 TU 的
+`CHashMapCalculateHash<const char*>`，按 bit31 清除、初探、TST(mask)早退、signed
+Robin-Hood displacement 探测和哨兵分支返回。原体只比较 hash，不比较 key 指针/字符串；
+初次命中和循环命中的 `-1` sentinel 路径保持分开。Find_Set 的 `0xd3224` tail-B 现由本 TU
+真实定义提供：O0 对象 `R_ARM_CALL @0x2518`、O2 对象 `R_ARM_JUMP24 @0xfec` 均解析到
+定义。此函数只直接调用 hash helper，不调用 `Variable_BuiltIn_Find_Name`。
+
+`Variable_BuiltIn_Find_Name` 保留负 id 不读全局的早退；非负 id 读取 `builtin_numb`，
+超界走与负 id 相同的字符串 VA `0x3527c8`，范围内从 `builtin_variables + id*16` 读取
+首个原始 word 并按 `const char*` 返回。`0x1f3b84→add 0x1f3b68` 与
+`0x1f3b88→add 0x1f3b74` 两个 pool/add_site 对均解到 `0x3527c8`。其直接已观察 caller
+是 `_Z23Code_Variable_Find_NamePKcii@0xd25fc` 的 `0xd2610` tail-B；不是 Find 的互调边。
+
+GOT 逐槽：`0x3f0e34`（file `0x3efe34`, R_ARM_RELATIVE, raw addend `0x7530fc`）→
+`g_builtinVarLookup`；`0x3edc3c`（file `0x3ecc3c`, R_ARM_RELATIVE, addend `0x753108`）→
+`builtin_numb`；`0x3edc40`（file `0x3ecc40`, R_ARM_RELATIVE, addend `0x75310c`）→
+`builtin_variables`。两个目标均用 `boundary=defined_dynsym`、完整 dynsym 名和 body SHA
+登记；`functions.json` 的此 TU 全部 10 个既有条目及新增 2 条共 12 条
+`translation_source_sha256` 均同步为当前源 SHA。
+
+完整 TU 按指定 ARMv7 freestanding C++17 `-Werror` 参数 O0/O2 编译成功，产物为
+ELF32/ARM little-endian：O0 SHA256 `47c410f177917b396ec27935d0e0bd82c3e9fc1363dd643b993678e65246ba45`；
+O2 SHA256 `1b54cfcc76b0bb84c0c243d899c016d3caf890484fdda7cd4449b5fcb5a470e3`。未运行
+harness、verifier、任何测试，未组合链接，也未执行原件或候选。builtin map/table 的生产与
+生命周期、更多 caller、EHABI、最终链接及运行等价仍未证。
+
+## 上一批：CHashMap<char const*,int,7>::Insert 与 cARRAY_OF_POINTERS::setLength（静态 ARM32 C++）
 
 恢复 `_ZN18cARRAY_OF_POINTERS9setLengthEi@0xd1b3c`（136B/34词，WEAK）和
 `_ZN8CHashMapIPKciLi7EE6InsertES1_i@0xd261c`（1640B/410词，WEAK）到

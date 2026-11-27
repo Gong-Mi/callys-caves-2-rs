@@ -1251,7 +1251,7 @@
     "boundary": "defined_dynsym STT_FUNC/STB_GLOBAL, ARM state, .text; .text VA equals file offset",
     "body_sha256": "f0646a8ed959e822a420d41fd70db4f1e3aceee9eb47f81c06f89c3ea94f5ec1",
     "translation_source": "code_variable_find_slot_from_name_helpers.cpp",
-    "translation_source_sha256": "891929cebdbc5e20bdfc611f2916c87dd26fa126bf0a88ac2029a6d84977ee42",
+    "translation_source_sha256": "dfabe9c53bbfdf7c7f9121c7fefa58ddea486567b8a2019ecbe029a2b6429926",
     "instruction_word_count": 194,
     "literal_pool_word_count": 5,
     "literal_pool_words": [
@@ -1477,7 +1477,7 @@
         "target": "0x1f3a5c",
         "symbol": "_Z21Variable_BuiltIn_FindPKc",
         "kind": "tail B",
-        "provider": "named extern, unrecovered"
+        "provider": "same-TU C++ provider definition; O0 R_ARM_CALL and O2 R_ARM_JUMP24 resolve to the defined symbol; final combined link not verified"
       }
     ],
     "raw_global_accesses": [
@@ -3618,5 +3618,239 @@
         "body_sha256": "3912c64e0caedfbbab60be7236272a3a3f254d774695b2546c204029551db9e9"
       }
     ]
+  },
+  "variable_builtin_batch": {
+    "image_sha256": "3bbedd09ad0cc60f3f3cad86a257275f841d3910c11f05985bcaecc6bc0fbe3a",
+    "translation_source": "code_variable_find_slot_from_name_helpers.cpp",
+    "translation_source_sha256": "dfabe9c53bbfdf7c7f9121c7fefa58ddea486567b8a2019ecbe029a2b6429926",
+    "functions": [
+      {
+        "symbol": "_Z21Variable_BuiltIn_FindPKc",
+        "entry": "0x1f3a5c",
+        "end": "0x1f3b38",
+        "size": 220,
+        "binding": "STB_GLOBAL",
+        "boundary": "defined_dynsym STT_FUNC/STB_GLOBAL, ARM state, .text; .text VA equals file offset",
+        "body_sha256": "3f9cf24247c917a2ea1a1cb333ad628f09116ac0fa5c54759151cc8d91c5c085",
+        "instruction_word_count": 54,
+        "literal_pool_word_count": 1,
+        "word_rows": 55
+      },
+      {
+        "symbol": "_Z26Variable_BuiltIn_Find_Namei",
+        "entry": "0x1f3b38",
+        "end": "0x1f3b8c",
+        "size": 84,
+        "binding": "STB_GLOBAL",
+        "boundary": "defined_dynsym STT_FUNC/STB_GLOBAL, ARM state, .text; .text VA equals file offset",
+        "body_sha256": "ac4a59606854a824d30da47f64082b5c5545bd186c7deb9f15470980489ce7d5",
+        "instruction_word_count": 17,
+        "literal_pool_word_count": 4,
+        "word_rows": 21
+      }
+    ],
+    "literal_pool_words": [
+      {
+        "entry": "0x1f3a5c",
+        "pool": "0x1f3b34",
+        "word": "0x001fd3c8",
+        "classification": "PC-indexed GOT-slot delta"
+      },
+      {
+        "entry": "0x1f3b38",
+        "pool": "0x1f3b7c",
+        "word": "0x001fa0f0",
+        "classification": "PC-indexed GOT-slot delta"
+      },
+      {
+        "entry": "0x1f3b38",
+        "pool": "0x1f3b80",
+        "word": "0x001fa0e0",
+        "classification": "PC-indexed GOT-slot delta"
+      },
+      {
+        "entry": "0x1f3b38",
+        "pool": "0x1f3b84",
+        "word": "0x0015ec58",
+        "classification": "PC-relative string delta"
+      },
+      {
+        "entry": "0x1f3b38",
+        "pool": "0x1f3b88",
+        "word": "0x0015ec4c",
+        "classification": "PC-relative string delta"
+      }
+    ],
+    "pc_relative_references": [
+      {
+        "entry": "0x1f3a5c",
+        "pool": "0x1f3b34",
+        "load_site": "0x1f3a5c",
+        "pc_base": "0x1f3a64",
+        "immediate": "0xd0",
+        "consumer_site": "0x1f3a64",
+        "consumer_pc_base": "0x1f3a6c",
+        "resolved_slot": "0x3f0e34"
+      },
+      {
+        "entry": "0x1f3b38",
+        "pool": "0x1f3b7c",
+        "load_site": "0x1f3b40",
+        "pc_base": "0x1f3b48",
+        "immediate": "0x34",
+        "consumer_site": "0x1f3b44",
+        "consumer_pc_base": "0x1f3b4c",
+        "resolved_slot": "0x3edc3c"
+      },
+      {
+        "entry": "0x1f3b38",
+        "pool": "0x1f3b80",
+        "load_site": "0x1f3b54",
+        "pc_base": "0x1f3b5c",
+        "immediate": "0x24",
+        "consumer_site": "0x1f3b58",
+        "consumer_pc_base": "0x1f3b60",
+        "resolved_slot": "0x3edc40"
+      }
+    ],
+    "pool_add_pairs": [
+      {
+        "entry": "0x1f3b38",
+        "pool": "0x1f3b84",
+        "add_site": "0x1f3b68",
+        "pc_base": "0x1f3b70",
+        "resolved_string_va": "0x3527c8"
+      },
+      {
+        "entry": "0x1f3b38",
+        "pool": "0x1f3b88",
+        "add_site": "0x1f3b74",
+        "pc_base": "0x1f3b7c",
+        "resolved_string_va": "0x3527c8"
+      }
+    ],
+    "got_bindings": [
+      {
+        "load_sites": [
+          "0x1f3a64"
+        ],
+        "slot": "0x3f0e34",
+        "file_offset": "0x3efe34",
+        "relocation": {
+          "type": 23,
+          "name": "R_ARM_RELATIVE",
+          "symbol_index": 0
+        },
+        "raw_addend": "0x7530fc",
+        "dynsym_target": {
+          "symbol": "g_builtinVarLookup",
+          "type": "STT_OBJECT",
+          "size": 4
+        }
+      },
+      {
+        "load_sites": [
+          "0x1f3b44"
+        ],
+        "slot": "0x3edc3c",
+        "file_offset": "0x3ecc3c",
+        "relocation": {
+          "type": 23,
+          "name": "R_ARM_RELATIVE",
+          "symbol_index": 0
+        },
+        "raw_addend": "0x753108",
+        "dynsym_target": {
+          "symbol": "builtin_numb",
+          "type": "STT_OBJECT",
+          "size": 4
+        }
+      },
+      {
+        "load_sites": [
+          "0x1f3b58"
+        ],
+        "slot": "0x3edc40",
+        "file_offset": "0x3ecc40",
+        "relocation": {
+          "type": 23,
+          "name": "R_ARM_RELATIVE",
+          "symbol_index": 0
+        },
+        "raw_addend": "0x75310c",
+        "dynsym_target": {
+          "symbol": "builtin_variables",
+          "type": "STT_OBJECT",
+          "size": 8000
+        }
+      }
+    ],
+    "direct_call_edge_set": [
+      {
+        "caller": "_Z21Variable_BuiltIn_FindPKc",
+        "site": "0x1f3a6c",
+        "target": "0x1eeb88",
+        "symbol": "_Z21CHashMapCalculateHashIPKcEjT_",
+        "kind": "BL",
+        "provider": "same-TU C++ definition; O0/O2 ET_REL R_ARM_CALL resolves to defined symbol; final combined link not verified"
+      }
+    ],
+    "direct_branch_edge_set": [],
+    "inbound_direct_edges": [
+      {
+        "caller": "_Z22Code_Variable_Find_SetPKcii",
+        "site": "0xd3224",
+        "target": "0x1f3a5c",
+        "symbol": "_Z21Variable_BuiltIn_FindPKc",
+        "kind": "tail B",
+        "provider": "same-TU provider definition; O0 R_ARM_CALL/O2 R_ARM_JUMP24 resolve"
+      },
+      {
+        "caller": "_Z23Code_Variable_Find_NamePKcii",
+        "site": "0xd2610",
+        "target": "0x1f3b38",
+        "symbol": "_Z26Variable_BuiltIn_Find_Namei",
+        "kind": "tail B",
+        "provider": "same-TU scripting candidate; caller implementation is outside this TU; edge resolution in a combined object is not verified"
+      }
+    ],
+    "family_relation": "The 0x1f3a5c body calls only the same-TU hash provider and has no direct edge to 0x1f3b38. The two functions share built-in variable data; the observed direct tail caller of Find_Name is Code_Variable_Find_Name at 0xd2610.",
+    "raw_global_accesses": [
+      {
+        "function": "_Z21Variable_BuiltIn_FindPKc",
+        "symbol": "g_builtinVarLookup",
+        "size": 4,
+        "access": "read pointer cell; then read map +0x00/+0x08/+0x10 and record +0x08/+0x04"
+      },
+      {
+        "function": "_Z26Variable_BuiltIn_Find_Namei",
+        "symbol": "builtin_numb",
+        "size": 4,
+        "access": "read count at +0x00 only after signed-negative gate"
+      },
+      {
+        "function": "_Z26Variable_BuiltIn_Find_Namei",
+        "symbol": "builtin_variables",
+        "size": 8000,
+        "access": "read first word at id*16; observed +0x00 and 16-byte stride"
+      }
+    ],
+    "direct_writes": [],
+    "address_mapping_observed": {
+      ".text": {
+        "relation": "VA==file offset"
+      },
+      ".got": {
+        "section_vaddr": "0x003ed718",
+        "section_file_offset": "0x003ec718",
+        "relation": "file offset = VA - 0x1000"
+      }
+    },
+    "original_word_rows_added": 76,
+    "caller_census_complete": false,
+    "combined_link_verified": false,
+    "candidate_executed": false,
+    "original_executed": false,
+    "gap": "g_builtinVarLookup map and builtin_numb/builtin_variables producers and later table lifecycle, complete caller census, EHABI/fault behavior, final combined linking, execution and runtime equivalence remain open."
   }
 }

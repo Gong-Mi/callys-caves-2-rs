@@ -785,5 +785,160 @@
     "candidate_executed": false,
     "original_executed": false,
     "note": "Fresh complete-TU ARMv7 O0/O2 freestanding C++17 -Werror compilation only. No harness, verifier, tests, final combined link or execution was run. MemoryManager providers remain separately registered; memset remains external libc; lifecycle, EHABI/fault/FPSCR/concurrency and runtime-equivalence gaps remain."
+  },
+  "variable_builtin_batch": {
+    "base_head": "83b137992cb7a987269f2f26caeafd71bc0ebf40",
+    "image_sha256": "3bbedd09ad0cc60f3f3cad86a257275f841d3910c11f05985bcaecc6bc0fbe3a",
+    "source_path": "reconstruction/reverse-v1/cpp/scripting/code_variable_find_slot_from_name_helpers.cpp",
+    "source_sha256": "dfabe9c53bbfdf7c7f9121c7fefa58ddea486567b8a2019ecbe029a2b6429926",
+    "original_word_rows_added": 76,
+    "instruction_words": 71,
+    "literal_pool_words": 5,
+    "original_words_sha256": "f00fdb8eb03f413b1e854aa692dee20bbf982d1ac868b9d32f8db8c983cfd2b1",
+    "functions_json_sha256": "68fd0f4a748d34b8bd1ca28bc33a3c8c25959bcf02bf53be014160b096c6cad6",
+    "layout_evidence_sha256": "473b4f6acef74d95e67c11f26b17cf9eb3d3bbf9d4bef21ae9cc9b87cb168732",
+    "status_sha256": "b069c2f9f41c90549bf1180edbd1a170f3a464791bba3421f4a7774cc11e92b8",
+    "functions_registered": 2,
+    "helpers_translation_source_sha256_synced": 12,
+    "entries": [
+      {
+        "symbol": "_Z21Variable_BuiltIn_FindPKc",
+        "entry": "0x1f3a5c",
+        "end": "0x1f3b38",
+        "size": 220,
+        "boundary": "defined_dynsym",
+        "body_sha256": "3f9cf24247c917a2ea1a1cb333ad628f09116ac0fa5c54759151cc8d91c5c085",
+        "instruction_words": 54,
+        "literal_pool_words": 1,
+        "word_rows": 55
+      },
+      {
+        "symbol": "_Z26Variable_BuiltIn_Find_Namei",
+        "entry": "0x1f3b38",
+        "end": "0x1f3b8c",
+        "size": 84,
+        "boundary": "defined_dynsym",
+        "body_sha256": "ac4a59606854a824d30da47f64082b5c5545bd186c7deb9f15470980489ce7d5",
+        "instruction_words": 17,
+        "literal_pool_words": 4,
+        "word_rows": 21
+      }
+    ],
+    "compiler": "/data/data/com.termux/files/usr/bin/clang++",
+    "target": "armv7a-linux-androideabi",
+    "common_flags": [
+      "-nostdinc++",
+      "--target=armv7a-linux-androideabi",
+      "-march=armv7-a",
+      "-marm",
+      "-mfpu=vfpv3",
+      "-mfloat-abi=softfp",
+      "-std=c++17",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-ffp-contract=off",
+      "-fno-sized-deallocation",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-c"
+    ],
+    "builds": [
+      {
+        "configuration": "O0",
+        "optimization": "-O0",
+        "returncode": 0,
+        "object_path": "/data/data/com.termux/files/home/.hermes/cache/scratch/wl67_builtin_find_O0.o",
+        "object_sha256": "47c410f177917b396ec27935d0e0bd82c3e9fc1363dd643b993678e65246ba45",
+        "object_class": "ELF32",
+        "machine": "ARM",
+        "data": "little-endian",
+        "flags": "0x5000000",
+        "defined_target_symbols": [
+          "_Z21Variable_BuiltIn_FindPKc",
+          "_Z26Variable_BuiltIn_Find_Namei"
+        ],
+        "provider_relocations": [
+          {
+            "caller": "_Z21Variable_BuiltIn_FindPKc",
+            "target": "_Z21CHashMapCalculateHashIPKcEjT_",
+            "type": "R_ARM_CALL",
+            "offset": "0x2ddc",
+            "defined_in_same_object": true
+          },
+          {
+            "caller": "_Z22Code_Variable_Find_SetPKcii",
+            "target": "_Z21Variable_BuiltIn_FindPKc",
+            "type": "R_ARM_CALL",
+            "offset": "0x2518",
+            "defined_in_same_object": true
+          }
+        ],
+        "data_relocations": [
+          {"symbol": "g_builtinVarLookup", "type": "R_ARM_GOT_PREL", "offset": "0x308c"},
+          {"symbol": "builtin_numb", "type": "R_ARM_GOT_PREL", "offset": "0x3640"},
+          {"symbol": "builtin_variables", "type": "R_ARM_GOT_PREL", "offset": "0x3648"}
+        ]
+      },
+      {
+        "configuration": "O2",
+        "optimization": "-O2",
+        "returncode": 0,
+        "object_path": "/data/data/com.termux/files/home/.hermes/cache/scratch/wl67_builtin_find_O2.o",
+        "object_sha256": "1b54cfcc76b0bb84c0c243d899c016d3caf890484fdda7cd4449b5fcb5a470e3",
+        "object_class": "ELF32",
+        "machine": "ARM",
+        "data": "little-endian",
+        "flags": "0x5000000",
+        "defined_target_symbols": [
+          "_Z21Variable_BuiltIn_FindPKc",
+          "_Z26Variable_BuiltIn_Find_Namei"
+        ],
+        "provider_relocations": [
+          {
+            "caller": "_Z21Variable_BuiltIn_FindPKc",
+            "target": "_Z21CHashMapCalculateHashIPKcEjT_",
+            "type": "R_ARM_CALL",
+            "offset": "0x104c",
+            "defined_in_same_object": true
+          },
+          {
+            "caller": "_Z22Code_Variable_Find_SetPKcii",
+            "target": "_Z21Variable_BuiltIn_FindPKc",
+            "type": "R_ARM_JUMP24",
+            "offset": "0xfec",
+            "defined_in_same_object": true
+          }
+        ],
+        "data_relocations": [
+          {"symbol": "g_builtinVarLookup", "type": "R_ARM_GOT_PREL", "offset": "0x1108"},
+          {"symbol": "builtin_numb", "type": "R_ARM_GOT_PREL", "offset": "0x131c"},
+          {"symbol": "builtin_variables", "type": "R_ARM_GOT_PREL", "offset": "0x1320"}
+        ]
+      }
+    ],
+    "observed_inbound_edges": [
+      {
+        "caller": "_Z22Code_Variable_Find_SetPKcii",
+        "site": "0xd3224",
+        "target": "_Z21Variable_BuiltIn_FindPKc",
+        "kind": "tail B",
+        "object_resolution": "defined in the same O0/O2 ET_REL object"
+      },
+      {
+        "caller": "_Z23Code_Variable_Find_NamePKcii",
+        "site": "0xd2610",
+        "target": "_Z26Variable_BuiltIn_Find_Namei",
+        "kind": "tail B",
+        "object_resolution": "caller is outside this TU and was not linked in this batch"
+      }
+    ],
+    "module_verifier_run": false,
+    "harness_run": false,
+    "tests_run": false,
+    "combined_link_verified": false,
+    "candidate_executed": false,
+    "original_executed": false,
+    "note": "Fresh full-helpers-TU O0/O2 ARMv7 C++17 freestanding -Werror compilation only. Find_Set's former unresolved BuiltIn tail edge resolves to the defined same-TU provider in both objects. Find and Find_Name do not call each other. No module verifier, harness, tests, combined link, execution, EHABI validation or runtime-equivalence claim. Data producers/lifecycle and complete caller census remain open."
   }
 }

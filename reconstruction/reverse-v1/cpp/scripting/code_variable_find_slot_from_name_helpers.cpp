@@ -5,14 +5,15 @@
  * (136B, body SHA256 0b2d21ecdf57ef3150a84080d301589ac342cbef953522dca121787b9eddc1c4),
  * _ZN8CHashMapIPKciLi7EE6InsertES1_i @0xd261c (1640B, body SHA256
  * 3912c64e0caedfbbab60be7236272a3a3f254d774695b2546c204029551db9e9),
- * Code_Variable_FindAlloc, and Code_Variable_Find_Set.
- * tier: bytecode_anchored; these are static C++ candidates, not execution or
- * runtime-equivalence evidence. Map/table fields remain raw +0xNN accesses;
- * the CHashMap method uses only the observed 5-word object prefix and 12-byte
- * records, not a complete class-layout claim. Weak providers are defined here.
+ * Code_Variable_FindAlloc/Find_Set, Variable_BuiltIn_Find, and
+ * Variable_BuiltIn_Find_Name. Tier: bytecode_anchored; these are static C++
+ * candidates, not execution or runtime-equivalence evidence. Map/table fields
+ * remain raw +0xNN accesses; the CHashMap methods use only observed prefixes
+ * and 12-byte records, not a complete class-layout claim. Weak providers are
+ * defined here.
  * Open dependencies: map contents after Init, name-table contents/lifecycle,
- * YYStrDup, Variable_BuiltIn_Find, and imported libc providers remain open.
- * MemoryManager providers are registered separately but not combined-linked.
+ * YYStrDup, and imported libc providers remain open. MemoryManager providers
+ * are registered separately but not combined-linked.
  */
 #include "script_runtime.hpp"
 #include "../object_base/gc_object_lifecycle.hpp"
@@ -179,6 +180,9 @@ __attribute__((noinline)) bool CHashMapCompareKeys<const char *>(const char *lef
 extern "C" unsigned char g_instanceVarLookup[]; // 0x47a178, 4B object
 extern "C" unsigned char g_VarNamesGlobal[];    // 0x47a19c, 16B object
 extern "C" unsigned char g_VarNamesInstance[];  // 0x47a18c, 16B object
+extern "C" unsigned char g_builtinVarLookup[];  // 0x7530fc, 4B cell
+extern "C" uint32_t builtin_numb;              // 0x753108, 4B object
+extern "C" unsigned char builtin_variables[];   // 0x75310c, 8000B object
 extern char *YYStrDup(const char *);
 extern int Variable_BuiltIn_Find(const char *);
 
@@ -2250,3 +2254,217 @@ __attribute__((weak, noinline)) void CHashMap<const char *, int, 7>::Insert(
     object_wire::write(mapAddress, kCharMapWord4, count + 1u); // @0xd2644..0xd264c
     char_map_insert_pending_hash_first(mapAddress, keyWord, valueWord);
 }
+
+/* Original ARM instruction map for Variable_BuiltIn_Find, all 55 words
+ * (54 instructions plus the in-body PC-indexed GOT delta at 0x1f3b34):
+ * @0x1f3a5c ldr r3, [pc, #0xd0]
+ * @0x1f3a60 push {r4, r5, r6, r7, r8, lr}
+ * @0x1f3a64 ldr r3, [pc, r3]
+ * @0x1f3a68 ldr r5, [r3]
+ * @0x1f3a6c bl 0x1eeb88 <_Z21CHashMapCalculateHashIPKcEjT_>
+ * @0x1f3a70 ldr r1, [r5, #0x8]
+ * @0x1f3a74 ldr r7, [r5, #0x10]
+ * @0x1f3a78 bic r0, r0, #-2147483648
+ * @0x1f3a7c and r3, r0, r1
+ * @0x1f3a80 lsl r4, r3, #1
+ * @0x1f3a84 add r2, r4, r3
+ * @0x1f3a88 add r2, r7, r2, lsl #2
+ * @0x1f3a8c ldr r2, [r2, #0x8]
+ * @0x1f3a90 cmp r2, #0
+ * @0x1f3a94 beq 0x1f3b04 <_Z21Variable_BuiltIn_FindPKc+0xa8>
+ * @0x1f3a98 cmp r0, r2
+ * @0x1f3a9c beq 0x1f3b14 <_Z21Variable_BuiltIn_FindPKc+0xb8>
+ * @0x1f3aa0 ldr r8, [r5]
+ * @0x1f3aa4 and r2, r1, r2
+ * @0x1f3aa8 add r12, r3, r8
+ * @0x1f3aac rsb r2, r2, r12
+ * @0x1f3ab0 tst r2, r1
+ * @0x1f3ab4 bmi 0x1f3b04 <_Z21Variable_BuiltIn_FindPKc+0xa8>
+ * @0x1f3ab8 mov r12, #0
+ * @0x1f3abc b 0x1f3ad0 <_Z21Variable_BuiltIn_FindPKc+0x74>
+ * @0x1f3ac0 cmp r0, r2
+ * @0x1f3ac4 beq 0x1f3b0c <_Z21Variable_BuiltIn_FindPKc+0xb0>
+ * @0x1f3ac8 cmp r5, r12
+ * @0x1f3acc blt 0x1f3b04 <_Z21Variable_BuiltIn_FindPKc+0xa8>
+ * @0x1f3ad0 add r3, r3, #1
+ * @0x1f3ad4 add r12, r12, #1
+ * @0x1f3ad8 and r3, r1, r3
+ * @0x1f3adc add r6, r3, r8
+ * @0x1f3ae0 lsl r4, r3, #1
+ * @0x1f3ae4 add r2, r4, r3
+ * @0x1f3ae8 add r2, r7, r2, lsl #2
+ * @0x1f3aec ldr r2, [r2, #0x8]
+ * @0x1f3af0 and r5, r1, r2
+ * @0x1f3af4 cmp r2, #0
+ * @0x1f3af8 rsb r5, r5, r6
+ * @0x1f3afc and r5, r5, r1
+ * @0x1f3b00 bne 0x1f3ac0 <_Z21Variable_BuiltIn_FindPKc+0x64>
+ * @0x1f3b04 mvn r0, #0
+ * @0x1f3b08 pop {r4, r5, r6, r7, r8, pc}
+ * @0x1f3b0c cmn r3, #1
+ * @0x1f3b10 beq 0x1f3b2c <_Z21Variable_BuiltIn_FindPKc+0xd0>
+ * @0x1f3b14 add r3, r4, r3
+ * @0x1f3b18 add r7, r7, r3, lsl #2
+ * @0x1f3b1c cmn r7, #4
+ * @0x1f3b20 beq 0x1f3b04 <_Z21Variable_BuiltIn_FindPKc+0xa8>
+ * @0x1f3b24 ldr r0, [r7, #0x4]
+ * @0x1f3b28 pop {r4, r5, r6, r7, r8, pc}
+ * @0x1f3b2c mov r0, r3
+ * @0x1f3b30 pop {r4, r5, r6, r7, r8, pc}
+ * @0x1f3b34 .word 0x001fd3c8
+ */
+__attribute__((noinline)) int Variable_BuiltIn_Find(const char *name) {
+    /* @0x1f3a5c/@0x1f3a64 use pool 0x1f3b34 to reach GOT slot
+     * 0x3f0e34 (R_ARM_RELATIVE, raw addend 0x7530fc, g_builtinVarLookup),
+     * then @0x1f3a68 loads the map pointer from that 4-byte cell.
+     */
+    const uint32_t lookupCell = object_wire::address(g_builtinVarLookup);
+    const uint32_t mapAddress = object_wire::read(lookupCell, 0x00u);
+
+    /* @0x1f3a6c is the real same-TU CHashMapCalculateHash<const char*> call.
+     * The ARM code searches the hash alone: it does not compare the stored key.
+     */
+    uint32_t hash = CHashMapCalculateHash<const char *>(name);
+    const uint32_t mask = object_wire::read(mapAddress, 0x08u); // @0x1f3a70
+    const uint32_t table = object_wire::read(mapAddress, 0x10u); // @0x1f3a74
+    hash &= 0x7fffffffu; // BIC @0x1f3a78
+
+    /* @0x1f3a7c..0x1f3a8c: initial bucket and raw record +0x08 hash read. */
+    uint32_t slot = hash & mask;
+    const uint32_t firstSlotTwice = slot << 1;
+    const uint32_t firstRecordWords = firstSlotTwice + slot;
+    const uint32_t firstRecord = table + (firstRecordWords << 2);
+    uint32_t recordHash = object_wire::read(firstRecord, 0x08u);
+    if (recordHash == 0u) { // @0x1f3a90..0x1f3a94
+        return -1;
+    }
+
+    if (hash != recordHash) { // @0x1f3a98..0x1f3a9c
+        /* @0x1f3aa0..0x1f3ab4: read raw map +0x00 and calculate the first
+         * wrapped displacement. TST's negative test is specifically on
+         * (distance & mask), not a normalized signed compare.
+         */
+        const uint32_t bucketBase = object_wire::read(mapAddress, 0x00u);
+        const uint32_t firstHome = mask & recordHash;
+        const uint32_t firstBucket = slot + bucketBase;
+        const uint32_t firstDistance = firstBucket - firstHome;
+        if (((firstDistance & mask) & kSignBit) != 0u) {
+            return -1;
+        }
+
+        /* @0x1f3ab8 initializes probe distance; @0x1f3abc enters the loop
+         * body at 0x1f3ad0, which advances before the first record read.
+         */
+        uint32_t probeDistance = 0u;
+        for (;;) {
+            slot += 1u; // @0x1f3ad0
+            probeDistance += 1u; // @0x1f3ad4
+            slot &= mask; // @0x1f3ad8
+            const uint32_t bucketPosition = slot + bucketBase; // @0x1f3adc
+            const uint32_t slotTwice = slot << 1; // @0x1f3ae0
+            const uint32_t recordWords = slotTwice + slot; // @0x1f3ae4
+            const uint32_t record = table + (recordWords << 2); // @0x1f3ae8
+            recordHash = object_wire::read(record, 0x08u); // @0x1f3aec
+            const uint32_t storedHome = mask & recordHash; // @0x1f3af0
+            const bool occupied = recordHash != 0u; // CMP @0x1f3af4
+            const uint32_t rawDistance = bucketPosition - storedHome; // @0x1f3af8
+            const uint32_t distance = rawDistance & mask; // @0x1f3afc
+            if (!occupied) { // BNE @0x1f3b00 falls through to miss
+                return -1;
+            }
+
+            /* @0x1f3ac0 compares the hash before @0x1f3ac8 tests signed
+             * displacement<probeDistance. The loop hit's CMN sentinel is
+             * distinct from the initial hit at @0x1f3a98.
+             */
+            if (hash == recordHash) {
+                if (slot == kNoSlot) { // @0x1f3b0c..0x1f3b10
+                    return -1; // r0 receives the raw 0xffffffff slot word
+                }
+                break;
+            }
+            if (arm_signed_less(distance, probeDistance)) { // BLT @0x1f3acc
+                return -1;
+            }
+        }
+    }
+
+    /* @0x1f3b14..0x1f3b20 computes the wrapped 12-byte record address from
+     * the live slot and rejects exactly 0xfffffffc before the +0x04 result
+     * load. The initial hash hit deliberately bypasses the loop's slot==-1
+     * guard, matching its direct branch from @0x1f3a9c.
+     */
+    const uint32_t foundSlotTwice = slot << 1;
+    const uint32_t foundRecordWords = foundSlotTwice + slot;
+    const uint32_t foundRecord = table + (foundRecordWords << 2);
+    if (foundRecord == 0xfffffffcu) {
+        return -1;
+    }
+    return static_cast<int32_t>(object_wire::read(foundRecord, 0x04u)); // @0x1f3b24
+}
+
+/* Original ARM instruction map for Variable_BuiltIn_Find_Name, all 21 words
+ * (17 instructions plus four literal-pool words at 0x1f3b7c..0x1f3b88):
+ * @0x1f3b38 cmp r0, #0
+ * @0x1f3b3c blt 0x1f3b70 <_Z26Variable_BuiltIn_Find_Namei+0x38>
+ * @0x1f3b40 ldr r3, [pc, #0x34]
+ * @0x1f3b44 ldr r3, [pc, r3]
+ * @0x1f3b48 ldr r3, [r3]
+ * @0x1f3b4c cmp r0, r3
+ * @0x1f3b50 bge 0x1f3b64 <_Z26Variable_BuiltIn_Find_Namei+0x2c>
+ * @0x1f3b54 ldr r3, [pc, #0x24]
+ * @0x1f3b58 ldr r3, [pc, r3]
+ * @0x1f3b5c ldr r0, [r3, r0, lsl #4]
+ * @0x1f3b60 bx lr
+ * @0x1f3b64 ldr r0, [pc, #0x18]
+ * @0x1f3b68 add r0, pc, r0
+ * @0x1f3b6c bx lr
+ * @0x1f3b70 ldr r0, [pc, #0x10]
+ * @0x1f3b74 add r0, pc, r0
+ * @0x1f3b78 bx lr
+ * @0x1f3b7c .word 0x001fa0f0
+ * @0x1f3b80 .word 0x001fa0e0
+ * @0x1f3b84 .word 0x0015ec58
+ * @0x1f3b88 .word 0x0015ec4c
+ */
+__attribute__((noinline)) const char *Variable_BuiltIn_Find_Name(int id) {
+    const uint32_t idWord = static_cast<uint32_t>(id);
+
+    /* @0x1f3b38..0x1f3b3c: signed-negative IDs take their own PC-relative
+     * string path and do not read builtin_numb or builtin_variables.
+     */
+    if (arm_signed_less(idWord, 0u)) {
+        /* Pool 0x1f3b88 + ADD at 0x1f3b74 (PC base 0x1f3b7c) resolves to
+         * the raw string VA 0x3527c8.
+         */
+        const uint32_t stringAddress = 0x1f3b7cu + 0x0015ec4cu;
+        return reinterpret_cast<const char *>(
+            static_cast<uintptr_t>(stringAddress));
+    }
+
+    /* @0x1f3b40..0x1f3b50: pool 0x1f3b7c resolves through GOT slot
+     * 0x3edc3c (R_ARM_RELATIVE, raw addend 0x753108, builtin_numb); the
+     * following BGE is signed and branches to the same string on id>=count.
+     */
+    const uint32_t countAddress = object_wire::address(&builtin_numb);
+    const uint32_t count = object_wire::read(countAddress, 0x00u);
+    if (!arm_signed_less(idWord, count)) {
+        /* Pool 0x1f3b84 + ADD at 0x1f3b68 (PC base 0x1f3b70) also resolves
+         * to 0x3527c8; preserve this distinct boundary branch and pool pair.
+         */
+        const uint32_t stringAddress = 0x1f3b70u + 0x0015ec58u;
+        return reinterpret_cast<const char *>(
+            static_cast<uintptr_t>(stringAddress));
+    }
+
+    /* @0x1f3b54..0x1f3b60: pool 0x1f3b80 resolves through GOT slot
+     * 0x3edc40 (R_ARM_RELATIVE, raw addend 0x75310c, builtin_variables).
+     * The selected entry contributes only its first raw word; the observed
+     * stride is 16 bytes, and no complete entry type is claimed.
+     */
+    const uint32_t variablesAddress = object_wire::address(builtin_variables);
+    const uint32_t entryOffset = idWord << 4;
+    const uint32_t nameAddress = object_wire::read(variablesAddress, entryOffset);
+    return reinterpret_cast<const char *>(static_cast<uintptr_t>(nameAddress));
+}
+

@@ -1377,3 +1377,79 @@ d261c	d2c74	ee677a88	vmul.f32	s15, s15, s16
 d261c	d2c78	eefd7ae7	vcvt.s32.f32	s15, s15
 d261c	d2c7c	edcb7a03	vstr	s15, [fp, #0xc]
 d261c	d2c80	eaffff7c	b	#0xd2a78
+1f3a5c	1f3a5c	e59f30d0	ldr	r3, [pc, #0xd0]
+1f3a5c	1f3a60	e92d41f0	push	{r4, r5, r6, r7, r8, lr}
+1f3a5c	1f3a64	e79f3003	ldr	r3, [pc, r3]
+1f3a5c	1f3a68	e5935000	ldr	r5, [r3]
+1f3a5c	1f3a6c	ebffec45	bl	0x1eeb88 <_Z21CHashMapCalculateHashIPKcEjT_>
+1f3a5c	1f3a70	e5951008	ldr	r1, [r5, #0x8]
+1f3a5c	1f3a74	e5957010	ldr	r7, [r5, #0x10]
+1f3a5c	1f3a78	e3c00102	bic	r0, r0, #-2147483648
+1f3a5c	1f3a7c	e0003001	and	r3, r0, r1
+1f3a5c	1f3a80	e1a04083	lsl	r4, r3, #1
+1f3a5c	1f3a84	e0842003	add	r2, r4, r3
+1f3a5c	1f3a88	e0872102	add	r2, r7, r2, lsl #2
+1f3a5c	1f3a8c	e5922008	ldr	r2, [r2, #0x8]
+1f3a5c	1f3a90	e3520000	cmp	r2, #0
+1f3a5c	1f3a94	0a00001a	beq	0x1f3b04 <_Z21Variable_BuiltIn_FindPKc+0xa8>
+1f3a5c	1f3a98	e1500002	cmp	r0, r2
+1f3a5c	1f3a9c	0a00001c	beq	0x1f3b14 <_Z21Variable_BuiltIn_FindPKc+0xb8>
+1f3a5c	1f3aa0	e5958000	ldr	r8, [r5]
+1f3a5c	1f3aa4	e0012002	and	r2, r1, r2
+1f3a5c	1f3aa8	e083c008	add	r12, r3, r8
+1f3a5c	1f3aac	e062200c	rsb	r2, r2, r12
+1f3a5c	1f3ab0	e1120001	tst	r2, r1
+1f3a5c	1f3ab4	4a000012	bmi	0x1f3b04 <_Z21Variable_BuiltIn_FindPKc+0xa8>
+1f3a5c	1f3ab8	e3a0c000	mov	r12, #0
+1f3a5c	1f3abc	ea000003	b	0x1f3ad0 <_Z21Variable_BuiltIn_FindPKc+0x74>
+1f3a5c	1f3ac0	e1500002	cmp	r0, r2
+1f3a5c	1f3ac4	0a000010	beq	0x1f3b0c <_Z21Variable_BuiltIn_FindPKc+0xb0>
+1f3a5c	1f3ac8	e155000c	cmp	r5, r12
+1f3a5c	1f3acc	ba00000c	blt	0x1f3b04 <_Z21Variable_BuiltIn_FindPKc+0xa8>
+1f3a5c	1f3ad0	e2833001	add	r3, r3, #1
+1f3a5c	1f3ad4	e28cc001	add	r12, r12, #1
+1f3a5c	1f3ad8	e0013003	and	r3, r1, r3
+1f3a5c	1f3adc	e0836008	add	r6, r3, r8
+1f3a5c	1f3ae0	e1a04083	lsl	r4, r3, #1
+1f3a5c	1f3ae4	e0842003	add	r2, r4, r3
+1f3a5c	1f3ae8	e0872102	add	r2, r7, r2, lsl #2
+1f3a5c	1f3aec	e5922008	ldr	r2, [r2, #0x8]
+1f3a5c	1f3af0	e0015002	and	r5, r1, r2
+1f3a5c	1f3af4	e3520000	cmp	r2, #0
+1f3a5c	1f3af8	e0655006	rsb	r5, r5, r6
+1f3a5c	1f3afc	e0055001	and	r5, r5, r1
+1f3a5c	1f3b00	1affffee	bne	0x1f3ac0 <_Z21Variable_BuiltIn_FindPKc+0x64>
+1f3a5c	1f3b04	e3e00000	mvn	r0, #0
+1f3a5c	1f3b08	e8bd81f0	pop	{r4, r5, r6, r7, r8, pc}
+1f3a5c	1f3b0c	e3730001	cmn	r3, #1
+1f3a5c	1f3b10	0a000005	beq	0x1f3b2c <_Z21Variable_BuiltIn_FindPKc+0xd0>
+1f3a5c	1f3b14	e0843003	add	r3, r4, r3
+1f3a5c	1f3b18	e0877103	add	r7, r7, r3, lsl #2
+1f3a5c	1f3b1c	e3770004	cmn	r7, #4
+1f3a5c	1f3b20	0afffff7	beq	0x1f3b04 <_Z21Variable_BuiltIn_FindPKc+0xa8>
+1f3a5c	1f3b24	e5970004	ldr	r0, [r7, #0x4]
+1f3a5c	1f3b28	e8bd81f0	pop	{r4, r5, r6, r7, r8, pc}
+1f3a5c	1f3b2c	e1a00003	mov	r0, r3
+1f3a5c	1f3b30	e8bd81f0	pop	{r4, r5, r6, r7, r8, pc}
+1f3a5c	1f3b34	001fd3c8	.word	0x001fd3c8
+1f3b38	1f3b38	e3500000	cmp	r0, #0
+1f3b38	1f3b3c	ba00000b	blt	0x1f3b70 <_Z26Variable_BuiltIn_Find_Namei+0x38>
+1f3b38	1f3b40	e59f3034	ldr	r3, [pc, #0x34]
+1f3b38	1f3b44	e79f3003	ldr	r3, [pc, r3]
+1f3b38	1f3b48	e5933000	ldr	r3, [r3]
+1f3b38	1f3b4c	e1500003	cmp	r0, r3
+1f3b38	1f3b50	aa000003	bge	0x1f3b64 <_Z26Variable_BuiltIn_Find_Namei+0x2c>
+1f3b38	1f3b54	e59f3024	ldr	r3, [pc, #0x24]
+1f3b38	1f3b58	e79f3003	ldr	r3, [pc, r3]
+1f3b38	1f3b5c	e7930200	ldr	r0, [r3, r0, lsl #4]
+1f3b38	1f3b60	e12fff1e	bx	lr
+1f3b38	1f3b64	e59f0018	ldr	r0, [pc, #0x18]
+1f3b38	1f3b68	e08f0000	add	r0, pc, r0
+1f3b38	1f3b6c	e12fff1e	bx	lr
+1f3b38	1f3b70	e59f0010	ldr	r0, [pc, #0x10]
+1f3b38	1f3b74	e08f0000	add	r0, pc, r0
+1f3b38	1f3b78	e12fff1e	bx	lr
+1f3b38	1f3b7c	001fa0f0	.word	0x001fa0f0
+1f3b38	1f3b80	001fa0e0	.word	0x001fa0e0
+1f3b38	1f3b84	0015ec58	.word	0x0015ec58
+1f3b38	1f3b88	0015ec4c	.word	0x0015ec4c

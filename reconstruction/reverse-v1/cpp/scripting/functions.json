@@ -118,7 +118,7 @@
       "isa": "arm",
       "language": "C++",
       "translation_source": "code_variable_find_slot_from_name_helpers.cpp",
-      "translation_source_sha256": "6f20e0ca7960e2521af701978594d679a049b33717c911ad067099368d4c46db",
+      "translation_source_sha256": "dfabe9c53bbfdf7c7f9121c7fefa58ddea486567b8a2019ecbe029a2b6429926",
       "translation": "complete_compiled_candidate",
       "semantics": "local_contract_recovered",
       "tier": "bytecode_anchored",
@@ -163,7 +163,7 @@
       "isa": "arm",
       "language": "C++",
       "translation_source": "code_variable_find_slot_from_name_helpers.cpp",
-      "translation_source_sha256": "6f20e0ca7960e2521af701978594d679a049b33717c911ad067099368d4c46db",
+      "translation_source_sha256": "dfabe9c53bbfdf7c7f9121c7fefa58ddea486567b8a2019ecbe029a2b6429926",
       "translation": "complete_compiled_candidate",
       "semantics": "local_contract_recovered",
       "tier": "bytecode_anchored",
@@ -202,7 +202,7 @@
       "isa": "arm",
       "language": "C++",
       "translation_source": "code_variable_find_slot_from_name_helpers.cpp",
-      "translation_source_sha256": "6f20e0ca7960e2521af701978594d679a049b33717c911ad067099368d4c46db",
+      "translation_source_sha256": "dfabe9c53bbfdf7c7f9121c7fefa58ddea486567b8a2019ecbe029a2b6429926",
       "translation": "complete_compiled_candidate",
       "semantics": "local_contract_recovered",
       "tier": "bytecode_anchored",
@@ -377,7 +377,7 @@
       "isa": "arm",
       "language": "C++",
       "translation_source": "code_variable_find_slot_from_name_helpers.cpp",
-      "translation_source_sha256": "6f20e0ca7960e2521af701978594d679a049b33717c911ad067099368d4c46db",
+      "translation_source_sha256": "dfabe9c53bbfdf7c7f9121c7fefa58ddea486567b8a2019ecbe029a2b6429926",
       "translation": "complete_compiled_candidate",
       "semantics": "local_contract_recovered",
       "tier": "bytecode_anchored",
@@ -486,7 +486,7 @@
           "va": "0x1f3a5c",
           "size": 220,
           "tail_branch_site": "0xd3224",
-          "provider": "named extern; body not registered as C++ candidate"
+          "provider": "same-TU C++ definition; O0 R_ARM_CALL and O2 R_ARM_JUMP24 resolve to the defined symbol; final combined link not verified"
         }
       ],
       "direct_call_edge_set": [
@@ -567,7 +567,7 @@
           "target": "0x1f3a5c",
           "symbol": "_Z21Variable_BuiltIn_FindPKc",
           "kind": "tail B",
-          "state": "named extern unresolved"
+          "state": "same-TU C++ provider; O0 R_ARM_CALL at object offset 0x2518 and O2 R_ARM_JUMP24 at 0xfec resolve to the defined symbol"
         }
       ],
       "inbound_direct_edges": [
@@ -593,7 +593,7 @@
         }
       ],
       "body_relocations": [],
-      "gap": "YYStrDup, CHashMap Insert and Variable_BuiltIn_Find remain unrecovered named externs; memset is an imported libc edge. MemoryManager Alloc/Free candidates are registered in another module but no combined link is proved. The name-table/map producer lifecycle, full caller census, EHABI/fault behavior and runtime execution/equivalence remain unverified."
+      "gap": "YYStrDup remains a named extern; CHashMap Insert and weak cARRAY_OF_POINTERS::setLength are same-TU candidates. MemoryManager Alloc/Free are separately registered but not combined-linked; memset is an imported libc provider. The name-table/map producer lifecycle and complete caller census remain open. EHABI/fault/FPSCR/concurrency behavior, final link, original/candidate execution and runtime equivalence are not measured."
     },
     {
       "entry": "0xd1d80",
@@ -607,7 +607,7 @@
       "isa": "arm",
       "language": "C++",
       "translation_source": "code_variable_find_slot_from_name_helpers.cpp",
-      "translation_source_sha256": "6f20e0ca7960e2521af701978594d679a049b33717c911ad067099368d4c46db",
+      "translation_source_sha256": "dfabe9c53bbfdf7c7f9121c7fefa58ddea486567b8a2019ecbe029a2b6429926",
       "translation": "complete_compiled_candidate",
       "semantics": "local_contract_recovered",
       "tier": "bytecode_anchored",
@@ -866,7 +866,7 @@
       "isa": "arm",
       "language": "C++",
       "translation_source": "code_variable_find_slot_from_name_helpers.cpp",
-      "translation_source_sha256": "6f20e0ca7960e2521af701978594d679a049b33717c911ad067099368d4c46db",
+      "translation_source_sha256": "dfabe9c53bbfdf7c7f9121c7fefa58ddea486567b8a2019ecbe029a2b6429926",
       "translation": "complete_compiled_candidate",
       "semantics": "local_contract_recovered",
       "tier": "bytecode_anchored",
@@ -904,7 +904,7 @@
       "isa": "arm",
       "language": "C++",
       "translation_source": "code_variable_find_slot_from_name_helpers.cpp",
-      "translation_source_sha256": "6f20e0ca7960e2521af701978594d679a049b33717c911ad067099368d4c46db",
+      "translation_source_sha256": "dfabe9c53bbfdf7c7f9121c7fefa58ddea486567b8a2019ecbe029a2b6429926",
       "translation": "complete_compiled_candidate",
       "semantics": "local_contract_recovered",
       "tier": "bytecode_anchored",
@@ -932,7 +932,7 @@
       "isa": "arm",
       "language": "C++",
       "translation_source": "code_variable_find_slot_from_name_helpers.cpp",
-      "translation_source_sha256": "6f20e0ca7960e2521af701978594d679a049b33717c911ad067099368d4c46db",
+      "translation_source_sha256": "dfabe9c53bbfdf7c7f9121c7fefa58ddea486567b8a2019ecbe029a2b6429926",
       "translation": "complete_compiled_candidate",
       "semantics": "local_contract_recovered",
       "tier": "bytecode_anchored",
@@ -1297,7 +1297,7 @@
       "isa": "arm",
       "language": "C++",
       "translation_source": "code_variable_find_slot_from_name_helpers.cpp",
-      "translation_source_sha256": "6f20e0ca7960e2521af701978594d679a049b33717c911ad067099368d4c46db",
+      "translation_source_sha256": "dfabe9c53bbfdf7c7f9121c7fefa58ddea486567b8a2019ecbe029a2b6429926",
       "translation": "complete_compiled_candidate",
       "semantics": "local_contract_recovered",
       "tier": "bytecode_anchored",
@@ -1425,7 +1425,7 @@
       "isa": "arm",
       "language": "C++",
       "translation_source": "code_variable_find_slot_from_name_helpers.cpp",
-      "translation_source_sha256": "6f20e0ca7960e2521af701978594d679a049b33717c911ad067099368d4c46db",
+      "translation_source_sha256": "dfabe9c53bbfdf7c7f9121c7fefa58ddea486567b8a2019ecbe029a2b6429926",
       "translation": "complete_compiled_candidate",
       "semantics": "local_contract_recovered",
       "tier": "bytecode_anchored",
@@ -1775,6 +1775,289 @@
       "caller_census_complete": false,
       "gap": "MemoryManager Alloc/Free are separately registered but not combined-linked; memset is an imported libc provider. The map/name-table lifecycle and complete caller census remain open. EHABI/fault/FPSCR/concurrency behavior, final link, original/candidate execution and runtime equivalence are not measured.",
       "linkage": "STB_WEAK (dynsym; verified via symbol table lookup; generic gate accepts only defined_dynsym/defined_symtab or symbol-listed None)"
+    },
+    {
+      "entry": "0x1f3a5c",
+      "end": "0x1f3b38",
+      "size": 220,
+      "symbols": [
+        "_Z21Variable_BuiltIn_FindPKc"
+      ],
+      "boundary": "defined_dynsym",
+      "body_sha256": "3f9cf24247c917a2ea1a1cb333ad628f09116ac0fa5c54759151cc8d91c5c085",
+      "isa": "arm",
+      "language": "C++",
+      "translation_source": "code_variable_find_slot_from_name_helpers.cpp",
+      "translation_source_sha256": "dfabe9c53bbfdf7c7f9121c7fefa58ddea486567b8a2019ecbe029a2b6429926",
+      "translation": "complete_compiled_candidate",
+      "semantics": "local_contract_recovered",
+      "tier": "bytecode_anchored",
+      "phase_complete": false,
+      "original_executed": false,
+      "code_instruction_count": 54,
+      "literal_pool_word_count": 1,
+      "pool_addresses": [
+        "0x1f3b34"
+      ],
+      "literal_pool_words": [
+        {
+          "pool": "0x1f3b34",
+          "word": "0x001fd3c8",
+          "classification": "PC-indexed delta to GOT slot 0x3f0e34"
+        }
+      ],
+      "pool_add_pairs": [],
+      "pc_relative_references": [
+        {
+          "pool": "0x1f3b34",
+          "load_site": "0x1f3a5c",
+          "pc_base": "0x1f3a64",
+          "immediate": "0xd0",
+          "consumer_site": "0x1f3a64",
+          "consumer_pc_base": "0x1f3a6c",
+          "resolved_slot": "0x3f0e34"
+        }
+      ],
+      "got_bindings": [
+        {
+          "load_sites": [
+            "0x1f3a64"
+          ],
+          "slot": "0x3f0e34",
+          "file_offset": "0x3efe34",
+          "relocation": {
+            "type": 23,
+            "name": "R_ARM_RELATIVE",
+            "symbol_index": 0
+          },
+          "raw_addend": "0x7530fc",
+          "dynsym_target": {
+            "symbol": "g_builtinVarLookup",
+            "type": "STT_OBJECT",
+            "size": 4
+          }
+        }
+      ],
+      "abi": {
+        "arguments": {
+          "r0": "const char *name"
+        },
+        "return": "raw r0 signed 32-bit result; source return type is not encoded by the mangled name"
+      },
+      "local_contract": "Read the map pointer from the 4-byte g_builtinVarLookup cell, hash the input with the same-TU CHashMapCalculateHash<const char*> provider, clear hash bit 31, and probe 12-byte records using map +0x00/+0x08/+0x10 and record +0x08. The original compares the hash only (no stored-key comparison), preserves the distinct initial-hit and loop-hit -1 sentinel paths, uses the first TST (distance & mask) sign test and then signed displacement<probeDistance, rejects record address 0xfffffffc, and returns record +0x04; misses return -1. All fields remain raw +0xNN.",
+      "direct_dependencies": [
+        {
+          "symbol": "_Z21CHashMapCalculateHashIPKcEjT_",
+          "va": "0x1eeb88",
+          "size": 32,
+          "call_sites": [
+            "0x1f3a6c"
+          ],
+          "provider": "same-TU C++ definition; O0/O2 ET_REL R_ARM_CALL resolves to defined symbol; final combined link not verified"
+        }
+      ],
+      "direct_call_edge_set": [
+        {
+          "site": "0x1f3a6c",
+          "target": "0x1eeb88",
+          "symbol": "_Z21CHashMapCalculateHashIPKcEjT_",
+          "kind": "BL",
+          "provider": "same-TU C++ definition; O0/O2 ET_REL R_ARM_CALL resolves to defined symbol; final combined link not verified"
+        }
+      ],
+      "direct_branch_edge_set": [],
+      "raw_global_accesses": [
+        {
+          "symbol": "g_builtinVarLookup",
+          "size": 4,
+          "access": "load pointer cell once through the GOT slot 0x3f0e34"
+        },
+        {
+          "object_reached_through": "*g_builtinVarLookup",
+          "raw_offsets_read": [
+            "+0x00",
+            "+0x08",
+            "+0x10"
+          ],
+          "record_stride": 12,
+          "record_offsets_read": [
+            "+0x08",
+            "+0x04"
+          ],
+          "raw_offsets_written": []
+        }
+      ],
+      "direct_writes": [],
+      "inbound_direct_edges": [
+        {
+          "caller": "_Z22Code_Variable_Find_SetPKcii",
+          "va": "0xd2f20",
+          "site": "0xd3224",
+          "kind": "tail B",
+          "state": "same-TU provider definition; O0 R_ARM_CALL at offset 0x2518 and O2 R_ARM_JUMP24 at offset 0xfec resolve to the defined symbol"
+        }
+      ],
+      "caller_census_complete": false,
+      "combined_link_verified": false,
+      "candidate_executed": false,
+      "gap": "The g_builtinVarLookup map producer/entry lifecycle and broader caller census remain open. No final combined link, EHABI/fault behavior, execution or runtime equivalence is claimed."
+    },
+    {
+      "entry": "0x1f3b38",
+      "end": "0x1f3b8c",
+      "size": 84,
+      "symbols": [
+        "_Z26Variable_BuiltIn_Find_Namei"
+      ],
+      "boundary": "defined_dynsym",
+      "body_sha256": "ac4a59606854a824d30da47f64082b5c5545bd186c7deb9f15470980489ce7d5",
+      "isa": "arm",
+      "language": "C++",
+      "translation_source": "code_variable_find_slot_from_name_helpers.cpp",
+      "translation_source_sha256": "dfabe9c53bbfdf7c7f9121c7fefa58ddea486567b8a2019ecbe029a2b6429926",
+      "translation": "complete_compiled_candidate",
+      "semantics": "local_contract_recovered",
+      "tier": "bytecode_anchored",
+      "phase_complete": false,
+      "original_executed": false,
+      "code_instruction_count": 17,
+      "literal_pool_word_count": 4,
+      "pool_addresses": [
+        "0x1f3b7c",
+        "0x1f3b80",
+        "0x1f3b84",
+        "0x1f3b88"
+      ],
+      "literal_pool_words": [
+        {
+          "pool": "0x1f3b7c",
+          "word": "0x001fa0f0",
+          "classification": "PC-indexed delta to GOT slot 0x3edc3c"
+        },
+        {
+          "pool": "0x1f3b80",
+          "word": "0x001fa0e0",
+          "classification": "PC-indexed delta to GOT slot 0x3edc40"
+        },
+        {
+          "pool": "0x1f3b84",
+          "word": "0x0015ec58",
+          "classification": "PC-relative string delta, paired with ADD site 0x1f3b68"
+        },
+        {
+          "pool": "0x1f3b88",
+          "word": "0x0015ec4c",
+          "classification": "PC-relative string delta, paired with ADD site 0x1f3b74"
+        }
+      ],
+      "pool_add_pairs": [
+        {
+          "pool": "0x1f3b84",
+          "add_site": "0x1f3b68",
+          "resolved_string_va": "0x3527c8"
+        },
+        {
+          "pool": "0x1f3b88",
+          "add_site": "0x1f3b74",
+          "resolved_string_va": "0x3527c8"
+        }
+      ],
+      "pc_relative_references": [
+        {
+          "pool": "0x1f3b7c",
+          "load_site": "0x1f3b40",
+          "pc_base": "0x1f3b48",
+          "immediate": "0x34",
+          "consumer_site": "0x1f3b44",
+          "consumer_pc_base": "0x1f3b4c",
+          "resolved_slot": "0x3edc3c"
+        },
+        {
+          "pool": "0x1f3b80",
+          "load_site": "0x1f3b54",
+          "pc_base": "0x1f3b5c",
+          "immediate": "0x24",
+          "consumer_site": "0x1f3b58",
+          "consumer_pc_base": "0x1f3b60",
+          "resolved_slot": "0x3edc40"
+        }
+      ],
+      "got_bindings": [
+        {
+          "load_sites": [
+            "0x1f3b44"
+          ],
+          "slot": "0x3edc3c",
+          "file_offset": "0x3ecc3c",
+          "relocation": {
+            "type": 23,
+            "name": "R_ARM_RELATIVE",
+            "symbol_index": 0
+          },
+          "raw_addend": "0x753108",
+          "dynsym_target": {
+            "symbol": "builtin_numb",
+            "type": "STT_OBJECT",
+            "size": 4
+          }
+        },
+        {
+          "load_sites": [
+            "0x1f3b58"
+          ],
+          "slot": "0x3edc40",
+          "file_offset": "0x3ecc40",
+          "relocation": {
+            "type": 23,
+            "name": "R_ARM_RELATIVE",
+            "symbol_index": 0
+          },
+          "raw_addend": "0x75310c",
+          "dynsym_target": {
+            "symbol": "builtin_variables",
+            "type": "STT_OBJECT",
+            "size": 8000
+          }
+        }
+      ],
+      "abi": {
+        "arguments": {
+          "r0": "signed int id"
+        },
+        "return": "raw r0 pointer word, interpreted as const char*; source return type is not encoded by the mangled name"
+      },
+      "local_contract": "For signed-negative id, return the PC-relative pointer 0x3527c8 without reading globals. Otherwise read builtin_numb and, when signed id>=count, return the same pointer through the other original pool/add path. For an in-range id, read the first raw word at builtin_variables+(uint32(id)<<4) and return it as const char*. The observed entry stride is 16 bytes; no complete entry layout is claimed.",
+      "direct_dependencies": [],
+      "direct_call_edge_set": [],
+      "direct_branch_edge_set": [],
+      "raw_global_accesses": [
+        {
+          "symbol": "builtin_numb",
+          "size": 4,
+          "access": "read one raw count word through GOT slot 0x3edc3c; only on nonnegative id path"
+        },
+        {
+          "symbol": "builtin_variables",
+          "size": 8000,
+          "entry_stride": 16,
+          "raw_entry_offset_read": "+0x00",
+          "access": "read only the selected first word through GOT slot 0x3edc40"
+        }
+      ],
+      "direct_writes": [],
+      "inbound_direct_edges": [
+        {
+          "caller": "_Z23Code_Variable_Find_NamePKcii",
+          "va": "0xd25fc",
+          "site": "0xd2610",
+          "kind": "tail B",
+          "state": "observed original caller; caller/source implementation is outside this TU and caller census is incomplete"
+        }
+      ],
+      "caller_census_complete": false,
+      "combined_link_verified": false,
+      "candidate_executed": false,
+      "gap": "builtin_numb/builtin_variables producers, table-entry layout beyond the observed first word/16-byte stride and broader caller census remain open. No final combined link, EHABI/fault behavior, execution or runtime equivalence is claimed."
     }
   ],
   "not_whole_library_completion": true,
@@ -1784,9 +2067,9 @@
     "initial Context Stack array, Top/Max/GC-state ownership and runtime provider bindings",
     "g_instanceVarLookup map allocation/initialization is recovered in Code_Variable_Init; map entries and later lifecycle remain open",
     "g_VarNamesGlobal initialization/reset/resize is recovered in Code_Variable_Init; table contents and later lifecycle remain open",
-    "FindAlloc/Find_Set still have named external provider bodies YYStrDup and Variable_BuiltIn_Find; memset remains an imported libc dependency. CHashMap<const char*,int,7>::Insert and weak cARRAY_OF_POINTERS::setLength now have registered same-TU definitions, but final combined-link selection remains unverified."
+    "FindAlloc/Find_Set still have the named external provider body YYStrDup; Variable_BuiltIn_Find and Variable_BuiltIn_Find_Name now have same-TU C++ candidates. memset remains an imported libc dependency. CHashMap<const char*,int,7>::Insert and weak cARRAY_OF_POINTERS::setLength also have same-TU candidates; combined-link selection remains unverified."
   ],
-  "scope": "Local ScriptRef/GetCode/local stack, actual GC Context Stack helpers, Code_Variable_Find_Slot_From_Name, FindAlloc, and Find_Set dispatch/lookup bodies, and same-TU hash/compare/murmurhash providers. Same-TU provider bodies are defined; O2 may inline a small helper. Code_Variable_Init restores initial map/name-table storage setup; YYStrDup and Variable_BuiltIn_Find remain named externs; CHashMap<const char*,int,7>::Insert and weak cARRAY_OF_POINTERS::setLength now have same-TU candidates. Later table/map contents, final combined link/runtime bindings and execution remain open. No combined link, original/candidate execution or full object/initial-state closure.",
+  "scope": "Local ScriptRef/GetCode/local stack, actual GC Context Stack helpers, Code_Variable_Find_Slot_From_Name, FindAlloc, Find_Set dispatch/lookup bodies, Variable_BuiltIn_Find/Find_Name, and same-TU hash/compare/murmurhash providers. Find_Set now resolves its tail edge to the same-TU Variable_BuiltIn_Find definition in O0/O2 ET_REL objects. Code_Variable_Init restores initial map/name-table storage setup; YYStrDup remains a named extern, and CHashMap<const char*,int,7>::Insert and weak cARRAY_OF_POINTERS::setLength remain same-TU candidates. Later table/map contents, final combined link/runtime bindings and execution remain open. No combined link, original/candidate execution or full object/initial-state closure.",
   "additional_headers_sha256": {
     "context_stack.hpp": "a7df98e62c556e170e868600f3221a9501d2a5345b0bc018175cada666afff61",
     "../object_base/object_helpers.hpp": "1862251f9111786de5ff98fc49dd55593c6fc04f5924306a12ea537f6a9831ad",
