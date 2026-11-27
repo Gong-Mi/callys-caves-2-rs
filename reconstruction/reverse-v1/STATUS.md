@@ -1,6 +1,14 @@
-# 状态与定性
+## 当前断点：Add(const char*, RValue&, int) 与 JSArrayPut（静态 ARM32 C++）
 
-## 当前断点：YYObjectBase::Add 三重载与 YYError（静态 ARM32 C++）
+固定原件 SHA256 `3bbedd09ad0cc60f3f3cad86a257275f841d3910c11f05985bcaecc6bc0fbe3a`。本批两个目标均按 `defined_dynsym` + 完整 GLOBAL 符号名登记：`_ZN12YYObjectBase3AddEPKcR6RValuei@0x199b84`（624B/156词，body SHA256 `5b88a5fa2e87db95b22166cc917885baf4da0ebb5c0cc2d25454689805a71551`）与 `_Z10JSArrayPutP6RValueS0_S0_@0x247c68`（220B/55词，body SHA256 `3c6f6ae020a2e6447f8fa6e43bb655d74a27b8871376aebfe0fbdb218a09b9f1`）。`original-words.tsv` 总新增 211 行（156+55；JSArrayPut 含 54 指令和池字 `0x247d40=0x000ecc7c`）。池字由 `0x247c94` 读取，`0x247c9c` 的 `add r1, pc, r1` 以 PC base `0x247ca4` 解到 `0x334920`，原始字节为 `"Array"`。
+
+两条目标边均已升级为真实候选边：`JS_DefineOwnProperty_Internal@0x247d44 -> Add@0x199b84` at `0x247f38`；`JS_Array_Put@0x24861c -> JSArrayPut@0x247c68` at `0x248680`。最终共享 TU `js_put_helpers.cpp` SHA256 `478c3d0149bb5dca9a247f601113c574ad5824aca609090f608265bc7641bab8`；O0/O2 对象 SHA256 分别 `c03ce87d7b021ac3d74335ead156b66daf3c02a31de00df7354e4a96e3871c7b` / `dca775b19a3914888fb54b274a85e00841f0495204f0c03de8701caa714871a4`，均为 ELF32 little-endian ARM ET_REL。O0/O2 对象均定义两个目标符号；`JS_Array_Put` 到 JSArrayPut 的同 TU `R_ARM_CALL` 分别在 `0x36c` / `0x194`。Add consumer `js_define_own_property_internal.cpp` O0/O2 对象在 `0xea4` / `0x390` 有目标 Add 的 `R_ARM_CALL` relocation。旧的 Add-only 前插段是中间快照；本节共享 TU 与对象哈希为当前值，Add 释放路径保留了共享尾部 `UNLOCK_RVALUE_MUTEX`。
+
+JSArrayPut 的 `.got` 槽逐槽登记 `strcmp@plt@0xb6574`：`0x3f1c8c` / 文件偏移 `0x3f0c8c` / `R_ARM_JUMP_SLOT` / 原字 `0x000b64e8`。它仍调用两个明确未恢复的内部 provider：`SetArrayEntry@0x247904` 与不同 mangling 的 `YYObjectBase::Add(const char*, void*, int)@0x199b20`；均只保留具名 extern，未造桩。`InternalGetYYVar@0x196a70` 按同模块真实 provider 登记。Add 的 `RValue&` 作为 ABI 指针且未拷贝；JSArrayPut 返回 word 仅按 raw r0 保留，两个源级返回类型仍未证。
+
+未改 `object_helpers.hpp`，没有 header hash ripple / 27 TU 全量复编要求；未运行测试、harness、verifier、组合链接、原件或候选。未闭合的传递 provider、匿名区调用者、完整类/RValue 布局、EHABI、故障行为与运行等价仍未证。
+
+## 上一批：YYObjectBase::Add 三重载与 YYError（静态 ARM32 C++）
 
 固定原件 `libyoyo-armv7.so` SHA256 `3bbedd09ad0cc60f3f3cad86a257275f841d3910c11f05985bcaecc6bc0fbe3a`。本批恢复并登记四个 GLOBAL/ARM dynsym 符号：`_ZN12YYObjectBase3AddEPKcPS_i@0x19946c`（112B/28词，body SHA256 `036fa20794972ff74ecc0765fbfa040736aea69b1056a94a152e139539f56a8f`）、`_ZN12YYObjectBase3AddEPKcbi@0x1998e0`（128B/32词，`2798745ba389883885a11ca5dc7973017d75188aea1ace226207824b728776b1`）、`_ZN12YYObjectBase3AddEPKcii@0x199960`（112B/28词，`a9be41b420ffa0cf012058d36acb33f156d758267a7b6989cba7e6acba709689`）与 `_Z7YYErrorPKcz@0xd547c`（228B/57词，其中52条指令+5池字，`974b869e3b162893076dd1b3130199224c1cd6e84a6634c21c6083fde5833786`）。原字表新增145行。候选在 `cpp/object_base/js_put_helpers.cpp`，SHA256 `3ede23a969b8b93cb66a012978b9ccdca418354092d0fd66fd94284c491dbffc`；因共享 `YYObjectBase` 仍为 partial class，本批 Add 体以显式 receiver 的 C-linkage ABI adapter 发出原 Itanium 符号，不扩展任何头文件、不宣称完整类布局。
 

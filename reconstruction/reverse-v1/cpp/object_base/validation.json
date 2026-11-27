@@ -198,8 +198,22 @@
       "reconstruction/reverse-v1/STATUS.md": "8782ca57fa9fa6bd4a314a1bb36dc5d195a2223dc732a37b92a877f17fde795a"
     },
     "entries": [
-      {"symbol": "_Z16JSThrowTypeErrorPKc", "entry": "0x24e58c", "size": 284, "body_sha256": "254ca4515b2c00b33ab255cc111aa2f86b168527d6ca09d195f1555d353ac6e6", "word_rows": 71, "pool_words": 0},
-      {"symbol": "_Z12JS_Array_PutP12YYObjectBaseP6RValuePKc", "entry": "0x24861c", "size": 156, "body_sha256": "ed23324d6094014bc66676dcae37fe61e20f9ec4e9048b51ddc2de06161135d5", "word_rows": 39, "pool_words": 1}
+      {
+        "symbol": "_Z16JSThrowTypeErrorPKc",
+        "entry": "0x24e58c",
+        "size": 284,
+        "body_sha256": "254ca4515b2c00b33ab255cc111aa2f86b168527d6ca09d195f1555d353ac6e6",
+        "word_rows": 71,
+        "pool_words": 0
+      },
+      {
+        "symbol": "_Z12JS_Array_PutP12YYObjectBaseP6RValuePKc",
+        "entry": "0x24861c",
+        "size": 156,
+        "body_sha256": "ed23324d6094014bc66676dcae37fe61e20f9ec4e9048b51ddc2de06161135d5",
+        "word_rows": 39,
+        "pool_words": 1
+      }
     ],
     "static_checks": {
       "original_word_rows": 110,
@@ -215,10 +229,36 @@
     },
     "compiler": {
       "driver": "clang++",
-      "common_flags": ["--target=armv7a-linux-androideabi", "-nostdinc++", "-march=armv7-a", "-marm", "-mfpu=vfpv3", "-mfloat-abi=softfp", "-std=c++17", "-ffreestanding", "-fno-builtin", "-ffp-contract=off", "-fno-sized-deallocation", "-Wall", "-Wextra", "-Werror", "-c"],
+      "common_flags": [
+        "--target=armv7a-linux-androideabi",
+        "-nostdinc++",
+        "-march=armv7-a",
+        "-marm",
+        "-mfpu=vfpv3",
+        "-mfloat-abi=softfp",
+        "-std=c++17",
+        "-ffreestanding",
+        "-fno-builtin",
+        "-ffp-contract=off",
+        "-fno-sized-deallocation",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-c"
+      ],
       "builds": [
-        {"configuration": "O0", "object": "/data/data/com.termux/files/home/.hermes/cache/scratch/wl67-js-put/js_put_helpers-O0.o", "object_sha256": "314389adf2ae76ccd7b5bd59b349edf48c61ba3504a16dd8e454e410beccf043", "format": "ELF32 little-endian ARM ET_REL"},
-        {"configuration": "O2", "object": "/data/data/com.termux/files/home/.hermes/cache/scratch/wl67-js-put/js_put_helpers-O2.o", "object_sha256": "af256d37e4f6b165f623512df79b590858ccf0d69b2aff1eccbcbb8d74b7f084", "format": "ELF32 little-endian ARM ET_REL"}
+        {
+          "configuration": "O0",
+          "object": "/data/data/com.termux/files/home/.hermes/cache/scratch/wl67-js-put/js_put_helpers-O0.o",
+          "object_sha256": "314389adf2ae76ccd7b5bd59b349edf48c61ba3504a16dd8e454e410beccf043",
+          "format": "ELF32 little-endian ARM ET_REL"
+        },
+        {
+          "configuration": "O2",
+          "object": "/data/data/com.termux/files/home/.hermes/cache/scratch/wl67-js-put/js_put_helpers-O2.o",
+          "object_sha256": "af256d37e4f6b165f623512df79b590858ccf0d69b2aff1eccbcbb8d74b7f084",
+          "format": "ELF32 little-endian ARM ET_REL"
+        }
       ]
     },
     "unresolved_direct_providers": [
@@ -260,8 +300,22 @@
       "reconstruction/reverse-v1/cpp/ccode/ccode.hpp": "a0de43f2d3a8a1c329e54a87e9115521c35301c2a662dea36c72a349cd4b2642"
     },
     "entries": [
-      {"symbol": "_Z20JS_DefineOwnPropertyP12YYObjectBasePKcP6RValueb", "entry": "0x248394", "size": 72, "body_sha256": "bf8ea55f58e4a2c77d80f84266bdf833b74b24ffa5c25110f454e9cbb8682751", "word_rows": 18, "pool_words": 0},
-      {"symbol": "_Z15JS_Argument_PutP12YYObjectBaseP6RValuePKc", "entry": "0x2499cc", "size": 784, "body_sha256": "555f73fd5abe24b7e1d9f569807f9250a6be7d85ca4478808159fc78bcbb331e", "word_rows": 196, "pool_words": 1}
+      {
+        "symbol": "_Z20JS_DefineOwnPropertyP12YYObjectBasePKcP6RValueb",
+        "entry": "0x248394",
+        "size": 72,
+        "body_sha256": "bf8ea55f58e4a2c77d80f84266bdf833b74b24ffa5c25110f454e9cbb8682751",
+        "word_rows": 18,
+        "pool_words": 0
+      },
+      {
+        "symbol": "_Z15JS_Argument_PutP12YYObjectBaseP6RValuePKc",
+        "entry": "0x2499cc",
+        "size": 784,
+        "body_sha256": "555f73fd5abe24b7e1d9f569807f9250a6be7d85ca4478808159fc78bcbb331e",
+        "word_rows": 196,
+        "pool_words": 1
+      }
     ],
     "edges_updated": [
       "JS_Object_Put@0x24f118 -> JS_Argument_Put@0x2499cc at 0x24f1f0",
@@ -291,11 +345,37 @@
     },
     "compiler": {
       "driver": "clang++",
-      "common_flags": ["--target=armv7a-linux-androideabi", "-nostdinc++", "-march=armv7-a", "-marm", "-mfpu=vfpv3", "-mfloat-abi=softfp", "-std=c++17", "-ffreestanding", "-fno-builtin", "-ffp-contract=off", "-fno-sized-deallocation", "-Wall", "-Wextra", "-Werror", "-c"],
+      "common_flags": [
+        "--target=armv7a-linux-androideabi",
+        "-nostdinc++",
+        "-march=armv7-a",
+        "-marm",
+        "-mfpu=vfpv3",
+        "-mfloat-abi=softfp",
+        "-std=c++17",
+        "-ffreestanding",
+        "-fno-builtin",
+        "-ffp-contract=off",
+        "-fno-sized-deallocation",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-c"
+      ],
       "module_translation_units_per_configuration": 27,
       "builds": [
-        {"configuration": "O0", "object": "/data/data/com.termux/files/home/.hermes/cache/scratch/wl67_object_base_batch2_verified/object_base-js_put_helpers-O0.o", "object_sha256": "859566c1a1402730e57599a14ccd8091943b63767489167491f99df7ca0c47aa", "format": "ELF32 little-endian ARM ET_REL"},
-        {"configuration": "O2", "object": "/data/data/com.termux/files/home/.hermes/cache/scratch/wl67_object_base_batch2_verified/object_base-js_put_helpers-O2.o", "object_sha256": "0e2f42273aaf7076db9dac8819837e1a2e92bcb31d9864653649669d532d3d74", "format": "ELF32 little-endian ARM ET_REL"}
+        {
+          "configuration": "O0",
+          "object": "/data/data/com.termux/files/home/.hermes/cache/scratch/wl67_object_base_batch2_verified/object_base-js_put_helpers-O0.o",
+          "object_sha256": "859566c1a1402730e57599a14ccd8091943b63767489167491f99df7ca0c47aa",
+          "format": "ELF32 little-endian ARM ET_REL"
+        },
+        {
+          "configuration": "O2",
+          "object": "/data/data/com.termux/files/home/.hermes/cache/scratch/wl67_object_base_batch2_verified/object_base-js_put_helpers-O2.o",
+          "object_sha256": "0e2f42273aaf7076db9dac8819837e1a2e92bcb31d9864653649669d532d3d74",
+          "format": "ELF32 little-endian ARM ET_REL"
+        }
       ]
     },
     "unresolved_direct_providers": [
@@ -439,7 +519,14 @@
       "reconstruction/reverse-v1/STATUS.md": "29f0b5b8aa584eab3ff276bb1eaede1b066d90d9154e2dcda9dab27afa2afa80"
     },
     "entries": [
-      {"symbol": "_Z13JS_Object_PutP12YYObjectBaseP6RValuePKcb", "entry": "0x24f118", "size": 408, "body_sha256": "3c856a8c399f1fbf34bc31b738a2a669b36b58ff83c8081dbda413c4df1ec2ba", "word_rows": 102, "pool_words": 3}
+      {
+        "symbol": "_Z13JS_Object_PutP12YYObjectBaseP6RValuePKcb",
+        "entry": "0x24f118",
+        "size": 408,
+        "body_sha256": "3c856a8c399f1fbf34bc31b738a2a669b36b58ff83c8081dbda413c4df1ec2ba",
+        "word_rows": 102,
+        "pool_words": 3
+      }
     ],
     "edges_updated": [
       "JS_Object_Put@0x24f118 -> JS_CanPut@0x241cac at 0x24f134",
@@ -476,15 +563,47 @@
     },
     "compiler": {
       "driver": "clang++",
-      "common_flags": ["--target=armv7a-linux-androideabi", "-nostdinc++", "-march=armv7-a", "-marm", "-mfpu=vfpv3", "-mfloat-abi=softfp", "-std=c++17", "-ffreestanding", "-fno-builtin", "-ffp-contract=off", "-fno-sized-deallocation", "-Wall", "-Wextra", "-Werror", "-c"],
+      "common_flags": [
+        "--target=armv7a-linux-androideabi",
+        "-nostdinc++",
+        "-march=armv7-a",
+        "-marm",
+        "-mfpu=vfpv3",
+        "-mfloat-abi=softfp",
+        "-std=c++17",
+        "-ffreestanding",
+        "-fno-builtin",
+        "-ffp-contract=off",
+        "-fno-sized-deallocation",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-c"
+      ],
       "module_translation_units_per_configuration": 27,
       "builds": [
-        {"configuration": "O0", "object": "/data/data/com.termux/files/home/.hermes/cache/scratch/wl67_js_object_put_module_r1/O0/object_base-js_put_helpers-O0.o", "object_sha256": "110ec29e501941096809e2645b88106bef7efbc33df60128ff411d0b9bf145db", "format": "ELF32 little-endian ARM ET_REL", "module_objects": 27, "unique_output_paths": 27},
-        {"configuration": "O2", "object": "/data/data/com.termux/files/home/.hermes/cache/scratch/wl67_js_object_put_module_r1/O2/object_base-js_put_helpers-O2.o", "object_sha256": "2da48c5aa448dd1b15d8dc8bc4e33470612b0618bc88f4c6fc06cf0b627c0051", "format": "ELF32 little-endian ARM ET_REL", "module_objects": 27, "unique_output_paths": 27}
+        {
+          "configuration": "O0",
+          "object": "/data/data/com.termux/files/home/.hermes/cache/scratch/wl67_js_object_put_module_r1/O0/object_base-js_put_helpers-O0.o",
+          "object_sha256": "110ec29e501941096809e2645b88106bef7efbc33df60128ff411d0b9bf145db",
+          "format": "ELF32 little-endian ARM ET_REL",
+          "module_objects": 27,
+          "unique_output_paths": 27
+        },
+        {
+          "configuration": "O2",
+          "object": "/data/data/com.termux/files/home/.hermes/cache/scratch/wl67_js_object_put_module_r1/O2/object_base-js_put_helpers-O2.o",
+          "object_sha256": "2da48c5aa448dd1b15d8dc8bc4e33470612b0618bc88f4c6fc06cf0b627c0051",
+          "format": "ELF32 little-endian ARM ET_REL",
+          "module_objects": 27,
+          "unique_output_paths": 27
+        }
       ],
       "O2_throw_path_call_shape": "R_ARM_CALL to JSThrowTypeError at object relocation offset 0x874; disable_tail_calls preserves call plus local epilogue"
     },
-    "unresolved_direct_providers": ["strcmp@plt@0xb6574 (external libc; not linked in this batch)"],
+    "unresolved_direct_providers": [
+      "strcmp@plt@0xb6574 (external libc; not linked in this batch)"
+    ],
     "equivalence_axis_4": "not_measured",
     "phase_complete": false,
     "original_executed": false
@@ -697,13 +816,18 @@
         "configuration": "O0",
         "object": "/data/data/com.termux/files/home/.hermes/cache/scratch/wl67_add_yyerror_final_r2/js_define_internal-O0.o",
         "object_sha256": "3ce579ade093809c20b5e05a6b26c7887715a0536ab89e533072af3982491937",
-        "YYError_R_ARM_CALL_offsets": ["0x2b8", "0x2d8"]
+        "YYError_R_ARM_CALL_offsets": [
+          "0x2b8",
+          "0x2d8"
+        ]
       },
       {
         "configuration": "O2",
         "object": "/data/data/com.termux/files/home/.hermes/cache/scratch/wl67_add_yyerror_final_r2/js_define_internal-O2.o",
         "object_sha256": "e57a1537f372750c7acc37a20316df69c154d8464bbbf2ac429238a35d440347",
-        "YYError_R_ARM_CALL_offsets": ["0x588"]
+        "YYError_R_ARM_CALL_offsets": [
+          "0x588"
+        ]
       }
     ],
     "unresolved_direct_providers": [
@@ -712,6 +836,252 @@
       "_ZN12YYObjectBase16FindOrAllocValueEPKc@0x196bc4 (direct dependency of the three Add candidates)",
       "external libc final binding for vsprintf/exit/__stack_chk_fail"
     ],
+    "equivalence_axis_4": "not_measured",
+    "phase_complete": false,
+    "original_executed": false
+  },
+  "js_put_helpers_add_rvalue_reference_batch": {
+    "scope": "Static ARM32 C++ candidate for YYObjectBase::Add(const char*, RValue&, int) and its JS_DefineOwnProperty_Internal direct caller edge. No tests, verifier, harness, combined link, or execution.",
+    "base_head": "e504145df6eea619e9f2c8f523647ed69223b3f3",
+    "image_sha256": "3bbedd09ad0cc60f3f3cad86a257275f841d3910c11f05985bcaecc6bc0fbe3a",
+    "input_sha256": {
+      "reconstruction/reverse-v1/cpp/object_base/js_put_helpers.cpp": "d6dad71569055ca1cafae5527c4a6c5472b985a08b7f6d196a804d4eb241c9f3",
+      "reconstruction/reverse-v1/cpp/object_base/js_define_own_property_internal.cpp": "af2f34c0006c63ff4c40263153edfa402249de2fb13f278ef412f1bde897831f",
+      "reconstruction/reverse-v1/cpp/object_base/functions.json": "97098276f825e45dfb0d74f827da4eeff7a594fb861208b10534dac058b4497e",
+      "reconstruction/reverse-v1/cpp/object_base/layout-evidence.json": "f0ab67f322dc2001a2c29fc0d82dd6a7488f131afa92a546db9d3c31b525f5f8",
+      "reconstruction/reverse-v1/cpp/object_base/original-words.tsv": "83d783acbdee7825ba5cf008a88e9c9bde6d947984a6ca21105cf97d25ab51f1",
+      "reconstruction/reverse-v1/cpp/object_base/object_helpers.hpp": "1ef189d88ab479821032e42af091543fa7d9800f42602e236869f961555d409b",
+      "reconstruction/reverse-v1/cpp/scripting/context_stack.hpp": "a7df98e62c556e170e868600f3221a9501d2a5345b0bc018175cada666afff61",
+      "reconstruction/reverse-v1/cpp/scripting/script_runtime.hpp": "b2243ad0b88c073855c0a8c9721c5803d2133526769fb5942ae3458b5377304d",
+      "reconstruction/reverse-v1/cpp/vm_exec/vm_exec.hpp": "1887d564102a65dfe45a5f1127044d9db5069460e31af0a2643f70fc99b2dec0",
+      "reconstruction/reverse-v1/cpp/vm_exec/vm_entry_runtime.hpp": "c1bcb06562ee96f51542853dea50dc775a52bf96f9121ba4c861a1dc85fbb7ee"
+    },
+    "entries": [
+      {
+        "symbol": "_ZN12YYObjectBase3AddEPKcR6RValuei",
+        "entry": "0x199b84",
+        "size": 624,
+        "body_sha256": "5b88a5fa2e87db95b22166cc917885baf4da0ebb5c0cc2d25454689805a71551",
+        "word_rows": 156,
+        "pool_words": 0
+      }
+    ],
+    "edges_updated": [
+      "JS_DefineOwnProperty_Internal@0x247d44 -> YYObjectBase::Add(const char*, RValue&, int)@0x199b84 at 0x247f38 (exact candidate in js_put_helpers.cpp; O0/O2 consumer R_ARM_CALL relocations verified; no combined link)"
+    ],
+    "static_checks": {
+      "original_word_rows": 156,
+      "llvm_objdump_rows_match_raw_image_bytes": true,
+      "functions_json_valid": true,
+      "layout_evidence_json_valid": true,
+      "defined_dynsym_global_arm_boundary_verified": true,
+      "candidate_symbol_defined_O0_O2": true,
+      "candidate_object_ELF32_little_endian_ARM_ET_REL_O0_O2": true,
+      "js_define_internal_consumer_add_R_ARM_CALL_O0_O2": true,
+      "header_touched": false,
+      "object_executed": false,
+      "original_executed": false,
+      "harness_or_tests_run": false,
+      "verifier_run": false,
+      "combined_link_performed": false
+    },
+    "compiler": {
+      "driver": "clang++",
+      "common_flags": [
+        "--target=armv7a-linux-androideabi",
+        "-nostdinc++",
+        "-march=armv7-a",
+        "-marm",
+        "-mfpu=vfpv3",
+        "-mfloat-abi=softfp",
+        "-std=c++17",
+        "-ffreestanding",
+        "-fno-builtin",
+        "-ffp-contract=off",
+        "-fno-sized-deallocation",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-c"
+      ],
+      "builds": [
+        {
+          "configuration": "O0",
+          "object": "/data/data/com.termux/files/home/.hermes/cache/scratch/wl67_add_rvalue_phase_r2/js_put_helpers-O0.o",
+          "object_sha256": "6c2ea539cf3907a593547b57e4ea33f222fa3b9706d1ce3f629020b66e6c73f9",
+          "format": "ELF32 little-endian ARM ET_REL"
+        },
+        {
+          "configuration": "O2",
+          "object": "/data/data/com.termux/files/home/.hermes/cache/scratch/wl67_add_rvalue_phase_r2/js_put_helpers-O2.o",
+          "object_sha256": "34af5f36a821f49528598b437f1452714e9540f9be67208aece24901b8003e6d",
+          "format": "ELF32 little-endian ARM ET_REL"
+        }
+      ]
+    },
+    "consumer_builds": [
+      {
+        "configuration": "O0",
+        "object": "/data/data/com.termux/files/home/.hermes/cache/scratch/wl67_add_rvalue_phase_r2/js_define_internal-O0.o",
+        "object_sha256": "3ce579ade093809c20b5e05a6b26c7887715a0536ab89e533072af3982491937",
+        "Add_R_ARM_CALL_offsets": [
+          "0xea4"
+        ]
+      },
+      {
+        "configuration": "O2",
+        "object": "/data/data/com.termux/files/home/.hermes/cache/scratch/wl67_add_rvalue_phase_r2/js_define_internal-O2.o",
+        "object_sha256": "e57a1537f372750c7acc37a20316df69c154d8464bbbf2ac429238a35d440347",
+        "Add_R_ARM_CALL_offsets": [
+          "0x390"
+        ]
+      }
+    ],
+    "unresolved_direct_providers": [
+      "_ZN12YYObjectBase16FindOrAllocValueEPKc@0x196bc4",
+      "_Z16FREE_RValue__PreP6RValue@0xc0a7c (STB_WEAK)",
+      "_ZN9_RefThingIPKcE3decEv@0xc09f8 (STB_WEAK default provider)"
+    ],
+    "return_surface": "The observed JS_DefineOwnProperty_Internal caller overwrites Add r0 after the call with PopContextStack and raw status 1. Candidate uses void; original source return spelling remains unproved.",
+    "equivalence_axis_4": "not_measured",
+    "phase_complete": false,
+    "original_executed": false
+  },
+  "js_put_helpers_add_rvalue_and_jsarrayput_batch": {
+    "scope": "Final incremental static ARM32 C++ stage: exact Add(const char*, RValue&, int) candidate plus JSArrayPut body and its JS_Array_Put provider edge. No tests, verifier, harness, combined link, or execution.",
+    "base_head": "e504145df6eea619e9f2c8f523647ed69223b3f3",
+    "image_sha256": "3bbedd09ad0cc60f3f3cad86a257275f841d3910c11f05985bcaecc6bc0fbe3a",
+    "input_sha256": {
+      "reconstruction/reverse-v1/cpp/object_base/js_put_helpers.cpp": "478c3d0149bb5dca9a247f601113c574ad5824aca609090f608265bc7641bab8",
+      "reconstruction/reverse-v1/cpp/object_base/js_define_own_property_internal.cpp": "af2f34c0006c63ff4c40263153edfa402249de2fb13f278ef412f1bde897831f",
+      "reconstruction/reverse-v1/cpp/object_base/functions.json": "96a202e9212c513cd79110fb423f90f91dd41322bbdcc9199b7a419cfff40ddd",
+      "reconstruction/reverse-v1/cpp/object_base/layout-evidence.json": "c3101b0ca4f8b5e3d65f2f1daa43aa2c35d8be109709b40ccd4124b6161811ab",
+      "reconstruction/reverse-v1/cpp/object_base/original-words.tsv": "f6d5c68a23f7d2b8f0ca1d3d1e17d7860dd4ab694e3e4073a5f4e0b3b6d6f0a6",
+      "reconstruction/reverse-v1/cpp/object_base/object_helpers.hpp": "1ef189d88ab479821032e42af091543fa7d9800f42602e236869f961555d409b",
+      "reconstruction/reverse-v1/cpp/scripting/context_stack.hpp": "a7df98e62c556e170e868600f3221a9501d2a5345b0bc018175cada666afff61",
+      "reconstruction/reverse-v1/cpp/scripting/script_runtime.hpp": "b2243ad0b88c073855c0a8c9721c5803d2133526769fb5942ae3458b5377304d",
+      "reconstruction/reverse-v1/cpp/vm_exec/vm_exec.hpp": "1887d564102a65dfe45a5f1127044d9db5069460e31af0a2643f70fc99b2dec0",
+      "reconstruction/reverse-v1/cpp/vm_exec/vm_entry_runtime.hpp": "c1bcb06562ee96f51542853dea50dc775a52bf96f9121ba4c861a1dc85fbb7ee"
+    },
+    "entries": [
+      {
+        "symbol": "_ZN12YYObjectBase3AddEPKcR6RValuei",
+        "entry": "0x199b84",
+        "size": 624,
+        "body_sha256": "5b88a5fa2e87db95b22166cc917885baf4da0ebb5c0cc2d25454689805a71551",
+        "word_rows": 156,
+        "pool_words": 0
+      },
+      {
+        "symbol": "_Z10JSArrayPutP6RValueS0_S0_",
+        "entry": "0x247c68",
+        "size": 220,
+        "body_sha256": "3c6f6ae020a2e6447f8fa6e43bb655d74a27b8871376aebfe0fbdb218a09b9f1",
+        "word_rows": 55,
+        "pool_words": 1
+      }
+    ],
+    "edges_updated": [
+      "JS_DefineOwnProperty_Internal@0x247d44 -> YYObjectBase::Add(const char*, RValue&, int)@0x199b84 at 0x247f38 (O0/O2 consumer R_ARM_CALL relocations confirmed; no combined link)",
+      "JS_Array_Put@0x24861c -> JSArrayPut@0x247c68 at 0x248680 (same-TU real provider; O0/O2 R_ARM_CALL relocations target the defined global symbol)"
+    ],
+    "static_checks": {
+      "original_word_rows": 211,
+      "add_rows": 156,
+      "jsarrayput_rows": 55,
+      "llvm_objdump_rows_match_raw_image_bytes": true,
+      "functions_json_valid": true,
+      "layout_evidence_json_valid": true,
+      "both_targets_defined_dynsym_global_arm": true,
+      "both_candidate_symbols_defined_O0_O2": true,
+      "candidate_objects_ELF32_little_endian_ARM_ET_REL_O0_O2": true,
+      "Add_consumer_R_ARM_CALL_O0_O2": true,
+      "JS_Array_Put_same_TU_JSArrayPut_R_ARM_CALL_O0_O2": true,
+      "JSArrayPut_direct_provider_relocations_present_O0_O2": true,
+      "header_touched": false,
+      "object_executed": false,
+      "original_executed": false,
+      "harness_or_tests_run": false,
+      "verifier_run": false,
+      "combined_link_performed": false
+    },
+    "compiler": {
+      "driver": "clang++",
+      "common_flags": [
+        "--target=armv7a-linux-androideabi",
+        "-nostdinc++",
+        "-march=armv7-a",
+        "-marm",
+        "-mfpu=vfpv3",
+        "-mfloat-abi=softfp",
+        "-std=c++17",
+        "-ffreestanding",
+        "-fno-builtin",
+        "-ffp-contract=off",
+        "-fno-sized-deallocation",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-c"
+      ],
+      "builds": [
+        {
+          "configuration": "O0",
+          "object": "/data/data/com.termux/files/home/.hermes/cache/scratch/wl67_jsarrayput_phase_r2/js_put_helpers-O0.o",
+          "object_sha256": "c03ce87d7b021ac3d74335ead156b66daf3c02a31de00df7354e4a96e3871c7b",
+          "format": "ELF32 little-endian ARM ET_REL"
+        },
+        {
+          "configuration": "O2",
+          "object": "/data/data/com.termux/files/home/.hermes/cache/scratch/wl67_jsarrayput_phase_r2/js_put_helpers-O2.o",
+          "object_sha256": "dca775b19a3914888fb54b274a85e00841f0495204f0c03de8701caa714871a4",
+          "format": "ELF32 little-endian ARM ET_REL"
+        }
+      ]
+    },
+    "consumer_builds": [
+      {
+        "configuration": "O0",
+        "object": "/data/data/com.termux/files/home/.hermes/cache/scratch/wl67_add_rvalue_phase_r2/js_define_internal-O0.o",
+        "object_sha256": "3ce579ade093809c20b5e05a6b26c7887715a0536ab89e533072af3982491937",
+        "Add_R_ARM_CALL_offsets": [
+          "0xea4"
+        ]
+      },
+      {
+        "configuration": "O2",
+        "object": "/data/data/com.termux/files/home/.hermes/cache/scratch/wl67_add_rvalue_phase_r2/js_define_internal-O2.o",
+        "object_sha256": "e57a1537f372750c7acc37a20316df69c154d8464bbbf2ac429238a35d440347",
+        "Add_R_ARM_CALL_offsets": [
+          "0x390"
+        ]
+      }
+    ],
+    "same_tu_provider_relocations": [
+      {
+        "configuration": "O0",
+        "JS_Array_Put_to_JSArrayPut_R_ARM_CALL_offset": "0x36c",
+        "SetArrayEntry_R_ARM_CALL_offset": "0x638",
+        "AddPvi_R_ARM_CALL_offset": "0x6a4",
+        "InternalGetYYVar_R_ARM_CALL_offset": "0x560",
+        "strcmp_R_ARM_CALL_offset": "0x528"
+      },
+      {
+        "configuration": "O2",
+        "JS_Array_Put_to_JSArrayPut_R_ARM_CALL_offset": "0x194",
+        "SetArrayEntry_R_ARM_CALL_offset": "0x2e4",
+        "AddPvi_R_ARM_CALL_offset": "0x294",
+        "InternalGetYYVar_R_ARM_CALL_offset": "0x268",
+        "strcmp_R_ARM_CALL_offset": "0x234"
+      }
+    ],
+    "unresolved_direct_providers": [
+      "_Z13SetArrayEntryP12YYObjectBasejP6RValue@0x247904",
+      "_ZN12YYObjectBase3AddEPKcPvi@0x199b20",
+      "_Z16FREE_RValue__PreP6RValue@0xc0a7c (STB_WEAK)",
+      "_ZN12YYObjectBase16FindOrAllocValueEPKc@0x196bc4"
+    ],
+    "return_surface": "Add r0 is discarded/overwritten by its observed caller. JSArrayPut returns raw zero or SetArrayEntry r0; its caller ignores the value. Neither source return spelling is claimed.",
     "equivalence_axis_4": "not_measured",
     "phase_complete": false,
     "original_executed": false

@@ -6,11 +6,11 @@
 
 /* Static ARM32 recovery on the pinned libyoyo image
  * 3bbedd09ad0cc60f3f3cad86a257275f841d3910c11f05985bcaecc6bc0fbe3a.
- * The six bodies reconstruct the JS_Object_Put property-write path: its
- * type-error/array-index branches, property-definition callback wrapper,
- * argument-slot helper, and accessor-set callback/script dispatch.
- * RValue and object fields remain wire images; no complete class layout or
- * source-level ownership API is inferred here.
+ * Seven JS write-path bodies cover type errors, array dispatch plus its
+ * JSArrayPut provider, property definition, argument slots, accessor dispatch,
+ * and JS_Object_Put. Four YYObjectBase::Add ABI entries and YYError are
+ * separate bodies in this shared TU. RValue/object fields remain wire images;
+ * no complete class layout or source-level ownership API is inferred here.
  */
 class CInstance;
 
@@ -19,7 +19,7 @@ extern void F_JSTypeErrorCall(RValue &, CInstance *, CInstance *, int, RValue *)
 // _Z17F_JSTypeErrorCallR6RValueP9CInstanceS2_iPS_ @ 0x244134; return unused
 extern void F_JSThrow(RValue &, CInstance *, CInstance *, int, RValue *);
 // _Z9F_JSThrowR6RValueP9CInstanceS2_iPS_ @ 0x24e33c; return unused
-void JSArrayPut(RValue *, RValue *, RValue *); // _Z10JSArrayPutP6RValueS0_S0_ @ 0x247c68
+uint32_t JSArrayPut(RValue *, RValue *, RValue *) __attribute__((noinline)); // _Z10JSArrayPutP6RValueS0_S0_ @ 0x247c68
 void JS_DefineOwnProperty(YYObjectBase *, const char *, RValue *, bool)
     __attribute__((noinline));
 // _Z20JS_DefineOwnPropertyP12YYObjectBasePKcP6RValueb @ 0x248394
@@ -142,6 +142,96 @@ void JS_Array_Put(YYObjectBase *object, RValue *value, const char *name) {
      * numeric key, third is the original assigned value. */
     JSArrayPut(reinterpret_cast<RValue *>(&arrayValue),
                reinterpret_cast<RValue *>(&indexValue), value);
+}
+
+extern "C" uint32_t JSArraySetArrayEntry(YYObjectBase *, uint32_t, RValue *)
+    __asm__("_Z13SetArrayEntryP12YYObjectBasejP6RValue"); // unresolved provider @ 0x247904
+extern "C" void YYObjectBaseAddOpaqueValue(YYObjectBase *, const char *, void *, int)
+    __asm__("_ZN12YYObjectBase3AddEPKcPvi"); // distinct unresolved provider @ 0x199b20
+
+/* @0x247c68..0x247d44 (55 words; final word is the PC-relative "Array"
+ * literal). Preserve the raw receiver register as it changes from the array
+ * image's +0 payload to the value reached through object+0x04/+0x10 (or the
+ * direct InternalGetYYVar(1) result). Return r0 as an opaque word: only the
+ * successful SetArrayEntry path preserves a nonzero result, and the caller
+ * ignores it; source return spelling is not inferred. */
+uint32_t JSArrayPut(RValue *arrayValue, RValue *indexValue, RValue *assignedValue) {
+    if (arrayValue == nullptr) {                                     // 0x247c68
+        return 0u;                                                    // prologue/pop preserves the null r0
+    }
+
+    const uint32_t arrayImageAddress = object_wire::address(arrayValue);
+    if (object_wire::read(arrayImageAddress, 0x0cu) != 6u) {          // 0x247c7c..84
+        return 0u;                                                    // 0x247c88
+    }
+
+    uint32_t receiverAddress = object_wire::read(arrayImageAddress, 0x00u); // 0x247c90
+    const uint32_t arrayTypeNameAddress = object_wire::read(receiverAddress, 0x40u); // 0x247c98
+    const char *const arrayTypeName = reinterpret_cast<const char *>(
+        static_cast<uintptr_t>(arrayTypeNameAddress));
+    if (strcmp(arrayTypeName, "Array") == 0) {                       // 0x247c94..a8; pool 0x247d40
+        YYObjectBase *const arrayObject = reinterpret_cast<YYObjectBase *>(
+            static_cast<uintptr_t>(receiverAddress));
+        const uint32_t variablesAddress =
+            object_wire::read(receiverAddress, 0x04u);                // 0x247cac
+        uint32_t slotSourceAddress;
+        if (variablesAddress == 0u) {                                // 0x247cb0..b4
+            RValue *const fetchedValue = arrayObject->InternalGetYYVar(1); // 0x247d30..38
+            slotSourceAddress = object_wire::address(fetchedValue);    // r0 retained across branch to 0x247cbc
+        } else {
+            slotSourceAddress = variablesAddress + 0x10u;             // 0x247cb8
+        }
+
+        const uint32_t indexAddress = object_wire::address(indexValue);
+        const uint32_t indexKind = object_wire::read(indexAddress, 0x0cu); // 0x247cbc
+        receiverAddress = object_wire::read(slotSourceAddress, 0x00u); // 0x247cc0; r7 becomes this word
+        if (indexKind == 0u) {                                        // 0x247cc4..c8
+            const uint32_t indexLow = object_wire::read(indexAddress, 0x00u); // 0x247ccc
+            const uint32_t indexHigh = object_wire::read(indexAddress, 0x04u);
+            uint32_t indexMismatch;
+            uint32_t convertedIndexBits;
+            __asm__ volatile(
+                "vmov d5, %[low], %[high]\n\t"                      // 0x247cd0
+                "vcvt.s32.f64 s13, d5\n\t"                         // 0x247cd4
+                "vcvt.f64.s32 d7, s13\n\t"                         // 0x247cd8
+                "vcmp.f64 d5, d7\n\t"                             // 0x247cdc
+                "vmrs APSR_nzcv, fpscr\n\t"                        // 0x247ce0
+                "movne %[mismatch], #1\n\t"                        // bne 0x247ce4
+                "moveq %[mismatch], #0\n\t"
+                "vmov %[converted], s13"
+                : [mismatch] "=&r"(indexMismatch),
+                  [converted] "=&r"(convertedIndexBits)
+                : [low] "r"(indexLow), [high] "r"(indexHigh)
+                : "d5", "d7", "s13", "cc", "memory");
+            if (indexMismatch == 0u) {
+                const int32_t signedIndex = static_cast<int32_t>(convertedIndexBits);
+                if (signedIndex >= 0) {                              // 0x247ce8..f0
+                    const uint32_t setResult = JSArraySetArrayEntry(
+                        reinterpret_cast<YYObjectBase *>(
+                            static_cast<uintptr_t>(receiverAddress)),
+                        static_cast<uint32_t>(signedIndex), assignedValue); // 0x247cf4..d00
+                    if (setResult != 0u) {
+                        return setResult;                             // 0x247d04..0c
+                    }
+                }
+            }
+        }
+    }
+
+    /* Generic-key fallback is shared by the non-"Array" path and rejected
+     * numeric-index paths. Both indirections of the key and the exact
+     * Add(const char*, void*, int) provider remain explicit; no substitute
+     * overload or local stub is used. */
+    const uint32_t indexAddress = object_wire::address(indexValue);
+    const uint32_t indexReferenceAddress =
+        object_wire::read(indexAddress, 0x00u);                       // 0x247d10
+    const uint32_t keyAddress =
+        object_wire::read(indexReferenceAddress, 0x00u);              // 0x247d20
+    YYObjectBaseAddOpaqueValue(
+        reinterpret_cast<YYObjectBase *>(static_cast<uintptr_t>(receiverAddress)),
+        reinterpret_cast<const char *>(static_cast<uintptr_t>(keyAddress)),
+        reinterpret_cast<void *>(assignedValue), 0);                  // 0x247d24
+    return 0u;                                                        // 0x247d28
 }
 
 /* @0x248394..0x2483d8: own-property callback selection. A callback found on a
@@ -751,10 +841,10 @@ void JS_Object_Put(YYObjectBase *object, RValue *assignedValue,
                          reinterpret_cast<RValue *>(&storedValue), statusFlag); // 0x24f274
 }
 
-/* Three separate global ABI entries from YYObjectBase::Add's overload family.
- * The shared partial YYObjectBase declaration is outside this TU's writable
- * seam, so each definition spells the implicit receiver explicitly and binds
- * its exact original Itanium symbol. No complete class layout is claimed. */
+/* Four separate global ABI entries from YYObjectBase::Add's overload family.
+ * The shared partial class is not extended here: the three undeclared overloads
+ * and the RValue-reference entry spell the implicit receiver explicitly and
+ * bind their exact Itanium symbols. No complete class layout is claimed. */
 namespace {
 constexpr uint32_t kAddCleanupMask = 0x00fffffcu;
 using AddRawWord = uint32_t __attribute__((may_alias));
@@ -769,10 +859,161 @@ inline __attribute__((always_inline)) void addWriteWord(uint32_t address,
                                                          uint32_t value) {
     *reinterpret_cast<volatile AddRawWord *>(static_cast<uintptr_t>(address)) = value;
 }
+inline __attribute__((always_inline)) void addReleaseRefPayload(uint32_t refAddress) {
+    const uint32_t payloadAddress = object_wire::read(refAddress, 0x00u);
+    YYFree(reinterpret_cast<const void *>(static_cast<uintptr_t>(payloadAddress)));
+    object_wire::write(refAddress, 0x00u, 0u);
+    object_wire::write(refAddress, 0x08u, 0u);
+}
+
+inline __attribute__((always_inline)) void addReleaseStringValue(RValue *slot) {
+    const uint32_t slotAddress = object_wire::address(slot);
+    const uint32_t refAddress = object_wire::read(slotAddress, 0x00u);
+    if (refAddress == 0u) {
+        object_wire::write(slotAddress, 0x00u, 0u);                  // 0x199ca8
+        return;
+    }
+
+    LOCK_RVALUE_MUTEX();                                            // 0x199c8c
+    uint32_t refCount = object_wire::read(refAddress, 0x04u) - 1u; // 0x199c90..94
+    object_wire::write(refAddress, 0x04u, refCount);               // 0x199c98
+    if (refCount == 0u) {
+        addReleaseRefPayload(refAddress);                            // 0x199d1c..28
+        LOCK_RVALUE_MUTEX();                                         // 0x199d2c
+        refCount = object_wire::read(refAddress, 0x04u) - 1u;       // 0x199d30..34
+        object_wire::write(refAddress, 0x04u, refCount);            // 0x199d38
+        if (refCount == 0u) {
+            addReleaseRefPayload(refAddress);                        // 0x199d60..6c
+            LOCK_RVALUE_MUTEX();                                     // 0x199d70
+            refCount = object_wire::read(refAddress, 0x04u) - 1u;   // 0x199d74..78
+            object_wire::write(refAddress, 0x04u, refCount);        // 0x199d7c
+            if (refCount == 0u) {
+                addReleaseRefPayload(refAddress);                    // 0x199d98..da4
+                LOCK_RVALUE_MUTEX();                                 // 0x199da8
+                refCount = object_wire::read(refAddress, 0x04u) - 1u; // 0x199dac..b0
+                object_wire::write(refAddress, 0x04u, refCount);    // 0x199db4
+                if (refCount == 0u) {
+                    addReleaseRefPayload(refAddress);                // 0x199dd0..e0
+                    reinterpret_cast<_RefThing<const char *> *>(
+                        static_cast<uintptr_t>(refAddress))->dec();  // 0x199de4
+                    ::operator delete(reinterpret_cast<void *>(
+                        static_cast<uintptr_t>(refAddress)));        // 0x199dec
+                }
+                UNLOCK_RVALUE_MUTEX();                               // 0x199dc0
+                ::operator delete(reinterpret_cast<void *>(
+                    static_cast<uintptr_t>(refAddress)));            // 0x199dc8
+            }
+            UNLOCK_RVALUE_MUTEX();                                   // 0x199d88
+            ::operator delete(reinterpret_cast<void *>(
+                static_cast<uintptr_t>(refAddress)));                // 0x199d90
+        }
+        UNLOCK_RVALUE_MUTEX();                                       // 0x199d44
+        ::operator delete(reinterpret_cast<void *>(
+            static_cast<uintptr_t>(refAddress)));                    // 0x199d4c
+        UNLOCK_RVALUE_MUTEX();                                       // 0x199ca4, shared release-chain exit
+    } else {
+        UNLOCK_RVALUE_MUTEX();                                       // 0x199ca4
+    }
+    object_wire::write(slotAddress, 0x00u, 0u);                      // 0x199cac
+}
 }
 
 extern "C" RValue *YYObjectBaseFindOrAllocValue(YYObjectBase *, const char *)
     __asm__("_ZN12YYObjectBase16FindOrAllocValueEPKc");
+
+extern "C" void YYObjectBaseAddRValueReference(YYObjectBase *, const char *, RValue &, int)
+    __asm__("_ZN12YYObjectBase3AddEPKcR6RValuei");
+extern "C" void YYObjectBaseAddRValueReference(YYObjectBase *self, const char *name,
+                                                RValue &value, int attributes) {
+    if (self->IsExtensible() == 0u) {                                // 0x199b98..9c
+        return;
+    }
+    RValue *const slot = YYObjectBaseFindOrAllocValue(self, name);  // 0x199bac
+    const uint32_t slotAddress = object_wire::address(slot);
+    PushContextStack(self);                                          // 0x199bb8
+
+    const uint32_t previousKind =
+        object_wire::read(slotAddress, 0x0cu) & 0x00ffffffu;         // 0x199bbc..c4
+    if (previousKind == 1u) {
+        addReleaseStringValue(slot);                                  // 0x199c80..0x199df0
+    } else if (previousKind == 2u) {
+        const uint32_t rawKind = object_wire::read(slotAddress, 0x0cu);
+        if (((rawKind - 1u) & kAddCleanupMask) == 0u) {               // 0x199bd4..e4
+            FREE_RValue__Pre(slot);                                   // 0x199d58
+            object_wire::write(slotAddress, 0x08u, 0u);               // 0x199bf0
+            object_wire::write(slotAddress, 0x0cu, 5u);               // 0x199bf4
+        }
+    }
+
+    const uint32_t valueAddress = object_wire::address(&value);       // RValue& is an ABI pointer
+    const uint32_t originalKind = object_wire::read(valueAddress, 0x0cu); // 0x199bf8
+    const uint32_t originalAuxiliary = object_wire::read(valueAddress, 0x08u); // 0x199c00
+    object_wire::write(slotAddress, 0x00u, 0u);                       // 0x199c04
+    object_wire::write(slotAddress, 0x0cu, originalKind);             // 0x199c08
+    const uint32_t dispatchKind =
+        object_wire::read(valueAddress, 0x0cu) & 0x00ffffffu;         // 0x199c0c..14 live reread
+    object_wire::write(slotAddress, 0x08u, originalAuxiliary);        // 0x199c10
+
+    switch (dispatchKind) {                                           // 0x199c18..5c branch table
+    case 0u:
+    case 10u:
+    case 13u: {
+        const uint32_t low = object_wire::read(valueAddress, 0x00u);  // 0x199c74
+        const uint32_t high = object_wire::read(valueAddress, 0x04u);
+        object_wire::write(slotAddress, 0x00u, low);                  // 0x199c78
+        object_wire::write(slotAddress, 0x04u, high);
+        break;
+    }
+    case 1u: {
+        uint32_t refAddress = object_wire::read(valueAddress, 0x00u); // 0x199cd8
+        if (refAddress != 0u) {
+            const uint32_t refCount = object_wire::read(refAddress, 0x04u) + 1u;
+            object_wire::write(refAddress, 0x04u, refCount);          // 0x199ce0..e8
+        }
+        refAddress = object_wire::read(valueAddress, 0x00u);          // 0x199cbc live reread
+        object_wire::write(slotAddress, 0x00u, refAddress);           // 0x199c64
+        break;
+    }
+    case 2u: {
+        const uint32_t arrayAddress = object_wire::read(valueAddress, 0x00u); // 0x199cf0
+        object_wire::write(slotAddress, 0x00u, arrayAddress);          // 0x199cf8
+        if (arrayAddress != 0u) {
+            const uint32_t backPointer = object_wire::read(arrayAddress, 0x08u); // 0x199d00
+            const uint32_t count = object_wire::read(arrayAddress, 0x00u); // 0x199d04
+            if (backPointer == 0u) {
+                object_wire::write(arrayAddress, 0x08u, slotAddress); // 0x199d0c
+            }
+            object_wire::write(arrayAddress, 0x00u, count + 1u);      // 0x199d10..14
+        }
+        break;
+    }
+    case 3u:
+    case 7u:
+    case 14u:
+        object_wire::write(slotAddress, 0x00u,
+                           object_wire::read(valueAddress, 0x00u));    // 0x199c60..64
+        break;
+    case 6u: {
+        object_wire::write(slotAddress, 0x00u,
+                           object_wire::read(valueAddress, 0x00u));    // 0x199cb4..b8
+        if (object_wire::read(valueAddress, 0x00u) != 0u) {           // 0x199cbc..c4 reread
+            YYObjectBase *const contextTop = GetContextStackTop();    // 0x199cc8
+            const uint32_t liveValueAddress = object_wire::read(valueAddress, 0x00u); // 0x199ccc
+            DeterminePotentialRoot(
+                contextTop,
+                reinterpret_cast<YYObjectBase *>(
+                    static_cast<uintptr_t>(liveValueAddress)));       // 0x199cd0
+        }
+        break;
+    }
+    default:
+        break;
+    }
+
+    PopContextStack();                                                // 0x199c68
+    object_wire::write(slotAddress, 0x08u,
+                       static_cast<uint32_t>(attributes));            // 0x199c6c
+}
 
 extern "C" void YYObjectBaseAddObject(YYObjectBase *, const char *, YYObjectBase *, int)
     __asm__("_ZN12YYObjectBase3AddEPKcPS_i");
