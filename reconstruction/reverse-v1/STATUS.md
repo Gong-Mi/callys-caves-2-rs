@@ -1,6 +1,18 @@
 # 状态与定性
 
-## 当前断点：JS_DefineOwnProperty 与 JS_Argument_Put（JS_Object_Put 依赖链，静态 ARM32 C++）
+## 当前断点：Call_Accessor_Set（JS_Object_Put 直接 helper 边闭合，静态 ARM32 C++）
+
+恢复 `_Z17Call_Accessor_SetP12YYObjectBaseP6RValueS2_@0x24931c`（628B/157词，GLOBAL FUNC，ARM）为 `cpp/object_base/js_put_helpers.cpp` 中的 C++ 静态候选；边界 `defined_dynsym`。body SHA256 `d439e4a7b966aadec2a1a4f0f6036e55e1287704b15a1efebda2ab8b0e21c7b2`，原字登记新增 157/157 行（152 指令 + 5 literal-pool 词）。当前共享 TU SHA256 `48a38d8877e0c957ed5d25d0177416772db0ac781a58224d089b7f1d145a75e7`；`functions.json` 中该 TU 的五条源绑定均同步，`object_helpers.hpp` 未改。
+
+逐路径保留 kind 掩码、accessor object `+0x48` 门、首读与二次 live 重读 `+0x04`、SP+`0x1c` 描述符保存/重载、script/native/`[[Call_Cpp_Builtin]]` 分支、上下文栈括号、`VM::Exec` 九参、`g_bProfile` 回调后重读、RValue SP+`0x30` 双字清零与 SP+`0x20` 部分初始化。未知字段仍以 `+0xNN` 表示；两个 `blx` 目标未解析。第一条空 `+0x04` 路径在 `InternalGetYYVar` 调用后消费 caller-saved `r3`，候选以局部 ARM inline asm 捕获该原始寄存器，不把它替换成 helper 的 `r0` 返回值；该跨调用寄存器值依赖被调方机器码，不是 C++ ABI 合同。
+
+池字逐对登记：`0x24957c=0x001a8918` 经 `0x249338` 建 GOT base `0x3f1c58`；`0x249580=0xffffc104`→`.got 0x3edd5c`/`g_nLocalVariables`；`0x249584=0xffffbf18`→`0x3edb70`/`g_bProfile`；`0x249588=0xffffbf1c` 的两次加载→`0x3edb74`/`g_Profiler`；`0x24958c=0x0010bedc` 经 `0x24953c` 指向字符串 `[[Call_Cpp_Builtin]]`。三个 GOT 槽均为 `R_ARM_RELATIVE`，文件偏移分别 `0x3ecd5c`、`0x3ecb70`、`0x3ecb74`，原字和符号尺寸入 layout 登记。
+
+`JS_Object_Put@0x24f118 -> Call_Accessor_Set@0x24931c` 的 `0x24f238` 边已登记；在 JS_Object_Put 这一直接 helper 层，所有观察到的内部 helper 本体均已登记，直接层只余 `JS_Object_Put` 自身 408B 本体，`strcmp` 仍是 libc 外部导入。此处不声称传递依赖闭合：Call_Accessor_Set 的 `CreateArgumentsObject@0x248b58`、`YYObjectBase::FindValue@0x196b84` 本体及两个间接回调目标仍 open。
+
+指定 ARMv7 freestanding C++17 `-Werror` 参数下，`cpp/object_base` 全部 27 个 TU 分别 O0/O2 编译通过，且两档各有 27 个唯一对象路径。`js_put_helpers.cpp` 对象 SHA256：O0 `36ca3ca812c56c39a6052da0e9f5fa735e324092670ed75f39a7a75f3e4fce6b`，O2 `ab50427c863953fa8ed993bf6752147b9c5ba23599ac1c9b4bd98f6d5aad67cf`，均为 ELF32 little-endian ARM ET_REL，目标符号 GLOBAL 已定义。未运行测试、harness 或 verifier，未组合链接、未执行原件/候选；EHABI、故障行为、两个未恢复具名子依赖及运行等价仍未证。
+
+## 上一批：JS_DefineOwnProperty 与 JS_Argument_Put（JS_Object_Put 依赖链，静态 ARM32 C++）
 
 恢复 `_Z20JS_DefineOwnPropertyP12YYObjectBasePKcP6RValueb@0x248394`（72B/18 词）与
 `_Z15JS_Argument_PutP12YYObjectBaseP6RValuePKc@0x2499cc`（784B/196 词）为

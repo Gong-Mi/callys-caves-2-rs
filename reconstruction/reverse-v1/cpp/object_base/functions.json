@@ -72,7 +72,10 @@
       "semantics": "local_contract_recovered",
       "tier": "bytecode_anchored",
       "phase_complete": false,
-      "original_executed": false
+      "original_executed": false,
+      "observed_consumers": [
+        {"symbol": "_Z13JS_Object_PutP12YYObjectBaseP6RValuePKcb", "va": "0x24f118", "call_sites": ["0x24f178"]}
+      ]
     },
     {
       "entry": "0x2418dc",
@@ -89,7 +92,10 @@
       "semantics": "local_contract_recovered",
       "tier": "bytecode_anchored",
       "phase_complete": false,
-      "original_executed": false
+      "original_executed": false,
+      "observed_consumers": [
+        {"symbol": "_Z13JS_Object_PutP12YYObjectBaseP6RValuePKcb", "va": "0x24f118", "call_sites": ["0x24f218"]}
+      ]
     },
     {
       "entry": "0x240758",
@@ -2445,6 +2451,11 @@
             "0x241cf0",
             "0x241d78"
           ]
+        },
+        {
+          "symbol": "_Z13JS_Object_PutP12YYObjectBaseP6RValuePKcb",
+          "va": "0x24f118",
+          "call_sites": ["0x24f220"]
         }
       ],
       "gap": "Accessor-descriptor object layout and source-level return spelling remain unknown; only kind, pointer, and consumed +0x48 word are recovered."
@@ -2490,7 +2501,9 @@
           "va": "0x196a70"
         }
       ],
-      "observed_consumers": [],
+      "observed_consumers": [
+        {"symbol": "_Z13JS_Object_PutP12YYObjectBaseP6RValuePKcb", "va": "0x24f118", "call_sites": ["0x24f134"]}
+      ],
       "gap": "The source-level names for descriptor payload/metadata bit 2, full descriptor and YYObjectBase layouts, higher-level callers, error/fault paths and EHABI remain open. No target was executed."
     },
     {
@@ -2845,7 +2858,7 @@
       "isa": "arm",
       "language": "C++",
       "translation_source": "js_put_helpers.cpp",
-      "translation_source_sha256": "ce7e9ca0410c0e7fbfd7d336cb39bbb5df0c154830b9b9e0718905e524f129a1",
+      "translation_source_sha256": "48a38d8877e0c957ed5d25d0177416772db0ac781a58224d089b7f1d145a75e7",
       "translation": "complete_compiled_candidate",
       "semantics": "local_contract_recovered",
       "tier": "bytecode_anchored",
@@ -2874,7 +2887,7 @@
       "isa": "arm",
       "language": "C++",
       "translation_source": "js_put_helpers.cpp",
-      "translation_source_sha256": "ce7e9ca0410c0e7fbfd7d336cb39bbb5df0c154830b9b9e0718905e524f129a1",
+      "translation_source_sha256": "48a38d8877e0c957ed5d25d0177416772db0ac781a58224d089b7f1d145a75e7",
       "translation": "complete_compiled_candidate",
       "semantics": "local_contract_recovered",
       "tier": "bytecode_anchored",
@@ -2911,7 +2924,7 @@
       "isa": "arm",
       "language": "C++",
       "translation_source": "js_put_helpers.cpp",
-      "translation_source_sha256": "ce7e9ca0410c0e7fbfd7d336cb39bbb5df0c154830b9b9e0718905e524f129a1",
+      "translation_source_sha256": "48a38d8877e0c957ed5d25d0177416772db0ac781a58224d089b7f1d145a75e7",
       "translation": "complete_compiled_candidate",
       "semantics": "local_contract_recovered",
       "tier": "bytecode_anchored",
@@ -2946,7 +2959,7 @@
       "isa": "arm",
       "language": "C++",
       "translation_source": "js_put_helpers.cpp",
-      "translation_source_sha256": "ce7e9ca0410c0e7fbfd7d336cb39bbb5df0c154830b9b9e0718905e524f129a1",
+      "translation_source_sha256": "48a38d8877e0c957ed5d25d0177416772db0ac781a58224d089b7f1d145a75e7",
       "translation": "complete_compiled_candidate",
       "semantics": "local_contract_recovered",
       "tier": "bytecode_anchored",
@@ -2981,10 +2994,197 @@
       ],
       "direct_call_scan": {"method": "Capstone 5.0.7 ARM mode, detail=True, immediate call group over defined dynsym function windows", "direct_bl_sites": 1, "anonymous_region_callers_exhaustively_scanned": false},
       "gap": "FREE_RValue__Pre remains an unresolved weak provider; object+0x04, its +0x10 low-word path, the inner +0x04 base, and RValue payload words are not named as complete fields. Other direct helpers are registered in their owning modules, but no combined link, EHABI/fault certification, original execution, or runtime equivalence is claimed."
+    },
+    {
+      "entry": "0x24931c",
+      "size": 628,
+      "symbols": [
+        "_Z17Call_Accessor_SetP12YYObjectBaseP6RValueS2_"
+      ],
+      "boundary": "defined_dynsym",
+      "binding": "STB_GLOBAL",
+      "body_sha256": "d439e4a7b966aadec2a1a4f0f6036e55e1287704b15a1efebda2ab8b0e21c7b2",
+      "isa": "arm",
+      "language": "C++",
+      "translation_source": "js_put_helpers.cpp",
+      "translation_source_sha256": "48a38d8877e0c957ed5d25d0177416772db0ac781a58224d089b7f1d145a75e7",
+      "translation": "complete_compiled_candidate",
+      "semantics": "local_contract_recovered",
+      "tier": "bytecode_anchored",
+      "phase_complete": false,
+      "original_executed": false,
+      "pool_addresses": [
+        "0x24957c",
+        "0x249580",
+        "0x249584",
+        "0x249588",
+        "0x24958c"
+      ],
+      "local_contract": "Mask accessorValue+0x0c to 24 bits and require 6; interpret its low word as an object address and require +0x48==2. Read +0x04 once and inspect the +0x10 slot kind at +0x0c; on the null-base path preserve the descriptor pointer at SP+0x1c, call InternalGetYYVar(1), then retain the observed post-call r3 used by the shared +0x10 path. A no-property sentinel writes kind 5 to accessorValue. Re-read +0x04 independently, obtain the set-slot low word, then inspect functionObject+0x64. For a script, allocate YYAllocLocalStackNew(g_nLocalVariables), conditionally copy functionObject+0x6c to local+0x0c when functionObject+0x78==6, zero the SP+0x30 low/high pair with one 8-byte store, and then store its sentinel kind and auxiliary word. Preserve the SP+0x1c zero/reload, GetCode bit-0 gate and optional CreateArgumentsObject call. Re-read live g_bProfile for Push and Pop; PushContextStack then VM::Exec(code read live from script+8, context/context, SP+0x20 output, local,1,assignedValue,0,arguments-image low), PopContextStack, GetCode again, and Free(local) only when the post-call +0x78 bit 1 is clear. If script is null, call the raw +0x68 native callback under Push/Pop with (SP+0x20,context,context,1,assignedValue); if absent, FindValue(functionObject,\"[[Call_Cpp_Builtin]]\"), require full kind 3, then call that raw target under Push/Pop with (context,zero,+assignedValue). The two blx targets remain unresolved. Offsets stay raw; no complete object/RValue layout or source ownership API is claimed.",
+      "direct_dependencies": [
+        {
+          "name": "_Z20YYAllocLocalStackNewi",
+          "va": "0xd41e4",
+          "call_sites": [
+            "0x2493c8"
+          ],
+          "provider": "../scripting/script_runtime.cpp",
+          "provider_state": "restored_other_module"
+        },
+        {
+          "name": "_ZN7CScript7GetCodeEv",
+          "va": "0x1dfba8",
+          "call_sites": [
+            "0x2493fc",
+            "0x249474"
+          ],
+          "provider": "../scripting/script_runtime.cpp",
+          "provider_state": "restored_other_module"
+        },
+        {
+          "name": "_Z16PushContextStackP12YYObjectBase",
+          "va": "0xd3968",
+          "call_sites": [
+            "0x249428",
+            "0x2494a0",
+            "0x249560"
+          ],
+          "provider": "../scripting/context_stack.cpp",
+          "provider_state": "restored_other_module"
+        },
+        {
+          "name": "_ZN2VM4ExecEP5CCodeP12YYObjectBaseS3_P6RValueS3_iS5_iS3_",
+          "va": "0xe7fd0",
+          "call_sites": [
+            "0x24945c"
+          ],
+          "provider": "../vm_exec/vm_exec_entry.cpp",
+          "provider_state": "restored_other_module"
+        },
+        {
+          "name": "_Z15PopContextStackv",
+          "va": "0xd3a34",
+          "call_sites": [
+            "0x249460",
+            "0x2494bc",
+            "0x249574"
+          ],
+          "provider": "../scripting/context_stack.cpp",
+          "provider_state": "restored_other_module"
+        },
+        {
+          "name": "_ZN12YYObjectBase4FreeEPS_",
+          "va": "0x198f88",
+          "call_sites": [
+            "0x249488"
+          ],
+          "provider": "object_free.cpp",
+          "provider_state": "same_module_restored"
+        },
+        {
+          "name": "_Z21CreateArgumentsObjectR6RValueP12YYObjectBaseiPS_b",
+          "va": "0x248b58",
+          "call_sites": [
+            "0x2494d8"
+          ],
+          "provider_state": "named_unrestored_internal"
+        },
+        {
+          "name": "_ZN9CProfiler3PopEv",
+          "va": "0x2a08ac",
+          "call_sites": [
+            "0x2494e8"
+          ],
+          "provider": "../vm_exec/profiler_pop.cpp",
+          "provider_state": "restored_other_module"
+        },
+        {
+          "name": "_ZN9CProfiler4PushEii",
+          "va": "0x2a0738",
+          "call_sites": [
+            "0x249500"
+          ],
+          "provider": "../vm_exec/profiler_push.cpp",
+          "provider_state": "restored_other_module"
+        },
+        {
+          "name": "_ZN12YYObjectBase16InternalGetYYVarEi",
+          "va": "0x196a70",
+          "call_sites": [
+            "0x249518",
+            "0x24952c"
+          ],
+          "provider": "object_allocation.cpp",
+          "provider_state": "same_module_restored"
+        },
+        {
+          "name": "_ZN12YYObjectBase9FindValueEPKc",
+          "va": "0x196b84",
+          "call_sites": [
+            "0x249540"
+          ],
+          "provider_state": "named_unrestored_internal"
+        }
+      ],
+      "data_dependencies": [
+        {
+          "name": "g_nLocalVariables",
+          "va": "0x544b50",
+          "slot": "0x3edd5c",
+          "relocation": "R_ARM_RELATIVE",
+          "file_offset": "0x3ecd5c"
+        },
+        {
+          "name": "g_bProfile",
+          "va": "0x757e7c",
+          "slot": "0x3edb70",
+          "relocation": "R_ARM_RELATIVE",
+          "file_offset": "0x3ecb70"
+        },
+        {
+          "name": "g_Profiler",
+          "va": "0x757e80",
+          "size": 128,
+          "slot": "0x3edb74",
+          "relocation": "R_ARM_RELATIVE",
+          "file_offset": "0x3ecb74"
+        }
+      ],
+      "indirect_calls": [
+        {
+          "site": "0x2494b8",
+          "form": "blx r4",
+          "loaded_from_function_object_offset": "0x68",
+          "arguments": "SP+0x20 output image, original context, original context, 1, assignedValue; return unused"
+        },
+        {
+          "site": "0x249570",
+          "form": "blx r5",
+          "loaded_from": "FindValue(functionObject,\"[[Call_Cpp_Builtin]]\") low word after full kind==3",
+          "arguments": "context, zero from functionObject+0x68, assignedValue; return unused"
+        }
+      ],
+      "observed_consumers": [
+        {
+          "symbol": "_Z13JS_Object_PutP12YYObjectBaseP6RValuePKcb",
+          "va": "0x24f118",
+          "call_sites": [
+            "0x24f238"
+          ]
+        }
+      ],
+      "outgoing_direct_call_sites": 17,
+      "caller_scan": {
+        "method": "observed JS_Object_Put site only; no complete incoming-caller census",
+        "defined_dynsym_incoming_census_complete": false,
+        "anonymous_region_callers_exhaustively_scanned": false
+      },
+      "return_surface": "The mangled name does not encode a return type. JS_Object_Put discards r0 at 0x24f238; candidate uses void and claims no return-value semantics.",
+      "gap": "CreateArgumentsObject and YYObjectBase::FindValue remain named internal providers without recovered bodies. The first null +0x04 branch consumes caller-saved r3 after InternalGetYYVar; the candidate captures the raw post-call register, whose runtime behavior depends on the compiled provider. Callback targets at blx r4/r5, full object/RValue layout, caller census outside observed JS_Object_Put, EHABI, final link, execution and runtime equivalence remain unproved."
     }
   ],
   "not_whole_library_completion": true,
-  "scope": "YYObjectBase Free/FreeVars/IsExtensible, RValue page-pool recycle, JS property eligibility/data+accessor+generic descriptor predicates/SameValue/callability, JS_DefineOwnProperty_Internal, and script-ref forwarding; added JSThrowTypeError, JS_Array_Put, JS_DefineOwnProperty, and JS_Argument_Put static bodies on the JS_Object_Put dependency path. Wire views only; not full class/ownership/unwind or property-runtime certification.",
+  "scope": "YYObjectBase Free/FreeVars/IsExtensible, RValue page-pool recycle, JS property eligibility/data+accessor+generic descriptor predicates/SameValue/callability, JS_DefineOwnProperty_Internal, and script-ref forwarding; added JSThrowTypeError, JS_Array_Put, JS_DefineOwnProperty, JS_Argument_Put, and Call_Accessor_Set static bodies on the JS_Object_Put dependency path. Its observed direct helper edges are now registered to recovered bodies; JS_Object_Put itself and external strcmp linkage remain open. Wire views only; not full class/ownership/unwind or property-runtime certification.",
   "remaining_internal_dependencies": [
     "YYObjectBase constructor C1/C2",
     "YYObjectBase::Add@0x199b84",
@@ -2996,14 +3196,13 @@
     "YYCreateString@0xe5258",
     "F_JSTypeErrorCall@0x244134",
     "F_JSThrow@0x24e33c",
-    "JSArrayPut@0x247c68",
-    "Call_Accessor_Set@0x24931c"
+    "JSArrayPut@0x247c68"
   ],
   "remaining_scope": [
     "original source field/API spellings",
     "object lifetime/fault/concurrency/unwind domains",
     "slot-table and variable-map producers",
-    "JS_Object_Put@0x24f118 body and Call_Accessor_Set@0x24931c direct provider; external strcmp linkage remains outside the restored body"
+    "JS_Object_Put@0x24f118 body; all observed direct helper edges now have restored bodies, while external strcmp linkage remains outside the restored module"
   ],
   "original_executed": false,
   "additional_headers_sha256": {

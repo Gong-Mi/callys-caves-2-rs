@@ -1283,11 +1283,216 @@
           {"slot": "0x3ed988", "file_offset": "0x3ec988", "relocation": "R_ARM_GLOB_DAT", "symbol": "_ctype_", "raw_word": "0x00000000"},
           {"slot": "0x3f1cfc", "file_offset": "0x3f0cfc", "relocation": "R_ARM_JUMP_SLOT", "symbol": "atol", "raw_word": "0x000b64e8", "plt_va": "0xb66c4"}
         ]
+      },
+      {
+        "symbol": "_Z17Call_Accessor_SetP12YYObjectBaseP6RValueS2_",
+        "entry": "0x24931c",
+        "size": 628,
+        "boundary": "defined_dynsym",
+        "binding": "STB_GLOBAL",
+        "isa": "arm",
+        "body_sha256": "d439e4a7b966aadec2a1a4f0f6036e55e1287704b15a1efebda2ab8b0e21c7b2",
+        "word_count": 157,
+        "instruction_words": 152,
+        "pool_words": 5,
+        "pool_addresses": [
+          "0x24957c",
+          "0x249580",
+          "0x249584",
+          "0x249588",
+          "0x24958c"
+        ],
+        "direct_calls": [
+          {
+            "site": "0x2493c8",
+            "target": "_Z20YYAllocLocalStackNewi",
+            "va": "0xd41e4",
+            "provider": "../scripting/script_runtime.cpp"
+          },
+          {
+            "site": "0x2493fc",
+            "target": "_ZN7CScript7GetCodeEv",
+            "va": "0x1dfba8",
+            "provider": "../scripting/script_runtime.cpp"
+          },
+          {
+            "site": "0x249428",
+            "target": "_Z16PushContextStackP12YYObjectBase",
+            "va": "0xd3968",
+            "provider": "../scripting/context_stack.cpp"
+          },
+          {
+            "site": "0x24945c",
+            "target": "_ZN2VM4ExecEP5CCodeP12YYObjectBaseS3_P6RValueS3_iS5_iS3_",
+            "va": "0xe7fd0",
+            "provider": "../vm_exec/vm_exec_entry.cpp"
+          },
+          {
+            "site": "0x249460",
+            "target": "_Z15PopContextStackv",
+            "va": "0xd3a34",
+            "provider": "../scripting/context_stack.cpp"
+          },
+          {
+            "site": "0x249474",
+            "target": "_ZN7CScript7GetCodeEv",
+            "va": "0x1dfba8",
+            "provider": "../scripting/script_runtime.cpp"
+          },
+          {
+            "site": "0x249488",
+            "target": "_ZN12YYObjectBase4FreeEPS_",
+            "va": "0x198f88",
+            "provider": "object_free.cpp"
+          },
+          {
+            "site": "0x2494a0",
+            "target": "_Z16PushContextStackP12YYObjectBase",
+            "va": "0xd3968",
+            "provider": "../scripting/context_stack.cpp"
+          },
+          {
+            "site": "0x2494bc",
+            "target": "_Z15PopContextStackv",
+            "va": "0xd3a34",
+            "provider": "../scripting/context_stack.cpp"
+          },
+          {
+            "site": "0x2494d8",
+            "target": "_Z21CreateArgumentsObjectR6RValueP12YYObjectBaseiPS_b",
+            "va": "0x248b58",
+            "provider_state": "named_unrestored_internal"
+          },
+          {
+            "site": "0x2494e8",
+            "target": "_ZN9CProfiler3PopEv",
+            "va": "0x2a08ac",
+            "provider": "../vm_exec/profiler_pop.cpp"
+          },
+          {
+            "site": "0x249500",
+            "target": "_ZN9CProfiler4PushEii",
+            "va": "0x2a0738",
+            "provider": "../vm_exec/profiler_push.cpp"
+          },
+          {
+            "site": "0x249518",
+            "target": "_ZN12YYObjectBase16InternalGetYYVarEi",
+            "va": "0x196a70",
+            "provider": "object_allocation.cpp"
+          },
+          {
+            "site": "0x24952c",
+            "target": "_ZN12YYObjectBase16InternalGetYYVarEi",
+            "va": "0x196a70",
+            "provider": "object_allocation.cpp"
+          },
+          {
+            "site": "0x249540",
+            "target": "_ZN12YYObjectBase9FindValueEPKc",
+            "va": "0x196b84",
+            "provider_state": "named_unrestored_internal"
+          },
+          {
+            "site": "0x249560",
+            "target": "_Z16PushContextStackP12YYObjectBase",
+            "va": "0xd3968",
+            "provider": "../scripting/context_stack.cpp"
+          },
+          {
+            "site": "0x249574",
+            "target": "_Z15PopContextStackv",
+            "va": "0xd3a34",
+            "provider": "../scripting/context_stack.cpp"
+          }
+        ],
+        "same_module_real_edges": [
+          {
+            "sites": [
+              "0x249488"
+            ],
+            "target": "_ZN12YYObjectBase4FreeEPS_",
+            "provider": "object_free.cpp"
+          },
+          {
+            "sites": [
+              "0x249518",
+              "0x24952c"
+            ],
+            "target": "_ZN12YYObjectBase16InternalGetYYVarEi",
+            "provider": "object_allocation.cpp"
+          }
+        ],
+        "named_extern_edges": [
+          {
+            "site": "0x2494d8",
+            "target": "_Z21CreateArgumentsObjectR6RValueP12YYObjectBaseiPS_b",
+            "provider_state": "named_unrestored_internal"
+          },
+          {
+            "site": "0x249540",
+            "target": "_ZN12YYObjectBase9FindValueEPKc",
+            "provider_state": "named_unrestored_internal"
+          }
+        ],
+        "indirect_calls": [
+          {
+            "site": "0x2494b8",
+            "form": "blx r4",
+            "loaded_from_function_object_offset": "0x68",
+            "arguments": "SP+0x20 output (kind preinitialized 5; low/high/aux untouched), context, context, 1, assignedValue"
+          },
+          {
+            "site": "0x249570",
+            "form": "blx r5",
+            "loaded_from": "FindValue(functionObject,\"[[Call_Cpp_Builtin]]\") low word after full kind==3",
+            "arguments": "context, zero from functionObject+0x68, assignedValue"
+          }
+        ],
+        "got_relocations": [
+          {
+            "slot": "0x3edd5c",
+            "file_offset": "0x3ecd5c",
+            "relocation": "R_ARM_RELATIVE",
+            "type": 23,
+            "raw_word": "0x00544b50",
+            "target_va": "0x544b50",
+            "symbol": "g_nLocalVariables",
+            "size": 4
+          },
+          {
+            "slot": "0x3edb70",
+            "file_offset": "0x3ecb70",
+            "relocation": "R_ARM_RELATIVE",
+            "type": 23,
+            "raw_word": "0x00757e7c",
+            "target_va": "0x757e7c",
+            "symbol": "g_bProfile",
+            "size": 1
+          },
+          {
+            "slot": "0x3edb74",
+            "file_offset": "0x3ecb74",
+            "relocation": "R_ARM_RELATIVE",
+            "type": 23,
+            "raw_word": "0x00757e80",
+            "target_va": "0x757e80",
+            "symbol": "g_Profiler",
+            "size": 128
+          }
+        ]
       }
     ],
     "js_object_put_dependency_chain": [
+      {"caller": "_Z13JS_Object_PutP12YYObjectBaseP6RValuePKcb", "caller_va": "0x24f118", "site": "0x24f134", "callee": "_Z9JS_CanPutP12YYObjectBasePKc", "callee_va": "0x241cac"},
+      {"caller": "_Z13JS_Object_PutP12YYObjectBaseP6RValuePKcb", "caller_va": "0x24f118", "site": "0x24f178", "callee": "_Z17JS_GetOwnPropertyP12YYObjectBaseP6RValuePKc", "callee_va": "0x241890"},
+      {"caller": "_Z13JS_Object_PutP12YYObjectBaseP6RValuePKcb", "caller_va": "0x24f118", "site": "0x24f180", "callee": "_Z19JS_IsDataDescriptorP6RValue", "callee_va": "0x2407e8"},
+      {"caller": "_Z13JS_Object_PutP12YYObjectBaseP6RValuePKcb", "caller_va": "0x24f118", "sites": ["0x24f1c0", "0x24f1d8"], "callee": "strcmp@plt", "symbol": "strcmp", "plt_va": "0xb6574", "slot": "0x3f1c8c", "relocation": "R_ARM_JUMP_SLOT", "provider_state": "external_libc_plt"},
       {"caller": "_Z13JS_Object_PutP12YYObjectBaseP6RValuePKcb", "caller_va": "0x24f118", "site": "0x24f1f0", "callee": "_Z15JS_Argument_PutP12YYObjectBaseP6RValuePKc", "callee_va": "0x2499cc"},
       {"caller": "_Z13JS_Object_PutP12YYObjectBaseP6RValuePKcb", "caller_va": "0x24f118", "site": "0x24f200", "callee": "_Z16JSThrowTypeErrorPKc", "callee_va": "0x24e58c"},
+      {"caller": "_Z13JS_Object_PutP12YYObjectBaseP6RValuePKcb", "caller_va": "0x24f118", "site": "0x24f218", "callee": "_Z14JS_GetPropertyP12YYObjectBaseP6RValuePKc", "callee_va": "0x2418dc"},
+      {"caller": "_Z13JS_Object_PutP12YYObjectBaseP6RValuePKcb", "caller_va": "0x24f118", "site": "0x24f220", "callee": "_Z23JS_IsAccessorDescriptorP6RValue", "callee_va": "0x240828"},
+      {"caller": "_Z13JS_Object_PutP12YYObjectBaseP6RValuePKcb", "caller_va": "0x24f118", "site": "0x24f238", "callee": "_Z17Call_Accessor_SetP12YYObjectBaseP6RValueS2_", "callee_va": "0x24931c"},
       {"caller": "_Z13JS_Object_PutP12YYObjectBaseP6RValuePKcb", "caller_va": "0x24f118", "sites": ["0x24f274", "0x24f288"], "callee": "_Z20JS_DefineOwnPropertyP12YYObjectBasePKcP6RValueb", "callee_va": "0x248394"},
       {"caller": "_Z13JS_Object_PutP12YYObjectBaseP6RValuePKcb", "caller_va": "0x24f118", "site": "0x24f29c", "callee": "_Z12JS_Array_PutP12YYObjectBaseP6RValuePKc", "callee_va": "0x24861c"},
       {"caller": "_Z12JS_Array_PutP12YYObjectBaseP6RValuePKc", "caller_va": "0x24861c", "site": "0x2486a8", "callee": "_Z20JS_DefineOwnPropertyP12YYObjectBasePKcP6RValueb", "callee_va": "0x248394"},
@@ -1375,13 +1580,172 @@
       "full_object_layout_claim": false,
       "original_executed": false
     },
+    "call_accessor_set": {
+      "tier": "bytecode_anchored",
+      "entry": "0x24931c",
+      "size": 628,
+      "body_sha256": "d439e4a7b966aadec2a1a4f0f6036e55e1287704b15a1efebda2ab8b0e21c7b2",
+      "word_count": 157,
+      "instruction_words": 152,
+      "pool_words": 5,
+      "pool_add_pairs": [
+        {
+          "pool": "0x24957c",
+          "word": "0x001a8918",
+          "load_site": "0x24932c",
+          "add_site": "0x249338",
+          "add_site_mnemonic": "add r6, pc, r6",
+          "pc_base": "0x249340",
+          "resolved_got_base": "0x3f1c58"
+        },
+        {
+          "pool": "0x249580",
+          "word": "0xffffc104",
+          "load_site": "0x2493b4",
+          "add_site": "0x2493c0",
+          "add_site_mnemonic": "ldr r3, [r6, r3] (GOT base plus signed delta; not an ADD opcode)",
+          "got_base": "0x3f1c58",
+          "resolved_slot": "0x3edd5c"
+        },
+        {
+          "pool": "0x249584",
+          "word": "0xffffbf18",
+          "load_site": "0x249410",
+          "add_site": "0x249414",
+          "add_site_mnemonic": "ldr r4, [r6, r3] (GOT base plus signed delta; not an ADD opcode)",
+          "got_base": "0x3f1c58",
+          "resolved_slot": "0x3edb70"
+        },
+        {
+          "pool": "0x249588",
+          "word": "0xffffbf1c",
+          "load_sites": [
+            "0x2494e0",
+            "0x2494f0"
+          ],
+          "add_sites": [
+            "0x2494e4",
+            "0x2494fc"
+          ],
+          "add_site_mnemonic": "ldr r0, [r6, r3/r2] (GOT base plus signed delta; not an ADD opcode)",
+          "got_base": "0x3f1c58",
+          "resolved_slot": "0x3edb74"
+        },
+        {
+          "pool": "0x24958c",
+          "word": "0x0010bedc",
+          "load_site": "0x249534",
+          "add_site": "0x24953c",
+          "add_site_mnemonic": "add r1, pc, r1",
+          "pc_base": "0x249544",
+          "resolved_va": "0x355420",
+          "text": "[[Call_Cpp_Builtin]]"
+        }
+      ],
+      "got_relocations": [
+        {
+          "slot": "0x3edd5c",
+          "file_offset": "0x3ecd5c",
+          "relocation": "R_ARM_RELATIVE",
+          "type": 23,
+          "raw_word": "0x00544b50",
+          "target_va": "0x544b50",
+          "symbol": "g_nLocalVariables",
+          "size": 4
+        },
+        {
+          "slot": "0x3edb70",
+          "file_offset": "0x3ecb70",
+          "relocation": "R_ARM_RELATIVE",
+          "type": 23,
+          "raw_word": "0x00757e7c",
+          "target_va": "0x757e7c",
+          "symbol": "g_bProfile",
+          "size": 1
+        },
+        {
+          "slot": "0x3edb74",
+          "file_offset": "0x3ecb74",
+          "relocation": "R_ARM_RELATIVE",
+          "type": 23,
+          "raw_word": "0x00757e80",
+          "target_va": "0x757e80",
+          "symbol": "g_Profiler",
+          "size": 128
+        }
+      ],
+      "accessor_gate": "Mask incoming third RValue kind with 0x00ffffff; require 6; its low word is read as an object address and +0x48 must equal 2. First +0x04 read gates slot-base+0x10/+0x0c sentinel; a null path calls InternalGetYYVar(1), preserves original descriptor pointer at SP+0x1c, and uses raw post-call r3 in shared +0x10 arithmetic. If sentinel is 0x00ffffff, write kind 5 to incoming third RValue. Re-read +0x04 before the second slot lookup.",
+      "script_dispatch": "Set-slot low word is function object. Nonzero +0x64 selects script path: allocate local count from g_nLocalVariables, optional copy +0x6c when functionObject+0x78==6; stack scratch SP+0x30 gets one zero 8-byte low/high store followed by kind=0x00ffffff then auxiliary=0. Clear/reload SP+0x1c around GetCode bit-0 gate and optional CreateArgumentsObject. Live profile byte gates Push and is re-read after VM::Exec for Pop. PushContextStack/VM::Exec/PopContextStack order and the second GetCode+bit1 Free gate are preserved. Null script reads +0x68; callback path passes SP+0x20 (kind preinitialized 5), context/context, 1, assignedValue under Push/Pop. If callback absent, find [[Call_Cpp_Builtin]], require full kind 3, then call target from +0 under Push/Pop.",
+      "same_module_real_edges": [
+        {
+          "sites": [
+            "0x249488"
+          ],
+          "target": "_ZN12YYObjectBase4FreeEPS_",
+          "provider": "object_free.cpp"
+        },
+        {
+          "sites": [
+            "0x249518",
+            "0x24952c"
+          ],
+          "target": "_ZN12YYObjectBase16InternalGetYYVarEi",
+          "provider": "object_allocation.cpp"
+        }
+      ],
+      "named_extern_edges": [
+        {
+          "site": "0x2494d8",
+          "target": "_Z21CreateArgumentsObjectR6RValueP12YYObjectBaseiPS_b",
+          "provider_state": "named_unrestored_internal"
+        },
+        {
+          "site": "0x249540",
+          "target": "_ZN12YYObjectBase9FindValueEPKc",
+          "provider_state": "named_unrestored_internal"
+        }
+      ],
+      "indirect_calls": [
+        {
+          "site": "0x2494b8",
+          "form": "blx r4",
+          "loaded_from_function_object_offset": "0x68",
+          "arguments": "SP+0x20 output (kind preinitialized 5; low/high/aux untouched), context, context, 1, assignedValue"
+        },
+        {
+          "site": "0x249570",
+          "form": "blx r5",
+          "loaded_from": "FindValue(functionObject,\"[[Call_Cpp_Builtin]]\") low word after full kind==3",
+          "arguments": "context, zero from functionObject+0x68, assignedValue"
+        }
+      ],
+      "observed_callers": [
+        {
+          "symbol": "_Z13JS_Object_PutP12YYObjectBaseP6RValuePKcb",
+          "va": "0x24f118",
+          "call_sites": [
+            "0x24f238"
+          ]
+        }
+      ],
+      "caller_scan": {
+        "defined_dynsym_incoming_census_complete": false,
+        "anonymous_region_callers_exhaustively_scanned": false
+      },
+      "full_object_layout_claim": false,
+      "original_executed": false,
+      "gaps": [
+        "CreateArgumentsObject@0x248b58 and YYObjectBase::FindValue@0x196b84 bodies remain unresolved named internal providers.",
+        "The first null +0x04 arm consumes caller-saved r3 after InternalGetYYVar; candidate captures that raw register, but its behavior depends on the compiled provider and is not a C++ ABI contract.",
+        "The two indirect blx targets, complete object/RValue layout, EHABI, final link, faults, execution and runtime equivalence are unproved."
+      ]
+    },
     "unresolved_named_providers": [
       "_Z14YYCreateStringP6RValuePKc@0xe5258",
       "_Z17F_JSTypeErrorCallR6RValueP9CInstanceS2_iPS_@0x244134",
       "_Z9F_JSThrowR6RValueP9CInstanceS2_iPS_@0x24e33c",
       "_Z16FREE_RValue__PreP6RValue@0xc0a7c (STB_WEAK)",
-      "_Z10JSArrayPutP6RValueS0_S0_@0x247c68",
-      "_Z17Call_Accessor_SetP12YYObjectBaseP6RValueS2_@0x24931c (JS_Object_Put path; body unrecovered)"
+      "_Z10JSArrayPutP6RValueS0_S0_@0x247c68"
     ],
     "original_executed": false,
     "runtime_equivalence": "not_measured"

@@ -1,11 +1,14 @@
 #include "object_helpers.hpp"
 #include "../scripting/context_stack.hpp"
+#include "../scripting/script_runtime.hpp"
+#include "../vm_exec/vm_exec.hpp"
 #include "../vm_exec/vm_entry_runtime.hpp"
 
 /* Static ARM32 recovery on the pinned libyoyo image
  * 3bbedd09ad0cc60f3f3cad86a257275f841d3910c11f05985bcaecc6bc0fbe3a.
- * The four bodies recover JS_Object_Put's type-error/array-index branches,
- * the property-definition callback wrapper, and its argument-slot helper.
+ * The five bodies recover JS_Object_Put's type-error/array-index branches,
+ * the property-definition callback wrapper, its argument-slot helper, and
+ * accessor-set callback/script dispatch.
  * RValue and object fields remain wire images; no complete class layout or
  * source-level ownership API is inferred here.
  */
@@ -412,3 +415,249 @@ void JS_Argument_Put(YYObjectBase *object, RValue *value, const char *name) {
     PopContextStack();                                                 // 0x249b1c / 0x249b30
     PopContextStack();                                                 // 0x249b10 / 0x249b24 tail
 }
+
+/* This free declaration carries the original member-function symbol without
+ * adding an unproved YYObjectBase method to the shared partial class header. */
+extern RValue *YYObjectBaseFindValue(YYObjectBase *, const char *)
+    __asm__("_ZN12YYObjectBase9FindValueEPKc"); // 0x196b84
+
+namespace {
+constexpr uint32_t kAccessorSetNoProperty = 0x00ffffffu;
+constexpr uint32_t kAccessorSetObjectKind = 6u;
+constexpr uint32_t kAccessorSetCallableTag = 3u;
+constexpr uint32_t kAccessorSetFunctionObjectTag = 2u;
+
+/* Coordinates of the used part of Call_Accessor_Set's original SP frame.
+ * The image reserves 0x44 bytes total; bytes +0x40..+0x43 have no read/write
+ * in the body. The final C++ candidate preserves the observed offsets, not a
+ * complete source-level frame type. */
+struct alignas(8) AccessorSetScratch {
+    uint32_t vmLocal00;
+    uint32_t vmArgc04;
+    uint32_t vmArgv08;
+    uint32_t vmArg3_0c;
+    uint32_t vmArg4_10;
+    uint32_t unknown14;
+    uint32_t unknown18;
+    volatile uint32_t reused1c;
+    ObjectValueImage execOutput20;
+    ObjectValueImage arguments30;
+};
+static_assert(offsetof(AccessorSetScratch, reused1c) == 0x1cu,
+              "Call_Accessor_Set original shared +1c stack word");
+static_assert(offsetof(AccessorSetScratch, execOutput20) == 0x20u,
+              "Call_Accessor_Set original VM/callback output image");
+static_assert(offsetof(AccessorSetScratch, arguments30) == 0x30u,
+              "Call_Accessor_Set original arguments image");
+static_assert(sizeof(AccessorSetScratch) == 0x40u,
+              "used Call_Accessor_Set SP+0..+3f image");
+using AccessorSetDoubleWord = uint64_t __attribute__((may_alias));
+using CppBuiltinSetCallback = void (*)(YYObjectBase *, uint32_t, RValue *);
+
+/* The first null +0x04 arm consumes r3 after InternalGetYYVar. That raw
+ * caller-saved register is not the returned r0 pointer; capture it explicitly
+ * rather than silently substituting the C++ return value for the observed
+ * live register. */
+inline __attribute__((always_inline)) uint32_t
+accessor_set_internal_get_r3(YYObjectBase *object, int index) {
+    uint32_t postCallR3;
+    __asm__ volatile(
+        "mov r0, %[object]\n\t"
+        "mov r1, %[index]\n\t"
+        "bl _ZN12YYObjectBase16InternalGetYYVarEi\n\t"
+        "mov %[post_r3], r3"
+        : [post_r3] "=&r"(postCallR3)
+        : [object] "r"(object), [index] "r"(index)
+        : "r0", "r1", "r2", "r3", "r12", "lr", "cc", "memory");
+    return postCallR3;
+}
+} // namespace
+
+/* @0x24931c..0x24958c (157 words; five final words are the literal pool).
+ * ABI return spelling is not encoded by this symbol; JS_Object_Put discards
+ * r0. The local candidate uses void and assigns no return-status meaning.
+ * All object/value fields below are raw +0xNN observations, not complete
+ * YYObjectBase/RValue declarations. */
+void Call_Accessor_Set(YYObjectBase *context, RValue *assignedValue,
+                       RValue *accessorValue) {
+    AccessorSetScratch scratch;
+    const uint32_t scratchAddress = object_wire::address(&scratch);
+    uint32_t accessorValueAddress = object_wire::address(accessorValue);
+
+    /* 0x24931c..0x249350: mask accessorValue.kind to 24 bits; only kind 6
+     * proceeds. Original SP+0x2c is initialized to 5 before that early gate;
+     * the other words of SP+0x20 remain untouched until a callee writes them. */
+    const uint32_t accessorKind =
+        object_wire::read(accessorValueAddress, 0x0cu) & 0x00ffffffu;
+    object_wire::write(scratchAddress, 0x2cu, 5u);                    // 0x249344
+    if (accessorKind != kAccessorSetObjectKind) {                     // 0x249330
+        return;                                                        // 0x24934c..0x249350
+    }
+
+    /* 0x249354..0x2493a4: accessorValue.low is treated as a raw object
+     * address; require its +0x48 word to equal 2. The +0x04 slot-base read is
+     * performed once here, and InternalGetYYVar(1)'s original r2 preservation
+     * through SP+0x1c is kept explicit. */
+    const uint32_t accessorObjectAddress =
+        object_wire::read(accessorValueAddress, 0x00u);                // 0x249354
+    if (object_wire::read(accessorObjectAddress, 0x48u) !=
+        kAccessorSetFunctionObjectTag) {                              // 0x249358..0x249360
+        return;                                                        // 0x24934c
+    }
+
+    const uint32_t firstVariablesAddress =
+        object_wire::read(accessorObjectAddress, 0x04u);                // 0x249364
+    uint32_t firstSetSlotAddress;
+    if (firstVariablesAddress == 0u) {                                // 0x249368
+        scratch.reused1c = accessorValueAddress;                       // 0x249514 str r2,[sp,#0x1c]
+        const uint32_t postCallR3 = accessor_set_internal_get_r3(
+            reinterpret_cast<YYObjectBase *>(
+                static_cast<uintptr_t>(accessorObjectAddress)), 1);    // 0x24950c..0x249518
+        accessorValueAddress = scratch.reused1c;                       // 0x24951c reload r2
+        firstSetSlotAddress = postCallR3 + 0x10u;                      // 0x249370 via live r3
+    } else {
+        firstSetSlotAddress = firstVariablesAddress + 0x10u;           // 0x249370
+    }
+    if (object_wire::read(firstSetSlotAddress, 0x0cu) ==
+        kAccessorSetNoProperty) {                                      // 0x249374..0x249388
+        object_wire::write(accessorValueAddress, 0x0cu, 5u);           // 0x249384
+        return;
+    }
+
+    /* 0x24938c..0x2493a8: independently re-read accessorObject+0x04. The
+     * second lookup is not folded into the first one. */
+    const uint32_t secondVariablesAddress =
+        object_wire::read(accessorObjectAddress, 0x04u);                // 0x24938c
+    uint32_t setSlotValueAddress;
+    if (secondVariablesAddress == 0u) {                               // 0x249390
+        RValue *const secondSetSlot =
+            reinterpret_cast<YYObjectBase *>(
+                static_cast<uintptr_t>(accessorObjectAddress))
+                ->InternalGetYYVar(1);                                 // 0x249524..0x24952c
+        setSlotValueAddress = object_wire::address(secondSetSlot);
+    } else {
+        setSlotValueAddress = secondVariablesAddress + 0x10u;          // 0x249398
+    }
+    const uint32_t functionObjectAddress =
+        object_wire::read(setSlotValueAddress, 0x00u);                  // 0x24939c
+    if (functionObjectAddress == 0u) {                                 // 0x2493a0
+        return;                                                        // 0x24934c
+    }
+
+    const uint32_t scriptAddress =
+        object_wire::read(functionObjectAddress, 0x64u);                // 0x2493a8
+    if (scriptAddress != 0u) {                                         // 0x2493ac..0x2493b0
+        /* 0x2493b4..0x2493e4: g_nLocalVariables feeds the real local-stack
+         * allocator. The returned object's +0x0c is conditionally copied from
+         * functionObject+0x6c when its +0x78 word is exactly 6. */
+        YYObjectBase *const local = YYAllocLocalStackNew(g_nLocalVariables); // 0x2493c8
+        const uint32_t localAddress = object_wire::address(local);
+
+        /* Original strd r4,r5 at SP+0x30 writes the low/high pair together;
+         * auxiliary and kind are then stored separately and in this order. */
+        *reinterpret_cast<volatile AccessorSetDoubleWord *>(
+            static_cast<uintptr_t>(scratchAddress + 0x30u)) = 0u;      // 0x2493d4
+        if (object_wire::read(functionObjectAddress, 0x78u) == 6u) {   // 0x2493d8
+            object_wire::write(localAddress, 0x0cu,
+                               object_wire::read(functionObjectAddress, 0x6cu)); // 0x2493dc..0x2493e4
+        }
+        object_wire::write(scratchAddress, 0x3cu,
+                           kAccessorSetNoProperty);                    // 0x2493f0
+        object_wire::write(scratchAddress, 0x38u, 0u);                 // 0x2493f4
+
+        /* Preserve the +1c store/reload around GetCode and the separate later
+         * live script+8 reads. GetCode's result is only used for bit 0 here. */
+        scratch.reused1c = 0u;                                         // 0x2493f8
+        CCode *const codeForArguments =
+            reinterpret_cast<CScript *>(
+                static_cast<uintptr_t>(scriptAddress))->GetCode();    // 0x2493fc
+        const uint32_t argumentsFlagWord = scratch.reused1c;           // 0x249400
+        if ((object_wire::read(object_wire::address(codeForArguments),
+                                0x78u) & 1u) != 0u) {                 // 0x249404..0x24940c
+            CreateArgumentsObject(
+                *reinterpret_cast<RValue *>(
+                    static_cast<uintptr_t>(scratchAddress + 0x30u)),
+                reinterpret_cast<YYObjectBase *>(
+                    static_cast<uintptr_t>(functionObjectAddress)),
+                1, assignedValue, argumentsFlagWord != 0u);            // 0x2494c4..0x2494d8
+        }
+
+        /* g_bProfile and script+8 are live reads at their separate original
+         * sites. Profiling pushes (kind=1, CCode+0x60) before context push. */
+        if (g_bProfile != 0u) {                                        // 0x249410..0x249420
+            const uint32_t codeForProfiler =
+                object_wire::read(scriptAddress, 0x08u);                // 0x2494f8
+            g_Profiler.Push(1, static_cast<int32_t>(
+                object_wire::read(codeForProfiler, 0x60u)));            // 0x249500
+        }
+
+        PushContextStack(context);                                     // 0x249428
+        const uint32_t argumentsLowWord =
+            object_wire::read(scratchAddress, 0x30u);                   // 0x24942c
+        const uint32_t codeForExec =
+            object_wire::read(scriptAddress, 0x08u);                     // 0x249430
+        VM::Exec(reinterpret_cast<CCode *>(
+                     static_cast<uintptr_t>(codeForExec)),
+                 context, context,
+                 reinterpret_cast<RValue *>(
+                     static_cast<uintptr_t>(scratchAddress + 0x20u)),
+                 local, 1, assignedValue, 0,
+                 reinterpret_cast<YYObjectBase *>(
+                     static_cast<uintptr_t>(argumentsLowWord)));        // 0x249434..0x24945c
+        PopContextStack();                                             // 0x249460
+
+        /* The profile byte is read again after VM::Exec; do not reuse the
+         * pre-call gate. Then call GetCode again and free local only when the
+         * post-call +0x78 bit 1 is clear. */
+        if (g_bProfile != 0u) {                                        // 0x249464..0x24946c
+            g_Profiler.Pop();                                           // 0x2494e8
+        }
+        CCode *const codeAfterExec =
+            reinterpret_cast<CScript *>(
+                static_cast<uintptr_t>(scriptAddress))->GetCode();    // 0x249470
+        if ((object_wire::read(object_wire::address(codeAfterExec),
+                                0x78u) & 2u) == 0u) {                 // 0x249478..0x249480
+            YYObjectBase::Free(local);                                 // 0x249488
+        }
+        return;
+    }
+
+    /* 0x249490..0x2494c0: native script callback at functionObject+0x68.
+     * Push/pop surround the one indirect call; r0 is the SP+0x20 image whose
+     * kind word was initialized to 5, while low/high/aux remain untouched. */
+    const uint32_t nativeCallbackAddress =
+        object_wire::read(functionObjectAddress, 0x68u);                // 0x249490
+    if (nativeCallbackAddress != 0u) {                                 // 0x249494
+        PushContextStack(context);                                     // 0x2494a0
+        const NativeScriptCallback callback =
+            reinterpret_cast<NativeScriptCallback>(
+                static_cast<uintptr_t>(nativeCallbackAddress));
+        callback(reinterpret_cast<RValue *>(
+                     static_cast<uintptr_t>(scratchAddress + 0x20u)),
+                 context, context, 1, assignedValue);                  // 0x2494a4..0x2494b8 blx r4
+        PopContextStack();                                             // 0x2494bc
+        return;
+    }
+
+    /* 0x249534..0x249578: if the native callback is null, FindValue searches
+     * the raw function object for the exact special key. Only a returned
+     * value whose full +0x0c word is 3 supplies the indirect target. */
+    RValue *const cppBuiltin = YYObjectBaseFindValue(
+        reinterpret_cast<YYObjectBase *>(
+            static_cast<uintptr_t>(functionObjectAddress)),
+        "[[Call_Cpp_Builtin]]");                                      // 0x249540
+    if (cppBuiltin == nullptr ||
+        object_wire::read(object_wire::address(cppBuiltin), 0x0cu) !=
+            kAccessorSetCallableTag) {                                // 0x249544..0x249554
+        return;
+    }
+    const uint32_t cppBuiltinTarget =
+        object_wire::read(object_wire::address(cppBuiltin), 0x00u);     // 0x24955c
+    PushContextStack(context);                                         // 0x249560
+    const CppBuiltinSetCallback callback =
+        reinterpret_cast<CppBuiltinSetCallback>(
+            static_cast<uintptr_t>(cppBuiltinTarget));
+    callback(context, nativeCallbackAddress, assignedValue);           // 0x249564..0x249570 blx r5; r1 remains zero
+    PopContextStack();                                                 // 0x249574
+}
+
