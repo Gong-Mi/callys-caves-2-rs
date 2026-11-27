@@ -118,7 +118,7 @@
       "isa": "arm",
       "language": "C++",
       "translation_source": "code_variable_find_slot_from_name_helpers.cpp",
-      "translation_source_sha256": "891929cebdbc5e20bdfc611f2916c87dd26fa126bf0a88ac2029a6d84977ee42",
+      "translation_source_sha256": "3a027f4059a399b1334b97a31036071756100fb56cd8a2576a59a8d855fc032c",
       "translation": "complete_compiled_candidate",
       "semantics": "local_contract_recovered",
       "tier": "bytecode_anchored",
@@ -163,7 +163,7 @@
       "isa": "arm",
       "language": "C++",
       "translation_source": "code_variable_find_slot_from_name_helpers.cpp",
-      "translation_source_sha256": "891929cebdbc5e20bdfc611f2916c87dd26fa126bf0a88ac2029a6d84977ee42",
+      "translation_source_sha256": "3a027f4059a399b1334b97a31036071756100fb56cd8a2576a59a8d855fc032c",
       "translation": "complete_compiled_candidate",
       "semantics": "local_contract_recovered",
       "tier": "bytecode_anchored",
@@ -202,7 +202,7 @@
       "isa": "arm",
       "language": "C++",
       "translation_source": "code_variable_find_slot_from_name_helpers.cpp",
-      "translation_source_sha256": "891929cebdbc5e20bdfc611f2916c87dd26fa126bf0a88ac2029a6d84977ee42",
+      "translation_source_sha256": "3a027f4059a399b1334b97a31036071756100fb56cd8a2576a59a8d855fc032c",
       "translation": "complete_compiled_candidate",
       "semantics": "local_contract_recovered",
       "tier": "bytecode_anchored",
@@ -377,7 +377,7 @@
       "isa": "arm",
       "language": "C++",
       "translation_source": "code_variable_find_slot_from_name_helpers.cpp",
-      "translation_source_sha256": "891929cebdbc5e20bdfc611f2916c87dd26fa126bf0a88ac2029a6d84977ee42",
+      "translation_source_sha256": "3a027f4059a399b1334b97a31036071756100fb56cd8a2576a59a8d855fc032c",
       "translation": "complete_compiled_candidate",
       "semantics": "local_contract_recovered",
       "tier": "bytecode_anchored",
@@ -596,6 +596,265 @@
       "gap": "YYStrDup, CHashMap Insert and Variable_BuiltIn_Find remain unrecovered named externs; memset is an imported libc edge. MemoryManager Alloc/Free candidates are registered in another module but no combined link is proved. The name-table/map producer lifecycle, full caller census, EHABI/fault behavior and runtime execution/equivalence remain unverified."
     },
     {
+      "entry": "0xd1d80",
+      "end": "0xd1f74",
+      "size": 500,
+      "symbols": [
+        "_Z18Code_Variable_Initiii"
+      ],
+      "boundary": "defined_dynsym",
+      "body_sha256": "1fb6dd706f56d84a0d48bba537f22f2071cad03b2ada0534751a9030470cb62d",
+      "isa": "arm",
+      "language": "C++",
+      "translation_source": "code_variable_find_slot_from_name_helpers.cpp",
+      "translation_source_sha256": "3a027f4059a399b1334b97a31036071756100fb56cd8a2576a59a8d855fc032c",
+      "translation": "complete_compiled_candidate",
+      "semantics": "local_contract_recovered",
+      "tier": "bytecode_anchored",
+      "phase_complete": false,
+      "original_executed": false,
+      "pool_addresses": [
+        "0xd1f58",
+        "0xd1f5c",
+        "0xd1f60",
+        "0xd1f64",
+        "0xd1f68",
+        "0xd1f6c",
+        "0xd1f70"
+      ],
+      "code_instruction_count": 118,
+      "literal_pool_word_count": 7,
+      "local_contract": "r0 and r1 supply global and instance name counts; the third int in r2 is not read. For each name-table object, a nonzero old +0x00 word gates an unconditional Free of its raw +0x0c pointer (including NULL), then clears +0x0c, +0x04, +0x00 in that order. A nonzero input count computes count<<2 with 32-bit wrap, re-reads +0x0c, and either calls Free when the shifted byte count is zero or calls ReAlloc(pointer, bytes, cARRAY_CLASS.h, 0x11b, false); then stores +0x0c and +0x00, with the zero-byte path also writing +0x04. It allocates a raw 20-byte map through operator new, writes +0x00=128, +0x08=127, +0x10=0, allocates 1536 bytes through MemoryManager::Alloc(1536, MemoryManager.h, 70, true), publishes +0x10, calls memset, writes +0x04=0, computes the VFP s32->f32 multiply by 0x3f19999a and f32->s32 conversion into +0x0c, conditionally clears only each 12-byte record +0x08 using a live +0x10 re-read, and publishes the map address to g_instanceVarLookup last. No complete table/map type is inferred; other data accesses remain raw offsets.",
+      "abi": {
+        "arguments": {
+          "r0": "int global name count",
+          "r1": "int instance name count",
+          "r2": "int not read by this body"
+        },
+        "return": "No result is consumed by this body; the mangled name does not encode the source return type. Candidate uses void; return-channel equivalence not claimed."
+      },
+      "direct_dependencies": [
+        {
+          "symbol": "_ZN13MemoryManager4FreeEPKv",
+          "va": "0x27c2d0",
+          "size": 348,
+          "call_sites": [
+            "0xd1db0",
+            "0xd1e20",
+            "0xd1f18",
+            "0xd1f28",
+            "0xd1f38",
+            "0xd1f48"
+          ],
+          "provider": "separately registered in memory_manager; combined link not verified"
+        },
+        {
+          "symbol": "_ZN13MemoryManager7ReAllocEPvjPKcib",
+          "va": "0x27cedc",
+          "size": 396,
+          "call_sites": [
+            "0xd1df4",
+            "0xd1e64"
+          ],
+          "provider": "separately registered in memory_manager; combined link not verified"
+        },
+        {
+          "symbol": "_Znwj",
+          "va": "0x27c524",
+          "size": 24,
+          "call_sites": [
+            "0xd1e78"
+          ],
+          "provider": "named external; provider/link not verified in this TU"
+        },
+        {
+          "symbol": "_ZN13MemoryManager5AllocEjPKcib",
+          "va": "0x27ce78",
+          "size": 100,
+          "call_sites": [
+            "0xd1ea8"
+          ],
+          "provider": "separately registered in memory_manager; combined link not verified"
+        },
+        {
+          "symbol": "memset",
+          "va": "0xb65b0",
+          "call_sites": [
+            "0xd1eb8"
+          ],
+          "plt_got_slot": "0x3f1ca0",
+          "relocation": "R_ARM_JUMP_SLOT",
+          "provider": "external libc import"
+        }
+      ],
+      "direct_call_edge_set": [
+        {
+          "site": "0xd1db0",
+          "target": "0x27c2d0",
+          "symbol": "_ZN13MemoryManager4FreeEPKv",
+          "kind": "BL",
+          "provider": "registered in memory_manager; combined link unverified"
+        },
+        {
+          "site": "0xd1df4",
+          "target": "0x27cedc",
+          "symbol": "_ZN13MemoryManager7ReAllocEPvjPKcib",
+          "kind": "BL",
+          "provider": "registered in memory_manager; combined link unverified"
+        },
+        {
+          "site": "0xd1e20",
+          "target": "0x27c2d0",
+          "symbol": "_ZN13MemoryManager4FreeEPKv",
+          "kind": "BL",
+          "provider": "registered in memory_manager; combined link unverified"
+        },
+        {
+          "site": "0xd1e64",
+          "target": "0x27cedc",
+          "symbol": "_ZN13MemoryManager7ReAllocEPvjPKcib",
+          "kind": "BL",
+          "provider": "registered in memory_manager; combined link unverified"
+        },
+        {
+          "site": "0xd1e78",
+          "target": "0x27c524",
+          "symbol": "_Znwj",
+          "kind": "BL",
+          "provider": "named external; provider/link not verified in this TU"
+        },
+        {
+          "site": "0xd1ea8",
+          "target": "0x27ce78",
+          "symbol": "_ZN13MemoryManager5AllocEjPKcib",
+          "kind": "BL",
+          "provider": "registered in memory_manager; combined link unverified"
+        },
+        {
+          "site": "0xd1eb8",
+          "target": "0xb65b0",
+          "symbol": "memset",
+          "kind": "BL_to_PLT",
+          "got_slot": "0x3f1ca0",
+          "relocation": "R_ARM_JUMP_SLOT",
+          "provider": "external libc import"
+        },
+        {
+          "site": "0xd1f18",
+          "target": "0x27c2d0",
+          "symbol": "_ZN13MemoryManager4FreeEPKv",
+          "kind": "BL",
+          "provider": "registered in memory_manager; combined link unverified"
+        },
+        {
+          "site": "0xd1f28",
+          "target": "0x27c2d0",
+          "symbol": "_ZN13MemoryManager4FreeEPKv",
+          "kind": "BL",
+          "provider": "registered in memory_manager; combined link unverified"
+        },
+        {
+          "site": "0xd1f38",
+          "target": "0x27c2d0",
+          "symbol": "_ZN13MemoryManager4FreeEPKv",
+          "kind": "BL",
+          "provider": "registered in memory_manager; combined link unverified"
+        },
+        {
+          "site": "0xd1f48",
+          "target": "0x27c2d0",
+          "symbol": "_ZN13MemoryManager4FreeEPKv",
+          "kind": "BL",
+          "provider": "registered in memory_manager; combined link unverified"
+        }
+      ],
+      "internal_direct_call_edge_set": [],
+      "external_call_edge_set": [
+        {
+          "site": "0xd1db0",
+          "target": "0x27c2d0",
+          "symbol": "_ZN13MemoryManager4FreeEPKv",
+          "kind": "BL",
+          "provider": "registered in memory_manager; combined link unverified"
+        },
+        {
+          "site": "0xd1df4",
+          "target": "0x27cedc",
+          "symbol": "_ZN13MemoryManager7ReAllocEPvjPKcib",
+          "kind": "BL",
+          "provider": "registered in memory_manager; combined link unverified"
+        },
+        {
+          "site": "0xd1e20",
+          "target": "0x27c2d0",
+          "symbol": "_ZN13MemoryManager4FreeEPKv",
+          "kind": "BL",
+          "provider": "registered in memory_manager; combined link unverified"
+        },
+        {
+          "site": "0xd1e64",
+          "target": "0x27cedc",
+          "symbol": "_ZN13MemoryManager7ReAllocEPvjPKcib",
+          "kind": "BL",
+          "provider": "registered in memory_manager; combined link unverified"
+        },
+        {
+          "site": "0xd1e78",
+          "target": "0x27c524",
+          "symbol": "_Znwj",
+          "kind": "BL",
+          "provider": "named external; provider/link not verified in this TU"
+        },
+        {
+          "site": "0xd1ea8",
+          "target": "0x27ce78",
+          "symbol": "_ZN13MemoryManager5AllocEjPKcib",
+          "kind": "BL",
+          "provider": "registered in memory_manager; combined link unverified"
+        },
+        {
+          "site": "0xd1eb8",
+          "target": "0xb65b0",
+          "symbol": "memset",
+          "kind": "BL_to_PLT",
+          "got_slot": "0x3f1ca0",
+          "relocation": "R_ARM_JUMP_SLOT",
+          "provider": "external libc import"
+        },
+        {
+          "site": "0xd1f18",
+          "target": "0x27c2d0",
+          "symbol": "_ZN13MemoryManager4FreeEPKv",
+          "kind": "BL",
+          "provider": "registered in memory_manager; combined link unverified"
+        },
+        {
+          "site": "0xd1f28",
+          "target": "0x27c2d0",
+          "symbol": "_ZN13MemoryManager4FreeEPKv",
+          "kind": "BL",
+          "provider": "registered in memory_manager; combined link unverified"
+        },
+        {
+          "site": "0xd1f38",
+          "target": "0x27c2d0",
+          "symbol": "_ZN13MemoryManager4FreeEPKv",
+          "kind": "BL",
+          "provider": "registered in memory_manager; combined link unverified"
+        },
+        {
+          "site": "0xd1f48",
+          "target": "0x27c2d0",
+          "symbol": "_ZN13MemoryManager4FreeEPKv",
+          "kind": "BL",
+          "provider": "registered in memory_manager; combined link unverified"
+        }
+      ],
+      "direct_branch_edge_set": [],
+      "body_relocations": [],
+      "gap": "MemoryManager::Free/ReAlloc/Alloc are registered in memory_manager but not combined-linked; _Znwj is a named external provider not defined in this TU; memset is a libc import. Name-table/map consumers and later contents/lifecycle, inbound caller census, EHABI/fault behavior, final link, original/candidate execution and runtime equivalence remain unverified."
+    },
+    {
       "entry": "0x1eeb88",
       "size": 32,
       "end": "0x1eeba8",
@@ -607,7 +866,7 @@
       "isa": "arm",
       "language": "C++",
       "translation_source": "code_variable_find_slot_from_name_helpers.cpp",
-      "translation_source_sha256": "891929cebdbc5e20bdfc611f2916c87dd26fa126bf0a88ac2029a6d84977ee42",
+      "translation_source_sha256": "3a027f4059a399b1334b97a31036071756100fb56cd8a2576a59a8d855fc032c",
       "translation": "complete_compiled_candidate",
       "semantics": "local_contract_recovered",
       "tier": "bytecode_anchored",
@@ -645,7 +904,7 @@
       "isa": "arm",
       "language": "C++",
       "translation_source": "code_variable_find_slot_from_name_helpers.cpp",
-      "translation_source_sha256": "891929cebdbc5e20bdfc611f2916c87dd26fa126bf0a88ac2029a6d84977ee42",
+      "translation_source_sha256": "3a027f4059a399b1334b97a31036071756100fb56cd8a2576a59a8d855fc032c",
       "translation": "complete_compiled_candidate",
       "semantics": "local_contract_recovered",
       "tier": "bytecode_anchored",
@@ -673,7 +932,7 @@
       "isa": "arm",
       "language": "C++",
       "translation_source": "code_variable_find_slot_from_name_helpers.cpp",
-      "translation_source_sha256": "891929cebdbc5e20bdfc611f2916c87dd26fa126bf0a88ac2029a6d84977ee42",
+      "translation_source_sha256": "3a027f4059a399b1334b97a31036071756100fb56cd8a2576a59a8d855fc032c",
       "translation": "complete_compiled_candidate",
       "semantics": "local_contract_recovered",
       "tier": "bytecode_anchored",
@@ -1033,11 +1292,11 @@
   "remaining_internal_dependencies": [
     "CreateArgumentsObject",
     "initial Context Stack array, Top/Max/GC-state ownership and runtime provider bindings",
-    "g_instanceVarLookup writes are enumerated; map contents and producer/lifecycle contract remain open",
-    "g_VarNamesGlobal writes are enumerated; +0x00/+0x04/+0x0c table lifecycle/content contract remains open",
+    "g_instanceVarLookup map allocation/initialization is recovered in Code_Variable_Init; map entries and later lifecycle remain open",
+    "g_VarNamesGlobal initialization/reset/resize is recovered in Code_Variable_Init; table contents and later lifecycle remain open",
     "FindAlloc/Find_Set external provider bodies remain open: YYStrDup, CHashMap<const char*,int,7>::Insert, weak cARRAY_OF_POINTERS::setLength, Variable_BuiltIn_Find, and imported memset"
   ],
-  "scope": "Local ScriptRef/GetCode/local stack, actual GC Context Stack helpers, Code_Variable_Find_Slot_From_Name, FindAlloc, and Find_Set dispatch/lookup bodies, and same-TU hash/compare/murmurhash providers. Same-TU provider bodies are defined; O2 may inline a small helper. Name-table/map producers, named FindAlloc/Find_Set extern providers, final combined link/runtime bindings and execution remain open. No combined link, original/candidate execution or full object/initial-state closure.",
+  "scope": "Local ScriptRef/GetCode/local stack, actual GC Context Stack helpers, Code_Variable_Find_Slot_From_Name, FindAlloc, and Find_Set dispatch/lookup bodies, and same-TU hash/compare/murmurhash providers. Same-TU provider bodies are defined; O2 may inline a small helper. Code_Variable_Init restores initial map/name-table storage setup; named FindAlloc/Find_Set extern providers, later table/map contents, final combined link/runtime bindings and execution remain open. No combined link, original/candidate execution or full object/initial-state closure.",
   "additional_headers_sha256": {
     "context_stack.hpp": "a7df98e62c556e170e868600f3221a9501d2a5345b0bc018175cada666afff61",
     "../object_base/object_helpers.hpp": "1862251f9111786de5ff98fc49dd55593c6fc04f5924306a12ea537f6a9831ad",

@@ -1,7 +1,9 @@
 /* C++ name-slot helpers and char-const hash providers recovered from the pinned
  * ARMv7 ELF.
  * Image SHA256: 3bbedd09ad0cc60f3f3cad86a257275f841d3910c11f05985bcaecc6bc0fbe3a.
- * Entries: _Z39Code_Variable_Find_Slot_From_Local_NamePKc @0xd1f74 (224B,
+ * Entries: _Z18Code_Variable_Initiii @0xd1d80 (500B, body SHA256
+ * 1fb6dd706f56d84a0d48bba537f22f2071cad03b2ada0534751a9030470cb62d),
+ * _Z39Code_Variable_Find_Slot_From_Local_NamePKc @0xd1f74 (224B,
  * body SHA256 5975070a4e732a83169d488259363c39d2327a344551393180c6c80bdc70417d),
  * _Z40Code_Variable_Find_Slot_From_Global_NamePKc @0xd2054 (108B,
  * body SHA256 b78799f4458a3ed0e54c566f6a7e4a5450c29b9b31a3b2824b6bf3a77d3f426e),
@@ -17,12 +19,11 @@
  * f0646a8ed959e822a420d41fd70db4f1e3aceee9eb47f81c06f89c3ea94f5ec1).
  * tier: bytecode_anchored; these are static C++ candidates, not execution or
  * runtime-equivalence evidence. Unknown data fields remain raw +0xNN accesses.
- * Open dependencies: map contents and the g_VarNamesGlobal/g_VarNamesInstance
- * table producer/state; YYStrDup, CHashMap<const char*,int,7>::Insert,
- * cARRAY_OF_POINTERS::setLength, and Variable_BuiltIn_Find remain named externs.
- * MemoryManager providers are registered separately but not combined-linked.
- * The same-TU hash/compare/murmurhash providers and name-slot helpers are defined
- * in this TU.
+ * Open dependencies: map contents after Init, name-table contents/lifecycle,
+ * YYStrDup, CHashMap<const char*,int,7>::Insert, cARRAY_OF_POINTERS::setLength,
+ * and Variable_BuiltIn_Find remain named externs. MemoryManager providers are
+ * registered separately but not combined-linked. The same-TU hash/compare/
+ * murmurhash providers and name-slot helpers are defined in this TU.
  */
 #include "script_runtime.hpp"
 #include "../object_base/gc_object_lifecycle.hpp"
@@ -1217,3 +1218,172 @@ int Code_Variable_Find_Set(const char *name, int selector, int index) {
         }
     }
 }
+
+/* The original directly calls the global unsized allocation operator at
+ * 0xd1e78 (_Znwj); this declaration preserves that named external edge without
+ * adding a container constructor or a local allocation stub.
+ */
+void *operator new(size_t);
+
+void Code_Variable_Init(int globalNameCount, int instanceNameCount, int32_t) {
+    const uint32_t globalCountWord = static_cast<uint32_t>(globalNameCount);
+    const uint32_t instanceCountWord = static_cast<uint32_t>(instanceNameCount);
+    const uint32_t globalNames = object_wire::address(g_VarNamesGlobal);
+    const uint32_t instanceNames = object_wire::address(g_VarNamesInstance);
+
+    /* @0xd1d80..0xd1d98: save the incoming global count and resolve the
+     * g_VarNamesGlobal GOT slot 0x3edba4 (pool 0xd1f5c, RELATIVE addend
+     * 0x47a19c). The unnamed third integer argument in r2 is not read.
+     */
+    const uint32_t oldGlobalCount = object_wire::read(globalNames, 0x00u);
+    if (oldGlobalCount != 0u) {
+        /* @0xd1da4..0xd1dc4: read +0x0c once and call Free even when that
+         * pointer word is zero. Preserve the original +0x0c, +0x04, +0x00
+         * clear order on both branches.
+         */
+        const uint32_t oldGlobalArray = object_wire::read(globalNames, 0x0cu);
+        if (oldGlobalArray == 0u) {
+            MemoryManager::Free(nullptr); // @0xd1db0 branch copy at 0xd1f28
+            object_wire::write(globalNames, 0x0cu, oldGlobalArray);
+            object_wire::write(globalNames, 0x04u, oldGlobalArray);
+            object_wire::write(globalNames, 0x00u, 0u);
+        } else {
+            MemoryManager::Free(reinterpret_cast<const void *>(
+                static_cast<uintptr_t>(oldGlobalArray))); // @0xd1db0
+            object_wire::write(globalNames, 0x0cu, 0u);
+            object_wire::write(globalNames, 0x04u, 0u);
+            object_wire::write(globalNames, 0x00u, 0u);
+        }
+    }
+
+    /* @0xd1dc8..0xd1dfc: only a nonzero input count enters allocation. Keep
+     * the shift's 32-bit wrap and re-read +0x0c after the preceding cleanup.
+     * The zero-byte case still calls Free with the live pointer word.
+     */
+    if (globalCountWord != 0u) {
+        const uint32_t globalBytes = globalCountWord << 2;
+        const uint32_t oldGlobalArray = object_wire::read(globalNames, 0x0cu);
+        if (globalBytes == 0u) {
+            MemoryManager::Free(reinterpret_cast<const void *>(
+                static_cast<uintptr_t>(oldGlobalArray))); // @0xd1f48
+            object_wire::write(globalNames, 0x0cu, globalBytes);
+            object_wire::write(globalNames, 0x04u, globalBytes);
+        } else {
+            /* @0xd1ddc..0xd1df4: pool 0xd1f60 plus add @0xd1dec
+             * resolves the cARRAY_CLASS.h source path at 0x3326e8. The call
+             * is ReAlloc(pointer, count*4, path, 0x11b, false).
+             */
+            void *const resizedGlobalArray = MemoryManager::ReAlloc(
+                reinterpret_cast<void *>(static_cast<uintptr_t>(oldGlobalArray)),
+                globalBytes, kCodeVariableFindAllocSource, 0x11b, false);
+            object_wire::write(globalNames, 0x0cu,
+                               object_wire::address(resizedGlobalArray)); // @0xd1df8
+        }
+        object_wire::write(globalNames, 0x00u, globalCountWord); // @0xd1dfc
+    }
+
+    /* @0xd1e00..0xd1e34: the second independent 16-byte object is reached
+     * through GOT slot 0x3edba8 (pool 0xd1f64, addend 0x47a18c). Its cleanup
+     * uses the same explicit Free(NULL) and +0x0c/+0x04/+0x00 store order.
+     */
+    const uint32_t oldInstanceCount = object_wire::read(instanceNames, 0x00u);
+    if (oldInstanceCount != 0u) {
+        const uint32_t oldInstanceArray = object_wire::read(instanceNames, 0x0cu);
+        if (oldInstanceArray == 0u) {
+            MemoryManager::Free(nullptr); // @0xd1e20 branch copy at 0xd1f18
+            object_wire::write(instanceNames, 0x0cu, oldInstanceArray);
+            object_wire::write(instanceNames, 0x04u, oldInstanceArray);
+            object_wire::write(instanceNames, 0x00u, 0u);
+        } else {
+            MemoryManager::Free(reinterpret_cast<const void *>(
+                static_cast<uintptr_t>(oldInstanceArray))); // @0xd1e20
+            object_wire::write(instanceNames, 0x0cu, 0u);
+            object_wire::write(instanceNames, 0x04u, 0u);
+            object_wire::write(instanceNames, 0x00u, 0u);
+        }
+    }
+
+    /* @0xd1e38..0xd1e68: r1's count is scaled independently. This path
+     * re-reads g_VarNamesInstance+0x0c, uses the same source VA 0x3326e8
+     * through the second pool word at 0xd1f68, and retains line 0x11b.
+     */
+    if (instanceCountWord != 0u) {
+        const uint32_t instanceBytes = instanceCountWord << 2;
+        const uint32_t oldInstanceArray = object_wire::read(instanceNames, 0x0cu);
+        if (instanceBytes == 0u) {
+            MemoryManager::Free(reinterpret_cast<const void *>(
+                static_cast<uintptr_t>(oldInstanceArray))); // @0xd1f38
+            object_wire::write(instanceNames, 0x0cu, instanceBytes);
+            object_wire::write(instanceNames, 0x04u, instanceBytes);
+        } else {
+            void *const resizedInstanceArray = MemoryManager::ReAlloc(
+                reinterpret_cast<void *>(static_cast<uintptr_t>(oldInstanceArray)),
+                instanceBytes, kCodeVariableFindAllocSource, 0x11b, false);
+            object_wire::write(instanceNames, 0x0cu,
+                               object_wire::address(resizedInstanceArray)); // @0xd1e68
+        }
+        object_wire::write(instanceNames, 0x00u, instanceCountWord); // @0xd1e6c
+    }
+
+    /* @0xd1e70..0xd1eb8: allocate a raw 20-byte map object (no constructor
+     * edge), set its observed +0x00/+0x08/+0x10 words, allocate 1536 table
+     * bytes with MemoryManager.h:70, publish +0x10, then memset the table.
+     */
+    void *const mapStorage = ::operator new(20u); // @0xd1e78 -> _Znwj
+    const uint32_t mapAddress = object_wire::address(mapStorage);
+    object_wire::write(mapAddress, 0x00u, 128u); // @0xd1e90
+    object_wire::write(mapAddress, 0x08u, 127u); // @0xd1e94
+    object_wire::write(mapAddress, 0x10u, 0u);   // @0xd1ea4
+    void *const allocatedTable = MemoryManager::Alloc(
+        1536u, kCodeVariableFindSetSource, 70, true); // @0xd1ea8
+    object_wire::write(mapAddress, 0x10u,
+                       object_wire::address(allocatedTable)); // @0xd1eb4
+    memset(allocatedTable, 0, 1536u); // @0xd1eb8, imported libc edge
+
+    /* @0xd1ebc..0xd1ee0: read +0x00, load the exact 0x3f19999a scale,
+     * clear +0x04, and keep CMP's signed-positive decision equivalent while
+     * reproducing the VFP conversions and operation order. The asm writes
+     * only the observed raw +0x04 word; +0x0c is published afterwards.
+     */
+    const uint32_t thresholdCapacity = object_wire::read(mapAddress, 0x00u);
+    constexpr uint32_t scaleBits = 0x3f19999au;
+    constexpr uint32_t zeroWord = 0u;
+    uint32_t thresholdWord = 0u;
+    __asm__ volatile(
+        "vmov s15, %[scale]\n\t"
+        "str %[zero], [%[map], #4]\n\t"
+        "cmp %[capacity], %[zero]\n\t"
+        "vmov s13, %[capacity]\n\t"
+        "vcvt.f32.s32 s14, s13\n\t"
+        "vmul.f32 s15, s14, s15\n\t"
+        "vcvt.s32.f32 s15, s15\n\t"
+        "vmov %[threshold], s15"
+        : [threshold] "=&r"(thresholdWord)
+        : [map] "r"(mapAddress), [capacity] "r"(thresholdCapacity),
+          [scale] "r"(scaleBits), [zero] "r"(zeroWord)
+        : "cc", "memory", "s13", "s14", "s15");
+    object_wire::write(mapAddress, 0x0cu, thresholdWord); // @0xd1edc
+
+    if (arm_signed_less(0u, thresholdCapacity)) {
+        /* @0xd1ee4..0xd1f00: rebuild the end from capacity*3 words, live-read
+         * +0x10 after memset, clear only each 12-byte entry's raw +0x08 word,
+         * and retain the original do/while pointer equality test.
+         */
+        const uint32_t recordWords = thresholdCapacity + (thresholdCapacity << 1);
+        const uint32_t tableAddress = object_wire::read(mapAddress, 0x10u);
+        const uint32_t clearEnd = tableAddress + (recordWords << 2);
+        uint32_t clearCursor = tableAddress;
+        do {
+            object_wire::write(clearCursor, 0x08u, 0u);
+            clearCursor += 12u;
+        } while (clearCursor != clearEnd);
+    }
+
+    /* @0xd1f04..0xd1f14: resolve the third GOT binding, then publish the new
+     * map address to the named 4-byte g_instanceVarLookup cell only after its
+     * table and threshold fields have been written.
+     */
+    const uint32_t lookupCell = object_wire::address(g_instanceVarLookup);
+    object_wire::write(lookupCell, 0x00u, mapAddress);
+}
+

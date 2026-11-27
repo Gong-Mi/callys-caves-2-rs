@@ -808,3 +808,128 @@ d2f20	d322c	0031ac44	.word	0x0031ac44
 d2f20	d3230	0031ac2c	.word	0x0031ac2c
 d2f20	d3234	0031aaf8	.word	0x0031aaf8
 d2f20	d3238	0025df40	.word	0x0025df40
+d1d80	d1d80	e92d40f0	push	{r4, r5, r6, r7, lr}
+d1d80	d1d84	e1a06000	mov	r6, r0
+d1d80	d1d88	e59f41cc	ldr	r4, [pc, #0x1cc]
+d1d80	d1d8c	e24dd00c	sub	sp, sp, #12
+d1d80	d1d90	e1a05001	mov	r5, r1
+d1d80	d1d94	e79f4004	ldr	r4, [pc, r4]
+d1d80	d1d98	e5943000	ldr	r3, [r4]
+d1d80	d1d9c	e3530000	cmp	r3, #0
+d1d80	d1da0	0a000008	beq	0xd1dc8 <_Z18Code_Variable_Initiii+0x48>
+d1d80	d1da4	e594700c	ldr	r7, [r4, #0xc]
+d1d80	d1da8	e2570000	subs	r0, r7, #0
+d1d80	d1dac	0a00005d	beq	0xd1f28 <_Z18Code_Variable_Initiii+0x1a8>
+d1d80	d1db0	eb06a946	bl	0x27c2d0 <_ZN13MemoryManager4FreeEPKv>
+d1d80	d1db4	e3a03000	mov	r3, #0
+d1d80	d1db8	e584300c	str	r3, [r4, #0xc]
+d1d80	d1dbc	e5843004	str	r3, [r4, #0x4]
+d1d80	d1dc0	e3a03000	mov	r3, #0
+d1d80	d1dc4	e5843000	str	r3, [r4]
+d1d80	d1dc8	e3560000	cmp	r6, #0
+d1d80	d1dcc	0a00000b	beq	0xd1e00 <_Z18Code_Variable_Initiii+0x80>
+d1d80	d1dd0	e1b07106	lsls	r7, r6, #2
+d1d80	d1dd4	e594000c	ldr	r0, [r4, #0xc]
+d1d80	d1dd8	0a00005a	beq	0xd1f48 <_Z18Code_Variable_Initiii+0x1c8>
+d1d80	d1ddc	e59f217c	ldr	r2, [pc, #0x17c]
+d1d80	d1de0	e3a03000	mov	r3, #0
+d1d80	d1de4	e1a01007	mov	r1, r7
+d1d80	d1de8	e58d3000	str	r3, [sp]
+d1d80	d1dec	e08f2002	add	r2, pc, r2
+d1d80	d1df0	e300311b	movw	r3, #0x11b
+d1d80	d1df4	eb06ac38	bl	0x27cedc <_ZN13MemoryManager7ReAllocEPvjPKcib>
+d1d80	d1df8	e584000c	str	r0, [r4, #0xc]
+d1d80	d1dfc	e5846000	str	r6, [r4]
+d1d80	d1e00	e59f415c	ldr	r4, [pc, #0x15c]
+d1d80	d1e04	e79f4004	ldr	r4, [pc, r4]
+d1d80	d1e08	e5943000	ldr	r3, [r4]
+d1d80	d1e0c	e3530000	cmp	r3, #0
+d1d80	d1e10	0a000008	beq	0xd1e38 <_Z18Code_Variable_Initiii+0xb8>
+d1d80	d1e14	e594600c	ldr	r6, [r4, #0xc]
+d1d80	d1e18	e2560000	subs	r0, r6, #0
+d1d80	d1e1c	0a00003d	beq	0xd1f18 <_Z18Code_Variable_Initiii+0x198>
+d1d80	d1e20	eb06a92a	bl	0x27c2d0 <_ZN13MemoryManager4FreeEPKv>
+d1d80	d1e24	e3a03000	mov	r3, #0
+d1d80	d1e28	e584300c	str	r3, [r4, #0xc]
+d1d80	d1e2c	e5843004	str	r3, [r4, #0x4]
+d1d80	d1e30	e3a03000	mov	r3, #0
+d1d80	d1e34	e5843000	str	r3, [r4]
+d1d80	d1e38	e3550000	cmp	r5, #0
+d1d80	d1e3c	0a00000b	beq	0xd1e70 <_Z18Code_Variable_Initiii+0xf0>
+d1d80	d1e40	e1b06105	lsls	r6, r5, #2
+d1d80	d1e44	e594000c	ldr	r0, [r4, #0xc]
+d1d80	d1e48	0a00003a	beq	0xd1f38 <_Z18Code_Variable_Initiii+0x1b8>
+d1d80	d1e4c	e59f2114	ldr	r2, [pc, #0x114]
+d1d80	d1e50	e3a03000	mov	r3, #0
+d1d80	d1e54	e1a01006	mov	r1, r6
+d1d80	d1e58	e58d3000	str	r3, [sp]
+d1d80	d1e5c	e08f2002	add	r2, pc, r2
+d1d80	d1e60	e300311b	movw	r3, #0x11b
+d1d80	d1e64	eb06ac1c	bl	0x27cedc <_ZN13MemoryManager7ReAllocEPvjPKcib>
+d1d80	d1e68	e584000c	str	r0, [r4, #0xc]
+d1d80	d1e6c	e5845000	str	r5, [r4]
+d1d80	d1e70	e3a00014	mov	r0, #20
+d1d80	d1e74	e3a05000	mov	r5, #0
+d1d80	d1e78	eb06a9a9	bl	0x27c524 <_Znwj>
+d1d80	d1e7c	e59f10e8	ldr	r1, [pc, #0xe8]
+d1d80	d1e80	e3a02080	mov	r2, #128
+d1d80	d1e84	e3a0307f	mov	r3, #127
+d1d80	d1e88	e08f1001	add	r1, pc, r1
+d1d80	d1e8c	e1a04000	mov	r4, r0
+d1d80	d1e90	e5802000	str	r2, [r0]
+d1d80	d1e94	e5843008	str	r3, [r4, #0x8]
+d1d80	d1e98	e3a02046	mov	r2, #70
+d1d80	d1e9c	e3a03001	mov	r3, #1
+d1d80	d1ea0	e3a00c06	mov	r0, #1536
+d1d80	d1ea4	e5845010	str	r5, [r4, #0x10]
+d1d80	d1ea8	eb06abf2	bl	0x27ce78 <_ZN13MemoryManager5AllocEjPKcib>
+d1d80	d1eac	e3a02c06	mov	r2, #1536
+d1d80	d1eb0	e1a01005	mov	r1, r5
+d1d80	d1eb4	e5840010	str	r0, [r4, #0x10]
+d1d80	d1eb8	ebff91bc	bl	0xb65b0 <memset@plt>
+d1d80	d1ebc	e5942000	ldr	r2, [r4]
+d1d80	d1ec0	eddf7a24	vldr	s15, [pc, #144]
+d1d80	d1ec4	e5845004	str	r5, [r4, #0x4]
+d1d80	d1ec8	e1520005	cmp	r2, r5
+d1d80	d1ecc	ee062a90	vmov	s13, r2
+d1d80	d1ed0	eeb87ae6	vcvt.f32.s32	s14, s13
+d1d80	d1ed4	ee677a27	vmul.f32	s15, s14, s15
+d1d80	d1ed8	eefd7ae7	vcvt.s32.f32	s15, s15
+d1d80	d1edc	edc47a03	vstr	s15, [r4, #12]
+d1d80	d1ee0	da000007	ble	0xd1f04 <_Z18Code_Variable_Initiii+0x184>
+d1d80	d1ee4	e0822082	add	r2, r2, r2, lsl #1
+d1d80	d1ee8	e5943010	ldr	r3, [r4, #0x10]
+d1d80	d1eec	e1a01005	mov	r1, r5
+d1d80	d1ef0	e0832102	add	r2, r3, r2, lsl #2
+d1d80	d1ef4	e5831008	str	r1, [r3, #0x8]
+d1d80	d1ef8	e283300c	add	r3, r3, #12
+d1d80	d1efc	e1530002	cmp	r3, r2
+d1d80	d1f00	1afffffb	bne	0xd1ef4 <_Z18Code_Variable_Initiii+0x174>
+d1d80	d1f04	e59f3064	ldr	r3, [pc, #0x64]
+d1d80	d1f08	e79f3003	ldr	r3, [pc, r3]
+d1d80	d1f0c	e5834000	str	r4, [r3]
+d1d80	d1f10	e28dd00c	add	sp, sp, #12
+d1d80	d1f14	e8bd80f0	pop	{r4, r5, r6, r7, pc}
+d1d80	d1f18	eb06a8ec	bl	0x27c2d0 <_ZN13MemoryManager4FreeEPKv>
+d1d80	d1f1c	e584600c	str	r6, [r4, #0xc]
+d1d80	d1f20	e5846004	str	r6, [r4, #0x4]
+d1d80	d1f24	eaffffc1	b	0xd1e30 <_Z18Code_Variable_Initiii+0xb0>
+d1d80	d1f28	eb06a8e8	bl	0x27c2d0 <_ZN13MemoryManager4FreeEPKv>
+d1d80	d1f2c	e584700c	str	r7, [r4, #0xc]
+d1d80	d1f30	e5847004	str	r7, [r4, #0x4]
+d1d80	d1f34	eaffffa1	b	0xd1dc0 <_Z18Code_Variable_Initiii+0x40>
+d1d80	d1f38	eb06a8e4	bl	0x27c2d0 <_ZN13MemoryManager4FreeEPKv>
+d1d80	d1f3c	e584600c	str	r6, [r4, #0xc]
+d1d80	d1f40	e5846004	str	r6, [r4, #0x4]
+d1d80	d1f44	eaffffc8	b	0xd1e6c <_Z18Code_Variable_Initiii+0xec>
+d1d80	d1f48	eb06a8e0	bl	0x27c2d0 <_ZN13MemoryManager4FreeEPKv>
+d1d80	d1f4c	e584700c	str	r7, [r4, #0xc]
+d1d80	d1f50	e5847004	str	r7, [r4, #0x4]
+d1d80	d1f54	eaffffa8	b	0xd1dfc <_Z18Code_Variable_Initiii+0x7c>
+d1d80	d1f58	3f19999a	.word	0x3f19999a
+d1d80	d1f5c	0031be08	.word	0x0031be08
+d1d80	d1f60	002608f4	.word	0x002608f4
+d1d80	d1f64	0031bd9c	.word	0x0031bd9c
+d1d80	d1f68	00260884	.word	0x00260884
+d1d80	d1f6c	0025f1a8	.word	0x0025f1a8
+d1d80	d1f70	0031bc9c	.word	0x0031bc9c

@@ -1,6 +1,25 @@
 # 状态与定性
 
-## 当前断点：Code_Variable_Find_Set（静态 ARM32 C++）
+## 当前断点：Code_Variable_Initiii（静态 ARM32 C++）
+
+恢复 `_Z18Code_Variable_Initiii@0xd1d80`（500B/125 词，GLOBAL FUNC，ARM）为
+`cpp/scripting/code_variable_find_slot_from_name_helpers.cpp` 中的可编译 C++ 静态候选。原 body SHA256
+`1fb6dd706f56d84a0d48bba537f22f2071cad03b2ada0534751a9030470cb62d`；源文件 SHA256
+`3a027f4059a399b1334b97a31036071756100fb56cd8a2576a59a8d855fc032c`。`original-words.tsv`
+登记 125/125 词（118 条指令 + `0xd1f58..0xd1f70` 的 7 个池字），文件 SHA256
+`b60e4e853be70f7dd823f1ee06e4f79287936a158579d3c871c05aa158d58131`。
+
+源码保留 r0/r1 两个计数输入、r2 未读、全局与实例名字表的旧计数门、Free(NULL) 调用、字段写序、32 位 `count<<2` 回绕、Free/ReAlloc 后 +0x0c 的读取/写入、`operator new(20)` 与 `MemoryManager::Alloc(1536, ..., 70, true)`、memset、VFP `0x3f19999a` 阈值转换，以及仅清 12B 表项 +0x08、最后发布 `g_instanceVarLookup`。所有未证类型的成员都保持 raw `+0xNN`；返回类型无法由修饰名确定，候选用 `void`，不宣称返回寄存器等价。
+
+写者普查中 Init 的 10 站已升级为“已恢复正文内定位”：`g_instanceVarLookup+0x00` 的 `0xd1f0c`，以及 `g_VarNamesGlobal` 的 `+0x0c`（`0xd1db8/0xd1df8/0xd1f2c/0xd1f4c`）、`+0x04`（`0xd1dbc/0xd1f30/0xd1f50`）、`+0x00`（`0xd1dc4/0xd1dfc`）。三条 GOT 槽逐槽绑定为 `0x3edba4 → g_VarNamesGlobal (R_ARM_RELATIVE, addend 0x47a19c)`、`0x3edba8 → g_VarNamesInstance (R_ARM_RELATIVE, addend 0x47a18c)`、`0x3edbac → g_instanceVarLookup (R_ARM_RELATIVE, addend 0x47a178)`；源路径池字按 `(pool, add_site)` 登记。
+
+原件直接调用只含具名外部边：`MemoryManager::Free`（6 站）、`MemoryManager::ReAlloc`（2 站）、`_Znwj`、`MemoryManager::Alloc`、`memset@plt`。本体没有对同 TU 已恢复的 hash/compare/murmurhash 或两个 name helper 的调用，故没有可升级的内部依赖边；MemoryManager providers 虽已另处登记，本批未组合链接。O0/O2 以指定 ARMv7 freestanding C++17 `-Werror` 命令编译完整 TU 成功，ET_REL 对象 SHA256 分别为
+`4717307f9cbd05a78dfc64415385a7dd2e92a09a54e007446009fb4cb5471558`、
+`8d8db5542cc14c9077fe4cf9c15d3c0753adbd8941309ed326f3b74c6c9f751c`。
+
+原件/候选未执行；未做最终组合链接、模块 verifier/harness 或测试；EHABI、其余消费者/生命周期与运行等价仍未证。functions.json 中该 helpers TU 原有 7 条目及本条目的 `translation_source_sha256` 均同步到当前源 SHA。
+
+## 上一批：Code_Variable_Find_Set（静态 ARM32 C++）
 
 恢复 `_Z22Code_Variable_Find_SetPKcii@0xd2f20`（796B/199 词，GLOBAL FUNC，ARM）为
 `cpp/scripting/code_variable_find_slot_from_name_helpers.cpp` 中的 C++ 静态候选。原 body SHA256
