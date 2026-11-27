@@ -118,7 +118,7 @@
       "isa": "arm",
       "language": "C++",
       "translation_source": "code_variable_find_slot_from_name_helpers.cpp",
-      "translation_source_sha256": "dfabe9c53bbfdf7c7f9121c7fefa58ddea486567b8a2019ecbe029a2b6429926",
+      "translation_source_sha256": "ee9925235e447a576b5e770414849b479e8ad144edcf389b60aa577fb710ad9b",
       "translation": "complete_compiled_candidate",
       "semantics": "local_contract_recovered",
       "tier": "bytecode_anchored",
@@ -163,7 +163,7 @@
       "isa": "arm",
       "language": "C++",
       "translation_source": "code_variable_find_slot_from_name_helpers.cpp",
-      "translation_source_sha256": "dfabe9c53bbfdf7c7f9121c7fefa58ddea486567b8a2019ecbe029a2b6429926",
+      "translation_source_sha256": "ee9925235e447a576b5e770414849b479e8ad144edcf389b60aa577fb710ad9b",
       "translation": "complete_compiled_candidate",
       "semantics": "local_contract_recovered",
       "tier": "bytecode_anchored",
@@ -202,7 +202,7 @@
       "isa": "arm",
       "language": "C++",
       "translation_source": "code_variable_find_slot_from_name_helpers.cpp",
-      "translation_source_sha256": "dfabe9c53bbfdf7c7f9121c7fefa58ddea486567b8a2019ecbe029a2b6429926",
+      "translation_source_sha256": "ee9925235e447a576b5e770414849b479e8ad144edcf389b60aa577fb710ad9b",
       "translation": "complete_compiled_candidate",
       "semantics": "local_contract_recovered",
       "tier": "bytecode_anchored",
@@ -377,7 +377,7 @@
       "isa": "arm",
       "language": "C++",
       "translation_source": "code_variable_find_slot_from_name_helpers.cpp",
-      "translation_source_sha256": "dfabe9c53bbfdf7c7f9121c7fefa58ddea486567b8a2019ecbe029a2b6429926",
+      "translation_source_sha256": "ee9925235e447a576b5e770414849b479e8ad144edcf389b60aa577fb710ad9b",
       "translation": "complete_compiled_candidate",
       "semantics": "local_contract_recovered",
       "tier": "bytecode_anchored",
@@ -607,7 +607,7 @@
       "isa": "arm",
       "language": "C++",
       "translation_source": "code_variable_find_slot_from_name_helpers.cpp",
-      "translation_source_sha256": "dfabe9c53bbfdf7c7f9121c7fefa58ddea486567b8a2019ecbe029a2b6429926",
+      "translation_source_sha256": "ee9925235e447a576b5e770414849b479e8ad144edcf389b60aa577fb710ad9b",
       "translation": "complete_compiled_candidate",
       "semantics": "local_contract_recovered",
       "tier": "bytecode_anchored",
@@ -866,7 +866,7 @@
       "isa": "arm",
       "language": "C++",
       "translation_source": "code_variable_find_slot_from_name_helpers.cpp",
-      "translation_source_sha256": "dfabe9c53bbfdf7c7f9121c7fefa58ddea486567b8a2019ecbe029a2b6429926",
+      "translation_source_sha256": "ee9925235e447a576b5e770414849b479e8ad144edcf389b60aa577fb710ad9b",
       "translation": "complete_compiled_candidate",
       "semantics": "local_contract_recovered",
       "tier": "bytecode_anchored",
@@ -904,7 +904,7 @@
       "isa": "arm",
       "language": "C++",
       "translation_source": "code_variable_find_slot_from_name_helpers.cpp",
-      "translation_source_sha256": "dfabe9c53bbfdf7c7f9121c7fefa58ddea486567b8a2019ecbe029a2b6429926",
+      "translation_source_sha256": "ee9925235e447a576b5e770414849b479e8ad144edcf389b60aa577fb710ad9b",
       "translation": "complete_compiled_candidate",
       "semantics": "local_contract_recovered",
       "tier": "bytecode_anchored",
@@ -932,7 +932,7 @@
       "isa": "arm",
       "language": "C++",
       "translation_source": "code_variable_find_slot_from_name_helpers.cpp",
-      "translation_source_sha256": "dfabe9c53bbfdf7c7f9121c7fefa58ddea486567b8a2019ecbe029a2b6429926",
+      "translation_source_sha256": "ee9925235e447a576b5e770414849b479e8ad144edcf389b60aa577fb710ad9b",
       "translation": "complete_compiled_candidate",
       "semantics": "local_contract_recovered",
       "tier": "bytecode_anchored",
@@ -1297,7 +1297,7 @@
       "isa": "arm",
       "language": "C++",
       "translation_source": "code_variable_find_slot_from_name_helpers.cpp",
-      "translation_source_sha256": "dfabe9c53bbfdf7c7f9121c7fefa58ddea486567b8a2019ecbe029a2b6429926",
+      "translation_source_sha256": "ee9925235e447a576b5e770414849b479e8ad144edcf389b60aa577fb710ad9b",
       "translation": "complete_compiled_candidate",
       "semantics": "local_contract_recovered",
       "tier": "bytecode_anchored",
@@ -1425,7 +1425,7 @@
       "isa": "arm",
       "language": "C++",
       "translation_source": "code_variable_find_slot_from_name_helpers.cpp",
-      "translation_source_sha256": "dfabe9c53bbfdf7c7f9121c7fefa58ddea486567b8a2019ecbe029a2b6429926",
+      "translation_source_sha256": "ee9925235e447a576b5e770414849b479e8ad144edcf389b60aa577fb710ad9b",
       "translation": "complete_compiled_candidate",
       "semantics": "local_contract_recovered",
       "tier": "bytecode_anchored",
@@ -1788,7 +1788,7 @@
       "isa": "arm",
       "language": "C++",
       "translation_source": "code_variable_find_slot_from_name_helpers.cpp",
-      "translation_source_sha256": "dfabe9c53bbfdf7c7f9121c7fefa58ddea486567b8a2019ecbe029a2b6429926",
+      "translation_source_sha256": "ee9925235e447a576b5e770414849b479e8ad144edcf389b60aa577fb710ad9b",
       "translation": "complete_compiled_candidate",
       "semantics": "local_contract_recovered",
       "tier": "bytecode_anchored",
@@ -1914,7 +1914,7 @@
       "isa": "arm",
       "language": "C++",
       "translation_source": "code_variable_find_slot_from_name_helpers.cpp",
-      "translation_source_sha256": "dfabe9c53bbfdf7c7f9121c7fefa58ddea486567b8a2019ecbe029a2b6429926",
+      "translation_source_sha256": "ee9925235e447a576b5e770414849b479e8ad144edcf389b60aa577fb710ad9b",
       "translation": "complete_compiled_candidate",
       "semantics": "local_contract_recovered",
       "tier": "bytecode_anchored",
@@ -2051,13 +2051,88 @@
           "va": "0xd25fc",
           "site": "0xd2610",
           "kind": "tail B",
-          "state": "observed original caller; caller/source implementation is outside this TU and caller census is incomplete"
+          "state": "same-TU C++ caller/provider; O0 R_ARM_CALL at object offset 0x3698 and O2 R_ARM_JUMP24 at 0x134c resolve to the defined symbol; final combined link not verified"
         }
       ],
       "caller_census_complete": false,
       "combined_link_verified": false,
       "candidate_executed": false,
       "gap": "builtin_numb/builtin_variables producers, table-entry layout beyond the observed first word/16-byte stride and broader caller census remain open. No final combined link, EHABI/fault behavior, execution or runtime equivalence is claimed."
+    },
+    {
+      "entry": "0xd25fc",
+      "end": "0xd2618",
+      "size": 28,
+      "symbols": [
+        "_Z23Code_Variable_Find_NamePKcii"
+      ],
+      "boundary": "defined_dynsym",
+      "body_sha256": "b26ca7f4aabbee55b136981582971f698dca3fb5f63ec6d4a1721095e569868b",
+      "isa": "arm",
+      "language": "C++",
+      "translation_source": "code_variable_find_slot_from_name_helpers.cpp",
+      "translation_source_sha256": "ee9925235e447a576b5e770414849b479e8ad144edcf389b60aa577fb710ad9b",
+      "translation": "complete_compiled_candidate",
+      "semantics": "local_contract_recovered",
+      "tier": "bytecode_anchored",
+      "phase_complete": false,
+      "original_executed": false,
+      "code_instruction_count": 7,
+      "literal_pool_word_count": 0,
+      "pool_addresses": [],
+      "abi": {
+        "arguments": {
+          "r0": "const char* arg0",
+          "r1": "int arg1",
+          "r2": "signed int arg2"
+        },
+        "return": "raw r0 pointer word interpreted as const char*; source return type is not encoded by the mangled name"
+      },
+      "local_contract": "Form the 32-bit threshold 99999 and compare arg2 using signed greater-than. If arg2>99999, tail-transfer to _Z22Variable_GetName_ScopePKcii with the original r0/r1/r2. Otherwise move arg2 to r0 and tail-transfer to _Z26Variable_BuiltIn_Find_Namei; equality and all negative values take this path. The raw r0 pointer result is returned. No globals, memory fields or literal-pool words are accessed.",
+      "direct_dependencies": [
+        {
+          "symbol": "_Z26Variable_BuiltIn_Find_Namei",
+          "va": "0x1f3b38",
+          "size": 84,
+          "call_sites": [
+            "0xd2610"
+          ],
+          "provider": "same-TU C++ definition; O0 R_ARM_CALL at object offset 0x3698 and O2 R_ARM_JUMP24 at 0x134c resolve to the defined symbol; final combined link not verified"
+        },
+        {
+          "symbol": "_Z22Variable_GetName_ScopePKcii",
+          "va": "0xd2228",
+          "size": 684,
+          "call_sites": [
+            "0xd2614"
+          ],
+          "provider": "named external edge to the defined original dynsym function; no provider registered in this translation unit, and combined linking is unverified"
+        }
+      ],
+      "direct_call_edge_set": [],
+      "direct_branch_edge_set": [
+        {
+          "site": "0xd2610",
+          "target": "0x1f3b38",
+          "symbol": "_Z26Variable_BuiltIn_Find_Namei",
+          "kind": "tail B",
+          "state": "same-TU C++ definition; O0 R_ARM_CALL at object offset 0x3698 and O2 R_ARM_JUMP24 at 0x134c resolve to the defined symbol; final combined link not verified"
+        },
+        {
+          "site": "0xd2614",
+          "target": "0xd2228",
+          "symbol": "_Z22Variable_GetName_ScopePKcii",
+          "kind": "tail B",
+          "state": "named extern; original dynsym boundary is defined, but no provider in this translation unit or combined-link proof is registered"
+        }
+      ],
+      "raw_global_accesses": [],
+      "direct_writes": [],
+      "inbound_direct_edges": [],
+      "caller_census_complete": false,
+      "combined_link_verified": false,
+      "candidate_executed": false,
+      "gap": "The fallback _Z22Variable_GetName_ScopePKcii remains a named external provider; no final combined link, broader caller census, EHABI/fault behavior, original/candidate execution or runtime-equivalence result is established."
     }
   ],
   "not_whole_library_completion": true,

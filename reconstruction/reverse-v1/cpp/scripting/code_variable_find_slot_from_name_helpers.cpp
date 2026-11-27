@@ -185,6 +185,7 @@ extern "C" uint32_t builtin_numb;              // 0x753108, 4B object
 extern "C" unsigned char builtin_variables[];   // 0x75310c, 8000B object
 extern char *YYStrDup(const char *);
 extern int Variable_BuiltIn_Find(const char *);
+extern const char *Variable_GetName_Scope(const char *, int, int);
 
 template <typename Key, typename Value, int N> class CHashMap;
 template <> class CHashMap<const char *, int, 7> {
@@ -2466,5 +2467,33 @@ __attribute__((noinline)) const char *Variable_BuiltIn_Find_Name(int id) {
     const uint32_t entryOffset = idWord << 4;
     const uint32_t nameAddress = object_wire::read(variablesAddress, entryOffset);
     return reinterpret_cast<const char *>(static_cast<uintptr_t>(nameAddress));
+}
+
+/* Original ARM instruction map for Code_Variable_Find_Name, all seven words
+ * (the body has no literal-pool words):
+ * @0xd25fc movw r3, #0x869f
+ * @0xd2600 movt r3, #0x1
+ * @0xd2604 cmp r2, r3
+ * @0xd2608 bgt 0xd2614 <_Z23Code_Variable_Find_NamePKcii+0x18>
+ * @0xd260c mov r0, r2
+ * @0xd2610 b 0x1f3b38 <_Z26Variable_BuiltIn_Find_Namei>
+ * @0xd2614 b 0xd2228 <_Z22Variable_GetName_ScopePKcii>
+ */
+__attribute__((noinline)) const char *Code_Variable_Find_Name(
+    const char *arg0, int arg1, int arg2) {
+    /* @0xd25fc/@0xd2600 form 0x0001869f (99999); CMP/BGT at
+     * @0xd2604/@0xd2608 is a signed comparison of the third argument.
+     */
+    constexpr int kLastBuiltInId = 99999;
+    if (arg2 > kLastBuiltInId) {
+        /* @0xd2614 tail-transfers with the original r0/r1/r2 arguments. */
+        return Variable_GetName_Scope(arg0, arg1, arg2);
+    }
+
+    /* @0xd260c moves r2 to r0; @0xd2610 tail-transfers to the registered
+     * Variable_BuiltIn_Find_Name(int) definition. Equality and negative IDs
+     * stay on this path; the callee owns the built-in sentinel behavior.
+     */
+    return Variable_BuiltIn_Find_Name(arg2);
 }
 

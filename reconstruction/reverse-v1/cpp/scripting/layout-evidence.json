@@ -1251,7 +1251,7 @@
     "boundary": "defined_dynsym STT_FUNC/STB_GLOBAL, ARM state, .text; .text VA equals file offset",
     "body_sha256": "f0646a8ed959e822a420d41fd70db4f1e3aceee9eb47f81c06f89c3ea94f5ec1",
     "translation_source": "code_variable_find_slot_from_name_helpers.cpp",
-    "translation_source_sha256": "dfabe9c53bbfdf7c7f9121c7fefa58ddea486567b8a2019ecbe029a2b6429926",
+    "translation_source_sha256": "ee9925235e447a576b5e770414849b479e8ad144edcf389b60aa577fb710ad9b",
     "instruction_word_count": 194,
     "literal_pool_word_count": 5,
     "literal_pool_words": [
@@ -3622,7 +3622,7 @@
   "variable_builtin_batch": {
     "image_sha256": "3bbedd09ad0cc60f3f3cad86a257275f841d3910c11f05985bcaecc6bc0fbe3a",
     "translation_source": "code_variable_find_slot_from_name_helpers.cpp",
-    "translation_source_sha256": "dfabe9c53bbfdf7c7f9121c7fefa58ddea486567b8a2019ecbe029a2b6429926",
+    "translation_source_sha256": "ee9925235e447a576b5e770414849b479e8ad144edcf389b60aa577fb710ad9b",
     "functions": [
       {
         "symbol": "_Z21Variable_BuiltIn_FindPKc",
@@ -3811,7 +3811,7 @@
         "target": "0x1f3b38",
         "symbol": "_Z26Variable_BuiltIn_Find_Namei",
         "kind": "tail B",
-        "provider": "same-TU scripting candidate; caller implementation is outside this TU; edge resolution in a combined object is not verified"
+        "provider": "same-TU C++ caller/provider; O0 R_ARM_CALL at object offset 0x3698 and O2 R_ARM_JUMP24 at 0x134c resolve to the defined symbol; final combined link not verified"
       }
     ],
     "family_relation": "The 0x1f3a5c body calls only the same-TU hash provider and has no direct edge to 0x1f3b38. The two functions share built-in variable data; the observed direct tail caller of Find_Name is Code_Variable_Find_Name at 0xd2610.",
@@ -3852,5 +3852,59 @@
     "candidate_executed": false,
     "original_executed": false,
     "gap": "g_builtinVarLookup map and builtin_numb/builtin_variables producers and later table lifecycle, complete caller census, EHABI/fault behavior, final combined linking, execution and runtime equivalence remain open."
+  },
+  "code_variable_find_name": {
+    "image_sha256": "3bbedd09ad0cc60f3f3cad86a257275f841d3910c11f05985bcaecc6bc0fbe3a",
+    "symbol": "_Z23Code_Variable_Find_NamePKcii",
+    "entry": "0xd25fc",
+    "end": "0xd2618",
+    "size": 28,
+    "boundary": "defined_dynsym STT_FUNC/STB_GLOBAL, ARM state, .text; .text VA equals file offset",
+    "body_sha256": "b26ca7f4aabbee55b136981582971f698dca3fb5f63ec6d4a1721095e569868b",
+    "translation_source": "code_variable_find_slot_from_name_helpers.cpp",
+    "translation_source_sha256": "ee9925235e447a576b5e770414849b479e8ad144edcf389b60aa577fb710ad9b",
+    "instruction_word_count": 7,
+    "literal_pool_word_count": 0,
+    "pool_addresses": [],
+    "literal_pool_words": [],
+    "abi": {
+      "arguments": {
+        "r0": "const char* arg0",
+        "r1": "int arg1",
+        "r2": "signed int arg2"
+      },
+      "return": "raw r0 pointer word interpreted as const char*; return type is not encoded by the mangled name"
+    },
+    "local_contract": "Form the 32-bit threshold 99999 and compare arg2 using signed greater-than. If arg2>99999, tail-transfer to _Z22Variable_GetName_ScopePKcii with original r0/r1/r2. Otherwise move arg2 to r0 and tail-transfer to _Z26Variable_BuiltIn_Find_Namei; equality and all negative values take this path. Return the raw r0 pointer. No globals, memory fields or literal-pool words are accessed.",
+    "direct_call_edge_set": [],
+    "direct_branch_edge_set": [
+      {
+        "site": "0xd2610",
+        "target": "0x1f3b38",
+        "symbol": "_Z26Variable_BuiltIn_Find_Namei",
+        "kind": "tail B",
+        "provider": "same-TU C++ definition; O0 R_ARM_CALL at object offset 0x3698 and O2 R_ARM_JUMP24 at 0x134c resolve; final combined link not verified"
+      },
+      {
+        "site": "0xd2614",
+        "target": "0xd2228",
+        "symbol": "_Z22Variable_GetName_ScopePKcii",
+        "kind": "tail B",
+        "provider": "named extern; original dynsym boundary is defined, but no provider in this translation unit or combined-link proof is registered"
+      }
+    ],
+    "raw_global_accesses": [],
+    "direct_writes": [],
+    "caller_census_complete": false,
+    "address_mapping_observed": {
+      ".text": {
+        "relation": "VA==file offset"
+      }
+    },
+    "original_word_rows_added": 7,
+    "combined_link_verified": false,
+    "candidate_executed": false,
+    "original_executed": false,
+    "gap": "The _Z22Variable_GetName_ScopePKcii fallback remains a named external provider. Broader caller census, EHABI/fault behavior, final combined link, execution and runtime equivalence remain open."
   }
 }

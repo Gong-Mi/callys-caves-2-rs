@@ -940,5 +940,126 @@
     "candidate_executed": false,
     "original_executed": false,
     "note": "Fresh full-helpers-TU O0/O2 ARMv7 C++17 freestanding -Werror compilation only. Find_Set's former unresolved BuiltIn tail edge resolves to the defined same-TU provider in both objects. Find and Find_Name do not call each other. No module verifier, harness, tests, combined link, execution, EHABI validation or runtime-equivalence claim. Data producers/lifecycle and complete caller census remain open."
+  },
+  "code_variable_find_name_batch": {
+    "base_head": "a560386607ae3490b40e08c1195604a8744aa672",
+    "image_sha256": "3bbedd09ad0cc60f3f3cad86a257275f841d3910c11f05985bcaecc6bc0fbe3a",
+    "source_path": "reconstruction/reverse-v1/cpp/scripting/code_variable_find_slot_from_name_helpers.cpp",
+    "source_sha256": "ee9925235e447a576b5e770414849b479e8ad144edcf389b60aa577fb710ad9b",
+    "symbol": "_Z23Code_Variable_Find_NamePKcii",
+    "entry": "0xd25fc",
+    "end": "0xd2618",
+    "size": 28,
+    "boundary": "defined_dynsym STT_FUNC/STB_GLOBAL, ARM state, .text; .text VA equals file offset",
+    "body_sha256": "b26ca7f4aabbee55b136981582971f698dca3fb5f63ec6d4a1721095e569868b",
+    "original_word_rows_added": 7,
+    "instruction_words": 7,
+    "literal_pool_words": 0,
+    "original_words_sha256": "670086d1ca63f5b9424b8948b2a59f8989efcb9c87754f675afdfc447fe64b29",
+    "functions_json_sha256": "0ea3917b1d627086d9745f0c4763a5f47250e281458ab12f99928d12926b23be",
+    "layout_evidence_sha256": "904785b540b3eb023a0926c17386aef277565da8b719101e89f275949199bfb5",
+    "status_sha256": "820c33fc730f5d0b1a238a6f66687c19a05a1c392c17d4f38abcb2ba8a83f1ef",
+    "functions_registered": 1,
+    "helpers_translation_source_sha256_synced": 12,
+    "helpers_registry_entries_before": 12,
+    "helpers_registry_entries_after": 13,
+    "direct_branch_edge_set": [
+      {
+        "site": "0xd2610",
+        "target": "0x1f3b38",
+        "symbol": "_Z26Variable_BuiltIn_Find_Namei",
+        "kind": "tail B",
+        "provider": "same-TU definition; O0 R_ARM_CALL@0x3698 and O2 R_ARM_JUMP24@0x134c resolve"
+      },
+      {
+        "site": "0xd2614",
+        "target": "0xd2228",
+        "symbol": "_Z22Variable_GetName_ScopePKcii",
+        "kind": "tail B",
+        "provider": "named extern; provider body not in this translation unit"
+      }
+    ],
+    "compiler": "/data/data/com.termux/files/usr/bin/clang++",
+    "target": "armv7a-linux-androideabi",
+    "common_flags": [
+      "--target=armv7a-linux-androideabi",
+      "-nostdinc++",
+      "-march=armv7-a",
+      "-marm",
+      "-mfpu=vfpv3",
+      "-mfloat-abi=softfp",
+      "-std=c++17",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-ffp-contract=off",
+      "-fno-sized-deallocation",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-c"
+    ],
+    "builds": [
+      {
+        "configuration": "O0",
+        "optimization": "-O0",
+        "returncode": 0,
+        "object_path": "/data/data/com.termux/files/home/.hermes/cache/scratch/wl67_code_variable_find_name_helpers-O0.o",
+        "object_sha256": "3edeb1e2eec678865df59e03d3c680d4105889cb76f2bbfdd6a481abb1fda279",
+        "object_class": "ELF32",
+        "machine": "ARM",
+        "data": "little-endian",
+        "flags": "0x5000000",
+        "defined_target_symbols": [
+          "_Z23Code_Variable_Find_NamePKcii",
+          "_Z26Variable_BuiltIn_Find_Namei"
+        ],
+        "provider_relocations": [
+          {
+            "caller": "_Z23Code_Variable_Find_NamePKcii",
+            "target": "_Z26Variable_BuiltIn_Find_Namei",
+            "type": "R_ARM_CALL",
+            "offset": "0x3698",
+            "defined_in_same_object": true
+          }
+        ],
+        "unresolved_named_externs": [
+          "_Z22Variable_GetName_ScopePKcii"
+        ]
+      },
+      {
+        "configuration": "O2",
+        "optimization": "-O2",
+        "returncode": 0,
+        "object_path": "/data/data/com.termux/files/home/.hermes/cache/scratch/wl67_code_variable_find_name_helpers-O2.o",
+        "object_sha256": "1d7b9fecb4c54cb4f4ebb28f1e02d21151e53687f89302d115351278a3739360",
+        "object_class": "ELF32",
+        "machine": "ARM",
+        "data": "little-endian",
+        "flags": "0x5000000",
+        "defined_target_symbols": [
+          "_Z23Code_Variable_Find_NamePKcii",
+          "_Z26Variable_BuiltIn_Find_Namei"
+        ],
+        "provider_relocations": [
+          {
+            "caller": "_Z23Code_Variable_Find_NamePKcii",
+            "target": "_Z26Variable_BuiltIn_Find_Namei",
+            "type": "R_ARM_JUMP24",
+            "offset": "0x134c",
+            "defined_in_same_object": true
+          }
+        ],
+        "unresolved_named_externs": [
+          "_Z22Variable_GetName_ScopePKcii"
+        ]
+      }
+    ],
+    "module_verifier_run": false,
+    "harness_run": false,
+    "tests_run": false,
+    "combined_link_verified": false,
+    "candidate_executed": false,
+    "original_executed": false,
+    "note": "Fresh full helpers-TU ARMv7 C++17 freestanding -Werror O0/O2 compile only. The live functions.json had 12 pre-existing entries for this TU (not 14); all 12 existing translation_source_sha256 values were synchronized, then the new function made 13. No module verifier, harness, tests, final link, candidate/original execution, EHABI or runtime-equivalence claim."
   }
 }

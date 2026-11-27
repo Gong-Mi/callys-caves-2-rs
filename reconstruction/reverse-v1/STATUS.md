@@ -1,6 +1,27 @@
 # 状态与定性
 
-## 当前断点：Variable_BuiltIn_Find / Variable_BuiltIn_Find_Name（静态 ARM32 C++）
+## 当前断点：Code_Variable_Find_Name（静态 ARM32 C++）
+
+恢复 `_Z23Code_Variable_Find_NamePKcii@0xd25fc`（28B/7 词，GLOBAL FUNC，ARM）为
+`cpp/scripting/code_variable_find_slot_from_name_helpers.cpp` 中的可编译 C++ 静态候选。
+原 body SHA256 `b26ca7f4aabbee55b136981582971f698dca3fb5f63ec6d4a1721095e569868b`；7 条
+指令原字全部登记，无池字。源 SHA256 `ee9925235e447a576b5e770414849b479e8ad144edcf389b60aa577fb710ad9b`。
+
+`r2` 与 32 位阈值 `99999` 做有符号比较：`arg2 > 99999` 时以原始 r0/r1/r2 尾转移到
+`_Z22Variable_GetName_ScopePKcii@0xd2228`；否则将 r2 复制到 r0，尾转移到同 TU 的真实
+`_Z26Variable_BuiltIn_Find_Namei@0x1f3b38`。因此 `0xd2610` 的 Find_Name→BuiltIn_Find_Namei
+边已由未注册 caller 升级为同 TU provider；O0 对象 `R_ARM_CALL@0x3698`、O2 对象
+`R_ARM_JUMP24@0x134c` 均解析到已定义符号。超界分支仍以具名 extern 登记，未组合链接。
+
+完整 helpers TU 按指定 ARMv7 freestanding C++17 `-Werror` 参数 O0/O2 编译成功，产物为
+ELF32/ARM little-endian：O0 SHA256 `3edeb1e2eec678865df59e03d3c680d4105889cb76f2bbfdd6a481abb1fda279`；
+O2 SHA256 `1d7b9fecb4c54cb4f4ebb28f1e02d21151e53687f89302d115351278a3739360`。`functions.json`
+中该 TU 实际有 12 条既有条目（brief 所述 14 与盘上计数不符），这 12 条
+`translation_source_sha256` 全部同步至新源 SHA，加入本函数后合计 13 条。
+未运行 verifier、harness 或任何测试，未组合链接，未执行原件或候选；fallback provider 的最终
+绑定、完整 caller census、EHABI、故障行为与运行等价仍未证。
+
+## 上一批：Variable_BuiltIn_Find / Variable_BuiltIn_Find_Name（静态 ARM32 C++）
 
 恢复 `_Z21Variable_BuiltIn_FindPKc@0x1f3a5c`（220B/55词，GLOBAL FUNC，ARM）与
 `_Z26Variable_BuiltIn_Find_Namei@0x1f3b38`（84B/21词，GLOBAL FUNC，ARM）为

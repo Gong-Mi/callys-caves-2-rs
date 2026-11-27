@@ -1453,3 +1453,10 @@ d261c	d2c80	eaffff7c	b	#0xd2a78
 1f3b38	1f3b80	001fa0e0	.word	0x001fa0e0
 1f3b38	1f3b84	0015ec58	.word	0x0015ec58
 1f3b38	1f3b88	0015ec4c	.word	0x0015ec4c
+d25fc	d25fc	e308369f	movw	r3, #0x869f
+d25fc	d2600	e3403001	movt	r3, #0x1
+d25fc	d2604	e1520003	cmp	r2, r3
+d25fc	d2608	ca000001	bgt	0xd2614
+d25fc	d260c	e1a00002	mov	r0, r2
+d25fc	d2610	ea048548	b	0x1f3b38
+d25fc	d2614	eaffff03	b	0xd2228
