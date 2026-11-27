@@ -6,9 +6,9 @@
 
 /* Static ARM32 recovery on the pinned libyoyo image
  * 3bbedd09ad0cc60f3f3cad86a257275f841d3910c11f05985bcaecc6bc0fbe3a.
- * The five bodies recover JS_Object_Put's type-error/array-index branches,
- * the property-definition callback wrapper, its argument-slot helper, and
- * accessor-set callback/script dispatch.
+ * The six bodies reconstruct the JS_Object_Put property-write path: its
+ * type-error/array-index branches, property-definition callback wrapper,
+ * argument-slot helper, and accessor-set callback/script dispatch.
  * RValue and object fields remain wire images; no complete class layout or
  * source-level ownership API is inferred here.
  */
@@ -24,6 +24,7 @@ void JS_DefineOwnProperty(YYObjectBase *, const char *, RValue *, bool)
     __attribute__((noinline));
 // _Z20JS_DefineOwnPropertyP12YYObjectBasePKcP6RValueb @ 0x248394
 extern "C" long atol(const char *); // PLT @ 0xb66c4
+extern "C" int strcmp(const char *, const char *); // PLT @ 0xb6574; R_ARM_JUMP_SLOT @ 0x3f1c8c
 extern "C" const uint8_t *volatile _ctype_; // R_ARM_GLOB_DAT @ .got 0x3ed988
 
 namespace {
@@ -659,5 +660,94 @@ void Call_Accessor_Set(YYObjectBase *context, RValue *assignedValue,
             static_cast<uintptr_t>(cppBuiltinTarget));
     callback(context, nativeCallbackAddress, assignedValue);           // 0x249564..0x249570 blx r5; r1 remains zero
     PopContextStack();                                                 // 0x249574
+}
+
+/* @0x24f118..0x24f2b0 (102 words; final three words are literal data).
+ * The complete dynsym spelling is _Z13JS_Object_PutP12YYObjectBaseP6RValuePKcb.
+ * Object/RValue fields remain raw wire observations; no source field names,
+ * complete class layout, ownership contract, or return value is claimed.
+ */
+void JS_Object_Put(YYObjectBase *object, RValue *assignedValue,
+                   const char *name, bool statusFlag) {
+    const uint32_t objectAddress = object_wire::address(object);
+    const uint32_t assignedAddress = object_wire::address(assignedValue);
+
+    /* 0x24f134..0x24f14c: CanPut false is silent for a zero flag, but a
+     * nonzero flag calls the exact error string before returning. */
+    if (JS_CanPut(object, name) == 0u) {                              // 0x24f134
+        if (statusFlag) {
+            JSThrowTypeError(": illegal pointer use");                // 0x24f200
+        }
+        return;                                                        // 0x24f148..0x24f14c
+    }
+
+    /* 0x24f150..0x24f180: initialize the local descriptor image in the
+     * observed order, then let JS_GetOwnProperty fill or preserve its words. */
+    ObjectValueImage descriptor;
+    const uint32_t descriptorAddress = object_wire::address(&descriptor);
+    object_wire::write(descriptorAddress, 0x08u, 0u);                  // 0x24f164
+    object_wire::write(descriptorAddress, 0x0cu, 0x00ffffffu);         // 0x24f168
+    object_wire::write(descriptorAddress, 0x00u, 0u);                  // 0x24f174
+    object_wire::write(descriptorAddress, 0x04u, 0u);                  // 0x24f174
+    JS_GetOwnProperty(object, reinterpret_cast<RValue *>(&descriptor), name); // 0x24f178
+
+    if (JS_IsDataDescriptor(reinterpret_cast<RValue *>(&descriptor)) != 0u) { // 0x24f180
+        /* Snapshot all four incoming words before writing the temporary image.
+         * The object+0x40 word and descriptor+0x08 are then read once each,
+         * and the latter replaces the copied auxiliary word as at 0x24f1b8. */
+        const uint32_t low = object_wire::read(assignedAddress, 0x00u); // 0x24f18c
+        const uint32_t high = object_wire::read(assignedAddress, 0x04u); // 0x24f194
+        const uint32_t auxiliary = object_wire::read(assignedAddress, 0x08u); // 0x24f198
+        const uint32_t kind = object_wire::read(assignedAddress, 0x0cu); // 0x24f1a0
+        const uint32_t objectStringAddress = object_wire::read(objectAddress, 0x40u); // 0x24f1a4
+        const uint32_t descriptorAuxiliary =
+            object_wire::read(descriptorAddress, 0x08u);                // 0x24f1a8
+
+        ObjectValueImage storedValue;
+        const uint32_t storedValueAddress = object_wire::address(&storedValue);
+        object_wire::write(storedValueAddress, 0x00u, low);             // 0x24f1ac
+        object_wire::write(storedValueAddress, 0x04u, high);            // 0x24f1ac
+        object_wire::write(storedValueAddress, 0x08u, auxiliary);       // 0x24f1ac
+        object_wire::write(storedValueAddress, 0x0cu, kind);            // 0x24f1ac
+        object_wire::write(storedValueAddress, 0x08u, descriptorAuxiliary); // 0x24f1b8
+
+        const char *const objectString = reinterpret_cast<const char *>(
+            static_cast<uintptr_t>(objectStringAddress));
+        if (strcmp(objectString, ": undefined value") == 0) {          // 0x24f1c0..0x24f1c8
+            JS_Array_Put(object, reinterpret_cast<RValue *>(&storedValue), name); // 0x24f29c
+            return;
+        }
+        if (strcmp(objectString, ": illegal pointer use") == 0) {     // 0x24f1d8..0x24f1e4
+            JS_Array_Put(object, reinterpret_cast<RValue *>(&storedValue), name); // 0x24f29c
+            return;
+        }
+        JS_Argument_Put(object, reinterpret_cast<RValue *>(&storedValue), name); // 0x24f1f0
+        return;
+    }
+
+    /* 0x24f20c..0x24f220: non-data descriptors are fetched again through the
+     * full property lookup before the accessor predicate is tested. */
+    JS_GetProperty(object, reinterpret_cast<RValue *>(&descriptor), name); // 0x24f218
+    if (JS_IsAccessorDescriptor(reinterpret_cast<RValue *>(&descriptor)) != 0u) { // 0x24f220
+        Call_Accessor_Set(object, assignedValue,
+                          reinterpret_cast<RValue *>(&descriptor));    // 0x24f238
+        return;
+    }
+
+    /* 0x24f240..0x24f278: copy the original value image, replace its +0x08
+     * word by 7, then call JS_DefineOwnProperty with the incoming bool. */
+    const uint32_t low = object_wire::read(assignedAddress, 0x00u);     // 0x24f240
+    const uint32_t high = object_wire::read(assignedAddress, 0x04u);    // 0x24f248
+    const uint32_t auxiliary = object_wire::read(assignedAddress, 0x08u); // 0x24f250
+    const uint32_t kind = object_wire::read(assignedAddress, 0x0cu);    // 0x24f258
+    ObjectValueImage storedValue;
+    const uint32_t storedValueAddress = object_wire::address(&storedValue);
+    object_wire::write(storedValueAddress, 0x00u, low);                 // 0x24f25c
+    object_wire::write(storedValueAddress, 0x04u, high);                // 0x24f25c
+    object_wire::write(storedValueAddress, 0x08u, auxiliary);           // 0x24f25c
+    object_wire::write(storedValueAddress, 0x0cu, kind);                // 0x24f25c
+    object_wire::write(storedValueAddress, 0x08u, 7u);                  // 0x24f270
+    JS_DefineOwnProperty(object, name,
+                         reinterpret_cast<RValue *>(&storedValue), statusFlag); // 0x24f274
 }
 

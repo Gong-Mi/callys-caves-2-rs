@@ -425,5 +425,68 @@
     "equivalence_axis_4": "not_measured",
     "phase_complete": false,
     "original_executed": false
+  },
+  "js_put_helpers_js_object_put_batch": {
+    "scope": "Static ARM32 C++ candidate for the exact dynsym JS_Object_Put entry. Includes the whole object_base translation-unit set at O0/O2 and object-level direct call relocation inspection only; no harness, verifier, tests, combined link or execution. The brief symbol token did not match dynsym; this receipt binds the exact image symbol.",
+    "base_head": "5aaee94c57a3f4533c0e7abbb423dcf2a10c93a8",
+    "image_sha256": "3bbedd09ad0cc60f3f3cad86a257275f841d3910c11f05985bcaecc6bc0fbe3a",
+    "input_sha256": {
+      "reconstruction/reverse-v1/cpp/object_base/js_put_helpers.cpp": "f336035cda787a953b95ae301fcac68ec167f2da762b4ee0e91309bec1381db3",
+      "reconstruction/reverse-v1/cpp/object_base/object_helpers.hpp": "1ef189d88ab479821032e42af091543fa7d9800f42602e236869f961555d409b",
+      "reconstruction/reverse-v1/cpp/object_base/functions.json": "79406f002c88f410a9037e2a4a9b8554de42721900ffa4862ea8619a84ee07cc",
+      "reconstruction/reverse-v1/cpp/object_base/layout-evidence.json": "37d78aecaaaf83590b1142a62b3e7ae53b04b2eeff24780a8aed10e7f6169ca9",
+      "reconstruction/reverse-v1/cpp/object_base/original-words.tsv": "a3e6671bdde22d411bb1ba9120f6e8e079edd92e05a534fc9a65cb8a412de42d",
+      "reconstruction/reverse-v1/STATUS.md": "29f0b5b8aa584eab3ff276bb1eaede1b066d90d9154e2dcda9dab27afa2afa80"
+    },
+    "entries": [
+      {"symbol": "_Z13JS_Object_PutP12YYObjectBaseP6RValuePKcb", "entry": "0x24f118", "size": 408, "body_sha256": "3c856a8c399f1fbf34bc31b738a2a669b36b58ff83c8081dbda413c4df1ec2ba", "word_rows": 102, "pool_words": 3}
+    ],
+    "edges_updated": [
+      "JS_Object_Put@0x24f118 -> JS_CanPut@0x241cac at 0x24f134",
+      "JS_Object_Put@0x24f118 -> JS_GetOwnProperty@0x241890 at 0x24f178",
+      "JS_Object_Put@0x24f118 -> JS_IsDataDescriptor@0x2407e8 at 0x24f180",
+      "JS_Object_Put@0x24f118 -> strcmp@plt@0xb6574 at 0x24f1c0 and 0x24f1d8 (R_ARM_JUMP_SLOT 0x3f1c8c; external libc)",
+      "JS_Object_Put@0x24f118 -> JS_Argument_Put@0x2499cc at 0x24f1f0 (same-TU real provider)",
+      "JS_Object_Put@0x24f118 -> JSThrowTypeError@0x24e58c at 0x24f200 (same-TU real provider)",
+      "JS_Object_Put@0x24f118 -> JS_GetProperty@0x2418dc at 0x24f218",
+      "JS_Object_Put@0x24f118 -> JS_IsAccessorDescriptor@0x240828 at 0x24f220",
+      "JS_Object_Put@0x24f118 -> Call_Accessor_Set@0x24931c at 0x24f238 (same-TU real provider)",
+      "JS_Object_Put@0x24f118 -> JS_DefineOwnProperty@0x248394 at 0x24f274 and 0x24f288 (same-TU real provider)",
+      "JS_Object_Put@0x24f118 -> JS_Array_Put@0x24861c at 0x24f29c (same-TU real provider)"
+    ],
+    "static_checks": {
+      "original_word_rows": 102,
+      "capstone_5_0_7_rows_match_raw_image_bytes": true,
+      "functions_json_valid": true,
+      "layout_evidence_json_valid": true,
+      "defined_dynsym_global_arm_boundary_verified": true,
+      "candidate_symbol_global_defined_O0_O2": true,
+      "candidate_object_ELF32_little_endian_ARM_ET_REL_O0_O2": true,
+      "candidate_direct_call_relocations_present_O0_O2": true,
+      "object_base_translation_units": 27,
+      "O0_compiled_translation_units": 27,
+      "O2_compiled_translation_units": 27,
+      "unique_output_paths_each_level": 27,
+      "header_touched": true,
+      "object_executed": false,
+      "original_executed": false,
+      "harness_or_tests_run": false,
+      "verifier_run": false,
+      "combined_link_performed": false
+    },
+    "compiler": {
+      "driver": "clang++",
+      "common_flags": ["--target=armv7a-linux-androideabi", "-nostdinc++", "-march=armv7-a", "-marm", "-mfpu=vfpv3", "-mfloat-abi=softfp", "-std=c++17", "-ffreestanding", "-fno-builtin", "-ffp-contract=off", "-fno-sized-deallocation", "-Wall", "-Wextra", "-Werror", "-c"],
+      "module_translation_units_per_configuration": 27,
+      "builds": [
+        {"configuration": "O0", "object": "/data/data/com.termux/files/home/.hermes/cache/scratch/wl67_js_object_put_module_r1/O0/object_base-js_put_helpers-O0.o", "object_sha256": "110ec29e501941096809e2645b88106bef7efbc33df60128ff411d0b9bf145db", "format": "ELF32 little-endian ARM ET_REL", "module_objects": 27, "unique_output_paths": 27},
+        {"configuration": "O2", "object": "/data/data/com.termux/files/home/.hermes/cache/scratch/wl67_js_object_put_module_r1/O2/object_base-js_put_helpers-O2.o", "object_sha256": "2da48c5aa448dd1b15d8dc8bc4e33470612b0618bc88f4c6fc06cf0b627c0051", "format": "ELF32 little-endian ARM ET_REL", "module_objects": 27, "unique_output_paths": 27}
+      ],
+      "O2_throw_path_call_shape": "R_ARM_CALL to JSThrowTypeError at object relocation offset 0x874; disable_tail_calls preserves call plus local epilogue"
+    },
+    "unresolved_direct_providers": ["strcmp@plt@0xb6574 (external libc; not linked in this batch)"],
+    "equivalence_axis_4": "not_measured",
+    "phase_complete": false,
+    "original_executed": false
   }
 }

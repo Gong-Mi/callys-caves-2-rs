@@ -18,6 +18,7 @@ uint32_t JS_CanPut(YYObjectBase *, const char *) __attribute__((noinline)); // 0
 uint32_t JS_DefineOwnProperty_Internal(YYObjectBase *, const char *, RValue *, bool) __attribute__((noinline)); // 0x247d44, raw status word
 void JSThrowTypeError(const char *) __attribute__((noinline)); // 0x24e58c
 void JS_Array_Put(YYObjectBase *, RValue *, const char *) __attribute__((noinline)); // 0x24861c
+void JS_Object_Put(YYObjectBase *, RValue *, const char *, bool) __attribute__((noinline, disable_tail_calls)); // _Z13JS_Object_PutP12YYObjectBaseP6RValuePKcb @ 0x24f118; preserve call+epilogue at 0x24f200
 uint32_t JS_IsCallable_Object(YYObjectBase *) __attribute__((noinline)); // 0x240758, no null guard
 uint32_t Call_ScriptRef(YYObjectBase *, RValue *, CScriptRef *, int, RValue *); // 0x249590
 void YYError(const char *, ...);                             // original variadic C++ entry 0xd547c

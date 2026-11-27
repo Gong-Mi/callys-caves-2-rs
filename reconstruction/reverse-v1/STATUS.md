@@ -1,6 +1,14 @@
 # 状态与定性
 
-## 当前断点：Call_Accessor_Set（JS_Object_Put 直接 helper 边闭合，静态 ARM32 C++）
+## 当前断点：JS_Object_Put（JS 属性写入链本体，静态 ARM32 C++）
+
+目标按盘上 `.dynsym` 复核为 `_Z13JS_Object_PutP12YYObjectBaseP6RValuePKcb`（brief 提供的 `_Z12JS_Object_PutP12YYObjectBaseP6RValuePKcS2_b` 不存在），`0x24f118` / 408B / GLOBAL FUNC / ARM；实际 ABI 形参为 object、assigned RValue、name、bool。C++ 返回类型未由修饰名编码，候选用 `void`，不主张返回语义。固定原件 SHA256 `3bbedd09ad0cc60f3f3cad86a257275f841d3910c11f05985bcaecc6bc0fbe3a`，body SHA256 `3c856a8c399f1fbf34bc31b738a2a669b36b58ff83c8081dbda413c4df1ec2ba`；`original-words.tsv` 新增 102/102 词（99 指令 + `0x24f2a4..0x24f2ac` 三池字）。译文在 `cpp/object_base/js_put_helpers.cpp`，源 SHA256 `f336035cda787a953b95ae301fcac68ec167f2da762b4ee0e91309bec1381db3`；规范声明已加到 `object_helpers.hpp`，SHA256 `1ef189d88ab479821032e42af091543fa7d9800f42602e236869f961555d409b`。共享 TU 的六条 functions.json 源绑定已同步。
+
+控制流保留 CanPut 拒绝/按 bool 发错误、descriptor 初始化及 own-property 查询、data/non-data 分支、两次有序 strcmp、array/argument 写入分流、accessor setter 与默认 DefineOwnProperty 路径。池字解出 `: undefined value` / `: illegal pointer use`（错误分支也用后者）；object+`0x40` 仍只记 raw word，不推断字段名。13 个直接 BL site 归为 11 条具名边：JS_CanPut、JS_GetOwnProperty、JS_IsDataDescriptor、strcmp×2、JS_Argument_Put、JSThrowTypeError、JS_GetProperty、JS_IsAccessorDescriptor、Call_Accessor_Set、JS_DefineOwnProperty×2、JS_Array_Put。10 条内部边已有登记本体；strcmp 是外部 libc，GOT slot `0x3f1c8c` / PLT `0xb6574`。O2 对象核到 0x24f200 保留 `R_ARM_CALL`，因此没有把原件 call+epilogue 优化成尾跳。
+
+最终候选 TU 在指定 ARMv7 freestanding C++17 `-Werror` 命令下 O0/O2 编译通过；对象均为 ELF32 little-endian ARM ET_REL，SHA256 分别 `110ec29e501941096809e2645b88106bef7efbc33df60128ff411d0b9bf145db`、`2da48c5aa448dd1b15d8dc8bc4e33470612b0618bc88f4c6fc06cf0b627c0051`。共享头变更后 `cpp/object_base` 全部 27 个 TU 每档均编译通过，输出路径数分别 27。未运行测试、harness、verifier、组合链接、原件或候选。`strcmp` 最终 libc 链接、入边 caller census、原返回类型、`object+0x40` 生产者、EHABI、故障域及运行等价仍未证。
+
+## 上一批：Call_Accessor_Set（JS_Object_Put 直接 helper 边闭合，静态 ARM32 C++）
 
 恢复 `_Z17Call_Accessor_SetP12YYObjectBaseP6RValueS2_@0x24931c`（628B/157词，GLOBAL FUNC，ARM）为 `cpp/object_base/js_put_helpers.cpp` 中的 C++ 静态候选；边界 `defined_dynsym`。body SHA256 `d439e4a7b966aadec2a1a4f0f6036e55e1287704b15a1efebda2ab8b0e21c7b2`，原字登记新增 157/157 行（152 指令 + 5 literal-pool 词）。当前共享 TU SHA256 `48a38d8877e0c957ed5d25d0177416772db0ac781a58224d089b7f1d145a75e7`；`functions.json` 中该 TU 的五条源绑定均同步，`object_helpers.hpp` 未改。
 

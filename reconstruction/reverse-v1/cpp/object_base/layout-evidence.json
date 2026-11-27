@@ -1740,6 +1740,44 @@
         "The two indirect blx targets, complete object/RValue layout, EHABI, final link, faults, execution and runtime equivalence are unproved."
       ]
     },
+    "js_object_put": {
+      "image_sha256": "3bbedd09ad0cc60f3f3cad86a257275f841d3910c11f05985bcaecc6bc0fbe3a",
+      "symbol": "_Z13JS_Object_PutP12YYObjectBaseP6RValuePKcb",
+      "entry": "0x24f118",
+      "size": 408,
+      "boundary": "defined_dynsym",
+      "binding": "STB_GLOBAL",
+      "isa": "arm",
+      "body_sha256": "3c856a8c399f1fbf34bc31b738a2a669b36b58ff83c8081dbda413c4df1ec2ba",
+      "word_count": 102,
+      "instruction_words": 99,
+      "pool_words": 3,
+      "pool_add_pairs": [
+        {"pool": "0x24f2a4", "word": "0x000e575c", "load_site": "0x24f1b4", "add_site": "0x24f1bc", "pc_base": "0x24f1c4", "resolved_va": "0x332920", "text": ": undefined value"},
+        {"pool": "0x24f2a8", "word": "0x00106c70", "load_site": "0x24f1cc", "add_site": "0x24f1d4", "pc_base": "0x24f1dc", "resolved_va": "0x33284c", "text": ": illegal pointer use"},
+        {"pool": "0x24f2ac", "word": "0x00106d4c", "load_site": "0x24f1f8", "add_site": "0x24f1fc", "pc_base": "0x24f204", "resolved_va": "0x332f50", "text": ": illegal pointer use"}
+      ],
+      "strcmp_plt": {"plt_va": "0xb6574", "slot": "0x3f1c8c", "file_offset": "0x3f0c8c", "relocation": "R_ARM_JUMP_SLOT", "provider_state": "external_libc_plt"},
+      "local_contract": "JS_CanPut false: call JSThrowTypeError(\": illegal pointer use\") only when bool is nonzero, then return. Otherwise initialize descriptor image aux=0/kind=0x00ffffff/low=0/high=0, call JS_GetOwnProperty and test JS_IsDataDescriptor. Data: snapshot four assigned-value words; copy to temporary image; replace temporary +0x08 from descriptor+0x08; read object+0x40 once; compare its pointed-to string against : undefined value then : illegal pointer use. Either match calls JS_Array_Put(object,temp,name); otherwise JS_Argument_Put(object,temp,name). Non-data: call JS_GetProperty then JS_IsAccessorDescriptor. Accessor calls Call_Accessor_Set(object,original assignedValue,descriptor); otherwise copy the four input words, write 7 at temporary +0x08, and call JS_DefineOwnProperty(object,name,temp,bool).",
+      "direct_calls": [
+        {"site": "0x24f134", "target": "_Z9JS_CanPutP12YYObjectBasePKc", "va": "0x241cac", "provider": "object_property_eligibility.cpp"},
+        {"site": "0x24f178", "target": "_Z17JS_GetOwnPropertyP12YYObjectBaseP6RValuePKc", "va": "0x241890", "provider": "js_helpers.cpp"},
+        {"site": "0x24f180", "target": "_Z19JS_IsDataDescriptorP6RValue", "va": "0x2407e8", "provider": "js_data_descriptor.cpp"},
+        {"sites": ["0x24f1c0", "0x24f1d8"], "target": "strcmp@plt", "symbol": "strcmp", "plt_va": "0xb6574", "slot": "0x3f1c8c", "relocation": "R_ARM_JUMP_SLOT", "provider_state": "external_libc_plt"},
+        {"site": "0x24f1f0", "target": "_Z15JS_Argument_PutP12YYObjectBaseP6RValuePKc", "va": "0x2499cc", "provider": "same translation unit real definition"},
+        {"site": "0x24f200", "target": "_Z16JSThrowTypeErrorPKc", "va": "0x24e58c", "provider": "same translation unit real definition"},
+        {"site": "0x24f218", "target": "_Z14JS_GetPropertyP12YYObjectBaseP6RValuePKc", "va": "0x2418dc", "provider": "js_helpers.cpp"},
+        {"site": "0x24f220", "target": "_Z23JS_IsAccessorDescriptorP6RValue", "va": "0x240828", "provider": "object_property_eligibility.cpp"},
+        {"site": "0x24f238", "target": "_Z17Call_Accessor_SetP12YYObjectBaseP6RValueS2_", "va": "0x24931c", "provider": "same translation unit real definition"},
+        {"sites": ["0x24f274", "0x24f288"], "target": "_Z20JS_DefineOwnPropertyP12YYObjectBasePKcP6RValueb", "va": "0x248394", "provider": "same translation unit real definition"},
+        {"site": "0x24f29c", "target": "_Z12JS_Array_PutP12YYObjectBaseP6RValuePKc", "va": "0x24861c", "provider": "same translation unit real definition"}
+      ],
+      "direct_call_scan": {"method": "Capstone 5.0.7 ARM mode, detail=True, pinned dynsym window", "direct_bl_sites": 13, "unique_direct_edges": 11, "anonymous_region_caller_census_complete": false},
+      "return_surface": "The actual mangled symbol encodes four parameters but no return type. Candidate uses void; original source-level return spelling is unproved.",
+      "full_object_layout_claim": false,
+      "original_executed": false,
+      "gaps": ["object+0x40 field role/producer and complete object/RValue layouts are unknown", "incoming caller census, source return spelling, final link, EHABI, faults and runtime equivalence are unproved", "strcmp remains external libc"]
+    },
     "unresolved_named_providers": [
       "_Z14YYCreateStringP6RValuePKc@0xe5258",
       "_Z17F_JSTypeErrorCallR6RValueP9CInstanceS2_iPS_@0x244134",
