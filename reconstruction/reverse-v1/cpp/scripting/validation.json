@@ -138,6 +138,301 @@
     "candidate_executed": false,
     "original_executed": false
   },
+  "findalloc_batch": {
+    "base_head": "f22d53bdb5f23085696ec3af47a9a9506b99acfa",
+    "image_sha256": "3bbedd09ad0cc60f3f3cad86a257275f841d3910c11f05985bcaecc6bc0fbe3a",
+    "source_path": "reconstruction/reverse-v1/cpp/scripting/code_variable_find_slot_from_name_helpers.cpp",
+    "source_sha256": "f07b4d45a0300535bf6ae8501da52c5d0ab9cebf4780209f669e2fbfab747e8e",
+    "original_word_rows_added": 167,
+    "instruction_words": 160,
+    "literal_pool_words": 7,
+    "original_words_sha256": "4847ff065db5c17fc4a4ba1b6c22738a7b90759fd7348c1b7f4107fefaf2b983",
+    "functions_json_sha256": "3ee90c1aef26ec6dae8e38c37ed4e976f5861274119b4aea8f379983eab2213c",
+    "layout_evidence_sha256": "3b3db4287a69b2132a007898fcaf5da6fe94fedd0d54b12074db574f4280c862",
+    "status_sha256": "d46f508bb8637b78e4b5358e5952c09a066207d814f578083beecf9a5e4fe67d",
+    "function": {
+      "symbol": "_Z38Code_Variable_FindAlloc_Slot_From_NameP12YYObjectBasePKc",
+      "entry": "0xd2c84",
+      "end": "0xd2f20",
+      "size": 668,
+      "body_sha256": "8a54b572702661f91a35d1519af5fd91fa32bd55a27c420bbbab9201408451e4"
+    },
+    "header_inputs_sha256": {
+      "script_runtime.hpp": "b2243ad0b88c073855c0a8c9721c5803d2133526769fb5942ae3458b5377304d",
+      "../object_base/gc_object_lifecycle.hpp": "5b1eb736fa5e224db0caafd66211e9a53c6ddf88e799cbfc9b9be800e54220f8",
+      "../vm_exec/vm_entry_runtime.hpp": "c1bcb06562ee96f51542853dea50dc775a52bf96f9121ba4c861a1dc85fbb7ee",
+      "../vm_buffer/vm_buffer.hpp": "b768327c3d07accf4f0824b6e70c229831225af339cab593fe9c357fd274ad12"
+    },
+    "compiler": "/data/data/com.termux/files/usr/bin/clang++",
+    "target": "armv7a-linux-androideabi",
+    "common_flags": [
+      "--target=armv7a-linux-androideabi",
+      "-nostdinc++",
+      "-march=armv7-a",
+      "-marm",
+      "-mfpu=vfpv3",
+      "-mfloat-abi=softfp",
+      "-std=c++17",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-ffp-contract=off",
+      "-fno-sized-deallocation",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-c"
+    ],
+    "builds": [
+      {
+        "configuration": "O0",
+        "optimization": "-O0",
+        "returncode": 0,
+        "object_path": "/data/data/com.termux/files/home/.hermes/cache/scratch/wl67-code-variable-helpers/findalloc-O0.o",
+        "object_sha256": "3b839374c878099c3ad492ed0e470fd4ba92289d10096e35f524f0e237afca2e",
+        "object_class": "ELF32",
+        "machine": "ARM",
+        "data": "little-endian",
+        "flags": "0x5000000",
+        "direct_provider_relocations": [
+          {
+            "type": "R_ARM_CALL",
+            "symbol": "_Z39Code_Variable_Find_Slot_From_Local_NamePKc",
+            "offset": "0x910",
+            "defined_in_same_object": true
+          },
+          {
+            "type": "R_ARM_CALL",
+            "symbol": "_Z40Code_Variable_Find_Slot_From_Global_NamePKc",
+            "offset": "0xd40",
+            "defined_in_same_object": true
+          }
+        ]
+      },
+      {
+        "configuration": "O2",
+        "optimization": "-O2",
+        "returncode": 0,
+        "object_path": "/data/data/com.termux/files/home/.hermes/cache/scratch/wl67-code-variable-helpers/findalloc-O2.o",
+        "object_sha256": "2ca9d95a3b6b5c3e18c2465a160463547a63e6e4c07a3f76c16f4892d8ea9247",
+        "object_class": "ELF32",
+        "machine": "ARM",
+        "data": "little-endian",
+        "flags": "0x5000000",
+        "direct_provider_relocations": [
+          {
+            "type": "R_ARM_CALL",
+            "symbol": "_Z39Code_Variable_Find_Slot_From_Local_NamePKc",
+            "offset": "0x2c0",
+            "defined_in_same_object": true
+          },
+          {
+            "symbol": "_Z40Code_Variable_Find_Slot_From_Global_NamePKc",
+            "resolution": "provider body defined in the same object and inlined; no undefined edge"
+          }
+        ]
+      }
+    ],
+    "cross_module_providers": [
+      {
+        "symbol": "_ZN13MemoryManager4FreeEPKv",
+        "state": "registered in memory_manager; no combined link"
+      },
+      {
+        "symbol": "_ZN13MemoryManager7ReAllocEPvjPKcib",
+        "state": "registered in memory_manager; no combined link"
+      }
+    ],
+    "unrecovered_named_externs": [
+      "_Z8YYStrDupPKc",
+      "_ZN8CHashMapIPKciLi7EE6InsertES1_i",
+      "_ZN18cARRAY_OF_POINTERS9setLengthEi"
+    ],
+    "final_module_rebuild": {
+      "source_path": "reconstruction/reverse-v1/cpp/scripting/code_variable_find_slot_from_name_helpers.cpp",
+      "source_sha256": "891929cebdbc5e20bdfc611f2916c87dd26fa126bf0a88ac2029a6d84977ee42",
+      "original_words_sha256": "eb7d1ff13ada089d51dc62df06ebe5900f1e956f04df650633af83d50332ea64",
+      "functions_json_sha256": "fd8376817875927d33e8fdcafaf3c01e810a949379fd9e43a61e6f064c382c1f",
+      "layout_evidence_sha256": "b602acbcd18de4d825ce3eb628594f3587ccfdddb86f53531a63b36ecc46eefc",
+      "status_sha256": "d090df813b86f170a69d469e253524f4256a3ad5e77124e4bc7fe96249948e2b",
+      "builds": [
+        {
+          "configuration": "O0",
+          "optimization": "-O0",
+          "returncode": 0,
+          "object_path": "/data/data/com.termux/files/home/.hermes/cache/scratch/wl67-code-variable-helpers/accept-O0.o",
+          "object_sha256": "34317340d1c18df0e8202edbc4586e0b20be0d089cb43ef60d9b58192c42b9b8",
+          "object_class": "ELF32",
+          "machine": "ARM",
+          "data": "little-endian",
+          "flags": "0x5000000"
+        },
+        {
+          "configuration": "O2",
+          "optimization": "-O2",
+          "returncode": 0,
+          "object_path": "/data/data/com.termux/files/home/.hermes/cache/scratch/wl67-code-variable-helpers/accept-O2.o",
+          "object_sha256": "03c181e6eb483b57edb8045ccd9b1e18075ac43fde0eb9f8c4b3d1542324b7fe",
+          "object_class": "ELF32",
+          "machine": "ARM",
+          "data": "little-endian",
+          "flags": "0x5000000"
+        }
+      ],
+      "target1_body_sha256": "8a54b572702661f91a35d1519af5fd91fa32bd55a27c420bbbab9201408451e4",
+      "target2_body_sha256": "f0646a8ed959e822a420d41fd70db4f1e3aceee9eb47f81c06f89c3ea94f5ec1",
+      "note": "Fresh O0/O2 compilation of the final TU after Find_Set was appended; both registered targets are defined in each object. This supersedes the earlier target1-only object pair for final-source binding."
+    },
+    "module_verifier_run": false,
+    "combined_link_verified": false,
+    "candidate_executed": false,
+    "original_executed": false
+  },
+  "findset_batch": {
+    "base_head": "f22d53bdb5f23085696ec3af47a9a9506b99acfa",
+    "image_sha256": "3bbedd09ad0cc60f3f3cad86a257275f841d3910c11f05985bcaecc6bc0fbe3a",
+    "source_path": "reconstruction/reverse-v1/cpp/scripting/code_variable_find_slot_from_name_helpers.cpp",
+    "source_sha256": "891929cebdbc5e20bdfc611f2916c87dd26fa126bf0a88ac2029a6d84977ee42",
+    "original_words_sha256": "eb7d1ff13ada089d51dc62df06ebe5900f1e956f04df650633af83d50332ea64",
+    "functions_json_sha256": "fd8376817875927d33e8fdcafaf3c01e810a949379fd9e43a61e6f064c382c1f",
+    "layout_evidence_sha256": "b602acbcd18de4d825ce3eb628594f3587ccfdddb86f53531a63b36ecc46eefc",
+    "status_sha256": "d090df813b86f170a69d469e253524f4256a3ad5e77124e4bc7fe96249948e2b",
+    "header_inputs_sha256": {
+      "script_runtime.hpp": "b2243ad0b88c073855c0a8c9721c5803d2133526769fb5942ae3458b5377304d",
+      "../object_base/gc_object_lifecycle.hpp": "5b1eb736fa5e224db0caafd66211e9a53c6ddf88e799cbfc9b9be800e54220f8",
+      "../vm_exec/vm_entry_runtime.hpp": "c1bcb06562ee96f51542853dea50dc775a52bf96f9121ba4c861a1dc85fbb7ee",
+      "../vm_buffer/vm_buffer.hpp": "b768327c3d07accf4f0824b6e70c229831225af339cab593fe9c357fd274ad12"
+    },
+    "symbol": "_Z22Code_Variable_Find_SetPKcii",
+    "entry": "0xd2f20",
+    "end": "0xd323c",
+    "size": 796,
+    "body_sha256": "f0646a8ed959e822a420d41fd70db4f1e3aceee9eb47f81c06f89c3ea94f5ec1",
+    "original_word_rows_added": 199,
+    "instruction_words": 194,
+    "literal_pool_words": 5,
+    "pool_addresses": [
+      "0xd3228",
+      "0xd322c",
+      "0xd3230",
+      "0xd3234",
+      "0xd3238"
+    ],
+    "compiler": "/data/data/com.termux/files/usr/bin/clang++",
+    "target": "armv7a-linux-androideabi",
+    "common_flags": [
+      "--target=armv7a-linux-androideabi",
+      "-nostdinc++",
+      "-march=armv7-a",
+      "-marm",
+      "-mfpu=vfpv3",
+      "-mfloat-abi=softfp",
+      "-std=c++17",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-ffp-contract=off",
+      "-fno-sized-deallocation",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-c"
+    ],
+    "builds": [
+      {
+        "configuration": "O0",
+        "optimization": "-O0",
+        "returncode": 0,
+        "object_path": "/data/data/com.termux/files/home/.hermes/cache/scratch/wl67-code-variable-helpers/accept-O0.o",
+        "object_sha256": "34317340d1c18df0e8202edbc4586e0b20be0d089cb43ef60d9b58192c42b9b8",
+        "object_class": "ELF32",
+        "machine": "ARM",
+        "data": "little-endian",
+        "flags": "0x5000000",
+        "defined_target_symbols": [
+          "_Z38Code_Variable_FindAlloc_Slot_From_NameP12YYObjectBasePKc",
+          "_Z22Code_Variable_Find_SetPKcii"
+        ],
+        "same_tu_provider_relocations": [
+          {
+            "type": "R_ARM_CALL",
+            "symbol": "_Z21CHashMapCalculateHashIPKcEjT_",
+            "offset": "0x15e8",
+            "defined_in_same_object": true
+          },
+          {
+            "type": "R_ARM_CALL",
+            "symbol": "_Z40Code_Variable_Find_Slot_From_Global_NamePKc",
+            "offset": "0x104c",
+            "defined_in_same_object": true
+          },
+          {
+            "type": "R_ARM_CALL",
+            "symbol": "_Z39Code_Variable_Find_Slot_From_Local_NamePKc",
+            "offset": "0x1088",
+            "defined_in_same_object": true
+          }
+        ]
+      },
+      {
+        "configuration": "O2",
+        "optimization": "-O2",
+        "returncode": 0,
+        "object_path": "/data/data/com.termux/files/home/.hermes/cache/scratch/wl67-code-variable-helpers/accept-O2.o",
+        "object_sha256": "03c181e6eb483b57edb8045ccd9b1e18075ac43fde0eb9f8c4b3d1542324b7fe",
+        "object_class": "ELF32",
+        "machine": "ARM",
+        "data": "little-endian",
+        "flags": "0x5000000",
+        "defined_target_symbols": [
+          "_Z38Code_Variable_FindAlloc_Slot_From_NameP12YYObjectBasePKc",
+          "_Z22Code_Variable_Find_SetPKcii"
+        ],
+        "same_tu_provider_relocations": [
+          {
+            "type": "R_ARM_CALL",
+            "symbol": "_Z21CHashMapCalculateHashIPKcEjT_",
+            "offset": "0x7bc",
+            "defined_in_same_object": true
+          },
+          {
+            "type": "R_ARM_CALL",
+            "symbol": "_Z39Code_Variable_Find_Slot_From_Local_NamePKc",
+            "offset": "0x760",
+            "defined_in_same_object": true
+          },
+          {
+            "symbol": "_Z40Code_Variable_Find_Slot_From_Global_NamePKc",
+            "resolution": "same-object definition inlined; no undefined edge"
+          }
+        ],
+        "tail_provider_relocation": {
+          "type": "R_ARM_JUMP24",
+          "symbol": "_Z21Variable_BuiltIn_FindPKc",
+          "offset": "0x8b4",
+          "provider_defined": false
+        }
+      }
+    ],
+    "cross_module_providers": [
+      {
+        "symbol": "_ZN13MemoryManager5AllocEjPKcib",
+        "state": "registered in memory_manager; no combined link"
+      },
+      {
+        "symbol": "_ZN13MemoryManager4FreeEPKv",
+        "state": "registered in memory_manager; no combined link"
+      }
+    ],
+    "unrecovered_named_externs": [
+      "_Z8YYStrDupPKc",
+      "_ZN8CHashMapIPKciLi7EE6InsertES1_i",
+      "_Z21Variable_BuiltIn_FindPKc",
+      "memset"
+    ],
+    "module_verifier_run": false,
+    "combined_link_verified": false,
+    "candidate_executed": false,
+    "original_executed": false
+  },
   "murmurhash_batch": {
     "image_sha256": "3bbedd09ad0cc60f3f3cad86a257275f841d3910c11f05985bcaecc6bc0fbe3a",
     "source_path": "reconstruction/reverse-v1/cpp/scripting/code_variable_find_slot_from_name_helpers.cpp",

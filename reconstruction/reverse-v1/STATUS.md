@@ -1,6 +1,58 @@
 # 状态与定性
 
-## 当前断点：murmurhash 原生 C++ body（静态 ARM32）
+## 当前断点：Code_Variable_Find_Set（静态 ARM32 C++）
+
+恢复 `_Z22Code_Variable_Find_SetPKcii@0xd2f20`（796B/199 词，GLOBAL FUNC，ARM）为
+`cpp/scripting/code_variable_find_slot_from_name_helpers.cpp` 中的 C++ 静态候选。原 body SHA256
+`f0646a8ed959e822a420d41fd70db4f1e3aceee9eb47f81c06f89c3ea94f5ec1`；194 条指令与 5 个
+literal-pool 词入 `original-words.tsv`。`0xd3238` 的 (pool,add_site=`0xd30f0`) 还原到
+`0x331038` 的 MemoryManager.h 源路径；`0xd3228` 是两个 VFP load 共用的 `0x3f19999a` 字。
+
+源码按 selector -6/-5/-1 与默认路径恢复：全局/局部名字 helper 查找、全局/实例名字数组更新，
+以及 `g_instanceVarLookup` map 的计数阈值、扩容、memset、VFP 阈值、正 hash 重插、Robin-Hood
+探测/置换/重复项更新均按原序表达。关键重读保留：无扩容路径沿用比较前读到的 map `+0x04`；
+扩容路径在 Free 后由原 `0xd31d4` live 读值供后续递增。字段仍按 raw `+0xNN` 登记。
+
+最终共享 TU SHA256 `891929cebdbc5e20bdfc611f2916c87dd26fa126bf0a88ac2029a6d84977ee42`。指定
+ARM32 freestanding C++17 `-Werror` O0/O2 编译成功（对象包含本批两目标及先前同 TU providers）：
+`34317340d1c18df0e8202edbc4586e0b20be0d089cb43ef60d9b58192c42b9b8`、
+`03c181e6eb483b57edb8045ccd9b1e18075ac43fde0eb9f8c4b3d1542324b7fe`。同 TU hash helper 和 local
+name helper O0/O2 R_ARM_CALL 均解析；Global name helper O0 解析、O2 内联。GOT 槽
+`0x3edba8/0x3edbac/0x3edba4` 均为 R_ARM_RELATIVE，分别定位 g_VarNamesInstance、
+`g_instanceVarLookup`、g_VarNamesGlobal；`g_VarNamesInstance+0x04` 与 `g_VarNamesGlobal+0x04`
+的本体写点分别是 `0xd3200`、`0xd30bc`。
+
+仍开放：YYStrDup、CHashMap Insert、Variable_BuiltIn_Find 为未恢复具名 provider；memset 是 libc
+外部边；MemoryManager Alloc/Free 候选在其他模块登记，但未组合链接。观察到 VARI_Load 的
+`0x1dcb80/0x1dcbcc` 调用及 LoadGameData 的 `0x1dddf4` 静态调用（后者所在路径已有死代码 claim）；
+未完成全库 caller census，其他 caller registry 不在本批写域。原件/候选未执行，未运行 verifier/harness，
+EHABI、异常/故障域和运行等价未测。
+
+## 上一批：Code_Variable_FindAlloc_Slot_From_Name（静态 ARM32 C++）
+
+恢复 `_Z38Code_Variable_FindAlloc_Slot_From_NameP12YYObjectBasePKc@0xd2c84`（668B/167 词，
+GLOBAL FUNC，ARM）为 `cpp/scripting/code_variable_find_slot_from_name_helpers.cpp` 中的 C++ 静态候选。
+原 body SHA256 `8a54b572702661f91a35d1519af5fd91fa32bd55a27c420bbbab9201408451e4`；160 条指令、
+7 个 literal-pool 词全部入 `cpp/scripting/original-words.tsv`。池字的 GOT-base/string PC 加法按
+`(pool,add_site)` 配对，其余 GOT 偏移字按 load/consumer site 逐项登记。
+
+实现按 signed helper 结果分发；只在 self==g_pGlobal 时读取一次 GC guard 字节。名称复制、实例表扫描、
+空槽/边界存储、count/capacity 分支、32 位回绕、Free/ReAlloc/setLength 调用与回调后的 live 重读均保留。
+数据只以具名全局及 raw `+0xNN` 访问表示；`g_VarNamesInstance`/`g_VarNamesGlobal` 的写点和 5 个
+R_ARM_RELATIVE GOT 槽逐槽列在 scripting `layout-evidence.json`。
+
+源文件 SHA256 `f07b4d45a0300535bf6ae8501da52c5d0ab9cebf4780209f669e2fbfab747e8e`。ARM32 指定
+freestanding C++17 命令 `-Werror` 下 O0/O2 编译成功，ET_REL 对象 SHA256 分别为
+`3b839374c878099c3ad492ed0e470fd4ba92289d10096e35f524f0e237afca2e`、
+`2ca9d95a3b6b5c3e18c2465a160463547a63e6e4c07a3f76c16f4892d8ea9247`；Local/Global Name helper
+的 ET_REL provider 核对：Local helper 的 O0/O2 `R_ARM_CALL` 均解析到本 TU 定义；Global helper 的 O0 `R_ARM_CALL` 解析到本 TU 定义，O2 保留定义但在 FindAlloc 内联正文；无未解析同模块边。
+
+未闭合：`YYStrDup`、`CHashMap<const char*,int,7>::Insert`、弱 `cARRAY_OF_POINTERS::setLength` 仍是
+具名外部正文；`MemoryManager::Free/ReAlloc` 已在 memory_manager 模块登记，但本批未做组合链接。原件与
+候选均未执行，未运行模块 verifier/harness；EHABI、异常/故障域及运行等价未测。原 `JS_DefineOwnProperty_Internal`
+的调用点 `0x247f58` 已在 scripting 侧登记为本体边；其 object_base registry 位于授权写域外，本批未改。
+
+## 上一批：murmurhash 原生 C++ body（静态 ARM32）
 
 恢复 `_Z10murmurhashPKcjj@0x1eea84`（260B/65 词，GLOBAL FUNC，ARM）为同一
 `cpp/scripting/code_variable_find_slot_from_name_helpers.cpp` 中的真实 C++ 定义；原字 body SHA256

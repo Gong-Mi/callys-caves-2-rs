@@ -442,3 +442,369 @@ d2054	d20bc	0031bb40	.word	0x0031bb40
 1eea84	1eeb7c	eaffffef	b	0x1eeb40 <_Z10murmurhashPKcjj+0xbc>
 1eea84	1eeb80	e3a04000	mov	r4, #0
 1eea84	1eeb84	eafffffa	b	0x1eeb74 <_Z10murmurhashPKcjj+0xf0>
+d2c84	d2c84	e92d41f0	push	{r4, r5, r6, r7, r8, lr}
+d2c84	d2c88	e1a06001	mov	r6, r1
+d2c84	d2c8c	e59f5270	ldr	r5, [pc, #0x270]
+d2c84	d2c90	e24dd008	sub	sp, sp, #8
+d2c84	d2c94	e59f326c	ldr	r3, [pc, #0x26c]
+d2c84	d2c98	e08f5005	add	r5, pc, r5
+d2c84	d2c9c	e7953003	ldr	r3, [r5, r3]
+d2c84	d2ca0	e5933000	ldr	r3, [r3]
+d2c84	d2ca4	e1530000	cmp	r3, r0
+d2c84	d2ca8	e1a00001	mov	r0, r1
+d2c84	d2cac	0a000005	beq	0xd2cc8 <_Z38Code_Variable_FindAlloc_Slot_From_NameP12YYObjectBasePKc+0x44>
+d2c84	d2cb0	ebfffcaf	bl	0xd1f74 <_Z39Code_Variable_Find_Slot_From_Local_NamePKc>
+d2c84	d2cb4	e2504000	subs	r4, r0, #0
+d2c84	d2cb8	ba000028	blt	0xd2d60 <_Z38Code_Variable_FindAlloc_Slot_From_NameP12YYObjectBasePKc+0xdc>
+d2c84	d2cbc	e1a00004	mov	r0, r4
+d2c84	d2cc0	e28dd008	add	sp, sp, #8
+d2c84	d2cc4	e8bd81f0	pop	{r4, r5, r6, r7, r8, pc}
+d2c84	d2cc8	e59f323c	ldr	r3, [pc, #0x23c]
+d2c84	d2ccc	e7953003	ldr	r3, [r5, r3]
+d2c84	d2cd0	e5d37000	ldrb	r7, [r3]
+d2c84	d2cd4	e3570000	cmp	r7, #0
+d2c84	d2cd8	1afffff4	bne	0xd2cb0 <_Z38Code_Variable_FindAlloc_Slot_From_NameP12YYObjectBasePKc+0x2c>
+d2c84	d2cdc	ebfffcdc	bl	0xd2054 <_Z40Code_Variable_Find_Slot_From_Global_NamePKc>
+d2c84	d2ce0	e2504000	subs	r4, r0, #0
+d2c84	d2ce4	aafffff4	bge	0xd2cbc <_Z38Code_Variable_FindAlloc_Slot_From_NameP12YYObjectBasePKc+0x38>
+d2c84	d2ce8	e1a00006	mov	r0, r6
+d2c84	d2cec	eb0022f5	bl	0xdb8c8 <_Z8YYStrDupPKc>
+d2c84	d2cf0	e59f3218	ldr	r3, [pc, #0x218]
+d2c84	d2cf4	e7955003	ldr	r5, [r5, r3]
+d2c84	d2cf8	e5951004	ldr	r1, [r5, #0x4]
+d2c84	d2cfc	e595c000	ldr	r12, [r5]
+d2c84	d2d00	e3510000	cmp	r1, #0
+d2c84	d2d04	e1a08000	mov	r8, r0
+d2c84	d2d08	da000056	ble	0xd2e68 <_Z38Code_Variable_FindAlloc_Slot_From_NameP12YYObjectBasePKc+0x1e4>
+d2c84	d2d0c	e35c0000	cmp	r12, #0
+d2c84	d2d10	e595600c	ldr	r6, [r5, #0xc]
+d2c84	d2d14	da000070	ble	0xd2edc <_Z38Code_Variable_FindAlloc_Slot_From_NameP12YYObjectBasePKc+0x258>
+d2c84	d2d18	e5963000	ldr	r3, [r6]
+d2c84	d2d1c	e3530000	cmp	r3, #0
+d2c84	d2d20	11a04007	movne	r4, r7
+d2c84	d2d24	11a03006	movne	r3, r6
+d2c84	d2d28	1a000003	bne	0xd2d3c <_Z38Code_Variable_FindAlloc_Slot_From_NameP12YYObjectBasePKc+0xb8>
+d2c84	d2d2c	ea000069	b	0xd2ed8 <_Z38Code_Variable_FindAlloc_Slot_From_NameP12YYObjectBasePKc+0x254>
+d2c84	d2d30	e5b32004	ldr	r2, [r3, #0x4]!
+d2c84	d2d34	e3520000	cmp	r2, #0
+d2c84	d2d38	0a000006	beq	0xd2d58 <_Z38Code_Variable_FindAlloc_Slot_From_NameP12YYObjectBasePKc+0xd4>
+d2c84	d2d3c	e2844001	add	r4, r4, #1
+d2c84	d2d40	e1540001	cmp	r4, r1
+d2c84	d2d44	e1a07104	lsl	r7, r4, #2
+d2c84	d2d48	0a000046	beq	0xd2e68 <_Z38Code_Variable_FindAlloc_Slot_From_NameP12YYObjectBasePKc+0x1e4>
+d2c84	d2d4c	e154000c	cmp	r4, r12
+d2c84	d2d50	1afffff6	bne	0xd2d30 <_Z38Code_Variable_FindAlloc_Slot_From_NameP12YYObjectBasePKc+0xac>
+d2c84	d2d54	e1a07104	lsl	r7, r4, #2
+d2c84	d2d58	e7868007	str	r8, [r6, r7]
+d2c84	d2d5c	eaffffd6	b	0xd2cbc <_Z38Code_Variable_FindAlloc_Slot_From_NameP12YYObjectBasePKc+0x38>
+d2c84	d2d60	e1a00006	mov	r0, r6
+d2c84	d2d64	eb0022d7	bl	0xdb8c8 <_Z8YYStrDupPKc>
+d2c84	d2d68	e59f31a4	ldr	r3, [pc, #0x1a4]
+d2c84	d2d6c	e7957003	ldr	r7, [r5, r3]
+d2c84	d2d70	e597c004	ldr	r12, [r7, #0x4]
+d2c84	d2d74	e597e000	ldr	lr, [r7]
+d2c84	d2d78	e35c0000	cmp	r12, #0
+d2c84	d2d7c	e1a08000	mov	r8, r0
+d2c84	d2d80	d597000c	ldrle	r0, [r7, #0xc]
+d2c84	d2d84	da00001c	ble	0xd2dfc <_Z38Code_Variable_FindAlloc_Slot_From_NameP12YYObjectBasePKc+0x178>
+d2c84	d2d88	e35e0000	cmp	lr, #0
+d2c84	d2d8c	da000022	ble	0xd2e1c <_Z38Code_Variable_FindAlloc_Slot_From_NameP12YYObjectBasePKc+0x198>
+d2c84	d2d90	e597000c	ldr	r0, [r7, #0xc]
+d2c84	d2d94	e5906000	ldr	r6, [r0]
+d2c84	d2d98	e3560000	cmp	r6, #0
+d2c84	d2d9c	11a03000	movne	r3, r0
+d2c84	d2da0	13a04000	movne	r4, #0
+d2c84	d2da4	1a000003	bne	0xd2db8 <_Z38Code_Variable_FindAlloc_Slot_From_NameP12YYObjectBasePKc+0x134>
+d2c84	d2da8	ea000053	b	0xd2efc <_Z38Code_Variable_FindAlloc_Slot_From_NameP12YYObjectBasePKc+0x278>
+d2c84	d2dac	e5b32004	ldr	r2, [r3, #0x4]!
+d2c84	d2db0	e3520000	cmp	r2, #0
+d2c84	d2db4	0a000006	beq	0xd2dd4 <_Z38Code_Variable_FindAlloc_Slot_From_NameP12YYObjectBasePKc+0x150>
+d2c84	d2db8	e2844001	add	r4, r4, #1
+d2c84	d2dbc	e154000c	cmp	r4, r12
+d2c84	d2dc0	e1a06104	lsl	r6, r4, #2
+d2c84	d2dc4	0a00000c	beq	0xd2dfc <_Z38Code_Variable_FindAlloc_Slot_From_NameP12YYObjectBasePKc+0x178>
+d2c84	d2dc8	e154000e	cmp	r4, lr
+d2c84	d2dcc	1afffff6	bne	0xd2dac <_Z38Code_Variable_FindAlloc_Slot_From_NameP12YYObjectBasePKc+0x128>
+d2c84	d2dd0	e1a06104	lsl	r6, r4, #2
+d2c84	d2dd4	e7808006	str	r8, [r0, r6]
+d2c84	d2dd8	e59f3138	ldr	r3, [pc, #0x138]
+d2c84	d2ddc	e1a01008	mov	r1, r8
+d2c84	d2de0	e1a02004	mov	r2, r4
+d2c84	d2de4	e7953003	ldr	r3, [r5, r3]
+d2c84	d2de8	e5930000	ldr	r0, [r3]
+d2c84	d2dec	ebfffe0a	bl	0xd261c <_ZN8CHashMapIPKciLi7EE6InsertES1_i>
+d2c84	d2df0	e1a00004	mov	r0, r4
+d2c84	d2df4	e28dd008	add	sp, sp, #8
+d2c84	d2df8	e8bd81f0	pop	{r4, r5, r6, r7, r8, pc}
+d2c84	d2dfc	e15c000e	cmp	r12, lr
+d2c84	d2e00	0a000009	beq	0xd2e2c <_Z38Code_Variable_FindAlloc_Slot_From_NameP12YYObjectBasePKc+0x1a8>
+d2c84	d2e04	e080010c	add	r0, r0, r12, lsl #2
+d2c84	d2e08	e28c3001	add	r3, r12, #1
+d2c84	d2e0c	e1a0400c	mov	r4, r12
+d2c84	d2e10	e5808000	str	r8, [r0]
+d2c84	d2e14	e5873004	str	r3, [r7, #0x4]
+d2c84	d2e18	eaffffee	b	0xd2dd8 <_Z38Code_Variable_FindAlloc_Slot_From_NameP12YYObjectBasePKc+0x154>
+d2c84	d2e1c	e3a06000	mov	r6, #0
+d2c84	d2e20	e597000c	ldr	r0, [r7, #0xc]
+d2c84	d2e24	e1a04006	mov	r4, r6
+d2c84	d2e28	eaffffe9	b	0xd2dd4 <_Z38Code_Variable_FindAlloc_Slot_From_NameP12YYObjectBasePKc+0x150>
+d2c84	d2e2c	e5976008	ldr	r6, [r7, #0x8]
+d2c84	d2e30	e08c6006	add	r6, r12, r6
+d2c84	d2e34	e15c0006	cmp	r12, r6
+d2c84	d2e38	0afffff1	beq	0xd2e04 <_Z38Code_Variable_FindAlloc_Slot_From_NameP12YYObjectBasePKc+0x180>
+d2c84	d2e3c	e3560000	cmp	r6, #0
+d2c84	d2e40	1a000010	bne	0xd2e88 <_Z38Code_Variable_FindAlloc_Slot_From_NameP12YYObjectBasePKc+0x204>
+d2c84	d2e44	e3500000	cmp	r0, #0
+d2c84	d2e48	0a00001b	beq	0xd2ebc <_Z38Code_Variable_FindAlloc_Slot_From_NameP12YYObjectBasePKc+0x238>
+d2c84	d2e4c	eb06a51f	bl	0x27c2d0 <_ZN13MemoryManager4FreeEPKv>
+d2c84	d2e50	e1a04006	mov	r4, r6
+d2c84	d2e54	e3a03001	mov	r3, #1
+d2c84	d2e58	e1a00006	mov	r0, r6
+d2c84	d2e5c	e587600c	str	r6, [r7, #0xc]
+d2c84	d2e60	e5876000	str	r6, [r7]
+d2c84	d2e64	eaffffe9	b	0xd2e10 <_Z38Code_Variable_FindAlloc_Slot_From_NameP12YYObjectBasePKc+0x18c>
+d2c84	d2e68	e151000c	cmp	r1, r12
+d2c84	d2e6c	11a04001	movne	r4, r1
+d2c84	d2e70	0a00001b	beq	0xd2ee4 <_Z38Code_Variable_FindAlloc_Slot_From_NameP12YYObjectBasePKc+0x260>
+d2c84	d2e74	e595200c	ldr	r2, [r5, #0xc]
+d2c84	d2e78	e2843001	add	r3, r4, #1
+d2c84	d2e7c	e7828104	str	r8, [r2, r4, lsl #2]
+d2c84	d2e80	e5853004	str	r3, [r5, #0x4]
+d2c84	d2e84	eaffff8c	b	0xd2cbc <_Z38Code_Variable_FindAlloc_Slot_From_NameP12YYObjectBasePKc+0x38>
+d2c84	d2e88	e1b01106	lsls	r1, r6, #2
+d2c84	d2e8c	0a00000a	beq	0xd2ebc <_Z38Code_Variable_FindAlloc_Slot_From_NameP12YYObjectBasePKc+0x238>
+d2c84	d2e90	e59f2084	ldr	r2, [pc, #0x84]
+d2c84	d2e94	e3a03000	mov	r3, #0
+d2c84	d2e98	e58d3000	str	r3, [sp]
+d2c84	d2e9c	e300311b	movw	r3, #0x11b
+d2c84	d2ea0	e08f2002	add	r2, pc, r2
+d2c84	d2ea4	eb06a80c	bl	0x27cedc <_ZN13MemoryManager7ReAllocEPvjPKcib>
+d2c84	d2ea8	e5974004	ldr	r4, [r7, #0x4]
+d2c84	d2eac	e2843001	add	r3, r4, #1
+d2c84	d2eb0	e587000c	str	r0, [r7, #0xc]
+d2c84	d2eb4	e0800104	add	r0, r0, r4, lsl #2
+d2c84	d2eb8	eaffffe8	b	0xd2e60 <_Z38Code_Variable_FindAlloc_Slot_From_NameP12YYObjectBasePKc+0x1dc>
+d2c84	d2ebc	eb06a503	bl	0x27c2d0 <_ZN13MemoryManager4FreeEPKv>
+d2c84	d2ec0	e3a03000	mov	r3, #0
+d2c84	d2ec4	e1a00003	mov	r0, r3
+d2c84	d2ec8	e587300c	str	r3, [r7, #0xc]
+d2c84	d2ecc	e1a04003	mov	r4, r3
+d2c84	d2ed0	e3a03001	mov	r3, #1
+d2c84	d2ed4	eaffffe1	b	0xd2e60 <_Z38Code_Variable_FindAlloc_Slot_From_NameP12YYObjectBasePKc+0x1dc>
+d2c84	d2ed8	e1a07003	mov	r7, r3
+d2c84	d2edc	e1a04007	mov	r4, r7
+d2c84	d2ee0	eaffff9c	b	0xd2d58 <_Z38Code_Variable_FindAlloc_Slot_From_NameP12YYObjectBasePKc+0xd4>
+d2c84	d2ee4	e5953008	ldr	r3, [r5, #0x8]
+d2c84	d2ee8	e1a00005	mov	r0, r5
+d2c84	d2eec	e0811003	add	r1, r1, r3
+d2c84	d2ef0	ebfffb11	bl	0xd1b3c <_ZN18cARRAY_OF_POINTERS9setLengthEi>
+d2c84	d2ef4	e5954004	ldr	r4, [r5, #0x4]
+d2c84	d2ef8	eaffffdd	b	0xd2e74 <_Z38Code_Variable_FindAlloc_Slot_From_NameP12YYObjectBasePKc+0x1f0>
+d2c84	d2efc	e1a04006	mov	r4, r6
+d2c84	d2f00	eaffffb3	b	0xd2dd4 <_Z38Code_Variable_FindAlloc_Slot_From_NameP12YYObjectBasePKc+0x150>
+d2c84	d2f04	0031efb8	.word	0x0031efb8
+d2c84	d2f08	ffffbf64	.word	0xffffbf64
+d2c84	d2f0c	ffffbf68	.word	0xffffbf68
+d2c84	d2f10	ffffbf4c	.word	0xffffbf4c
+d2c84	d2f14	ffffbf50	.word	0xffffbf50
+d2c84	d2f18	ffffbf54	.word	0xffffbf54
+d2c84	d2f1c	0025f840	.word	0x0025f840
+d2f20	d2f20	e3710006	cmn	r1, #6
+d2f20	d2f24	e92d4ff0	push	{r4, r5, r6, r7, r8, r9, r10, r11, lr}
+d2f20	d2f28	e1a09002	mov	r9, r2
+d2f20	d2f2c	e24dd00c	sub	sp, sp, #12
+d2f20	d2f30	e1a04000	mov	r4, r0
+d2f20	d2f34	0a000051	beq	0xd3080 <_Z22Code_Variable_Find_SetPKcii+0x160>
+d2f20	d2f38	e3710005	cmn	r1, #5
+d2f20	d2f3c	0a000056	beq	0xd309c <_Z22Code_Variable_Find_SetPKcii+0x17c>
+d2f20	d2f40	e3710001	cmn	r1, #1
+d2f20	d2f44	0a000003	beq	0xd2f58 <_Z22Code_Variable_Find_SetPKcii+0x38>
+d2f20	d2f48	e2899b61	add	r9, r9, #99328
+d2f20	d2f4c	e2890e2a	add	r0, r9, #672
+d2f20	d2f50	e28dd00c	add	sp, sp, #12
+d2f20	d2f54	e8bd8ff0	pop	{r4, r5, r6, r7, r8, r9, r10, r11, pc}
+d2f20	d2f58	e59f52cc	ldr	r5, [pc, #0x2cc]
+d2f20	d2f5c	e79f5005	ldr	r5, [pc, r5]
+d2f20	d2f60	e5953000	ldr	r3, [r5]
+d2f20	d2f64	e1520003	cmp	r2, r3
+d2f20	d2f68	ba00009e	blt	0xd31e8 <_Z22Code_Variable_Find_SetPKcii+0x2c8>
+d2f20	d2f6c	e1a00004	mov	r0, r4
+d2f20	d2f70	eb002254	bl	0xdb8c8 <_Z8YYStrDupPKc>
+d2f20	d2f74	e59f32b4	ldr	r3, [pc, #0x2b4]
+d2f20	d2f78	e79f3003	ldr	r3, [pc, r3]
+d2f20	d2f7c	e5933000	ldr	r3, [r3]
+d2f20	d2f80	e58d3004	str	r3, [sp, #0x4]
+d2f20	d2f84	e59dc004	ldr	r12, [sp, #0x4]
+d2f20	d2f88	e5933004	ldr	r3, [r3, #0x4]
+d2f20	d2f8c	e59c200c	ldr	r2, [r12, #0xc]
+d2f20	d2f90	e1530002	cmp	r3, r2
+d2f20	d2f94	e1a08000	mov	r8, r0
+d2f20	d2f98	ca00004e	bgt	0xd30d8 <_Z22Code_Variable_Find_SetPKcii+0x1b8>
+d2f20	d2f9c	e59dc004	ldr	r12, [sp, #0x4]
+d2f20	d2fa0	e2833001	add	r3, r3, #1
+d2f20	d2fa4	e1a00008	mov	r0, r8
+d2f20	d2fa8	e58c3004	str	r3, [r12, #0x4]
+d2f20	d2fac	eb046ef5	bl	0x1eeb88 <_Z21CHashMapCalculateHashIPKcEjT_>
+d2f20	d2fb0	e59dc004	ldr	r12, [sp, #0x4]
+d2f20	d2fb4	e59c5008	ldr	r5, [r12, #0x8]
+d2f20	d2fb8	e59ca010	ldr	r10, [r12, #0x10]
+d2f20	d2fbc	e3c00102	bic	r0, r0, #-2147483648
+d2f20	d2fc0	e0003005	and	r3, r0, r5
+d2f20	d2fc4	e0831083	add	r1, r3, r3, lsl #1
+d2f20	d2fc8	e08a1101	add	r1, r10, r1, lsl #2
+d2f20	d2fcc	e591c008	ldr	r12, [r1, #0x8]
+d2f20	d2fd0	e35c0000	cmp	r12, #0
+d2f20	d2fd4	0a00003a	beq	0xd30c4 <_Z22Code_Variable_Find_SetPKcii+0x1a4>
+d2f20	d2fd8	e59d2004	ldr	r2, [sp, #0x4]
+d2f20	d2fdc	e3a06000	mov	r6, #0
+d2f20	d2fe0	e592b000	ldr	r11, [r2]
+d2f20	d2fe4	e1a02009	mov	r2, r9
+d2f20	d2fe8	ea00000f	b	0xd302c <_Z22Code_Variable_Find_SetPKcii+0x10c>
+d2f20	d2fec	e5917000	ldr	r7, [r1]
+d2f20	d2ff0	e5916004	ldr	r6, [r1, #0x4]
+d2f20	d2ff4	e5810008	str	r0, [r1, #0x8]
+d2f20	d2ff8	e1a0000c	mov	r0, r12
+d2f20	d2ffc	e5818000	str	r8, [r1]
+d2f20	d3000	e1a08007	mov	r8, r7
+d2f20	d3004	e5812004	str	r2, [r1, #0x4]
+d2f20	d3008	e1a02006	mov	r2, r6
+d2f20	d300c	e2833001	add	r3, r3, #1
+d2f20	d3010	e2846001	add	r6, r4, #1
+d2f20	d3014	e0033005	and	r3, r3, r5
+d2f20	d3018	e0831083	add	r1, r3, r3, lsl #1
+d2f20	d301c	e08a1101	add	r1, r10, r1, lsl #2
+d2f20	d3020	e591c008	ldr	r12, [r1, #0x8]
+d2f20	d3024	e35c0000	cmp	r12, #0
+d2f20	d3028	0a000026	beq	0xd30c8 <_Z22Code_Variable_Find_SetPKcii+0x1a8>
+d2f20	d302c	e08b4003	add	r4, r11, r3
+d2f20	d3030	e00c7005	and	r7, r12, r5
+d2f20	d3034	e0674004	rsb	r4, r7, r4
+d2f20	d3038	e0044005	and	r4, r4, r5
+d2f20	d303c	e1540006	cmp	r4, r6
+d2f20	d3040	baffffe9	blt	0xd2fec <_Z22Code_Variable_Find_SetPKcii+0xcc>
+d2f20	d3044	11a04006	movne	r4, r6
+d2f20	d3048	1affffef	bne	0xd300c <_Z22Code_Variable_Find_SetPKcii+0xec>
+d2f20	d304c	e15c0000	cmp	r12, r0
+d2f20	d3050	1affffed	bne	0xd300c <_Z22Code_Variable_Find_SetPKcii+0xec>
+d2f20	d3054	e5916000	ldr	r6, [r1]
+d2f20	d3058	e1580006	cmp	r8, r6
+d2f20	d305c	1affffea	bne	0xd300c <_Z22Code_Variable_Find_SetPKcii+0xec>
+d2f20	d3060	e59d0004	ldr	r0, [sp, #0x4]
+d2f20	d3064	e5903004	ldr	r3, [r0, #0x4]
+d2f20	d3068	e5818000	str	r8, [r1]
+d2f20	d306c	e5812004	str	r2, [r1, #0x4]
+d2f20	d3070	e2433001	sub	r3, r3, #1
+d2f20	d3074	e581c008	str	r12, [r1, #0x8]
+d2f20	d3078	e5803004	str	r3, [r0, #0x4]
+d2f20	d307c	eaffffb1	b	0xd2f48 <_Z22Code_Variable_Find_SetPKcii+0x28>
+d2f20	d3080	ebfffbf3	bl	0xd2054 <_Z40Code_Variable_Find_Slot_From_Global_NamePKc>
+d2f20	d3084	e3500000	cmp	r0, #0
+d2f20	d3088	ba00005e	blt	0xd3208 <_Z22Code_Variable_Find_SetPKcii+0x2e8>
+d2f20	d308c	e2800b61	add	r0, r0, #99328
+d2f20	d3090	e2800e2a	add	r0, r0, #672
+d2f20	d3094	e28dd00c	add	sp, sp, #12
+d2f20	d3098	e8bd8ff0	pop	{r4, r5, r6, r7, r8, r9, r10, r11, pc}
+d2f20	d309c	eb002209	bl	0xdb8c8 <_Z8YYStrDupPKc>
+d2f20	d30a0	e59f318c	ldr	r3, [pc, #0x18c]
+d2f20	d30a4	e79f3003	ldr	r3, [pc, r3]
+d2f20	d30a8	e5932004	ldr	r2, [r3, #0x4]
+d2f20	d30ac	e593100c	ldr	r1, [r3, #0xc]
+d2f20	d30b0	e1590002	cmp	r9, r2
+d2f20	d30b4	a2892001	addge	r2, r9, #1
+d2f20	d30b8	e7810109	str	r0, [r1, r9, lsl #2]
+d2f20	d30bc	e5832004	str	r2, [r3, #0x4]
+d2f20	d30c0	eaffffa0	b	0xd2f48 <_Z22Code_Variable_Find_SetPKcii+0x28>
+d2f20	d30c4	e1a02009	mov	r2, r9
+d2f20	d30c8	e5818000	str	r8, [r1]
+d2f20	d30cc	e5812004	str	r2, [r1, #0x4]
+d2f20	d30d0	e5810008	str	r0, [r1, #0x8]
+d2f20	d30d4	eaffff9b	b	0xd2f48 <_Z22Code_Variable_Find_SetPKcii+0x28>
+d2f20	d30d8	e59c7000	ldr	r7, [r12]
+d2f20	d30dc	e3a03001	mov	r3, #1
+d2f20	d30e0	e59f1150	ldr	r1, [pc, #0x150]
+d2f20	d30e4	e3a02046	mov	r2, #70
+d2f20	d30e8	e59c6010	ldr	r6, [r12, #0x10]
+d2f20	d30ec	e1a00317	lsl	r0, r7, r3
+d2f20	d30f0	e08f1001	add	r1, pc, r1
+d2f20	d30f4	e0804107	add	r4, r0, r7, lsl #2
+d2f20	d30f8	e58c0000	str	r0, [r12]
+d2f20	d30fc	e2400001	sub	r0, r0, #1
+d2f20	d3100	e58c0008	str	r0, [r12, #0x8]
+d2f20	d3104	e1a04104	lsl	r4, r4, #2
+d2f20	d3108	e1a00004	mov	r0, r4
+d2f20	d310c	eb06a759	bl	0x27ce78 <_ZN13MemoryManager5AllocEjPKcib>
+d2f20	d3110	e59dc004	ldr	r12, [sp, #0x4]
+d2f20	d3114	e1a02004	mov	r2, r4
+d2f20	d3118	e3a01000	mov	r1, #0
+d2f20	d311c	e58c0010	str	r0, [r12, #0x10]
+d2f20	d3120	ebff8d22	bl	0xb65b0 <memset@plt>
+d2f20	d3124	e59dc004	ldr	r12, [sp, #0x4]
+d2f20	d3128	eddf7a3e	vldr	s15, [pc, #248]
+d2f20	d312c	e3a01000	mov	r1, #0
+d2f20	d3130	e59c2000	ldr	r2, [r12]
+d2f20	d3134	e58c1004	str	r1, [r12, #0x4]
+d2f20	d3138	e1520001	cmp	r2, r1
+d2f20	d313c	ee062a90	vmov	s13, r2
+d2f20	d3140	eeb87ae6	vcvt.f32.s32	s14, s13
+d2f20	d3144	ee677a27	vmul.f32	s15, s14, s15
+d2f20	d3148	eefd7ae7	vcvt.s32.f32	s15, s15
+d2f20	d314c	edcc7a03	vstr	s15, [r12, #12]
+d2f20	d3150	da000007	ble	0xd3174 <_Z22Code_Variable_Find_SetPKcii+0x254>
+d2f20	d3154	e59dc004	ldr	r12, [sp, #0x4]
+d2f20	d3158	e0822082	add	r2, r2, r2, lsl #1
+d2f20	d315c	e59c3010	ldr	r3, [r12, #0x10]
+d2f20	d3160	e0832102	add	r2, r3, r2, lsl #2
+d2f20	d3164	e5831008	str	r1, [r3, #0x8]
+d2f20	d3168	e283300c	add	r3, r3, #12
+d2f20	d316c	e1530002	cmp	r3, r2
+d2f20	d3170	1afffffb	bne	0xd3164 <_Z22Code_Variable_Find_SetPKcii+0x244>
+d2f20	d3174	e3570000	cmp	r7, #0
+d2f20	d3178	da00000c	ble	0xd31b0 <_Z22Code_Variable_Find_SetPKcii+0x290>
+d2f20	d317c	e59da004	ldr	r10, [sp, #0x4]
+d2f20	d3180	e1a04006	mov	r4, r6
+d2f20	d3184	e3a05000	mov	r5, #0
+d2f20	d3188	e5943008	ldr	r3, [r4, #0x8]
+d2f20	d318c	e1a0000a	mov	r0, r10
+d2f20	d3190	e2855001	add	r5, r5, #1
+d2f20	d3194	e3530000	cmp	r3, #0
+d2f20	d3198	da000001	ble	0xd31a4 <_Z22Code_Variable_Find_SetPKcii+0x284>
+d2f20	d319c	e8940006	ldm	r4, {r1, r2}
+d2f20	d31a0	ebfffd1d	bl	0xd261c <_ZN8CHashMapIPKciLi7EE6InsertES1_i>
+d2f20	d31a4	e1550007	cmp	r5, r7
+d2f20	d31a8	e284400c	add	r4, r4, #12
+d2f20	d31ac	1afffff5	bne	0xd3188 <_Z22Code_Variable_Find_SetPKcii+0x268>
+d2f20	d31b0	e1a00006	mov	r0, r6
+d2f20	d31b4	eb06a445	bl	0x27c2d0 <_ZN13MemoryManager4FreeEPKv>
+d2f20	d31b8	e59dc004	ldr	r12, [sp, #0x4]
+d2f20	d31bc	eddf7a19	vldr	s15, [pc, #100]
+d2f20	d31c0	e59cc000	ldr	r12, [r12]
+d2f20	d31c4	e58dc000	str	r12, [sp]
+d2f20	d31c8	eddd6a00	vldr	s13, [sp]
+d2f20	d31cc	eeb87ae6	vcvt.f32.s32	s14, s13
+d2f20	d31d0	e59dc004	ldr	r12, [sp, #0x4]
+d2f20	d31d4	e59c3004	ldr	r3, [r12, #0x4]
+d2f20	d31d8	ee677a27	vmul.f32	s15, s14, s15
+d2f20	d31dc	eefd7ae7	vcvt.s32.f32	s15, s15
+d2f20	d31e0	edcc7a03	vstr	s15, [r12, #12]
+d2f20	d31e4	eaffff6c	b	0xd2f9c <_Z22Code_Variable_Find_SetPKcii+0x7c>
+d2f20	d31e8	eb0021b6	bl	0xdb8c8 <_Z8YYStrDupPKc>
+d2f20	d31ec	e5953004	ldr	r3, [r5, #0x4]
+d2f20	d31f0	e595200c	ldr	r2, [r5, #0xc]
+d2f20	d31f4	e1590003	cmp	r9, r3
+d2f20	d31f8	a2893001	addge	r3, r9, #1
+d2f20	d31fc	e7820109	str	r0, [r2, r9, lsl #2]
+d2f20	d3200	e5853004	str	r3, [r5, #0x4]
+d2f20	d3204	eaffff58	b	0xd2f6c <_Z22Code_Variable_Find_SetPKcii+0x4c>
+d2f20	d3208	e1a00004	mov	r0, r4
+d2f20	d320c	ebfffb58	bl	0xd1f74 <_Z39Code_Variable_Find_Slot_From_Local_NamePKc>
+d2f20	d3210	e3500000	cmp	r0, #0
+d2f20	d3214	aaffff9c	bge	0xd308c <_Z22Code_Variable_Find_SetPKcii+0x16c>
+d2f20	d3218	e1a00004	mov	r0, r4
+d2f20	d321c	e28dd00c	add	sp, sp, #12
+d2f20	d3220	e8bd4ff0	pop	{r4, r5, r6, r7, r8, r9, r10, r11, lr}
+d2f20	d3224	ea04820c	b	0x1f3a5c <_Z21Variable_BuiltIn_FindPKc>
+d2f20	d3228	3f19999a	.word	0x3f19999a
+d2f20	d322c	0031ac44	.word	0x0031ac44
+d2f20	d3230	0031ac2c	.word	0x0031ac2c
+d2f20	d3234	0031aaf8	.word	0x0031aaf8
+d2f20	d3238	0025df40	.word	0x0025df40

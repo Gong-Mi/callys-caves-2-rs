@@ -118,7 +118,7 @@
       "isa": "arm",
       "language": "C++",
       "translation_source": "code_variable_find_slot_from_name_helpers.cpp",
-      "translation_source_sha256": "14cdabf2e50e085ae03d1c7d3544574f24451555514960d83369f49883db482f",
+      "translation_source_sha256": "891929cebdbc5e20bdfc611f2916c87dd26fa126bf0a88ac2029a6d84977ee42",
       "translation": "complete_compiled_candidate",
       "semantics": "local_contract_recovered",
       "tier": "bytecode_anchored",
@@ -163,7 +163,7 @@
       "isa": "arm",
       "language": "C++",
       "translation_source": "code_variable_find_slot_from_name_helpers.cpp",
-      "translation_source_sha256": "14cdabf2e50e085ae03d1c7d3544574f24451555514960d83369f49883db482f",
+      "translation_source_sha256": "891929cebdbc5e20bdfc611f2916c87dd26fa126bf0a88ac2029a6d84977ee42",
       "translation": "complete_compiled_candidate",
       "semantics": "local_contract_recovered",
       "tier": "bytecode_anchored",
@@ -191,6 +191,411 @@
       "gap": "Static writer sites for g_VarNamesGlobal are inventoried in layout-evidence, but its table lifecycle/content contract and imported strcmp final link are not reconstructed or link-tested. No full table type, original/candidate execution or runtime-equivalence claim is made."
     },
     {
+      "entry": "0xd2c84",
+      "end": "0xd2f20",
+      "size": 668,
+      "symbols": [
+        "_Z38Code_Variable_FindAlloc_Slot_From_NameP12YYObjectBasePKc"
+      ],
+      "boundary": "defined_dynsym",
+      "body_sha256": "8a54b572702661f91a35d1519af5fd91fa32bd55a27c420bbbab9201408451e4",
+      "isa": "arm",
+      "language": "C++",
+      "translation_source": "code_variable_find_slot_from_name_helpers.cpp",
+      "translation_source_sha256": "891929cebdbc5e20bdfc611f2916c87dd26fa126bf0a88ac2029a6d84977ee42",
+      "translation": "complete_compiled_candidate",
+      "semantics": "local_contract_recovered",
+      "tier": "bytecode_anchored",
+      "phase_complete": false,
+      "original_executed": false,
+      "code_instruction_count": 160,
+      "literal_pool_word_count": 7,
+      "pool_addresses": [
+        "0xd2f04",
+        "0xd2f08",
+        "0xd2f0c",
+        "0xd2f10",
+        "0xd2f14",
+        "0xd2f18",
+        "0xd2f1c"
+      ],
+      "pool_add_pairs": [
+        {
+          "pool": "0xd2f04",
+          "add_site": "0xd2c98"
+        },
+        {
+          "pool": "0xd2f1c",
+          "add_site": "0xd2ea0"
+        }
+      ],
+      "local_contract": "Compare self against the pointer word at g_pGlobal; only equality reads g_fJSGarbageCollection once as a byte. Nonzero helper results return directly; signed-negative lookup results duplicate the name. The instance path scans/stores through g_VarNamesInstance and then calls CHashMap<const char*,int,7>::Insert using the reloaded g_instanceVarLookup pointer. The global path scans/stores through g_VarNamesGlobal and uses cARRAY_OF_POINTERS::setLength on the equal +0x04/+0x00 path. Preserve raw +0x00/+0x04/+0x08/+0x0c accesses, signed branch gates, holes/full-boundary writes, 32-bit wrap, no-null-guard cases, store order, the +0x04 reload after ReAlloc, and the +0x04 then +0x0c reloads after setLength. Field names/meanings beyond observed offsets are not claimed.",
+      "direct_dependencies": [
+        {
+          "symbol": "_Z39Code_Variable_Find_Slot_From_Local_NamePKc",
+          "va": "0xd1f74",
+          "size": 224,
+          "call_sites": [
+            "0xd2cb0"
+          ],
+          "provider": "same translation-unit C++ definition; O0/O2 ET_REL R_ARM_CALL resolves to defined symbol; combined link not verified"
+        },
+        {
+          "symbol": "_Z40Code_Variable_Find_Slot_From_Global_NamePKc",
+          "va": "0xd2054",
+          "size": 108,
+          "call_sites": [
+            "0xd2cdc"
+          ],
+          "provider": "same translation-unit C++ definition; O0 R_ARM_CALL resolves; O2 inlines the provider body; combined link not verified"
+        },
+        {
+          "symbol": "_Z8YYStrDupPKc",
+          "va": "0xdb8c8",
+          "size": 108,
+          "call_sites": [
+            "0xd2cec",
+            "0xd2d64"
+          ],
+          "provider": "named extern; no C++ candidate registered in this module"
+        },
+        {
+          "symbol": "_ZN8CHashMapIPKciLi7EE6InsertES1_i",
+          "va": "0xd261c",
+          "size": 1640,
+          "call_sites": [
+            "0xd2dec"
+          ],
+          "provider": "named extern; body not registered as a C++ candidate"
+        },
+        {
+          "symbol": "_ZN13MemoryManager4FreeEPKv",
+          "va": "0x27c2d0",
+          "size": 348,
+          "call_sites": [
+            "0xd2e4c",
+            "0xd2ebc"
+          ],
+          "provider": "separately registered candidate at ../memory_manager/memory_free.cpp; combined link not verified"
+        },
+        {
+          "symbol": "_ZN13MemoryManager7ReAllocEPvjPKcib",
+          "va": "0x27cedc",
+          "size": 396,
+          "call_sites": [
+            "0xd2ea4"
+          ],
+          "provider": "separately registered candidate at ../memory_manager/memory_realloc.cpp; combined link not verified"
+        },
+        {
+          "symbol": "_ZN18cARRAY_OF_POINTERS9setLengthEi",
+          "va": "0xd1b3c",
+          "size": 136,
+          "call_sites": [
+            "0xd2ef0"
+          ],
+          "binding": "STB_WEAK",
+          "provider": "named extern; body not registered as a C++ candidate"
+        }
+      ],
+      "direct_call_edge_set": [
+        {
+          "site": "0xd2cb0",
+          "target": "0xd1f74",
+          "symbol": "_Z39Code_Variable_Find_Slot_From_Local_NamePKc",
+          "state": "same_translation_unit_defined; O0/O2 R_ARM_CALL resolves"
+        },
+        {
+          "site": "0xd2cec",
+          "target": "0xdb8c8",
+          "symbol": "_Z8YYStrDupPKc",
+          "state": "named external unresolved"
+        },
+        {
+          "site": "0xd2cdc",
+          "target": "0xd2054",
+          "symbol": "_Z40Code_Variable_Find_Slot_From_Global_NamePKc",
+          "state": "same_translation_unit_defined; O0 R_ARM_CALL resolves; O2 inlines provider body; no undefined edge"
+        },
+        {
+          "site": "0xd2d64",
+          "target": "0xdb8c8",
+          "symbol": "_Z8YYStrDupPKc",
+          "state": "named external unresolved"
+        },
+        {
+          "site": "0xd2dec",
+          "target": "0xd261c",
+          "symbol": "_ZN8CHashMapIPKciLi7EE6InsertES1_i",
+          "state": "named external unresolved"
+        },
+        {
+          "site": "0xd2e4c",
+          "target": "0x27c2d0",
+          "symbol": "_ZN13MemoryManager4FreeEPKv",
+          "state": "separately registered provider; combined link not verified"
+        },
+        {
+          "site": "0xd2ea4",
+          "target": "0x27cedc",
+          "symbol": "_ZN13MemoryManager7ReAllocEPvjPKcib",
+          "state": "separately registered provider; combined link not verified"
+        },
+        {
+          "site": "0xd2ebc",
+          "target": "0x27c2d0",
+          "symbol": "_ZN13MemoryManager4FreeEPKv",
+          "state": "separately registered provider; combined link not verified"
+        },
+        {
+          "site": "0xd2ef0",
+          "target": "0xd1b3c",
+          "symbol": "_ZN18cARRAY_OF_POINTERS9setLengthEi",
+          "state": "named weak extern unresolved"
+        }
+      ],
+      "inbound_direct_edges": [
+        {
+          "caller": "_Z29JS_DefineOwnProperty_InternalP12YYObjectBasePKcP6RValueb",
+          "va": "0x247d44",
+          "site": "0x247f58",
+          "state": "direct provider candidate now registered in scripting; caller registry in ../object_base/functions.json is outside this write scope"
+        }
+      ],
+      "body_relocations": [],
+      "gap": "The same-TU local/global helper edges resolve in O0/O2 ET_REL objects. YYStrDup, CHashMap Insert and weak cARRAY_OF_POINTERS::setLength remain named extern bodies; MemoryManager Free/ReAlloc candidates are registered in another module but no combined link is proved. Global/table producer lifecycle, all caller registration outside scripting, EHABI/fault behavior, final link and original/candidate execution remain unverified."
+    },
+    {
+      "entry": "0xd2f20",
+      "end": "0xd323c",
+      "size": 796,
+      "symbols": [
+        "_Z22Code_Variable_Find_SetPKcii"
+      ],
+      "boundary": "defined_dynsym",
+      "body_sha256": "f0646a8ed959e822a420d41fd70db4f1e3aceee9eb47f81c06f89c3ea94f5ec1",
+      "isa": "arm",
+      "language": "C++",
+      "translation_source": "code_variable_find_slot_from_name_helpers.cpp",
+      "translation_source_sha256": "891929cebdbc5e20bdfc611f2916c87dd26fa126bf0a88ac2029a6d84977ee42",
+      "translation": "complete_compiled_candidate",
+      "semantics": "local_contract_recovered",
+      "tier": "bytecode_anchored",
+      "phase_complete": false,
+      "original_executed": false,
+      "code_instruction_count": 194,
+      "literal_pool_word_count": 5,
+      "pool_addresses": [
+        "0xd3228",
+        "0xd322c",
+        "0xd3230",
+        "0xd3234",
+        "0xd3238"
+      ],
+      "pool_add_pairs": [
+        {
+          "pool": "0xd3238",
+          "add_site": "0xd30f0"
+        }
+      ],
+      "abi": {
+        "arguments": {
+          "r0": "const char* name",
+          "r1": "signed int selector",
+          "r2": "signed int index"
+        },
+        "return": "raw r0 signed 32-bit result, as used by callers; return type is not encoded by the mangled name"
+      },
+      "local_contract": "For selector -6, query global then local name helpers; a nonnegative result is shifted by the two original additions, otherwise tail-transfer to Variable_BuiltIn_Find(name). Selector -5 duplicates name into the g_VarNamesGlobal +0x0c array at index and updates raw +0x04 only when signed index>=the old +0x04. Selector -1 conditionally duplicates into g_VarNamesInstance when signed index<raw +0x00, then duplicates again for the g_instanceVarLookup map. The map path compares raw +0x04 against +0x0c; its no-growth path uses the pre-gate +0x04 value, while the growth path uses the live +0x04 read after Free before the next increment. Growth uses raw +0x00/+0x08/+0x10, preserves VFP conversion/multiply/truncation for +0x0c, rehashes signed-positive stored hashes, and performs the 12-byte Robin-Hood probe/swap/update sequence. Other selectors return the original index through the two-add offset. All structure fields remain raw +0xNN; write order, signed branches, loop reloads, and 32-bit wrap are retained.",
+      "direct_dependencies": [
+        {
+          "symbol": "_Z8YYStrDupPKc",
+          "va": "0xdb8c8",
+          "size": 108,
+          "call_sites": [
+            "0xd2f70",
+            "0xd309c",
+            "0xd31e8"
+          ],
+          "provider": "named extern; no C++ candidate registered"
+        },
+        {
+          "symbol": "_Z21CHashMapCalculateHashIPKcEjT_",
+          "va": "0x1eeb88",
+          "size": 32,
+          "call_sites": [
+            "0xd2fac"
+          ],
+          "provider": "same-TU C++ definition; O0/O2 R_ARM_CALL resolves to defined symbol"
+        },
+        {
+          "symbol": "_Z40Code_Variable_Find_Slot_From_Global_NamePKc",
+          "va": "0xd2054",
+          "size": 108,
+          "call_sites": [
+            "0xd3080"
+          ],
+          "provider": "same-TU C++ definition; O0 R_ARM_CALL resolves; O2 inlines body; no undefined edge"
+        },
+        {
+          "symbol": "_Z39Code_Variable_Find_Slot_From_Local_NamePKc",
+          "va": "0xd1f74",
+          "size": 224,
+          "call_sites": [
+            "0xd320c"
+          ],
+          "provider": "same-TU C++ definition; O0/O2 R_ARM_CALL resolves to defined symbol"
+        },
+        {
+          "symbol": "_ZN13MemoryManager5AllocEjPKcib",
+          "va": "0x27ce78",
+          "size": 100,
+          "call_sites": [
+            "0xd310c"
+          ],
+          "provider": "separately registered candidate at ../memory_manager/memory_alloc.cpp; combined link not verified"
+        },
+        {
+          "symbol": "memset",
+          "va": "0xb65b0",
+          "call_sites": [
+            "0xd3120"
+          ],
+          "provider": "named external libc PLT import; final link not verified"
+        },
+        {
+          "symbol": "_ZN8CHashMapIPKciLi7EE6InsertES1_i",
+          "va": "0xd261c",
+          "size": 1640,
+          "call_sites": [
+            "0xd31a0"
+          ],
+          "provider": "named extern; body not registered as C++ candidate"
+        },
+        {
+          "symbol": "_ZN13MemoryManager4FreeEPKv",
+          "va": "0x27c2d0",
+          "size": 348,
+          "call_sites": [
+            "0xd31b4"
+          ],
+          "provider": "separately registered candidate at ../memory_manager/memory_free.cpp; combined link not verified"
+        },
+        {
+          "symbol": "_Z21Variable_BuiltIn_FindPKc",
+          "va": "0x1f3a5c",
+          "size": 220,
+          "tail_branch_site": "0xd3224",
+          "provider": "named extern; body not registered as C++ candidate"
+        }
+      ],
+      "direct_call_edge_set": [
+        {
+          "site": "0xd2f70",
+          "target": "0xdb8c8",
+          "symbol": "_Z8YYStrDupPKc",
+          "kind": "BL",
+          "state": "named extern unresolved"
+        },
+        {
+          "site": "0xd2fac",
+          "target": "0x1eeb88",
+          "symbol": "_Z21CHashMapCalculateHashIPKcEjT_",
+          "kind": "BL",
+          "state": "same-TU definition; O0/O2 R_ARM_CALL resolves"
+        },
+        {
+          "site": "0xd3080",
+          "target": "0xd2054",
+          "symbol": "_Z40Code_Variable_Find_Slot_From_Global_NamePKc",
+          "kind": "BL",
+          "state": "same-TU definition; O0 R_ARM_CALL resolves; O2 inline"
+        },
+        {
+          "site": "0xd309c",
+          "target": "0xdb8c8",
+          "symbol": "_Z8YYStrDupPKc",
+          "kind": "BL",
+          "state": "named extern unresolved"
+        },
+        {
+          "site": "0xd310c",
+          "target": "0x27ce78",
+          "symbol": "_ZN13MemoryManager5AllocEjPKcib",
+          "kind": "BL",
+          "state": "registered cross-module provider; combined link unverified"
+        },
+        {
+          "site": "0xd3120",
+          "target": "0xb65b0",
+          "symbol": "memset",
+          "kind": "BL to PLT",
+          "state": "named external libc provider"
+        },
+        {
+          "site": "0xd31a0",
+          "target": "0xd261c",
+          "symbol": "_ZN8CHashMapIPKciLi7EE6InsertES1_i",
+          "kind": "BL",
+          "state": "named extern unresolved"
+        },
+        {
+          "site": "0xd31b4",
+          "target": "0x27c2d0",
+          "symbol": "_ZN13MemoryManager4FreeEPKv",
+          "kind": "BL",
+          "state": "registered cross-module provider; combined link unverified"
+        },
+        {
+          "site": "0xd31e8",
+          "target": "0xdb8c8",
+          "symbol": "_Z8YYStrDupPKc",
+          "kind": "BL",
+          "state": "named extern unresolved"
+        },
+        {
+          "site": "0xd320c",
+          "target": "0xd1f74",
+          "symbol": "_Z39Code_Variable_Find_Slot_From_Local_NamePKc",
+          "kind": "BL",
+          "state": "same-TU definition; O0/O2 R_ARM_CALL resolves"
+        }
+      ],
+      "direct_branch_edge_set": [
+        {
+          "site": "0xd3224",
+          "target": "0x1f3a5c",
+          "symbol": "_Z21Variable_BuiltIn_FindPKc",
+          "kind": "tail B",
+          "state": "named extern unresolved"
+        }
+      ],
+      "inbound_direct_edges": [
+        {
+          "caller": "_Z9VARI_LoadPhjS_",
+          "va": "0x1dca8c",
+          "site": "0x1dcb80",
+          "kind": "BL",
+          "scope": "observed caller"
+        },
+        {
+          "caller": "_Z9VARI_LoadPhjS_",
+          "va": "0x1dca8c",
+          "site": "0x1dcbcc",
+          "kind": "BL",
+          "scope": "observed caller"
+        },
+        {
+          "caller": "_Z12LoadGameDataPvj",
+          "site": "0x1dddf4",
+          "kind": "BL",
+          "scope": "statically observed dead path per existing reverse-v1 claims"
+        }
+      ],
+      "body_relocations": [],
+      "gap": "YYStrDup, CHashMap Insert and Variable_BuiltIn_Find remain unrecovered named externs; memset is an imported libc edge. MemoryManager Alloc/Free candidates are registered in another module but no combined link is proved. The name-table/map producer lifecycle, full caller census, EHABI/fault behavior and runtime execution/equivalence remain unverified."
+    },
+    {
       "entry": "0x1eeb88",
       "size": 32,
       "end": "0x1eeba8",
@@ -202,7 +607,7 @@
       "isa": "arm",
       "language": "C++",
       "translation_source": "code_variable_find_slot_from_name_helpers.cpp",
-      "translation_source_sha256": "14cdabf2e50e085ae03d1c7d3544574f24451555514960d83369f49883db482f",
+      "translation_source_sha256": "891929cebdbc5e20bdfc611f2916c87dd26fa126bf0a88ac2029a6d84977ee42",
       "translation": "complete_compiled_candidate",
       "semantics": "local_contract_recovered",
       "tier": "bytecode_anchored",
@@ -240,7 +645,7 @@
       "isa": "arm",
       "language": "C++",
       "translation_source": "code_variable_find_slot_from_name_helpers.cpp",
-      "translation_source_sha256": "14cdabf2e50e085ae03d1c7d3544574f24451555514960d83369f49883db482f",
+      "translation_source_sha256": "891929cebdbc5e20bdfc611f2916c87dd26fa126bf0a88ac2029a6d84977ee42",
       "translation": "complete_compiled_candidate",
       "semantics": "local_contract_recovered",
       "tier": "bytecode_anchored",
@@ -268,7 +673,7 @@
       "isa": "arm",
       "language": "C++",
       "translation_source": "code_variable_find_slot_from_name_helpers.cpp",
-      "translation_source_sha256": "14cdabf2e50e085ae03d1c7d3544574f24451555514960d83369f49883db482f",
+      "translation_source_sha256": "891929cebdbc5e20bdfc611f2916c87dd26fa126bf0a88ac2029a6d84977ee42",
       "translation": "complete_compiled_candidate",
       "semantics": "local_contract_recovered",
       "tier": "bytecode_anchored",
@@ -629,9 +1034,10 @@
     "CreateArgumentsObject",
     "initial Context Stack array, Top/Max/GC-state ownership and runtime provider bindings",
     "g_instanceVarLookup writes are enumerated; map contents and producer/lifecycle contract remain open",
-    "g_VarNamesGlobal writes are enumerated; +0x00/+0x04/+0x0c table lifecycle/content contract remains open"
+    "g_VarNamesGlobal writes are enumerated; +0x00/+0x04/+0x0c table lifecycle/content contract remains open",
+    "FindAlloc/Find_Set external provider bodies remain open: YYStrDup, CHashMap<const char*,int,7>::Insert, weak cARRAY_OF_POINTERS::setLength, Variable_BuiltIn_Find, and imported memset"
   ],
-  "scope": "Local ScriptRef/GetCode/local stack, actual GC Context Stack helpers, the Code_Variable_Find_Slot_From_Name dispatcher and local/global name helpers, plus same-translation-unit C++ provider candidates for the const-char-pointer hash/compare specializations and the recovered _Z10murmurhashPKcjj body. O0/O2 ET_REL relocations resolve the hash tail edge to the local definition; strlen remains an external import. Name-table/map producer lifecycle, initial context-stack ownership, final combined link/runtime bindings and execution remain open. No combined link, original/candidate execution or full object/initial-state closure.",
+  "scope": "Local ScriptRef/GetCode/local stack, actual GC Context Stack helpers, Code_Variable_Find_Slot_From_Name, FindAlloc, and Find_Set dispatch/lookup bodies, and same-TU hash/compare/murmurhash providers. Same-TU provider bodies are defined; O2 may inline a small helper. Name-table/map producers, named FindAlloc/Find_Set extern providers, final combined link/runtime bindings and execution remain open. No combined link, original/candidate execution or full object/initial-state closure.",
   "additional_headers_sha256": {
     "context_stack.hpp": "a7df98e62c556e170e868600f3221a9501d2a5345b0bc018175cada666afff61",
     "../object_base/object_helpers.hpp": "1862251f9111786de5ff98fc49dd55593c6fc04f5924306a12ea537f6a9831ad",
