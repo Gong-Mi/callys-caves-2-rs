@@ -1147,11 +1147,8 @@
       {"symbol": "_Z16F_JS_Object_sealR6RValueP9CInstanceS2_iPS_", "va": "0x2509cc", "site": "0x250a60", "return_use": "cmp r0,#2 at 0x250a64"}
     ],
     "unresolved_direct_providers": [
-      "_Z33Code_Variable_Find_Slot_From_NameP12YYObjectBasePKc @0xd21ec (C++ ABI body unresolved; separate C candidate is not this symbol)",
-      "_ZN12YYObjectBase3AddEPKcR6RValuei @0x199b84",
-      "_Z38Code_Variable_FindAlloc_Slot_From_NameP12YYObjectBasePKc @0xd2c84",
-      "_Z16FREE_RValue__PreP6RValue @0xc0a7c",
-      "_Z7YYErrorPKcz @0xd547c"
+      "_ZN12YYObjectBase3AddEPKcR6RValuei @0x199b84 (distinct from the three Add overloads registered in this batch)",
+      "_Z16FREE_RValue__PreP6RValue @0xc0a7c (STB_WEAK)"
     ],
     "return_surface": "The bool-derived initial status is raw 0/2; selected successful paths return raw 1. JS_DefineOwnProperty tail-branches to this result, JS_Array_DefineOwnProperty passes it through, and freeze/seal compare with 2. Source-level status names are unclaimed.",
     "full_descriptor_layout_claim": false,
@@ -1787,5 +1784,272 @@
     ],
     "original_executed": false,
     "runtime_equivalence": "not_measured"
+  },
+  "yyobjectbase_add_overloads": {
+    "image_sha256": "3bbedd09ad0cc60f3f3cad86a257275f841d3910c11f05985bcaecc6bc0fbe3a",
+    "candidate_source": "js_put_helpers.cpp",
+    "candidate_note": "Exact Itanium symbols are emitted from C-linkage ABI adapters with explicit receiver; the shared partial YYObjectBase declaration was not extended and no complete class layout is claimed.",
+    "targets": [
+      {
+        "symbol": "_ZN12YYObjectBase3AddEPKcPS_i",
+        "entry": "0x19946c",
+        "size": 112,
+        "boundary": "defined_dynsym",
+        "binding": "STB_GLOBAL",
+        "isa": "arm",
+        "body_sha256": "036fa20794972ff74ecc0765fbfa040736aea69b1056a94a152e139539f56a8f",
+        "word_count": 28,
+        "instruction_words": 28,
+        "pool_words": 0,
+        "pool_addresses": [],
+        "direct_calls": [
+          {
+            "site": "0x199480",
+            "target": "_ZN12YYObjectBase12IsExtensibleEv",
+            "va": "0x19220c",
+            "provider": "object_property_eligibility.cpp"
+          },
+          {
+            "site": "0x199494",
+            "target": "_ZN12YYObjectBase16FindOrAllocValueEPKc",
+            "va": "0x196bc4",
+            "provider_state": "named_unrestored_internal"
+          },
+          {
+            "site": "0x1994d4",
+            "target": "_Z16FREE_RValue__PreP6RValue",
+            "va": "0xc0a7c",
+            "binding": "STB_WEAK",
+            "provider_state": "unresolved"
+          },
+          {
+            "site": "0x1994d0",
+            "target": "_Z22DeterminePotentialRootP12YYObjectBaseS0_",
+            "va": "0x191710",
+            "edge": "tail branch",
+            "provider": "../vm_exec/vm_value_helpers.cpp"
+          }
+        ],
+        "local_contract": "If not extensible return. Find named slot; conditional FREE_RValue__Pre when ((rawKind-1)&0x00fffffc)==0; store object pointer at +0, int at +8, kind 6 at +0x0c; tail-branch DeterminePotentialRoot(this,value).",
+        "original_executed": false
+      },
+      {
+        "symbol": "_ZN12YYObjectBase3AddEPKcbi",
+        "entry": "0x1998e0",
+        "size": 128,
+        "boundary": "defined_dynsym",
+        "binding": "STB_GLOBAL",
+        "isa": "arm",
+        "body_sha256": "2798745ba389883885a11ca5dc7973017d75188aea1ace226207824b728776b1",
+        "word_count": 32,
+        "instruction_words": 32,
+        "pool_words": 0,
+        "pool_addresses": [],
+        "direct_calls": [
+          {
+            "site": "0x1998f4",
+            "target": "_ZN12YYObjectBase12IsExtensibleEv",
+            "va": "0x19220c",
+            "provider": "object_property_eligibility.cpp"
+          },
+          {
+            "site": "0x199908",
+            "target": "_ZN12YYObjectBase16FindOrAllocValueEPKc",
+            "va": "0x196bc4",
+            "provider_state": "named_unrestored_internal"
+          },
+          {
+            "site": "0x199958",
+            "target": "_Z16FREE_RValue__PreP6RValue",
+            "va": "0xc0a7c",
+            "binding": "STB_WEAK",
+            "provider_state": "unresolved"
+          }
+        ],
+        "local_contract": "If not extensible return. Find named slot; conditional old-value release; duplicate low-word zero stores; then high=0 for false or 0x3ff00000 for true, int at +8, kind 13 at +0x0c.",
+        "original_executed": false
+      },
+      {
+        "symbol": "_ZN12YYObjectBase3AddEPKcii",
+        "entry": "0x199960",
+        "size": 112,
+        "boundary": "defined_dynsym",
+        "binding": "STB_GLOBAL",
+        "isa": "arm",
+        "body_sha256": "a9be41b420ffa0cf012058d36acb33f156d758267a7b6989cba7e6acba709689",
+        "word_count": 28,
+        "instruction_words": 28,
+        "pool_words": 0,
+        "pool_addresses": [],
+        "direct_calls": [
+          {
+            "site": "0x199974",
+            "target": "_ZN12YYObjectBase12IsExtensibleEv",
+            "va": "0x19220c",
+            "provider": "object_property_eligibility.cpp"
+          },
+          {
+            "site": "0x199988",
+            "target": "_ZN12YYObjectBase16FindOrAllocValueEPKc",
+            "va": "0x196bc4",
+            "provider_state": "named_unrestored_internal"
+          },
+          {
+            "site": "0x1999c8",
+            "target": "_Z16FREE_RValue__PreP6RValue",
+            "va": "0xc0a7c",
+            "binding": "STB_WEAK",
+            "provider_state": "unresolved"
+          }
+        ],
+        "local_contract": "If not extensible return. Find named slot; conditional old-value release; load signed int to VFP; store second int at +8; preserve vcvt.f64.s32 after that store; write kind 0 at +0x0c, then binary64 low/high at +0/+4.",
+        "original_executed": false
+      }
+    ]
+  },
+  "yy_error": {
+    "image_sha256": "3bbedd09ad0cc60f3f3cad86a257275f841d3910c11f05985bcaecc6bc0fbe3a",
+    "symbol": "_Z7YYErrorPKcz",
+    "entry": "0xd547c",
+    "size": 228,
+    "boundary": "defined_dynsym",
+    "binding": "STB_GLOBAL",
+    "isa": "arm",
+    "body_sha256": "974b869e3b162893076dd1b3130199224c1cd6e84a6634c21c6083fde5833786",
+    "word_count": 57,
+    "instruction_words": 52,
+    "pool_words": 5,
+    "pool_add_pairs": [
+      {
+        "pool": "0xd554c",
+        "word": "0x0031c7bc",
+        "load_site": "0xd5488",
+        "pc_base": "0xd5490",
+        "add_site": "0xd5494",
+        "resolved_got_base": "0x3f1c58"
+      },
+      {
+        "pool": "0xd5550",
+        "word": "0xffffbd00",
+        "load_site": "0xd5490",
+        "consumer": "0xd54a0",
+        "resolved_slot": "0x3ed958",
+        "symbol": "__stack_chk_guard"
+      },
+      {
+        "pool": "0xd5554",
+        "word": "0xffffbfdc",
+        "load_site": "0xd5498",
+        "consumer": "0xd54ac",
+        "resolved_slot": "0x3edc34",
+        "symbol": "g_fSuppressErrors"
+      },
+      {
+        "pool": "0xd5558",
+        "word": "0xffffbf14",
+        "load_site": "0xd54bc",
+        "consumer": "0xd54c4",
+        "resolved_slot": "0x3edb6c",
+        "symbol": "Code_Error_Occured"
+      },
+      {
+        "pool": "0xd555c",
+        "word": "0xffffbfe0",
+        "load_site": "0xd5524",
+        "consumer": "0xd5528",
+        "resolved_slot": "0x3edc38",
+        "symbol": "g_bLaunchedFromPlayer"
+      }
+    ],
+    "got_relocations": [
+      {
+        "slot": "0x3ed958",
+        "file_offset": "0x3ec958",
+        "relocation": "R_ARM_GLOB_DAT",
+        "symbol": "__stack_chk_guard",
+        "raw_word": "0x00000000",
+        "symbol_va": "UND"
+      },
+      {
+        "slot": "0x3edb6c",
+        "file_offset": "0x3ecb6c",
+        "relocation": "R_ARM_RELATIVE",
+        "symbol": "Code_Error_Occured",
+        "target_va": "0x47f3c4",
+        "raw_word": "0x0047f3c4",
+        "size": 1
+      },
+      {
+        "slot": "0x3edc34",
+        "file_offset": "0x3ecc34",
+        "relocation": "R_ARM_RELATIVE",
+        "symbol": "g_fSuppressErrors",
+        "target_va": "0x47b238",
+        "raw_word": "0x0047b238",
+        "size": 1
+      },
+      {
+        "slot": "0x3edc38",
+        "file_offset": "0x3ecc38",
+        "relocation": "R_ARM_RELATIVE",
+        "symbol": "g_bLaunchedFromPlayer",
+        "target_va": "0x7590d2",
+        "raw_word": "0x007590d2",
+        "size": 1
+      }
+    ],
+    "calls": [
+      {
+        "site": "0xd5508",
+        "target": "vsprintf@plt",
+        "plt_va": "0xb667c"
+      },
+      {
+        "site": "0xd5520",
+        "target": "_Z17Error_Show_ActionPKcb",
+        "va": "0xecf70"
+      },
+      {
+        "site": "0xd5538",
+        "target": "_Z14YYGML_game_endv",
+        "va": "0x10c320"
+      },
+      {
+        "site": "0xd5540",
+        "target": "__stack_chk_fail@plt",
+        "plt_va": "0xb65d4"
+      },
+      {
+        "site": "0xd5548",
+        "target": "exit@plt",
+        "plt_va": "0xb6688"
+      }
+    ],
+    "variadic_contract": {
+      "abi": "armv7a-linux-androideabi AAPCS-base",
+      "named_format": "r0",
+      "unnamed_register_words": [
+        "r1",
+        "r2",
+        "r3"
+      ],
+      "va_cursor": "entry S-12 (saved r1), then S-8 (saved r2), S-4 (saved r3), then caller stack at S",
+      "target_object_observation": "O0/O2 emit the va cursor at saved r1 and pass it to vsprintf in r2",
+      "host_va_list_used": false
+    },
+    "error_flow": "save canary; set Code_Error_Occured byte; first suppression gate skips formatting; otherwise vsprintf into 1024-byte buffer, second live suppression gate, Error_Show_Action(buffer,1), then live launched flag: zero calls exit(1), nonzero calls YYGML_game_end; returning paths validate canary.",
+    "observed_callers": [
+      {
+        "symbol": "_Z29JS_DefineOwnProperty_InternalP12YYObjectBasePKcP6RValueb",
+        "va": "0x247d44",
+        "call_site": "0x24826c"
+      }
+    ],
+    "unresolved_direct_providers": [
+      "vsprintf/libc final binding",
+      "other YYError callers not exhaustively scanned",
+      "fault/format edge cases and EHABI"
+    ],
+    "original_executed": false
   }
 }

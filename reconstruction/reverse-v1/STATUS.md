@@ -1,6 +1,16 @@
 # 状态与定性
 
-## 当前断点：JS_Object_Put（JS 属性写入链本体，静态 ARM32 C++）
+## 当前断点：YYObjectBase::Add 三重载与 YYError（静态 ARM32 C++）
+
+固定原件 `libyoyo-armv7.so` SHA256 `3bbedd09ad0cc60f3f3cad86a257275f841d3910c11f05985bcaecc6bc0fbe3a`。本批恢复并登记四个 GLOBAL/ARM dynsym 符号：`_ZN12YYObjectBase3AddEPKcPS_i@0x19946c`（112B/28词，body SHA256 `036fa20794972ff74ecc0765fbfa040736aea69b1056a94a152e139539f56a8f`）、`_ZN12YYObjectBase3AddEPKcbi@0x1998e0`（128B/32词，`2798745ba389883885a11ca5dc7973017d75188aea1ace226207824b728776b1`）、`_ZN12YYObjectBase3AddEPKcii@0x199960`（112B/28词，`a9be41b420ffa0cf012058d36acb33f156d758267a7b6989cba7e6acba709689`）与 `_Z7YYErrorPKcz@0xd547c`（228B/57词，其中52条指令+5池字，`974b869e3b162893076dd1b3130199224c1cd6e84a6634c21c6083fde5833786`）。原字表新增145行。候选在 `cpp/object_base/js_put_helpers.cpp`，SHA256 `3ede23a969b8b93cb66a012978b9ccdca418354092d0fd66fd94284c491dbffc`；因共享 `YYObjectBase` 仍为 partial class，本批 Add 体以显式 receiver 的 C-linkage ABI adapter 发出原 Itanium 符号，不扩展任何头文件、不宣称完整类布局。
+
+Add 三体均保留 `IsExtensible`→`FindOrAllocValue`→条件 `FREE_RValue__Pre` 顺序；对象指针重载保留 `DeterminePotentialRoot` 尾分支，bool 重载保留重复低字写与 kind 13 的双字位型，int 重载保留 ARM VFP `vcvt.f64.s32` 与属性/类型/数值的原顺序。YYError 用 ARM32 AAPCS-base `__builtin_va_start` + 同目标 `vsprintf`：变参 cursor 从入口 S-12 的保存 r1 开始，连续经过 r2/r3 保存字后进入调用者栈参；不使用宿主 va_list 布局。保留 1024B 输出缓冲、错误字节写、两次 suppression 读取、Error_Show_Action、launch 分支、game_end/exit 与 canary 收尾。
+
+JS_DefineOwnProperty_Internal 的 YYError 边 `0x24826c -> 0xd547c` 现有本 TU O0/O2 候选；`Find_Slot@0xd21ec`（`0x247e60`）和 `FindAlloc@0xd2c84`（`0x247f58`）精确 C++ 候选已在 scripting 登记，但本批未做组合链接。重要差异：该 caller 的 Add 边 `0x247f38` 实际目标是 `_ZN12YYObjectBase3AddEPKcR6RValuei@0x199b84`，与本批三个 Add 重载的 mangled symbol 均不同，故仍 open；弱 `FREE_RValue__Pre@0xc0a7c` 也仍 open。不得把三个 Add overload 计作该直接边已闭合。
+
+指定 ARMv7 freestanding C++17 `-Werror` 命令下，修改后的 `js_put_helpers.cpp` O0/O2 编译通过，ET_REL 对象 SHA256 分别为 `a8ad7af0d928db00d86c9c821882bedf76e640ee0360d7ba3974d0a7408ce6d8` 与 `e963dfdc744fd8170ef4030b365fbdb12e4adad96505c8f434729f3190327c91`；两档均定义四个目标符号。O0/O2 对象中可见 YYError 的 AAPCS 保存寄存器 cursor 与 `vsprintf` 调用；`js_define_own_property_internal.cpp` 消费 TU 也分别 O0/O2 编译通过，YYError 的 `R_ARM_CALL` 重定位分别为 O0 `0x2b8/0x2d8`、O2 `0x588`。这只是分对象定义/引用证据，未组合链接。未改头文件、未运行全模块 verifier、harness、测试或组合链接，未执行原件/候选；最终 libc 链接、EHABI、其他 caller、故障与运行等价仍未证。
+
+## 上一批：JS_Object_Put（JS 属性写入链本体，静态 ARM32 C++）
 
 目标按盘上 `.dynsym` 复核为 `_Z13JS_Object_PutP12YYObjectBaseP6RValuePKcb`（brief 提供的 `_Z12JS_Object_PutP12YYObjectBaseP6RValuePKcS2_b` 不存在），`0x24f118` / 408B / GLOBAL FUNC / ARM；实际 ABI 形参为 object、assigned RValue、name、bool。C++ 返回类型未由修饰名编码，候选用 `void`，不主张返回语义。固定原件 SHA256 `3bbedd09ad0cc60f3f3cad86a257275f841d3910c11f05985bcaecc6bc0fbe3a`，body SHA256 `3c856a8c399f1fbf34bc31b738a2a669b36b58ff83c8081dbda413c4df1ec2ba`；`original-words.tsv` 新增 102/102 词（99 指令 + `0x24f2a4..0x24f2ac` 三池字）。译文在 `cpp/object_base/js_put_helpers.cpp`，源 SHA256 `f336035cda787a953b95ae301fcac68ec167f2da762b4ee0e91309bec1381db3`；规范声明已加到 `object_helpers.hpp`，SHA256 `1ef189d88ab479821032e42af091543fa7d9800f42602e236869f961555d409b`。共享 TU 的六条 functions.json 源绑定已同步。
 

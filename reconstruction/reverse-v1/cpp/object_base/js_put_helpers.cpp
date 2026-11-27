@@ -751,3 +751,126 @@ void JS_Object_Put(YYObjectBase *object, RValue *assignedValue,
                          reinterpret_cast<RValue *>(&storedValue), statusFlag); // 0x24f274
 }
 
+/* Three separate global ABI entries from YYObjectBase::Add's overload family.
+ * The shared partial YYObjectBase declaration is outside this TU's writable
+ * seam, so each definition spells the implicit receiver explicitly and binds
+ * its exact original Itanium symbol. No complete class layout is claimed. */
+namespace {
+constexpr uint32_t kAddCleanupMask = 0x00fffffcu;
+using AddRawWord = uint32_t __attribute__((may_alias));
+
+inline __attribute__((always_inline)) void addReleaseOldValue(RValue *slot) {
+    const uint32_t rawKind = object_wire::read(object_wire::address(slot), 0x0cu);
+    if (((rawKind - 1u) & kAddCleanupMask) == 0u) {
+        FREE_RValue__Pre(slot);
+    }
+}
+inline __attribute__((always_inline)) void addWriteWord(uint32_t address,
+                                                         uint32_t value) {
+    *reinterpret_cast<volatile AddRawWord *>(static_cast<uintptr_t>(address)) = value;
+}
+}
+
+extern "C" RValue *YYObjectBaseFindOrAllocValue(YYObjectBase *, const char *)
+    __asm__("_ZN12YYObjectBase16FindOrAllocValueEPKc");
+
+extern "C" void YYObjectBaseAddObject(YYObjectBase *, const char *, YYObjectBase *, int)
+    __asm__("_ZN12YYObjectBase3AddEPKcPS_i");
+extern "C" void YYObjectBaseAddObject(YYObjectBase *self, const char *name,
+                                      YYObjectBase *value, int attributes) {
+    if (self->IsExtensible() == 0u) {                                // 0x199480..84
+        return;
+    }
+    RValue *const slot = YYObjectBaseFindOrAllocValue(self, name);   // 0x199494
+    addReleaseOldValue(slot);                                        // 0x199498..0x1994d8
+    const uint32_t slotAddress = object_wire::address(slot);
+    object_wire::write(slotAddress, 0x00u, object_wire::address(value)); // 0x1994b8
+    object_wire::write(slotAddress, 0x08u, static_cast<uint32_t>(attributes)); // 0x1994c0
+    object_wire::write(slotAddress, 0x0cu, 6u);                       // 0x1994c8
+    DeterminePotentialRoot(self, value);                             // 0x1994d0 tail branch
+}
+
+extern "C" void YYObjectBaseAddBoolean(YYObjectBase *, const char *, bool, int)
+    __asm__("_ZN12YYObjectBase3AddEPKcbi");
+extern "C" void YYObjectBaseAddBoolean(YYObjectBase *self, const char *name,
+                                       bool value, int attributes) {
+    if (self->IsExtensible() == 0u) {                                // 0x1998f4..f8
+        return;
+    }
+    RValue *const slot = YYObjectBaseFindOrAllocValue(self, name);   // 0x199908
+    addReleaseOldValue(slot);                                        // 0x19990c..0x19995c
+    const uint32_t slotAddress = object_wire::address(slot);
+    object_wire::write(slotAddress, 0x00u, 0u);                       // 0x199930
+    const uint32_t high = value ? 0x3ff00000u : 0u;                  // 0x199928..48
+    object_wire::write(slotAddress, 0x00u, 0u);                       // 0x199948
+    object_wire::write(slotAddress, 0x04u, high);                     // 0x19994c
+    object_wire::write(slotAddress, 0x08u, static_cast<uint32_t>(attributes)); // 0x19994c
+    object_wire::write(slotAddress, 0x0cu, 13u);                      // 0x199950
+}
+
+extern "C" void YYObjectBaseAddInteger(YYObjectBase *, const char *, int, int)
+    __asm__("_ZN12YYObjectBase3AddEPKcii");
+extern "C" void YYObjectBaseAddInteger(YYObjectBase *self, const char *name,
+                                       int value, int attributes) {
+    if (self->IsExtensible() == 0u) {                                // 0x199974..78
+        return;
+    }
+    RValue *const slot = YYObjectBaseFindOrAllocValue(self, name);   // 0x199988
+    addReleaseOldValue(slot);                                        // 0x19998c..0x1999cc
+    const uint32_t slotAddress = object_wire::address(slot);
+    uint32_t numericLow;
+    uint32_t numericHigh;
+    __asm__ volatile("vmov s15, %0" : : "r"(value) : "d7", "memory"); // 0x1999a8
+    addWriteWord(slotAddress + 0x08u, static_cast<uint32_t>(attributes)); // 0x1999b0
+    __asm__ volatile(
+        "vcvt.f64.s32 d7, s15\n\t"
+        "vmov %0, %1, d7"
+        : "=&r"(numericLow), "=&r"(numericHigh)
+        :
+        : "d7", "memory");                                      // 0x1999b4..bc
+    addWriteWord(slotAddress + 0x0cu, 0u);                           // 0x1999b8
+    addWriteWord(slotAddress, numericLow);                           // 0x1999c0
+    addWriteWord(slotAddress + 0x04u, numericHigh);                  // 0x1999c0
+}
+
+/* YYError's original variadic bridge is ARM32 AAPCS-base, not LP64. For
+ * entry SP S, target va_start exposes the saved core argument words at
+ * S-12/r1, S-8/r2, S-4/r3, then the caller's first stack argument at S; r0
+ * remains the named format pointer. The target va_list cursor traverses that
+ * contiguous word stream. This is a target builtin contract, not host va_list
+ * layout. */
+extern "C" int vsprintf(char *, const char *, __builtin_va_list);
+extern "C" volatile uint8_t Code_Error_Occured;
+extern "C" volatile uint8_t g_fSuppressErrors;
+extern "C" volatile uint8_t g_bLaunchedFromPlayer;
+extern "C" volatile uint32_t __stack_chk_guard;
+extern "C" void exit(int) __attribute__((noreturn));
+extern "C" void __stack_chk_fail(void) __attribute__((noreturn));
+extern void Error_Show_Action(const char *, bool); // _Z17Error_Show_ActionPKcb @0xecf70
+extern void YYGML_game_end();                    // _Z14YYGML_game_endv @0x10c320
+
+void YYError(const char *format, ...) {
+    char message[1024];
+    const uint32_t savedCanary = __stack_chk_guard;                  // 0xd54a8
+    Code_Error_Occured = 1u;                                         // 0xd54c8
+
+    if (g_fSuppressErrors == 0u) {                                    // 0xd54b0..b8
+        __builtin_va_list arguments;
+        __builtin_va_start(arguments, format);
+        vsprintf(message, format, arguments);                        // 0xd5508
+        __builtin_va_end(arguments);
+
+        if (g_fSuppressErrors == 0u) {                                // 0xd550c..14
+            Error_Show_Action(message, true);                         // 0xd5520
+            if (g_bLaunchedFromPlayer == 0u) {                        // 0xd552c..34
+                exit(1);                                              // 0xd5548
+            }
+            YYGML_game_end();                                         // 0xd5538
+        }
+    }
+
+    if (__stack_chk_guard != savedCanary) {                           // 0xd54d0..d8, 0xd5530..40
+        __stack_chk_fail();                                            // 0xd5540
+    }
+}
+

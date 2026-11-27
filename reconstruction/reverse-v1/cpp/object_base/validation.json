@@ -488,5 +488,232 @@
     "equivalence_axis_4": "not_measured",
     "phase_complete": false,
     "original_executed": false
+  },
+  "js_put_helpers_add_overloads_batch": {
+    "scope": "First incremental static ARM32 C++ stage: three exact YYObjectBase::Add overload ABI entries and refreshed already-registered JS_DefineOwnProperty_Internal scripting provider edges. YYError is intentionally deferred to the next stage. No tests, verifier, harness, combined link, or execution.",
+    "base_head": "7a4dfd0ec0a06c0b326fdeb2124098afc6f1242a",
+    "image_sha256": "3bbedd09ad0cc60f3f3cad86a257275f841d3910c11f05985bcaecc6bc0fbe3a",
+    "input_sha256": {
+      "reconstruction/reverse-v1/cpp/object_base/js_put_helpers.cpp": "a5c21261cf7018970865281df4445dfc4c6c281f5fc2c27c16f64104df64ed91",
+      "reconstruction/reverse-v1/cpp/object_base/object_helpers.hpp": "1ef189d88ab479821032e42af091543fa7d9800f42602e236869f961555d409b",
+      "reconstruction/reverse-v1/cpp/object_base/object_internal.hpp": "7e32a08e93e8d2c5de64e7a692860d252d87dd96304544a4c734886b4d6adb74",
+      "reconstruction/reverse-v1/cpp/vm_exec/vm_exec.hpp": "1887d564102a65dfe45a5f1127044d9db5069460e31af0a2643f70fc99b2dec0",
+      "reconstruction/reverse-v1/cpp/vm_buffer/vm_buffer.hpp": "b768327c3d07accf4f0824b6e70c229831225af339cab593fe9c357fd274ad12",
+      "reconstruction/reverse-v1/cpp/memory_manager/cbucket_classes.hpp": "40923b744ecd55952b038fef0bc07af137ef3a7adefa6b25382c8fd415727554",
+      "reconstruction/reverse-v1/cpp/scripting/context_stack.hpp": "a7df98e62c556e170e868600f3221a9501d2a5345b0bc018175cada666afff61",
+      "reconstruction/reverse-v1/cpp/vm_exec/vm_entry_runtime.hpp": "c1bcb06562ee96f51542853dea50dc775a52bf96f9121ba4c861a1dc85fbb7ee",
+      "reconstruction/reverse-v1/cpp/scripting/script_runtime.hpp": "b2243ad0b88c073855c0a8c9721c5803d2133526769fb5942ae3458b5377304d",
+      "reconstruction/reverse-v1/cpp/ccode/ccode.hpp": "a0de43f2d3a8a1c329e54a87e9115521c35301c2a662dea36c72a349cd4b2642",
+      "reconstruction/reverse-v1/cpp/object_base/functions.json": "dc04ec0374301a1cab054adbc47ad042e82ae85ae1a2f37214cb00110962a948",
+      "reconstruction/reverse-v1/cpp/object_base/layout-evidence.json": "ae0cd31875ca79b868b5e6fb91dca6166dda3a55a434f96914d84d7a6fbee08d",
+      "reconstruction/reverse-v1/cpp/object_base/original-words.tsv": "9fee45ceae7b13598794b049ad600782adb28268529332547c334d69ac7e9539"
+    },
+    "entries": [
+      {
+        "symbol": "_ZN12YYObjectBase3AddEPKcPS_i",
+        "entry": "0x19946c",
+        "size": 112,
+        "body_sha256": "036fa20794972ff74ecc0765fbfa040736aea69b1056a94a152e139539f56a8f",
+        "word_rows": 28,
+        "pool_words": 0
+      },
+      {
+        "symbol": "_ZN12YYObjectBase3AddEPKcbi",
+        "entry": "0x1998e0",
+        "size": 128,
+        "body_sha256": "2798745ba389883885a11ca5dc7973017d75188aea1ace226207824b728776b1",
+        "word_rows": 32,
+        "pool_words": 0
+      },
+      {
+        "symbol": "_ZN12YYObjectBase3AddEPKcii",
+        "entry": "0x199960",
+        "size": 112,
+        "body_sha256": "a9be41b420ffa0cf012058d36acb33f156d758267a7b6989cba7e6acba709689",
+        "word_rows": 28,
+        "pool_words": 0
+      }
+    ],
+    "edges_updated": [
+      "YYObjectBase::Add(const char*, YYObjectBase*, int)@0x19946c -> IsExtensible@0x19220c at 0x199480",
+      "YYObjectBase::Add(const char*, bool, int)@0x1998e0 -> IsExtensible@0x19220c at 0x1998f4",
+      "YYObjectBase::Add(const char*, int, int)@0x199960 -> IsExtensible@0x19220c at 0x199974",
+      "JS_DefineOwnProperty_Internal@0x247d44 -> Code_Variable_Find_Slot_From_Name@0xd21ec at 0x247e60 (exact scripting C++ candidate registered; no combined link)",
+      "JS_DefineOwnProperty_Internal@0x247d44 -> Code_Variable_FindAlloc_Slot_From_Name@0xd2c84 at 0x247f58 (exact scripting C++ candidate registered; no combined link)",
+      "JS_DefineOwnProperty_Internal@0x247d44 -> Add@0x199b84 remains open; direct symbol _ZN12YYObjectBase3AddEPKcR6RValuei differs from the three overloads above"
+    ],
+    "static_checks": {
+      "original_word_rows": 88,
+      "capstone_5_0_7_rows_match_raw_image_bytes": true,
+      "functions_json_valid": true,
+      "layout_evidence_json_valid": true,
+      "three_targets_defined_dynsym_global_arm": true,
+      "candidate_symbols_defined_O0_O2": true,
+      "candidate_object_ELF32_little_endian_ARM_ET_REL_O0_O2": true,
+      "js_put_helpers_translation_unit_O0_compiled": true,
+      "js_put_helpers_translation_unit_O2_compiled": true,
+      "header_touched": false,
+      "object_executed": false,
+      "original_executed": false,
+      "harness_or_tests_run": false,
+      "verifier_run": false,
+      "combined_link_performed": false
+    },
+    "compiler": {
+      "driver": "clang++",
+      "common_flags": [
+        "--target=armv7a-linux-androideabi",
+        "-nostdinc++",
+        "-march=armv7-a",
+        "-marm",
+        "-mfpu=vfpv3",
+        "-mfloat-abi=softfp",
+        "-std=c++17",
+        "-ffreestanding",
+        "-fno-builtin",
+        "-ffp-contract=off",
+        "-fno-sized-deallocation",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-c"
+      ],
+      "builds": [
+        {
+          "configuration": "O0",
+          "object": "/data/data/com.termux/files/home/.hermes/cache/scratch/wl67_add_overloads_stage1_r2/js_put_helpers-O0.o",
+          "object_sha256": "35de4a9021314ec43c1e2f2d745881f12e9855fbb7b90a6155df3e9276a331aa",
+          "format": "ELF32 little-endian ARM ET_REL"
+        },
+        {
+          "configuration": "O2",
+          "object": "/data/data/com.termux/files/home/.hermes/cache/scratch/wl67_add_overloads_stage1_r2/js_put_helpers-O2.o",
+          "object_sha256": "48158fe41703a98a6c61f4212478053b0785ce2a95a694006aade7ddf1b1c008",
+          "format": "ELF32 little-endian ARM ET_REL"
+        }
+      ]
+    },
+    "unresolved_direct_providers": [
+      "_ZN12YYObjectBase3AddEPKcR6RValuei@0x199b84 (the JS_DefineOwnProperty_Internal direct edge; not supplied by these overloads)",
+      "_Z16FREE_RValue__PreP6RValue@0xc0a7c (STB_WEAK)",
+      "_ZN12YYObjectBase16FindOrAllocValueEPKc@0x196bc4 (direct dependency of all three Add candidates)",
+      "_Z7YYErrorPKcz@0xd547c (intentionally deferred to second stage)"
+    ],
+    "equivalence_axis_4": "not_measured",
+    "phase_complete": false,
+    "original_executed": false
+  },
+  "js_put_helpers_yyerror_batch": {
+    "scope": "Second incremental static ARM32 C++ stage: variadic YYError@0xd547c body, ARM32 AAPCS va cursor, GOT dependencies and JS_DefineOwnProperty_Internal direct edge. Completes the requested source bodies; the distinct Add(const char*, RValue&, int) direct edge at 0x199b84 remains open. No tests, verifier, harness, combined link, or execution.",
+    "base_head": "7a4dfd0ec0a06c0b326fdeb2124098afc6f1242a",
+    "image_sha256": "3bbedd09ad0cc60f3f3cad86a257275f841d3910c11f05985bcaecc6bc0fbe3a",
+    "input_sha256": {
+      "reconstruction/reverse-v1/cpp/object_base/js_put_helpers.cpp": "3ede23a969b8b93cb66a012978b9ccdca418354092d0fd66fd94284c491dbffc",
+      "reconstruction/reverse-v1/cpp/object_base/js_define_own_property_internal.cpp": "af2f34c0006c63ff4c40263153edfa402249de2fb13f278ef412f1bde897831f",
+      "reconstruction/reverse-v1/cpp/object_base/object_helpers.hpp": "1ef189d88ab479821032e42af091543fa7d9800f42602e236869f961555d409b",
+      "reconstruction/reverse-v1/cpp/object_base/object_internal.hpp": "7e32a08e93e8d2c5de64e7a692860d252d87dd96304544a4c734886b4d6adb74",
+      "reconstruction/reverse-v1/cpp/vm_exec/vm_exec.hpp": "1887d564102a65dfe45a5f1127044d9db5069460e31af0a2643f70fc99b2dec0",
+      "reconstruction/reverse-v1/cpp/vm_buffer/vm_buffer.hpp": "b768327c3d07accf4f0824b6e70c229831225af339cab593fe9c357fd274ad12",
+      "reconstruction/reverse-v1/cpp/memory_manager/cbucket_classes.hpp": "40923b744ecd55952b038fef0bc07af137ef3a7adefa6b25382c8fd415727554",
+      "reconstruction/reverse-v1/cpp/scripting/context_stack.hpp": "a7df98e62c556e170e868600f3221a9501d2a5345b0bc018175cada666afff61",
+      "reconstruction/reverse-v1/cpp/vm_exec/vm_entry_runtime.hpp": "c1bcb06562ee96f51542853dea50dc775a52bf96f9121ba4c861a1dc85fbb7ee",
+      "reconstruction/reverse-v1/cpp/scripting/script_runtime.hpp": "b2243ad0b88c073855c0a8c9721c5803d2133526769fb5942ae3458b5377304d",
+      "reconstruction/reverse-v1/cpp/ccode/ccode.hpp": "a0de43f2d3a8a1c329e54a87e9115521c35301c2a662dea36c72a349cd4b2642",
+      "reconstruction/reverse-v1/cpp/object_base/functions.json": "53179ea34648b609325c7e5b953cdfbf354610600ed2e257f2f06db1b5c40332",
+      "reconstruction/reverse-v1/cpp/object_base/layout-evidence.json": "dd855c10b32d1f185735a4f5fcbdf92c46e409c0207e4f9e164113faa6a0eecf",
+      "reconstruction/reverse-v1/cpp/object_base/original-words.tsv": "cb3eec35e69140a01467ab0019b9a0d18b43fd0308da756e22521e86349e47cb"
+    },
+    "entries": [
+      {
+        "symbol": "_Z7YYErrorPKcz",
+        "entry": "0xd547c",
+        "size": 228,
+        "body_sha256": "974b869e3b162893076dd1b3130199224c1cd6e84a6634c21c6083fde5833786",
+        "word_rows": 57,
+        "pool_words": 5
+      }
+    ],
+    "edges_updated": [
+      "JS_DefineOwnProperty_Internal@0x247d44 -> YYError@0xd547c at 0x24826c (same-TU definition in js_put_helpers.cpp; compiled O0/O2, no combined link)",
+      "JS_DefineOwnProperty_Internal@0x247d44 -> Code_Variable_Find_Slot_From_Name@0xd21ec at 0x247e60 (exact scripting C++ candidate registered; no combined link)",
+      "JS_DefineOwnProperty_Internal@0x247d44 -> Code_Variable_FindAlloc_Slot_From_Name@0xd2c84 at 0x247f58 (exact scripting C++ candidate registered; no combined link)",
+      "JS_DefineOwnProperty_Internal@0x247d44 -> Add@0x199b84 remains open; exact direct symbol is _ZN12YYObjectBase3AddEPKcR6RValuei, distinct from the three requested overloads"
+    ],
+    "static_checks": {
+      "original_word_rows": 57,
+      "capstone_5_0_7_rows_match_raw_image_bytes": true,
+      "functions_json_valid": true,
+      "layout_evidence_json_valid": true,
+      "yyerror_defined_dynsym_global_arm": true,
+      "all_four_requested_symbols_defined_O0_O2": true,
+      "candidate_object_ELF32_little_endian_ARM_ET_REL_O0_O2": true,
+      "yyerror_vsprintf_relocation_present_O0_O2": true,
+      "aapcs_va_cursor_saved_r1_layout_verified_O0_O2": true,
+      "js_define_internal_consumer_YYError_relocation_O0_O2": true,
+      "GOT_global_dependencies_bound_to_original_slots": true,
+      "header_touched": false,
+      "object_executed": false,
+      "original_executed": false,
+      "harness_or_tests_run": false,
+      "verifier_run": false,
+      "combined_link_performed": false
+    },
+    "compiler": {
+      "driver": "clang++",
+      "common_flags": [
+        "--target=armv7a-linux-androideabi",
+        "-nostdinc++",
+        "-march=armv7-a",
+        "-marm",
+        "-mfpu=vfpv3",
+        "-mfloat-abi=softfp",
+        "-std=c++17",
+        "-ffreestanding",
+        "-fno-builtin",
+        "-ffp-contract=off",
+        "-fno-sized-deallocation",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-c"
+      ],
+      "builds": [
+        {
+          "configuration": "O0",
+          "object": "/data/data/com.termux/files/home/.hermes/cache/scratch/wl67_add_yyerror_final_r2/js_put_helpers-O0.o",
+          "object_sha256": "a8ad7af0d928db00d86c9c821882bedf76e640ee0360d7ba3974d0a7408ce6d8",
+          "format": "ELF32 little-endian ARM ET_REL"
+        },
+        {
+          "configuration": "O2",
+          "object": "/data/data/com.termux/files/home/.hermes/cache/scratch/wl67_add_yyerror_final_r2/js_put_helpers-O2.o",
+          "object_sha256": "e963dfdc744fd8170ef4030b365fbdb12e4adad96505c8f434729f3190327c91",
+          "format": "ELF32 little-endian ARM ET_REL"
+        }
+      ]
+    },
+    "consumer_builds": [
+      {
+        "configuration": "O0",
+        "object": "/data/data/com.termux/files/home/.hermes/cache/scratch/wl67_add_yyerror_final_r2/js_define_internal-O0.o",
+        "object_sha256": "3ce579ade093809c20b5e05a6b26c7887715a0536ab89e533072af3982491937",
+        "YYError_R_ARM_CALL_offsets": ["0x2b8", "0x2d8"]
+      },
+      {
+        "configuration": "O2",
+        "object": "/data/data/com.termux/files/home/.hermes/cache/scratch/wl67_add_yyerror_final_r2/js_define_internal-O2.o",
+        "object_sha256": "e57a1537f372750c7acc37a20316df69c154d8464bbbf2ac429238a35d440347",
+        "YYError_R_ARM_CALL_offsets": ["0x588"]
+      }
+    ],
+    "unresolved_direct_providers": [
+      "_ZN12YYObjectBase3AddEPKcR6RValuei@0x199b84 (direct JS_DefineOwnProperty_Internal Add overload, not supplied by this batch)",
+      "_Z16FREE_RValue__PreP6RValue@0xc0a7c (STB_WEAK)",
+      "_ZN12YYObjectBase16FindOrAllocValueEPKc@0x196bc4 (direct dependency of the three Add candidates)",
+      "external libc final binding for vsprintf/exit/__stack_chk_fail"
+    ],
+    "equivalence_axis_4": "not_measured",
+    "phase_complete": false,
+    "original_executed": false
   }
 }
