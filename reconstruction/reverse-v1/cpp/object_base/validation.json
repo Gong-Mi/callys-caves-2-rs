@@ -1302,5 +1302,374 @@
     "equivalence_axis_4": "not_measured",
     "phase_complete": false,
     "original_executed": false
+  },
+  "js_array_provider_recovery": {
+    "scope": "Recover SetArrayEntry@0x247904 and YYObjectBase::Add(const char*, void*, int)@0x199b20 as static C++ candidates; close the two JSArrayPut provider edges at 0x247d00 and 0x247d24 at object level. No test, verifier, harness, combined link, or target execution.",
+    "base_head": "65fec277c745b0419de243265b501380a765a95b",
+    "image_sha256": "3bbedd09ad0cc60f3f3cad86a257275f841d3910c11f05985bcaecc6bc0fbe3a",
+    "input_sha256": {
+      "reconstruction/reverse-v1/cpp/object_base/js_put_helpers.cpp": "197f88a451004d706e3032e84f1a0fb3ecc0b12a17bf352c7a8b31b8e0521248",
+      "reconstruction/reverse-v1/cpp/object_base/functions.json": "41745b8f39a05b5fa70d2896c1a11df048000cf5917220d3b3f76af1f6617ee1",
+      "reconstruction/reverse-v1/cpp/object_base/layout-evidence.json": "53e323cb4f2f989dc7cf5a56fbdfa2edb7aad0729fc5786f6cfd34a63dd3cef9",
+      "reconstruction/reverse-v1/cpp/object_base/original-words.tsv": "c885e97abb3b7bc64c5084bdf4c322ca4302c2e7d06c5b64f6bf8dd221229ff0",
+      "reconstruction/reverse-v1/cpp/object_base/object_helpers.hpp": "1ef189d88ab479821032e42af091543fa7d9800f42602e236869f961555d409b",
+      "reconstruction/reverse-v1/cpp/object_base/object_internal.hpp": "7e32a08e93e8d2c5de64e7a692860d252d87dd96304544a4c734886b4d6adb74",
+      "reconstruction/reverse-v1/cpp/scripting/context_stack.hpp": "a7df98e62c556e170e868600f3221a9501d2a5345b0bc018175cada666afff61",
+      "reconstruction/reverse-v1/cpp/scripting/script_runtime.hpp": "b2243ad0b88c073855c0a8c9721c5803d2133526769fb5942ae3458b5377304d",
+      "reconstruction/reverse-v1/cpp/vm_exec/vm_exec.hpp": "1887d564102a65dfe45a5f1127044d9db5069460e31af0a2643f70fc99b2dec0",
+      "reconstruction/reverse-v1/cpp/vm_exec/vm_entry_runtime.hpp": "c1bcb06562ee96f51542853dea50dc775a52bf96f9121ba4c861a1dc85fbb7ee",
+      "reconstruction/reverse-v1/cpp/vm_buffer/vm_buffer.hpp": "b768327c3d07accf4f0824b6e70c229831225af339cab593fe9c357fd274ad12"
+    },
+    "entries": [
+      {
+        "symbol": "_Z13SetArrayEntryP12YYObjectBasejP6RValue",
+        "entry": "0x247904",
+        "size": 868,
+        "boundary": "defined_dynsym",
+        "binding": "STB_GLOBAL",
+        "isa": "arm",
+        "body_sha256": "f7dfe8d98989987a45b9bbd8f80f0a1651b4a26fad59b84916a3b57f621aed51",
+        "word_rows": 217,
+        "instruction_words": 216,
+        "pool_words": 1,
+        "word_segment_sha256": "d777095069b4ef2a21e8673f6df0c6d10375c2293db247fad4f82e8bdeda5244"
+      },
+      {
+        "symbol": "_ZN12YYObjectBase3AddEPKcPvi",
+        "entry": "0x199b20",
+        "size": 100,
+        "boundary": "defined_dynsym",
+        "binding": "STB_GLOBAL",
+        "isa": "arm",
+        "body_sha256": "e3d216b6b6e9e6753e7398da297556c74a5a2e54eb65e34999d74812622cedcd",
+        "word_rows": 25,
+        "instruction_words": 25,
+        "pool_words": 0,
+        "word_segment_sha256": "9bce2cb1540d3e6e4f2400839158867c0a99da8ed7b8aef95de40c62ddbe7c97"
+      }
+    ],
+    "word_segments": {
+      "SetArrayEntry_217_rows_sha256": "d777095069b4ef2a21e8673f6df0c6d10375c2293db247fad4f82e8bdeda5244",
+      "AddPvi_25_rows_sha256": "9bce2cb1540d3e6e4f2400839158867c0a99da8ed7b8aef95de40c62ddbe7c97",
+      "ledger_sha256": "c885e97abb3b7bc64c5084bdf4c322ca4302c2e7d06c5b64f6bf8dd221229ff0"
+    },
+    "pool_add_pairs": [
+      {
+        "entry": "0x247904",
+        "pool": "0x247c64",
+        "word": "0x000e95b0",
+        "load_site": "0x247a68",
+        "load_pc_base": "0x247a70",
+        "add_site": "0x247a80",
+        "pc_base": "0x247a88",
+        "resolved_va": "0x331038",
+        "text": "jni/../jni/yoyo/../../../Platform/MemoryManager.h"
+      }
+    ],
+    "got_slots": [],
+    "edges_updated": [
+      "JSArrayPut@0x247c68 -> SetArrayEntry@0x247904 at 0x247d00; same-TU GLOBAL definition plus O0 R_ARM_CALL@0x638 and O2 R_ARM_CALL@0x2e8",
+      "JSArrayPut@0x247c68 -> YYObjectBase::Add(const char*, void*, int)@0x199b20 at 0x247d24; same-TU GLOBAL definition plus O0 R_ARM_CALL@0x6a4 and O2 R_ARM_CALL@0x29c"
+    ],
+    "static_checks": {
+      "pinned_image_sha256_verified": true,
+      "dynsym_exact_names_sizes_GLOBAL_FUNC_ARM": true,
+      "SetArrayEntry_dynsym_size": 868,
+      "AddPvi_size_to_next_dynsym": 100,
+      "SetArrayEntry_word_rows_match_raw_image": true,
+      "AddPvi_word_rows_match_raw_image": true,
+      "word_rows_total": 242,
+      "object_base_functions_json_valid": true,
+      "object_base_layout_evidence_json_valid": true,
+      "all_js_put_helpers_translation_source_sha256_synchronized": true,
+      "same_tu_provider_definitions_GLOBAL_O0_O2": true,
+      "same_tu_JSArrayPut_R_ARM_CALL_edges_O0_O2": true,
+      "object_format": "ELF32 little-endian ARM ET_REL",
+      "header_touched": false,
+      "object_executed": false,
+      "original_executed": false,
+      "harness_or_tests_run": false,
+      "verifier_run": false,
+      "combined_link_performed": false
+    },
+    "compiler": {
+      "driver": "clang++",
+      "version": "clang version 24.0.0git",
+      "common_flags": [
+        "--target=armv7a-linux-androideabi",
+        "-nostdinc++",
+        "-march=armv7-a",
+        "-marm",
+        "-mfpu=vfpv3",
+        "-mfloat-abi=softfp",
+        "-std=c++17",
+        "-ffreestanding",
+        "-fno-builtin",
+        "-ffp-contract=off",
+        "-fno-sized-deallocation",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-c"
+      ],
+      "builds": [
+        {
+          "configuration": "O0",
+          "optimization_flag": "-O0",
+          "command": "clang++ --target=armv7a-linux-androideabi -nostdinc++ -march=armv7-a -marm -mfpu=vfpv3 -mfloat-abi=softfp -std=c++17 -ffreestanding -fno-builtin -ffp-contract=off -fno-sized-deallocation -Wall -Wextra -Werror -O0 -c reconstruction/reverse-v1/cpp/object_base/js_put_helpers.cpp -o /data/data/com.termux/files/home/.hermes/cache/scratch/wl67_js_put_helpers-O0.o",
+          "object": "/data/data/com.termux/files/home/.hermes/cache/scratch/wl67_js_put_helpers-O0.o",
+          "object_sha256": "025f11f4aaca6fda6bae7de778257318906a977c557c1922d6ab52a05e735411",
+          "format": "ELF32 little-endian ARM ET_REL",
+          "defined_symbols": {
+            "_Z13SetArrayEntryP12YYObjectBasejP6RValue": {
+              "binding": "GLOBAL",
+              "size": 2392
+            },
+            "_ZN12YYObjectBase3AddEPKcPvi": {
+              "binding": "GLOBAL",
+              "size": 192
+            }
+          },
+          "JSArrayPut_provider_R_ARM_CALL": {
+            "SetArrayEntry_offset": "0x638",
+            "AddPvi_offset": "0x6a4"
+          }
+        },
+        {
+          "configuration": "O2",
+          "optimization_flag": "-O2",
+          "command": "clang++ --target=armv7a-linux-androideabi -nostdinc++ -march=armv7-a -marm -mfpu=vfpv3 -mfloat-abi=softfp -std=c++17 -ffreestanding -fno-builtin -ffp-contract=off -fno-sized-deallocation -Wall -Wextra -Werror -O2 -c reconstruction/reverse-v1/cpp/object_base/js_put_helpers.cpp -o /data/data/com.termux/files/home/.hermes/cache/scratch/wl67_js_put_helpers-O2.o",
+          "object": "/data/data/com.termux/files/home/.hermes/cache/scratch/wl67_js_put_helpers-O2.o",
+          "object_sha256": "3386076e94ad11922d620304b130e42b40f6f20ad8d1fe8a0a61c3fd1adf21ee",
+          "format": "ELF32 little-endian ARM ET_REL",
+          "defined_symbols": {
+            "_Z13SetArrayEntryP12YYObjectBasejP6RValue": {
+              "binding": "GLOBAL",
+              "size": 852
+            },
+            "_ZN12YYObjectBase3AddEPKcPvi": {
+              "binding": "GLOBAL",
+              "size": 104
+            }
+          },
+          "JSArrayPut_provider_R_ARM_CALL": {
+            "SetArrayEntry_offset": "0x2e8",
+            "AddPvi_offset": "0x29c"
+          }
+        }
+      ]
+    },
+    "unresolved_direct_providers": [
+      "_ZN12YYObjectBase16FindOrAllocValueEPKc@0x196bc4 (still named internal body debt of Add Pvi)",
+      "No combined link was run; other direct dependencies are retained by their exact symbol names in functions.json/layout-evidence.json."
+    ],
+    "return_surface": "SetArrayEntry candidate returns the observed raw status word 1; Add Pvi candidate uses void because JSArrayPut does not consume its result. Neither spelling is claimed as the original source return type.",
+    "equivalence_axis_4": "not_measured",
+    "phase_complete": false,
+    "original_executed": false,
+    "parent_acceptance_r1": {
+      "report": "/data/data/com.termux/files/home/.hermes/reports/cally-array-write-parent-accept-r1/parent-acceptance.json",
+      "report_sha256": "7db2efcb66905511339daa74c4ed942e70f56bccb86aacaf5fbe06a800c254b9",
+      "source_sha256_after_parent_fix": "5d1e8ef3b0171a04ce6394dc68eee8dfa28de9a28c47cf52713b768a50ee0ad7",
+      "functions_json_sha256_after_source_ripple": "73f6bedb899ecc16ff6861748932355807d4026d6d4f720a3de38d1471139ed1",
+      "layout_evidence_sha256_after_edge_and_build_update": "7996a9cd21d05988938df9410686e27be88b57d05b5d12e0d5e76f376b7eba95",
+      "parent_object_builds": {
+        "O0": {
+          "sha256": "6a406b14d6686404e509904cf2ab2a168d664b838f5da880badc27dd9ab69c83",
+          "SetArrayEntry_size": 2372,
+          "AddPvi_size": 192,
+          "provider_calls": {"0x638": "SetArrayEntry", "0x6a4": "AddPvi"}
+        },
+        "O2": {
+          "sha256": "4ff35c1d37499132e0273330238c0ab1072d6f46feb0469a38fb8a8a0f6d87b2",
+          "SetArrayEntry_size": 860,
+          "AddPvi_size": 104,
+          "provider_calls": {"0x2e8": "SetArrayEntry", "0x29c": "AddPvi"}
+        }
+      },
+      "module_gate": {
+        "report": "/data/data/com.termux/files/home/.hermes/reports/cally-array-write-parent-accept-r1/object-base-module-verify-r8.json",
+        "report_sha256": "f0c2d7932f76f482d70e668d6d799d0976f6fdf9bd84d66f668cab55a9544d56",
+        "ok": true,
+        "error_count": 0,
+        "baseline_report": "/data/data/com.termux/files/home/.hermes/reports/cally-var-name-dispatch-r1/object-base-module-verify-r7.json",
+        "baseline_errors_identical": true,
+        "functions_checked": 87,
+        "symbols_checked": 89,
+        "word_rows_seen": 5334
+      },
+      "test_verify_cpp_module": {
+        "command": "python3 -B reconstruction/reverse-v1/harness/test_verify_cpp_module.py",
+        "return_code": 0,
+        "tests_run": 28,
+        "result": "OK",
+        "log": "/data/data/com.termux/files/home/.hermes/reports/cally-array-write-parent-accept-r1/test_verify_cpp_module-r1.log",
+        "log_sha256": "0551bdd3edc4954b64df98fd0f9738d7bc3344426087af4c386a586751bff8a4"
+      },
+      "parent_correction": "At 0x247b68 the original holds the loaded string pointer through the refcount update and stores it at 0x247a38; candidate now uses incomingString instead of re-reading the source RValue.",
+      "provider_edges": ["0x247d00 -> _Z13SetArrayEntryP12YYObjectBasejP6RValue", "0x247d24 -> _ZN12YYObjectBase3AddEPKcPvi"],
+      "unresolved_direct_provider": "_ZN12YYObjectBase16FindOrAllocValueEPKc@0x196bc4",
+      "combined_link_performed": false,
+      "equivalence_axis_4": "not_measured",
+      "phase_complete": false,
+      "original_executed": false,
+      "candidate_executed": false
+    },
+    "parent_acceptance_r2": {
+      "report": "/data/data/com.termux/files/home/.hermes/reports/cally-array-write-parent-accept-r2/parent-acceptance-r2.json",
+      "report_sha256": "56749f49cdb42889210780dc8e14837cfe990739882d3a3226f70b9897396db5",
+      "source_sha256_after_parent_fix": "5d1e8ef3b0171a04ce6394dc68eee8dfa28de9a28c47cf52713b768a50ee0ad7",
+      "functions_json_sha256_after_caller_census": "914502e7b7e264468053ae3d216d6bd82b1686df80aab93fd2d6212b14e20b3d",
+      "layout_evidence_sha256_after_caller_census": "4cd9cdb3bf8525071368c8789bc10ab56dd852037e15877e72d519d43a4ccadd",
+      "original_words_sha256": "c885e97abb3b7bc64c5084bdf4c322ca4302c2e7d06c5b64f6bf8dd221229ff0",
+      "status_sha256": "a9bb650194e258dbef9db3698e0f3413969d5aa739d7d01f1b4f8aab4e079661",
+      "contract_sha256": "f7d9733a783161cb324369021e5cf0b1ac3977c617241b5b7ee514b1dd2f4dee",
+      "parent_object_builds": {
+        "driver": "clang++ version 24.0.0git",
+        "O0": {
+          "sha256": "6a406b14d6686404e509904cf2ab2a168d664b838f5da880badc27dd9ab69c83",
+          "SetArrayEntry_size": 2372,
+          "AddPvi_size": 192,
+          "provider_calls": {"0x638": "SetArrayEntry", "0x6a4": "AddPvi"},
+          "FindOrAllocValue_call": "0x103c"
+        },
+        "O2": {
+          "sha256": "4ff35c1d37499132e0273330238c0ab1072d6f46feb0469a38fb8a8a0f6d87b2",
+          "SetArrayEntry_size": 860,
+          "AddPvi_size": 104,
+          "provider_calls": {"0x2e8": "SetArrayEntry", "0x29c": "AddPvi"},
+          "FindOrAllocValue_call": "0x684"
+        }
+      },
+      "module_gate": {
+        "report": "/data/data/com.termux/files/home/.hermes/reports/cally-array-write-parent-accept-r2/logs/object-base-module-verify-r10.json",
+        "report_sha256": "f0c2d7932f76f482d70e668d6d799d0976f6fdf9bd84d66f668cab55a9544d56",
+        "ok": true,
+        "error_count": 0,
+        "functions_checked": 87,
+        "symbols_checked": 89,
+        "word_rows_seen": 5334,
+        "baseline_report": "/data/data/com.termux/files/home/.hermes/reports/cally-var-name-dispatch-r1/object-base-module-verify-r7.json",
+        "baseline_report_sha256": "a685e087e26f5530993b8fbfa331e7bc2aeb08782150b433f392107f8a58e389",
+        "baseline_errors_identical": true
+      },
+      "test_verify_cpp_module": {
+        "command": "python3 -B reconstruction/reverse-v1/harness/test_verify_cpp_module.py",
+        "return_code": 0,
+        "tests_run": 28,
+        "result": "OK",
+        "log": "/data/data/com.termux/files/home/.hermes/reports/cally-array-write-parent-accept-r2/logs/test_verify_cpp_module-r3.log",
+        "log_sha256": "3bec8c52e904ddfc99893f8fb061ee9730d89f4d9fe87b531d0a86f028e54248"
+      },
+      "original_words_audit": {
+        "script_sha256": "f3f79ff1390b06f74f0c44c063554bd322693404ac7d6402d9cae9fee0258f78",
+        "report_sha256": "b234e64a17db41c8bd193e0607930dd125a68f0a9bba3d5210a5e4ecefd10ba7",
+        "image_sha256_verified": true,
+        "functions_checked": 2,
+        "word_rows_checked": 242,
+        "raw_word_mismatches": 0
+      },
+      "frozen_build_reverification": {
+        "manifest": "/data/data/com.termux/files/home/.hermes/reports/cally-array-write-parent-accept-r2/frozen-build-manifest.json",
+        "manifest_sha256": "8b6fd2214f7a30d85ed76ca2edef8f849672678dfc6e644d3e5ba59279b38511",
+        "dependency_count": 10,
+        "O0_O2_dependency_sets_equal": true,
+        "O0_object_sha256": "6a406b14d6686404e509904cf2ab2a168d664b838f5da880badc27dd9ab69c83",
+        "O2_object_sha256": "4ff35c1d37499132e0273330238c0ab1072d6f46feb0469a38fb8a8a0f6d87b2",
+        "both_byte_equal_to_worktree_build": true
+      },
+      "direct_immediate_bl_blx_census": {
+        "targets": {
+          "SetArrayEntry": "4 sites / 3 defined callers",
+          "AddPvi": "5 sites / 4 defined callers",
+          "JSArrayPut": "7 sites / 5 defined callers",
+          "FindOrAllocValue": "10 sites / 10 defined callers"
+        },
+        "complete_for_scanned_encoding": true,
+        "indirect_function_pointer_data_and_anonymous_references_complete": false
+      },
+      "unresolved_direct_provider": "_ZN12YYObjectBase16FindOrAllocValueEPKc@0x196bc4",
+      "combined_link_performed": false,
+      "equivalence_axis_4": "not_measured",
+      "phase_complete": false,
+      "original_executed": false,
+      "candidate_executed": false
+    },
+    "parent_acceptance_r3": {
+      "status": "STATIC_GATES_PASSED_R3_REVIEW_PASSED_SUPERSEDED_BY_R4_CLOSEOUT",
+      "report": "/data/data/com.termux/files/home/.hermes/reports/cally-array-write-parent-accept-r3-correction-20261127/parent-acceptance-r3.json",
+      "report_sha256": "23a373c4be5b9499f4e23d621806a3c61b8a613af04253458ac3faa1c5d60cdf",
+      "source_sha256": "cee4ed83c107bec274e163ecacd43f2d8b4cccdbb60264855501c190f8940e0f",
+      "functions_json_sha256": "45111cd0f664394447cf2eaf46b9917191a5ce59583394f65e19f956fe3b10fa",
+      "layout_evidence_sha256": "4cd9cdb3bf8525071368c8789bc10ab56dd852037e15877e72d519d43a4ccadd",
+      "original_words_sha256": "c885e97abb3b7bc64c5084bdf4c322ca4302c2e7d06c5b64f6bf8dd221229ff0",
+      "status_sha256": "6e450bd2fa16dd2a61d9f48af188df4849c03cb134fafbceec573af5ac111c26",
+      "contract_sha256": "ab0580ce551b88ede18ab153e42cbcf3800f69becca05474188123b45767e087",
+      "frozen_build_manifest_sha256": "285dda2af17cb1bbbe5db7453ec6050b3d5cab4f51119e14a8e264ae48702046",
+      "execution_receipt_sha256": "7196d427bbc747c69eb491cd2c674570a1b843497508729e441d7abd96cbe877",
+      "module_gate": {"report_sha256": "f0c2d7932f76f482d70e668d6d799d0976f6fdf9bd84d66f668cab55a9544d56", "return_code": 0, "ok": true, "error_count": 0, "functions_checked": 87, "symbols_checked": 89, "word_rows_seen": 5334},
+      "module_tests": {"log_sha256": "3bec8c52e904ddfc99893f8fb061ee9730d89f4d9fe87b531d0a86f028e54248", "return_code": 0, "tests_run": 28, "result": "OK"},
+      "pinned_word_audit": {"script_sha256": "dea8508b4a519d8f033c233b2116afa0ac49087b5ca07830ccfdd5da76d89b7f", "positive_return_code": 0, "raw_word_mismatches": 0, "wrong_image_pin_return_code": 2, "wrong_ledger_pin_return_code": 2},
+      "text_codegen_unchanged_from_r2": {"O0": true, "O2": true},
+      "review_r2": {
+        "production_report_sha256": "d9dc00bf7050c6c6bf133c9ecc48d211f391f9d1a1b957626608bb48f84bd5a0",
+        "caller_census_report_sha256": "a695e18064202758e0604e41a8b350d3c32570399515a889c12850eb88c50c20",
+        "integration_report_sha256": "aed8cadda7f033c8cb506924388da9e046c43080e83fbd1a567abe53b7ba05b3",
+        "gate_evidence_report_sha256": "7308b276df2e007f296243f2f97591d755bc4afc26d02902d6cb7269eee562b6",
+        "integration_findings_corrected": true,
+        "gate_evidence_gaps_addressed": true,
+        "r3_followup_review": "passed",
+        "r3_production_report_sha256": "bce49b1e776024b1f7cdc59215bc66deca9e1a5dc2e2ceebaa2f76174f07a156",
+        "r3_evidence_report_sha256": "5d1ad065245916208b971e222a61503cfb117d7a2c60361aafade52024c92c52",
+        "r3_integration_report_sha256": "29dd14ee84696dd16af477ad552d2d12461e89e7e1e10bf131c3bc96e32dd283",
+        "r3_evidence_adjudication_sha256": "d391279bec20768a3f1c27eaea2cc51f25108beb494a992b1f2f21d39c8b9c6a"
+      },
+      "unresolved_direct_provider": "_ZN12YYObjectBase16FindOrAllocValueEPKc@0x196bc4",
+      "combined_link_performed": false,
+      "equivalence_axis_4": "not_measured",
+      "phase_complete": false,
+      "original_executed": false,
+      "candidate_executed": false
+    },
+    "parent_acceptance_r4_closeout": {
+      "status": "PASS_STATIC_CANDIDATE_WITH_OPEN_DEPENDENCY_REVIEWED",
+      "report": "/data/data/com.termux/files/home/.hermes/reports/cally-array-write-parent-accept-r3-correction-20261127/parent-acceptance-r4-closeout.json",
+      "report_sha256": "00970ed6f182527cd3233dfd173889f419abfc8d0698ede6b9fdcb8d840c86d4",
+      "candidate_base_head": "65fec277c745b0419de243265b501380a765a95b",
+      "commit_state_at_capture": "not_committed; the report is a pre-commit closeout snapshot",
+      "source_sha256": "cee4ed83c107bec274e163ecacd43f2d8b4cccdbb60264855501c190f8940e0f",
+      "functions_json_sha256": "45111cd0f664394447cf2eaf46b9917191a5ce59583394f65e19f956fe3b10fa",
+      "layout_evidence_sha256": "4cd9cdb3bf8525071368c8789bc10ab56dd852037e15877e72d519d43a4ccadd",
+      "original_words_sha256": "c885e97abb3b7bc64c5084bdf4c322ca4302c2e7d06c5b64f6bf8dd221229ff0",
+      "status_sha256": "51d68ff7455e542d52aec1a27e14565bfb363ec4e01e59a6d862c52c99920b2a",
+      "contract_sha256": "876f1ebc0b4ff6f08777215f81b4ea974b3eca707ed39dfdb8f18e759afdfb22",
+      "r3_static_gate_report_sha256": "23a373c4be5b9499f4e23d621806a3c61b8a613af04253458ac3faa1c5d60cdf",
+      "r3_review_bundle": {
+        "production_sha256": "bce49b1e776024b1f7cdc59215bc66deca9e1a5dc2e2ceebaa2f76174f07a156",
+        "evidence_sha256": "5d1ad065245916208b971e222a61503cfb117d7a2c60361aafade52024c92c52",
+        "integration_sha256": "29dd14ee84696dd16af477ad552d2d12461e89e7e1e10bf131c3bc96e32dd283",
+        "adjudication_sha256": "d391279bec20768a3f1c27eaea2cc51f25108beb494a992b1f2f21d39c8b9c6a",
+        "all_passed": true
+      },
+      "r4_integration_review": {
+        "report": "/data/data/com.termux/files/home/.hermes/reports/cally-array-write-parent-accept-r3-correction-20261127/review/integration-r4.json",
+        "report_sha256": "1f20dd009501fe87e0158e2291d204e23d7e1e8fb348d5710c774681fb972af7",
+        "passed": true,
+        "reviewed_candidate_diff_sha256": "f6b7103817dc380025712c6dbdc79e79769c30f07de69c111568006366af6932",
+        "reviewed_snapshot_validation_sha256": "8c32d7194209a3797797f1622f798a4845c7ad6c54801ae4fc48e3910eeb0fd1",
+        "post_review_delta": "This report pointer is parent-added after the frozen review; it is the only post-review candidate delta and is independently hash-checked before commit."
+      },
+      "outer_runner_invocation_sha256": "cacc7ad1a2cef937dcf1fc75baf0e9a27156a52d76299b936885da155d6c3c13",
+      "module_gate_return_code": 0,
+      "module_test_return_code": 0,
+      "pinned_word_audit_return_code": 0,
+      "negative_pin_controls_return_codes": [2, 2],
+      "unresolved_direct_provider": "_ZN12YYObjectBase16FindOrAllocValueEPKc@0x196bc4",
+      "combined_link_performed": false,
+      "equivalence_axis_4": "not_measured",
+      "original_executed": false,
+      "candidate_executed": false,
+      "remote_push_merge": "frozen"
+    }
   }
 }

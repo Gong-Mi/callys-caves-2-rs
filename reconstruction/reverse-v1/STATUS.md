@@ -1,4 +1,24 @@
-## 当前断点：FREE_RValue__Pre（JS / GC 共用 weak provider，静态 ARM32 C++）
+## 当前断点：FindOrAllocValue@0x196bc4（下一直接依赖）
+
+下一完整方法 `_ZN12YYObjectBase16FindOrAllocValueEPKc@0x196bc4` 为 48B / 12 个 ARM32 指令字，尚未恢复或登记。原字直接调用 `_Z38Code_Variable_FindAlloc_Slot_From_NameP12YYObjectBasePKc@0xd2c84`，并在另一分支尾转 `InternalGetYYVar@0x196a70`；父级 full-image immediate BL/BLX census 为 10 站 / 10 个具名 callers，间接/函数指针/数据引用仍未穷尽。此处的 10/10 仅是固定原件 immediate BL/BLX census，不代表 indirect/function-pointer/data 引用闭合。
+
+## 上一批：SetArrayEntry + Add(const char*, void*, int)（r3 静态验收与三路限域复审通过）
+
+固定原件 SHA-256 `3bbedd09ad0cc60f3f3cad86a257275f841d3910c11f05985bcaecc6bc0fbe3a`；当前 TU SHA-256 `cee4ed83c107bec274e163ecacd43f2d8b4cccdbb60264855501c190f8940e0f`。r2 生产复审未发现正文逻辑错误，父级按原字修正了 SetArrayEntry 的 2 处 PC 注释并在 Add(Pvi) 定义旁说明 `void` 是候选级选择、不证明原源级返回型。全部 14 个同 TU registry source hash 同步；functions.json 的模块级 remaining list 已包含 FindOrAllocValue。
+
+r3 frozen O0/O2 重编退出码均为 0，两个 `.text` 与 r2 对象逐字节相同；module gate r11 实际退出码 0、`ok=true`/0 errors/87 functions/89 symbols/5334 word rows，module tests r4 实际退出码 0、28/28 `OK`。SHA-pinned 原字审计阳性退出码 0、242 rows/0 mismatch；错误 image pin 和 ledger pin 两个负控均以指定 `*_SHA256_MISMATCH`、退出码 2 被拒。r2 独立 caller census 为 26 站，分别 SetArrayEntry 4/3、Add(Pvi) 5/4、JSArrayPut 7/5、FindOrAllocValue 10/10；仅覆盖直接 immediate BL/BLX。
+
+r3 三路限域复审均通过：生产注释/返回边界、执行证据与跨文件闭环。证据复审的非阻塞 apparatus 限制及真实外层 runner 调用读回见 `review/evidence-adjudication-r3.json` 和 `outer-runner-invocation-r3.json`；没有将其扩张为运行或链接等价。最终父级收口回执：`/data/data/com.termux/files/home/.hermes/reports/cally-array-write-parent-accept-r3-correction-20261127/parent-acceptance-r4-closeout.json`。远端推送与合并仍冻结；未组合链接、未执行原件或候选，不称运行等价。
+
+## 历史快照：SetArrayEntry + Add(const char*, void*, int)（r2；静态 ARM32 C++）
+
+固定原件 SHA-256 `3bbedd09ad0cc60f3f3cad86a257275f841d3910c11f05985bcaecc6bc0fbe3a`；`SetArrayEntry@0x247904` 217/217 词、`Add(Pvi)@0x199b20` 25/25 词，独立原字复核均为 0 mismatch。父级修正 SetArrayEntry 在 `0x247b68 -> 0x247a38` 的数据流：保持已取入且 incref 的 `incomingString`，不在写回前重读源 RValue。最终 TU SHA-256 `5d1e8ef3b0171a04ce6394dc68eee8dfa28de9a28c47cf52713b768a50ee0ad7`。
+
+父级按 ARMv7 O0/O2、`-Wall -Wextra -Werror` 独立重编：对象 SHA-256 `6a406b14d6686404e509904cf2ab2a168d664b838f5da880badc27dd9ab69c83` / `4ff35c1d37499132e0273330238c0ab1072d6f46feb0469a38fb8a8a0f6d87b2`；两档均为 ELF32 little-endian ARM ET_REL，定义两个 GLOBAL provider，`JSArrayPut` 保留到二者的 `R_ARM_CALL`。最新 object_base 模块门 r10：`ok=true`、0 errors、87 functions、89 symbols、5334 word rows；验收器单测 28/28 `OK`。
+
+固定原件 full-image immediate BL/BLX census：SetArrayEntry 4 站 / 3 callers；Add(Pvi) 5/4；JSArrayPut 7/5；FindOrAllocValue 10/10。只覆盖直接 immediate BL/BLX，间接/函数指针/数据引用及匿名区域调用仍开放。父级回执：`/data/data/com.termux/files/home/.hermes/reports/cally-array-write-parent-accept-r2/parent-acceptance-r2.json`。静态候选接收不代表组合链接、完整布局、EHABI、故障/并发或原件/候选执行等价；本批未执行原件或候选。
+
+## 上一批：FREE_RValue__Pre（JS / GC 共用 weak provider，静态 ARM32 C++）
 
 固定原件 SHA256 `3bbedd09ad0cc60f3f3cad86a257275f841d3910c11f05985bcaecc6bc0fbe3a`。恢复 `_Z16FREE_RValue__PreP6RValue@0xc0a7c`（2256B / 564 词，dynsym `STB_WEAK`）为 `cpp/object_base/value_pool.cpp` 静态候选；`functions.json` 省略 `boundary`，保留完整 `symbols` 与 `linkage = STB_WEAK (dynsym; verified via symbol table lookup)`。原 body SHA256 `b025fcf28206de42167c48a15d7e043742396c22abe44d9adf4c078a2cd31b6d`，结束 VA exclusive `0xc134c`。
 

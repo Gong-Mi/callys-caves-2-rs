@@ -6,11 +6,12 @@
 
 /* Static ARM32 recovery on the pinned libyoyo image
  * 3bbedd09ad0cc60f3f3cad86a257275f841d3910c11f05985bcaecc6bc0fbe3a.
- * Seven JS write-path bodies cover type errors, array dispatch plus its
- * JSArrayPut provider, property definition, argument slots, accessor dispatch,
- * and JS_Object_Put. Four YYObjectBase::Add ABI entries and YYError are
- * separate bodies in this shared TU. RValue/object fields remain wire images;
- * no complete class layout or source-level ownership API is inferred here.
+ * Seven JS write-path bodies cover type errors, array dispatch plus JSArrayPut;
+ * the SetArrayEntry array-slot provider and five YYObjectBase::Add ABI entries
+ * are recovered in this shared TU alongside property definition, argument
+ * slots, accessor dispatch, JS_Object_Put, and YYError. RValue/object fields
+ * remain wire images; no complete class layout or source-level ownership API
+ * is inferred here.
  */
 class CInstance;
 
@@ -145,9 +146,9 @@ void JS_Array_Put(YYObjectBase *object, RValue *value, const char *name) {
 }
 
 extern "C" uint32_t JSArraySetArrayEntry(YYObjectBase *, uint32_t, RValue *)
-    __asm__("_Z13SetArrayEntryP12YYObjectBasejP6RValue"); // unresolved provider @ 0x247904
+    __attribute__((noinline)) __asm__("_Z13SetArrayEntryP12YYObjectBasejP6RValue"); // candidate body below @ 0x247904
 extern "C" void YYObjectBaseAddOpaqueValue(YYObjectBase *, const char *, void *, int)
-    __asm__("_ZN12YYObjectBase3AddEPKcPvi"); // distinct unresolved provider @ 0x199b20
+    __attribute__((noinline)) __asm__("_ZN12YYObjectBase3AddEPKcPvi"); // candidate body below @ 0x199b20
 
 /* @0x247c68..0x247d44 (55 words; final word is the PC-relative "Array"
  * literal). Preserve the raw receiver register as it changes from the array
@@ -1113,5 +1114,239 @@ void YYError(const char *format, ...) {
     if (__stack_chk_guard != savedCanary) {                           // 0xd54d0..d8, 0xd5530..40
         __stack_chk_fail();                                            // 0xd5540
     }
+}
+
+/* @0x247904..0x247c68 (217 words; last word is the path literal at 0x247c64).
+ * The array capacity/count, slot array, and RValue fields are raw observations.
+ * Keep the three independent capacity/count reads and the original ordering of
+ * growth, hole-tag writes, old-value release, copy, kind dispatch, and the final
+ * +0x08 write. This candidate does not claim a complete array or object type.
+ */
+extern "C" uint32_t JSArraySetArrayEntry(YYObjectBase *arrayObject,
+                                         uint32_t index,
+                                         RValue *assignedValue) {
+    constexpr uint32_t kNoPropertyKind = 0x00ffffffu;
+    constexpr uint32_t kCleanupMask = 0x00fffffcu;
+    const uint32_t arrayObjectAddress = object_wire::address(arrayObject);
+
+    PushContextStack(arrayObject);                                    // 0x247918
+    uint32_t capacity = object_wire::read(arrayObjectAddress, 0x2cu); // 0x24791c
+    uint32_t storageAddress = 0u;
+    uint32_t count = 0u;
+    bool updateCount = false;
+    bool continueToStore = true;
+
+    if (capacity <= index) {                                          // 0x247920..0x247924
+        capacity = (capacity + (capacity << 1u)) >> 1u;               // 0x247a64/0x247a74
+        if (index >= capacity) {                                      // 0x247a7c..0x247a84
+            capacity = index + 1u;
+        }
+
+        /* The allocator receives the live +0x04 word, byte size, exact path,
+         * line 74, and false fifth argument. It returns the base used for the
+         * newly initialized kind words and is also published at +0x04. */
+        const uint32_t oldStorageAddress =
+            object_wire::read(arrayObjectAddress, 0x04u);             // 0x247a6c
+        void *const resizedStorage = MemoryManager::ReAlloc(
+            reinterpret_cast<void *>(static_cast<uintptr_t>(oldStorageAddress)),
+            capacity << 4u,
+            "jni/../jni/yoyo/../../../Platform/MemoryManager.h", 74, false); // 0x247a90
+        storageAddress = object_wire::address(resizedStorage);
+        object_wire::write(arrayObjectAddress, 0x04u, storageAddress); // 0x247a94..0x247a98
+        if (storageAddress == 0u) {                                   // 0x247a94..0x247a9c
+            continueToStore = false;                                   // shared pop/return at 0x247a54
+        } else {
+            const uint32_t oldCapacity =
+                object_wire::read(arrayObjectAddress, 0x2cu);          // 0x247aa0
+            uint32_t remainingSlots = capacity - oldCapacity;          // 0x247aa4
+            uint32_t slotCursor = storageAddress + (oldCapacity << 4u); // 0x247aa8
+            if (remainingSlots != 0u) {
+                do {
+                    object_wire::write(slotCursor, 0x0cu,
+                                       kNoPropertyKind);                // 0x247aac..0x247abc
+                    slotCursor += 0x10u;
+                    remainingSlots -= 1u;
+                } while (remainingSlots != 0u);                        // 0x247ab4..0x247ac0
+            }
+
+            count = object_wire::read(arrayObjectAddress, 0x24u);       // 0x247ac4
+            object_wire::write(arrayObjectAddress, 0x2cu, capacity);   // 0x247ac8
+            if (index >= count) {
+                const uint32_t liveCapacity =
+                    object_wire::read(arrayObjectAddress, 0x2cu);      // 0x247940 after 0x247ad4
+                updateCount = index < liveCapacity;                    // 0x247944..0x247948
+            }
+        }
+    } else {
+        storageAddress = object_wire::read(arrayObjectAddress, 0x04u); // 0x247928
+        if (storageAddress == 0u) {                                   // 0x24792c..0x247930
+            continueToStore = false;                                   // shared pop/return at 0x247a54
+        } else {
+            count = object_wire::read(arrayObjectAddress, 0x24u);       // 0x247934
+            if (index >= count) {
+                const uint32_t liveCapacity =
+                    object_wire::read(arrayObjectAddress, 0x2cu);      // 0x247940
+                updateCount = index < liveCapacity;                    // 0x247944..0x247948
+            }
+        }
+    }
+
+    if (continueToStore) {
+        if (updateCount) {
+            uint32_t missing = index - count;                          // 0x24794c
+            uint32_t holeCursor = storageAddress + (count << 4u);     // 0x247950
+            if (missing > 1u) {                                       // 0x247954..0x247960
+                do {
+                    const uint32_t oldKind =
+                        object_wire::read(holeCursor, 0x0cu);           // 0x247964
+                    missing -= 1u;                                    // 0x247968
+                    holeCursor += 0x10u;                              // 0x24796c
+                    if (oldKind == kNoPropertyKind) {                 // 0x247970
+                        object_wire::write(holeCursor - 4u, 0u, 5u);   // 0x247974
+                    }
+                } while (missing != 1u);                              // 0x247978..0x24797c
+            }
+            object_wire::write(arrayObjectAddress, 0x24u, index + 1u); // 0x247980..0x247984
+        }
+
+        const uint32_t slotAddress = storageAddress + (index << 4u);    // 0x247988..0x24798c
+        RValue *const slot = reinterpret_cast<RValue *>(
+            static_cast<uintptr_t>(slotAddress));
+        const uint32_t oldRawKind = object_wire::read(slotAddress, 0x0cu); // 0x247990
+        const uint32_t oldKind = oldRawKind & 0x00ffffffu;             // 0x247994
+        if (oldKind == 1u) {                                           // 0x247998..0x24799c
+            addReleaseStringValue(slot);                               // 0x247ad8..0x247b08
+        } else if (oldKind == 2u) {                                    // 0x2479a0
+            const uint32_t releasePredicate =
+                (oldRawKind - 1u) & kCleanupMask;                       // 0x2479a8..0x2479b0
+            if (releasePredicate == 0u) {                              // 0x2479b4..0x2479b8
+                FREE_RValue__Pre(slot);                                // 0x247bb8
+                object_wire::write(slotAddress, 0x08u, 0u);            // 0x2479c4
+                object_wire::write(slotAddress, 0x0cu, 5u);            // 0x2479c8
+            }
+        }
+
+        const uint32_t assignedAddress = object_wire::address(assignedValue);
+        const uint32_t copiedKind =
+            object_wire::read(assignedAddress, 0x0cu);                 // 0x2479cc
+        const uint32_t copiedAuxiliary =
+            object_wire::read(assignedAddress, 0x08u);                 // 0x2479d4
+        object_wire::write(slotAddress, 0x00u, 0u);                     // 0x2479d8
+        object_wire::write(slotAddress, 0x0cu, copiedKind);             // 0x2479dc
+        const uint32_t dispatchKind =
+            object_wire::read(assignedAddress, 0x0cu) & 0x00ffffffu;    // 0x2479e0..0x2479e8 live reread
+        object_wire::write(slotAddress, 0x08u, copiedAuxiliary);       // 0x2479e4
+
+        switch (dispatchKind) {                                        // 0x2479ec..0x247a30 branch table
+        case 0u:
+        case 10u:
+        case 13u: {
+            const uint32_t low = object_wire::read(assignedAddress, 0x00u); // 0x247b0c ldm r7,{r2,r3}
+            const uint32_t high = object_wire::read(assignedAddress, 0x04u);
+            object_wire::write(slotAddress, 0x00u, low);               // 0x247b10 stm r5,{r2,r3}
+            object_wire::write(slotAddress, 0x04u, high);
+            break;
+        }
+        case 1u: {
+            const uint32_t incomingString =
+                object_wire::read(assignedAddress, 0x00u);              // 0x247b68
+            if (incomingString != 0u) {                                // 0x247b6c..0x247b78; tail 0x247b7c
+                const uint32_t refs = object_wire::read(incomingString, 0x04u);
+                object_wire::write(incomingString, 0x04u, refs + 1u);
+            }
+            object_wire::write(slotAddress, 0x00u, incomingString);    // 0x247b7c -> common 0x247a38 store
+            break;
+        }
+        case 2u: {
+            const uint32_t incomingArray =
+                object_wire::read(assignedAddress, 0x00u);              // 0x247b3c
+            object_wire::write(slotAddress, 0x00u, incomingArray);       // 0x247b44
+            if (incomingArray != 0u) {                                 // 0x247b40..0x247b48
+                const uint32_t backPointer =
+                    object_wire::read(incomingArray, 0x08u);             // 0x247b4c
+                const uint32_t refs =
+                    object_wire::read(incomingArray, 0x00u);             // 0x247b50
+                if (backPointer == 0u) {
+                    object_wire::write(incomingArray, 0x08u, slotAddress); // 0x247b58
+                }
+                object_wire::write(incomingArray, 0x00u, refs + 1u);    // 0x247b5c..0x247b60
+            }
+            break;
+        }
+        case 3u:
+        case 7u:
+        case 14u:
+            object_wire::write(slotAddress, 0x00u,
+                               object_wire::read(assignedAddress, 0x00u)); // 0x247a34
+            break;
+        case 6u: {
+            object_wire::write(slotAddress, 0x00u,
+                               object_wire::read(assignedAddress, 0x00u)); // 0x247b18
+            if (object_wire::read(assignedAddress, 0x00u) != 0u) {    // 0x247b20 live check
+                YYObjectBase *const contextTop = GetContextStackTop(); // 0x247b2c
+                const uint32_t liveObject =
+                    object_wire::read(assignedAddress, 0x00u);          // 0x247b30 second live read
+                DeterminePotentialRoot(
+                    contextTop,
+                    reinterpret_cast<YYObjectBase *>(
+                        static_cast<uintptr_t>(liveObject)));           // 0x247b34
+            }
+            break;
+        }
+        case 4u:
+        case 5u:
+        case 8u:
+        case 9u:
+        case 11u:
+        case 12u:
+        default:
+            break;                                                     // 0x247a3c
+        }
+
+        /* Re-read +0x04 after the dispatch. If it is zero, use the real
+         * InternalGetYYVar result; do not reuse the earlier slot address. */
+        const uint32_t liveStorageAddress =
+            object_wire::read(arrayObjectAddress, 0x04u);               // 0x247a3c
+        if (liveStorageAddress == 0u) {                                // 0x247a40..0x247a44
+            RValue *const liveSlot = arrayObject->InternalGetYYVar(
+                static_cast<int32_t>(index));                           // 0x247bc4..0x247bd0
+            object_wire::write(object_wire::address(liveSlot), 0x08u, 6u); // 0x247a4c..0x247a50
+        } else {
+            object_wire::write(liveStorageAddress + (index << 4u),
+                               0x08u, 6u);                              // 0x247a48..0x247a50
+        }
+    }
+
+    PopContextStack();                                                 // 0x247a54
+    return 1u;                                                         // 0x247a58
+}
+
+/* @0x199b20..0x199b84 (25 words, no pool). This emits the exact
+ * YYObjectBase::Add(const char*, void*, int) symbol and observed argument ABI.
+ * The candidate uses void because the observed JSArrayPut caller does not
+ * consume r0; this does not establish the original C++ source return type.
+ * The opaque pointer is copied as its original 32-bit word; offsets remain
+ * raw, not a class layout.
+ */
+extern "C" void YYObjectBaseAddOpaqueValue(YYObjectBase *self,
+                                           const char *name,
+                                           void *value,
+                                           int attributes) {
+    if (self->IsExtensible() == 0u) {                                 // 0x199b34..0x199b3c
+        return;
+    }
+    RValue *const slot = YYObjectBaseFindOrAllocValue(self, name);    // 0x199b40..0x199b4c
+    const uint32_t slotAddress = object_wire::address(slot);
+    const uint32_t rawKind = object_wire::read(slotAddress, 0x0cu);    // 0x199b4c
+    if (((rawKind - 1u) & 0x00fffffcu) == 0u) {                       // 0x199b54..0x199b64
+        FREE_RValue__Pre(slot);                                        // 0x199b7c
+    }
+
+    const uint32_t valueWord = static_cast<uint32_t>(
+        reinterpret_cast<uintptr_t>(value));
+    object_wire::write(slotAddress, 0x00u, valueWord);                 // 0x199b68..0x199b6c
+    object_wire::write(slotAddress, 0x08u,
+                       static_cast<uint32_t>(attributes));             // 0x199b70
+    object_wire::write(slotAddress, 0x0cu, 3u);                        // 0x199b74
 }
 

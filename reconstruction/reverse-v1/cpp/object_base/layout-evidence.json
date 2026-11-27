@@ -1802,13 +1802,17 @@
             "site": "0x247d00",
             "target": "_Z13SetArrayEntryP12YYObjectBasejP6RValue",
             "va": "0x247904",
-            "provider_state": "named_unrestored_internal"
+            "binding": "STB_GLOBAL",
+            "provider": "js_put_helpers.cpp; exact GLOBAL definition in parent O0/O2 objects; R_ARM_CALL retained",
+            "provider_state": "same_translation_unit_real_definition"
           },
           {
             "site": "0x247d24",
             "target": "_ZN12YYObjectBase3AddEPKcPvi",
             "va": "0x199b20",
-            "provider_state": "named_unrestored_internal"
+            "binding": "STB_GLOBAL",
+            "provider": "js_put_helpers.cpp; exact GLOBAL definition in parent O0/O2 objects; R_ARM_CALL retained",
+            "provider_state": "same_translation_unit_real_definition"
           },
           {
             "site": "0x247d38",
@@ -1849,12 +1853,34 @@
             "call_sites": [
               "0x248680"
             ]
+          },
+          {
+            "symbol": "_Z31JS_String_prototype_split_RegExR6RValueP12YYObjectBasePKciiPS_",
+            "va": "0x2486b8",
+            "call_sites": ["0x248878", "0x248904", "0x248a20"]
+          },
+          {
+            "symbol": "_Z26JS_Array_DefineOwnPropertyP12YYObjectBasePKcP6RValueb",
+            "va": "0x248ac4",
+            "call_sites": ["0x248b28"]
+          },
+          {
+            "symbol": "_Z25JS_String_prototype_matchR6RValueP9CInstanceS2_iPS_",
+            "va": "0x256398",
+            "call_sites": ["0x256628"]
+          },
+          {
+            "symbol": "_Z24JS_RegExp_prototype_execR6RValueP9CInstanceS2_iPS_",
+            "va": "0x257248",
+            "call_sites": ["0x25752c"]
           }
         ],
         "caller_scan": {
-          "observed_direct_callers_only": true,
+          "direct_bl_blx_census_complete": true,
+          "method": "Parent full-image llvm-objdump direct immediate BL/BLX census: 7 sites across 5 defined callers.",
+          "defined_dynsym_incoming_census_complete": false,
           "anonymous_region_callers_exhaustively_scanned": false,
-          "complete_incoming_census": false
+          "other_reference_classes": "Indirect/function-pointer and data references remain open."
         },
         "return_surface": "Observed return word is zero for null/non-array/rejected/fallback paths and SetArrayEntry r0 on nonzero success. Candidate uses uint32_t only to preserve this raw word; source return spelling remains unproved."
       }
@@ -2071,7 +2097,31 @@
         "target": "_Z10JSArrayPutP6RValueS0_S0_",
         "va": "0x247c68",
         "provider": "same translation unit real definition"
-      }
+      },
+      "provider_edges": [
+        {
+          "caller": "_Z10JSArrayPutP6RValueS0_S0_",
+          "caller_va": "0x247c68",
+          "site": "0x247d00",
+          "target": "_Z13SetArrayEntryP12YYObjectBasejP6RValue",
+          "va": "0x247904",
+          "provider_state": "same_translation_unit_real_definition",
+          "provider": "js_put_helpers.cpp",
+          "candidate_O0_R_ARM_CALL_offset": "0x638",
+          "candidate_O2_R_ARM_CALL_offset": "0x2e8"
+        },
+        {
+          "caller": "_Z10JSArrayPutP6RValueS0_S0_",
+          "caller_va": "0x247c68",
+          "site": "0x247d24",
+          "target": "_ZN12YYObjectBase3AddEPKcPvi",
+          "va": "0x199b20",
+          "provider_state": "same_translation_unit_real_definition",
+          "provider": "js_put_helpers.cpp",
+          "candidate_O0_R_ARM_CALL_offset": "0x6a4",
+          "candidate_O2_R_ARM_CALL_offset": "0x29c"
+        }
+      ]
     },
     "js_define_own_property": {
       "tier": "bytecode_anchored",
@@ -2620,13 +2670,49 @@
           "site": "0x247d00",
           "target": "_Z13SetArrayEntryP12YYObjectBasejP6RValue",
           "va": "0x247904",
-          "provider_state": "named_unrestored_internal"
+          "provider_state": "same_translation_unit_real_definition",
+          "binding": "STB_GLOBAL",
+          "provider": "js_put_helpers.cpp",
+          "candidate_objects": {
+            "original_site": "0x247d00",
+            "original_va": "0x247904",
+            "candidate_O0": {
+              "object_sha256": "6a406b14d6686404e509904cf2ab2a168d664b838f5da880badc27dd9ab69c83",
+              "relocation": "R_ARM_CALL",
+              "offset": "0x638",
+              "defined_symbol_size": 2372
+            },
+            "candidate_O2": {
+              "object_sha256": "4ff35c1d37499132e0273330238c0ab1072d6f46feb0469a38fb8a8a0f6d87b2",
+              "relocation": "R_ARM_CALL",
+              "offset": "0x2e8",
+              "defined_symbol_size": 860
+            }
+          }
         },
         {
           "site": "0x247d24",
           "target": "_ZN12YYObjectBase3AddEPKcPvi",
           "va": "0x199b20",
-          "provider_state": "named_unrestored_internal"
+          "provider_state": "same_translation_unit_real_definition",
+          "binding": "STB_GLOBAL",
+          "provider": "js_put_helpers.cpp",
+          "candidate_objects": {
+            "original_site": "0x247d24",
+            "original_va": "0x199b20",
+            "candidate_O0": {
+              "object_sha256": "6a406b14d6686404e509904cf2ab2a168d664b838f5da880badc27dd9ab69c83",
+              "relocation": "R_ARM_CALL",
+              "offset": "0x6a4",
+              "defined_symbol_size": 192
+            },
+            "candidate_O2": {
+              "object_sha256": "4ff35c1d37499132e0273330238c0ab1072d6f46feb0469a38fb8a8a0f6d87b2",
+              "relocation": "R_ARM_CALL",
+              "offset": "0x29c",
+              "defined_symbol_size": 104
+            }
+          }
         },
         {
           "site": "0x247d38",
@@ -2643,27 +2729,264 @@
           "call_sites": [
             "0x248680"
           ]
+        },
+        {
+          "symbol": "_Z31JS_String_prototype_split_RegExR6RValueP12YYObjectBasePKciiPS_",
+          "va": "0x2486b8",
+          "call_sites": ["0x248878", "0x248904", "0x248a20"]
+        },
+        {
+          "symbol": "_Z26JS_Array_DefineOwnPropertyP12YYObjectBasePKcP6RValueb",
+          "va": "0x248ac4",
+          "call_sites": ["0x248b28"]
+        },
+        {
+          "symbol": "_Z25JS_String_prototype_matchR6RValueP9CInstanceS2_iPS_",
+          "va": "0x256398",
+          "call_sites": ["0x256628"]
+        },
+        {
+          "symbol": "_Z24JS_RegExp_prototype_execR6RValueP9CInstanceS2_iPS_",
+          "va": "0x257248",
+          "call_sites": ["0x25752c"]
         }
       ],
       "caller_scan": {
-        "observed_direct_callers_only": true,
+        "direct_bl_blx_census_complete": true,
+        "method": "Parent full-image llvm-objdump direct immediate BL/BLX census: 7 sites across 5 defined callers.",
+        "defined_dynsym_incoming_census_complete": false,
         "anonymous_region_callers_exhaustively_scanned": false,
-        "complete_incoming_census": false
+        "other_reference_classes": "Indirect/function-pointer and data references remain open."
       },
-      "unresolved_direct_providers": [
-        "SetArrayEntry@0x247904 (_Z13SetArrayEntryP12YYObjectBasejP6RValue)",
-        "YYObjectBase::Add(const char*, void*, int)@0x199b20 (_ZN12YYObjectBase3AddEPKcPvi)"
-      ],
+      "unresolved_direct_providers": [],
       "return_surface": "Observed return word is zero for null/non-array/rejected/fallback paths and SetArrayEntry r0 on nonzero success. Candidate uses uint32_t only to preserve this raw word; source return spelling remains unproved.",
       "full_object_layout_claim": false,
       "original_executed": false,
-      "gap": "The initial payload string field +0x40 and the object+0x04/+0x10 storage path are raw observations only. SetArrayEntry and Add Pvi are named internal providers, not stubbed. Caller census, EHABI, final link, fault behavior and runtime equivalence remain open."
+      "gap": "The raw +0x40 source string and +0x04/+0x10 storage path remain untyped. SetArrayEntry and Add Pvi are now same-TU real candidates, with both original JSArrayPut edges retained as R_ARM_CALL relocations to defined GLOBAL symbols in O0/O2. The caller census, EHABI, final link, fault behavior and runtime equivalence remain open.",
+      "provider_edges": [
+        {
+          "caller": "_Z10JSArrayPutP6RValueS0_S0_",
+          "caller_va": "0x247c68",
+          "original_site": "0x247d00",
+          "original_va": "0x247904",
+          "candidate_O0": {
+            "object_sha256": "6a406b14d6686404e509904cf2ab2a168d664b838f5da880badc27dd9ab69c83",
+            "relocation": "R_ARM_CALL",
+            "offset": "0x638",
+            "defined_symbol_size": 2372
+          },
+          "candidate_O2": {
+            "object_sha256": "4ff35c1d37499132e0273330238c0ab1072d6f46feb0469a38fb8a8a0f6d87b2",
+            "relocation": "R_ARM_CALL",
+            "offset": "0x2e8",
+            "defined_symbol_size": 860
+          },
+          "target": "_Z13SetArrayEntryP12YYObjectBasejP6RValue",
+          "provider": "js_put_helpers.cpp; exact GLOBAL body in both O0/O2 objects"
+        },
+        {
+          "caller": "_Z10JSArrayPutP6RValueS0_S0_",
+          "caller_va": "0x247c68",
+          "original_site": "0x247d24",
+          "original_va": "0x199b20",
+          "candidate_O0": {
+            "object_sha256": "6a406b14d6686404e509904cf2ab2a168d664b838f5da880badc27dd9ab69c83",
+            "relocation": "R_ARM_CALL",
+            "offset": "0x6a4",
+            "defined_symbol_size": 192
+          },
+          "candidate_O2": {
+            "object_sha256": "4ff35c1d37499132e0273330238c0ab1072d6f46feb0469a38fb8a8a0f6d87b2",
+            "relocation": "R_ARM_CALL",
+            "offset": "0x29c",
+            "defined_symbol_size": 104
+          },
+          "target": "_ZN12YYObjectBase3AddEPKcPvi",
+          "provider": "js_put_helpers.cpp; exact GLOBAL body in both O0/O2 objects"
+        }
+      ]
+    },
+    "set_array_entry_body": {
+      "image_sha256": "3bbedd09ad0cc60f3f3cad86a257275f841d3910c11f05985bcaecc6bc0fbe3a",
+      "symbol": "_Z13SetArrayEntryP12YYObjectBasejP6RValue",
+      "entry": "0x247904",
+      "size": 868,
+      "boundary": "defined_dynsym",
+      "binding": "STB_GLOBAL",
+      "isa": "arm",
+      "body_sha256": "f7dfe8d98989987a45b9bbd8f80f0a1651b4a26fad59b84916a3b57f621aed51",
+      "word_count": 217,
+      "instruction_words": 216,
+      "pool_words": 1,
+      "pool_addresses": [
+        "0x247c64"
+      ],
+      "pool_add_pairs": [
+        {
+          "pool": "0x247c64",
+          "word": "0x000e95b0",
+          "load_site": "0x247a68",
+          "load_pc_base": "0x247a70",
+          "add_site": "0x247a80",
+          "add_site_mnemonic": "add r2, pc, r2",
+          "pc_base": "0x247a88",
+          "resolved_va": "0x331038",
+          "text": "jni/../jni/yoyo/../../../Platform/MemoryManager.h"
+        }
+      ],
+      "got_relocations": [],
+      "local_contract": "Push context; capacity at raw +0x2c, backing address +0x04, count +0x24. Grow with ((capacity+2*capacity)>>1), raise capacity to index+1 when index reaches it, then call the exact MemoryManager::ReAlloc(path,line=74,false) and publish its result. Initialize only the newly added slots +0x0c word to 0x00ffffff; re-read old capacity/count and preserve the original conditional count/gap path. Gap tags change from 0x00ffffff to 5 only at the observed slots. Replace the old RValue using the kind-1 nested string release or kind-2 predicate ((rawKind-1)&0x00fffffc), then preserve low/kind/live-kind/auxiliary write order. Dispatch 0/10/13 as low+high, 1 as string refcount, 2 as array pointer/back-pointer/count, 3/7/14 low-only, 6 low-only plus live-read context-root call, and all other tags as zero-low. Finally re-read object+0x04 and write +0x08=6 through that live table or InternalGetYYVar. Returns raw word 1. All offsets remain untyped observations.",
+      "direct_calls": [
+        {
+          "sites": [
+            "0x247918"
+          ],
+          "target": "_Z16PushContextStackP12YYObjectBase",
+          "va": "0xd3968",
+          "provider": "../scripting/context_stack.cpp"
+        },
+        {
+          "sites": [
+            "0x247a54"
+          ],
+          "target": "_Z15PopContextStackv",
+          "va": "0xd3a34",
+          "provider": "../scripting/context_stack.cpp"
+        },
+        {
+          "sites": [
+            "0x247a90"
+          ],
+          "target": "_ZN13MemoryManager7ReAllocEPvjPKcib",
+          "va": "0x27cedc",
+          "provider": "../memory_manager/memory_realloc.cpp"
+        },
+        {
+          "sites": [
+            "0x247ae4",
+            "0x247b90",
+            "0x247be4",
+            "0x247c1c"
+          ],
+          "target": "_Z17LOCK_RVALUE_MUTEXv",
+          "va": "0x190f2c",
+          "provider": "../vm_exec/vm_value_helpers.cpp"
+        },
+        {
+          "sites": [
+            "0x247afc",
+            "0x247ba8",
+            "0x247bfc",
+            "0x247c54"
+          ],
+          "target": "_Z19UNLOCK_RVALUE_MUTEXv",
+          "va": "0x190f30",
+          "provider": "../vm_exec/vm_value_helpers.cpp"
+        },
+        {
+          "sites": [
+            "0x247b84",
+            "0x247bd8",
+            "0x247c10",
+            "0x247c38"
+          ],
+          "target": "_Z6YYFreePKv",
+          "va": "0xcef90",
+          "provider": "../vm_exec/vm_value_helpers.cpp"
+        },
+        {
+          "sites": [
+            "0x247bb0",
+            "0x247c04",
+            "0x247c50",
+            "0x247c5c"
+          ],
+          "target": "_ZdlPv",
+          "va": "0x27d1d0",
+          "provider": "../memory_manager/memory_operators.cpp"
+        },
+        {
+          "sites": [
+            "0x247bbc"
+          ],
+          "target": "_Z16FREE_RValue__PreP6RValue",
+          "va": "0xc0a7c",
+          "binding": "STB_WEAK",
+          "provider": "value_pool.cpp",
+          "provider_state": "same_module_real_definition"
+        },
+        {
+          "sites": [
+            "0x247bcc"
+          ],
+          "target": "_ZN12YYObjectBase16InternalGetYYVarEi",
+          "va": "0x196a70",
+          "provider": "object_allocation.cpp"
+        },
+        {
+          "sites": [
+            "0x247b2c"
+          ],
+          "target": "_Z18GetContextStackTopv",
+          "va": "0xd3a54",
+          "provider": "../scripting/context_stack.cpp"
+        },
+        {
+          "sites": [
+            "0x247b34"
+          ],
+          "target": "_Z22DeterminePotentialRootP12YYObjectBaseS0_",
+          "va": "0x191710",
+          "provider": "../vm_exec/vm_value_helpers.cpp"
+        },
+        {
+          "sites": [
+            "0x247c48"
+          ],
+          "target": "_ZN9_RefThingIPKcE3decEv",
+          "va": "0xc09f8",
+          "binding": "STB_WEAK",
+          "provider": "../vm_exec/vm_value_helpers.cpp"
+        }
+      ],
+      "observed_callers": [
+        {
+          "symbol": "_Z10JSArrayPutP6RValueS0_S0_",
+          "va": "0x247c68",
+          "call_sites": [
+            "0x247d00"
+          ]
+        },
+        {
+          "symbol": "_Z23JS_Array_prototype_pushR6RValueP9CInstanceS2_iPS_",
+          "va": "0x24f7f8",
+          "call_sites": ["0x24f944"]
+        },
+        {
+          "symbol": "_Z25JS_Array_prototype_concatR6RValueP9CInstanceS2_iPS_",
+          "va": "0x259af8",
+          "call_sites": ["0x259be8", "0x259c4c"]
+        }
+      ],
+      "caller_scan": {
+        "direct_bl_blx_census_complete": true,
+        "method": "Parent full-image llvm-objdump direct immediate BL/BLX census: 4 sites across 3 defined callers.",
+        "defined_dynsym_incoming_census_complete": false,
+        "anonymous_region_callers_exhaustively_scanned": false,
+        "other_reference_classes": "Indirect/function-pointer and data references remain open."
+      },
+      "return_surface": "C++ return spelling is not encoded; observed nonzero status is raw word 1 and JSArrayPut consumes it. Candidate uses uint32_t only to preserve this word.",
+      "original_executed": false,
+      "gaps": [
+        "Complete array/object/RValue layouts and ownership are unproved",
+        "Direct immediate BL/BLX census covers 4 sites across 3 defined callers; indirect/function-pointer/data references, EHABI, final link, fault/concurrency behavior and runtime equivalence remain unproved"
+      ]
     }
   },
   "yyobjectbase_add_overloads": {
     "image_sha256": "3bbedd09ad0cc60f3f3cad86a257275f841d3910c11f05985bcaecc6bc0fbe3a",
     "candidate_source": "js_put_helpers.cpp",
-    "candidate_note": "Exact Itanium symbols are emitted from C-linkage ABI adapters with explicit receiver; the shared partial YYObjectBase declaration is unchanged and no complete class layout is claimed. The RValue& argument is an ABI pointer and is not copied.",
+    "candidate_note": "Exact Itanium symbols are emitted from C-linkage ABI adapters with explicit receiver; the shared partial YYObjectBase declaration is unchanged and no complete class layout is claimed. The RValue& entry keeps the argument as one pointer ABI word and does not copy it; the Pvi entry stores its opaque pointer word.",
     "targets": [
       {
         "symbol": "_ZN12YYObjectBase3AddEPKcPS_i",
@@ -2906,6 +3229,73 @@
         "caller_scan": {
           "anonymous_region_callers_exhaustively_scanned": false,
           "complete_incoming_census": false
+        },
+        "original_executed": false
+      },
+      {
+        "symbol": "_ZN12YYObjectBase3AddEPKcPvi",
+        "entry": "0x199b20",
+        "size": 100,
+        "boundary": "defined_dynsym",
+        "binding": "STB_GLOBAL",
+        "isa": "arm",
+        "body_sha256": "e3d216b6b6e9e6753e7398da297556c74a5a2e54eb65e34999d74812622cedcd",
+        "word_count": 25,
+        "instruction_words": 25,
+        "pool_words": 0,
+        "pool_addresses": [],
+        "candidate_abi_note": "Exact C-linkage adapter to the Itanium member symbol, with explicit receiver and opaque void* word. Candidate uses void; the mangled name does not encode return type and JSArrayPut discards the result. No class layout is claimed.",
+        "direct_calls": [
+          {
+            "site": "0x199b34",
+            "target": "_ZN12YYObjectBase12IsExtensibleEv",
+            "va": "0x19220c",
+            "provider": "object_property_eligibility.cpp"
+          },
+          {
+            "site": "0x199b48",
+            "target": "_ZN12YYObjectBase16FindOrAllocValueEPKc",
+            "va": "0x196bc4",
+            "provider_state": "named_unrestored_internal"
+          },
+          {
+            "site": "0x199b7c",
+            "target": "_Z16FREE_RValue__PreP6RValue",
+            "va": "0xc0a7c",
+            "binding": "STB_WEAK",
+            "provider_state": "same_module_real_definition",
+            "provider": "value_pool.cpp"
+          }
+        ],
+        "local_contract": "IsExtensible gate; FindOrAllocValue; release only if ((rawKind-1)&0x00fffffc)==0; then write the raw pointer at slot+0, attributes at +0x08, and kind 3 at +0x0c, preserving write order. No RValue copy or complete class layout.",
+        "observed_callers": [
+          {
+            "symbol": "_Z31JS_SetupBuiltinAccessorFunctionPFbP9CInstanceiP6RValueEi",
+            "va": "0x23ff10",
+            "call_sites": ["0x23ff5c"]
+          },
+          {
+            "symbol": "_Z14JS_StringSetupv",
+            "va": "0x24269c",
+            "call_sites": ["0x242ab4"]
+          },
+          {
+            "symbol": "_Z10JSArrayPutP6RValueS0_S0_",
+            "va": "0x247c68",
+            "call_sites": ["0x247d24"]
+          },
+          {
+            "symbol": "_Z9JS_StringR6RValueP9CInstanceS2_iPS_",
+            "va": "0x2583e4",
+            "call_sites": ["0x2585a4", "0x258748"]
+          }
+        ],
+        "caller_scan": {
+          "direct_bl_blx_census_complete": true,
+          "method": "Parent full-image llvm-objdump direct immediate BL/BLX census: 5 sites across 4 defined callers.",
+          "defined_dynsym_incoming_census_complete": false,
+          "anonymous_region_callers_exhaustively_scanned": false,
+          "other_reference_classes": "Indirect/function-pointer and data references remain open."
         },
         "original_executed": false
       }
