@@ -620,5 +620,170 @@
     "candidate_executed": false,
     "original_executed": false,
     "note": "O0/O2 compile covered the complete helpers translation unit. This is a static C++ candidate and ET_REL build record only; no final link, EHABI, execution or runtime-equivalence result is claimed."
+  },
+  "charmap_insert_setlength_batch":   {
+    "base_head": "7ecb86286f1bd3a22ccc42299f354d706f323aba",
+    "image_sha256": "3bbedd09ad0cc60f3f3cad86a257275f841d3910c11f05985bcaecc6bc0fbe3a",
+    "source_path": "reconstruction/reverse-v1/cpp/scripting/code_variable_find_slot_from_name_helpers.cpp",
+    "source_sha256": "6f20e0ca7960e2521af701978594d679a049b33717c911ad067099368d4c46db",
+    "functions_json_sha256": "dcaab0f911712084a25b2ed455f71708c917c2ee9992cbfc2698d7b2a687a517",
+    "layout_evidence_sha256": "8bf831fd2ce1151e575d92bb824e15cf4ffdefa95ef6682509915b7268511ca3",
+    "original_words_sha256": "1b56779c59c9371fd579b968e655f632ac97b6ed8ca1fc93415f757dd7fc1177",
+    "status_sha256": "94e9582a48d9523fcf65ea4ce6ca047bc5a4000a0e82d6e1ee2cff7b3d3f364c",
+    "original_word_rows_added": 444,
+    "functions_registered": 2,
+    "helpers_translation_source_sha256_synced": 8,
+    "entries": [
+      {
+        "symbol": "_ZN18cARRAY_OF_POINTERS9setLengthEi",
+        "entry": "0xd1b3c",
+        "end": "0xd1bc4",
+        "size": 136,
+        "body_sha256": "0b2d21ecdf57ef3150a84080d301589ac342cbef953522dca121787b9eddc1c4",
+        "instruction_words": 33,
+        "literal_pool_words": 1,
+        "word_rows": 34
+      },
+      {
+        "symbol": "_ZN8CHashMapIPKciLi7EE6InsertES1_i",
+        "entry": "0xd261c",
+        "end": "0xd2c84",
+        "size": 1640,
+        "body_sha256": "3912c64e0caedfbbab60be7236272a3a3f254d774695b2546c204029551db9e9",
+        "instruction_words": 406,
+        "literal_pool_words": 4,
+        "word_rows": 410
+      }
+    ],
+    "family_census": {
+      "layout_section": "chashmap_insert_family_bytewise_census",
+      "instances": 7,
+      "pairwise_comparisons": 21,
+      "identical_pairs": 0,
+      "different_words_per_pair": 15,
+      "identical_words_per_pair": 395,
+      "changed_instruction_words": 12,
+      "changed_source_pool_words": 3
+    },
+    "compiler": "/data/data/com.termux/files/usr/bin/clang++",
+    "target": "armv7a-linux-androideabi",
+    "common_flags": [
+      "--target=armv7a-linux-androideabi",
+      "-nostdinc++",
+      "-march=armv7-a",
+      "-marm",
+      "-mfpu=vfpv3",
+      "-mfloat-abi=softfp",
+      "-std=c++17",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-ffp-contract=off",
+      "-fno-sized-deallocation",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-c"
+    ],
+    "provider_edges": [
+      {
+        "symbol": "_Z21CHashMapCalculateHashIPKcEjT_",
+        "original_call_sites": [
+          "0xd2650",
+          "0xd2864",
+          "0xd2a84"
+        ],
+        "O0_relocation_offsets": [
+          "0x1874",
+          "0x1c34",
+          "0x2a3c"
+        ],
+        "O2_relocation_offsets": [
+          "0x8ec",
+          "0xa00",
+          "0xb24"
+        ],
+        "state": "same-TU definition and R_ARM_CALL resolutions in both ET_REL objects"
+      },
+      {
+        "symbol": "_ZN8CHashMapIPKciLi7EE6InsertES1_i",
+        "original_call_sites": [
+          "0xd2dec",
+          "0xd2c50",
+          "0xd31a0"
+        ],
+        "O0_relocation_offsets": [
+          "0xd2c",
+          "0x1798",
+          "0x2970"
+        ],
+        "O2_relocation_offsets": [
+          "0x52c",
+          "0x8a4",
+          "0xe8c"
+        ],
+        "state": "weak definition plus FindAlloc/self/Find_Set R_ARM_CALLs resolve within each ET_REL object"
+      },
+      {
+        "symbol": "_ZN18cARRAY_OF_POINTERS9setLengthEi",
+        "original_call_sites": [
+          "0xd2ef0"
+        ],
+        "O0_relocation_offsets": [
+          "0xf78"
+        ],
+        "O2_relocation_offsets": [
+          "0x41c"
+        ],
+        "state": "weak definition and caller R_ARM_CALL resolves within each ET_REL object"
+      },
+      {
+        "symbols": [
+          "_ZN13MemoryManager5AllocEjPKcib",
+          "_ZN13MemoryManager4FreeEPKv",
+          "_ZN13MemoryManager7ReAllocEPvjPKcib",
+          "memset"
+        ],
+        "state": "named UND providers in this TU; no combined link performed"
+      }
+    ],
+    "builds": [
+      {
+        "configuration": "O0",
+        "optimization": "-O0",
+        "returncode": 0,
+        "object_path": "/data/data/com.termux/files/home/.hermes/cache/scratch/wl67-cmap-insert/helpers-O0.o",
+        "object_sha256": "c115b3ffb81765d1fe4810c954b1e4f15117b24ff74d73f8dc3965fc3a61fe02",
+        "object_class": "ELF32",
+        "machine": "ARM",
+        "data": "little-endian",
+        "flags": "0x5000000",
+        "defined_target_symbols": [
+          "_ZN18cARRAY_OF_POINTERS9setLengthEi",
+          "_ZN8CHashMapIPKciLi7EE6InsertES1_i"
+        ]
+      },
+      {
+        "configuration": "O2",
+        "optimization": "-O2",
+        "returncode": 0,
+        "object_path": "/data/data/com.termux/files/home/.hermes/cache/scratch/wl67-cmap-insert/helpers-O2.o",
+        "object_sha256": "b8a28672df82b37c494c6b743d5c82a2be7b92471897632689534fb7d009d3a8",
+        "object_class": "ELF32",
+        "machine": "ARM",
+        "data": "little-endian",
+        "flags": "0x5000000",
+        "defined_target_symbols": [
+          "_ZN18cARRAY_OF_POINTERS9setLengthEi",
+          "_ZN8CHashMapIPKciLi7EE6InsertES1_i"
+        ]
+      }
+    ],
+    "module_verifier_run": false,
+    "harness_run": false,
+    "tests_run": false,
+    "combined_link_verified": false,
+    "candidate_executed": false,
+    "original_executed": false,
+    "note": "Fresh complete-TU ARMv7 O0/O2 freestanding C++17 -Werror compilation only. No harness, verifier, tests, final combined link or execution was run. MemoryManager providers remain separately registered; memset remains external libc; lifecycle, EHABI/fault/FPSCR/concurrency and runtime-equivalence gaps remain."
   }
 }

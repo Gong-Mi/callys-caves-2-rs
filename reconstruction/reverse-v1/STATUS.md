@@ -1,6 +1,41 @@
 # 状态与定性
 
-## 当前断点：Code_Variable_Initiii（静态 ARM32 C++）
+## 当前断点：CHashMap<char const*,int,7>::Insert 与 cARRAY_OF_POINTERS::setLength（静态 ARM32 C++）
+
+恢复 `_ZN18cARRAY_OF_POINTERS9setLengthEi@0xd1b3c`（136B/34词，WEAK）和
+`_ZN8CHashMapIPKciLi7EE6InsertES1_i@0xd261c`（1640B/410词，WEAK）到
+`cpp/scripting/code_variable_find_slot_from_name_helpers.cpp`。原 body SHA256 分别为
+`0b2d21ecdf57ef3150a84080d301589ac342cbef953522dca121787b9eddc1c4`、
+`3912c64e0caedfbbab60be7236272a3a3f254d774695b2546c204029551db9e9`；34+410 个原字行
+全部加入 `original-words.tsv`。源 SHA256 `6f20e0ca7960e2521af701978594d679a049b33717c911ad067099368d4c46db`。
+
+`setLength` 保留 +0x00 比较早退、+0x0c 指针读取、32-bit `length<<2` 回绕、零字节
+`Free`（包括 `Free(NULL)`）、ReAlloc 参数（cARRAY_CLASS.h/0x11b/false）和 +0x0c/+0x04
+先于 +0x00 的写序。Insert 用 raw map +0x00/+0x04/+0x08/+0x0c/+0x10 与 12-byte
+record +0x00/+0x04/+0x08；按 `CHashMapCalculateHash<const char*>` 取 hash、清 bit31，
+Robin-Hood displacement、hash/指针 word 比较、重复键更新均按指令恢复。三层扩容/重插保持
+分开的读写序；最深层 `0xd2c50` 保留指向本弱定义的直接 self-call。字段角色是操作性观察，
+不声称完整 map/array 类布局；Insert 的源返回类型不由 mangled name 编码，候选用 void，
+不宣称返回通道等价。
+
+七个 WEAK Insert 实例（含 object_base 已登记的 `0x195ba8`）逐字节比较 7×1640B、21 对：
+无完全相同对；每对恰有 15 个不同的 32-bit word（395/410 相同）。差异全集为 12 个外部
+`BL` 位移词（hash/Alloc/memset/Free）和三个 MemoryManager.h PC 相对池字；+0x570 的
+`0x3f19999a` 比率词与 +0x634 的 self-call 词在七体间相同。每体 body SHA、每对 byte-diff
+数量和逐 word 值矩阵登记在 scripting `layout-evidence.json` 新节。
+
+scripting registry 的 `FindAlloc` 两条 provider 边（`0xd2dec` Insert、`0xd2ef0` setLength）
+与 `Find_Set` 的 `0xd31a0` Insert 边已升级到本 TU 的实际弱定义；Insert 的 `0xd2c50`
+self-edge、hash helper、MemoryManager Alloc/Free、memset PLT 边均逐站登记。共享 TU 的八个
+既有 `functions.json.translation_source_sha256` 全部同步到上述源哈希。
+
+指定 ARM32 freestanding C++17 `-Werror` 完整 TU O0/O2 编译成功；对象 SHA256 分别为
+`c115b3ffb81765d1fe4810c954b1e4f15117b24ff74d73f8dc3965fc3a61fe02`、
+`b8a28672df82b37c494c6b743d5c82a2be7b92471897632689534fb7d009d3a8`，目标均为 ELF32/ARM。
+未跑 harness、verifier 或任何测试；未执行原件/候选、未做最终组合链接。MemoryManager 的
+提供者最终接线、memset 的最终链接、map/array 完整生命周期、EHABI、故障/FPSCR/并发与运行等价仍未证。
+
+## 上一批：Code_Variable_Initiii（静态 ARM32 C++）
 
 恢复 `_Z18Code_Variable_Initiii@0xd1d80`（500B/125 词，GLOBAL FUNC，ARM）为
 `cpp/scripting/code_variable_find_slot_from_name_helpers.cpp` 中的可编译 C++ 静态候选。原 body SHA256

@@ -1,29 +1,18 @@
-/* C++ name-slot helpers and char-const hash providers recovered from the pinned
- * ARMv7 ELF.
+/* C++ name-slot helpers and providers recovered from the pinned ARMv7 ELF.
  * Image SHA256: 3bbedd09ad0cc60f3f3cad86a257275f841d3910c11f05985bcaecc6bc0fbe3a.
- * Entries: _Z18Code_Variable_Initiii @0xd1d80 (500B, body SHA256
- * 1fb6dd706f56d84a0d48bba537f22f2071cad03b2ada0534751a9030470cb62d),
- * _Z39Code_Variable_Find_Slot_From_Local_NamePKc @0xd1f74 (224B,
- * body SHA256 5975070a4e732a83169d488259363c39d2327a344551393180c6c80bdc70417d),
- * _Z40Code_Variable_Find_Slot_From_Global_NamePKc @0xd2054 (108B,
- * body SHA256 b78799f4458a3ed0e54c566f6a7e4a5450c29b9b31a3b2824b6bf3a77d3f426e),
- * _Z21CHashMapCalculateHashIPKcEjT_ @0x1eeb88 (32B, body SHA256
- * f7a80f18eabb1c8383e7a5c58869c5a61785e37c49e60393e3f432ca0b4d24a2),
- * _Z19CHashMapCompareKeysIPKcEbT_S2_ @0x1eeba8 (20B, body SHA256
- * c19c3f629be580aa8eed8a6608a6774cec35d5cf68a42f268a22bceadfe33b8e),
- * _Z10murmurhashPKcjj @0x1eea84 (260B, body SHA256
- * fae52f464eb454eaf729d377e5bd73765f1559eb10822fd5c0241d28fbee282a),
- * _Z38Code_Variable_FindAlloc_Slot_From_NameP12YYObjectBasePKc @0xd2c84
- * (668B, body SHA256 8a54b572702661f91a35d1519af5fd91fa32bd55a27c420bbbab9201408451e4),
- * and _Z22Code_Variable_Find_SetPKcii @0xd2f20 (796B, body SHA256
- * f0646a8ed959e822a420d41fd70db4f1e3aceee9eb47f81c06f89c3ea94f5ec1).
+ * Entries include Code_Variable_Init/Find helpers, CHashMap hash/compare/
+ * murmurhash providers, _ZN18cARRAY_OF_POINTERS9setLengthEi @0xd1b3c
+ * (136B, body SHA256 0b2d21ecdf57ef3150a84080d301589ac342cbef953522dca121787b9eddc1c4),
+ * _ZN8CHashMapIPKciLi7EE6InsertES1_i @0xd261c (1640B, body SHA256
+ * 3912c64e0caedfbbab60be7236272a3a3f254d774695b2546c204029551db9e9),
+ * Code_Variable_FindAlloc, and Code_Variable_Find_Set.
  * tier: bytecode_anchored; these are static C++ candidates, not execution or
- * runtime-equivalence evidence. Unknown data fields remain raw +0xNN accesses.
+ * runtime-equivalence evidence. Map/table fields remain raw +0xNN accesses;
+ * the CHashMap method uses only the observed 5-word object prefix and 12-byte
+ * records, not a complete class-layout claim. Weak providers are defined here.
  * Open dependencies: map contents after Init, name-table contents/lifecycle,
- * YYStrDup, CHashMap<const char*,int,7>::Insert, cARRAY_OF_POINTERS::setLength,
- * and Variable_BuiltIn_Find remain named externs. MemoryManager providers are
- * registered separately but not combined-linked. The same-TU hash/compare/
- * murmurhash providers and name-slot helpers are defined in this TU.
+ * YYStrDup, Variable_BuiltIn_Find, and imported libc providers remain open.
+ * MemoryManager providers are registered separately but not combined-linked.
  */
 #include "script_runtime.hpp"
 #include "../object_base/gc_object_lifecycle.hpp"
@@ -1387,3 +1376,877 @@ void Code_Variable_Init(int globalNameCount, int instanceNameCount, int32_t) {
     object_wire::write(lookupCell, 0x00u, mapAddress);
 }
 
+/* Original ARM instruction map for the 34-word setLength body:
+ * @0x0d1b3c ldr r3, [r0]
+ * @0x0d1b40 push {r4, r5, lr}
+ * @0x0d1b44 cmp r3, r1
+ * @0x0d1b48 sub sp, sp, #0xc
+ * @0x0d1b4c mov r5, r0
+ * @0x0d1b50 mov r4, r1
+ * @0x0d1b54 beq #0xd1b8c
+ * @0x0d1b58 cmp r1, #0
+ * @0x0d1b5c ldr r0, [r0, #0xc]
+ * @0x0d1b60 beq #0xd1b94
+ * @0x0d1b64 lsls r1, r1, #2
+ * @0x0d1b68 beq #0xd1bac
+ * @0x0d1b6c ldr r2, [pc, #0x4c]
+ * @0x0d1b70 mov r3, #0
+ * @0x0d1b74 str r3, [sp]
+ * @0x0d1b78 movw r3, #0x11b
+ * @0x0d1b7c add r2, pc, r2
+ * @0x0d1b80 bl #0x27cedc
+ * @0x0d1b84 str r0, [r5, #0xc]
+ * @0x0d1b88 str r4, [r5]
+ * @0x0d1b8c add sp, sp, #0xc
+ * @0x0d1b90 pop {r4, r5, pc}
+ * @0x0d1b94 cmp r0, #0
+ * @0x0d1b98 beq #0xd1bac
+ * @0x0d1b9c bl #0x27c2d0
+ * @0x0d1ba0 str r4, [r5, #0xc]
+ * @0x0d1ba4 str r4, [r5, #4]
+ * @0x0d1ba8 b #0xd1b88
+ * @0x0d1bac bl #0x27c2d0
+ * @0x0d1bb0 mov r3, #0
+ * @0x0d1bb4 str r3, [r5, #0xc]
+ * @0x0d1bb8 str r3, [r5, #4]
+ * @0x0d1bbc b #0xd1b88
+ * @0x0d1bc0 .word 0x00260b64
+ */
+
+/* Only +0x00, +0x04 and +0x0c are observed here; this declaration makes no
+ * claim about the complete cARRAY_OF_POINTERS layout or ownership contract.
+ */
+__attribute__((weak, noinline)) void cARRAY_OF_POINTERS::setLength(int length) {
+    const uint32_t self = object_wire::address(this);
+    const uint32_t newLength = static_cast<uint32_t>(length);
+
+    /* @0xd1b3c reads +0x00 before saving r4/r5; @0xd1b44 compares the old
+     * word to r1. Equal length takes the shared epilogue without reading +0x0c.
+     */
+    const uint32_t oldLength = object_wire::read(self, 0x00u);
+    if (oldLength == newLength) {
+        return; // @0xd1b54 -> 0xd1b8c
+    }
+
+    /* @0xd1b58 compares the requested length to zero; @0xd1b5c then reads
+     * +0x0c unconditionally, before either the zero or shifted-byte path.
+     */
+    const uint32_t oldArray = object_wire::read(self, 0x0cu);
+    if (newLength == 0u) { // @0xd1b60
+        if (oldArray == 0u) { // @0xd1b94..0xd1b98
+            MemoryManager::Free(nullptr); // @0xd1bac: Free(NULL) is a call
+            object_wire::write(self, 0x0cu, 0u); // @0xd1bb4
+            object_wire::write(self, 0x04u, 0u); // @0xd1bb8
+        } else {
+            MemoryManager::Free(reinterpret_cast<const void *>(
+                static_cast<uintptr_t>(oldArray))); // @0xd1b9c
+            object_wire::write(self, 0x0cu, newLength); // @0xd1ba0
+            object_wire::write(self, 0x04u, newLength); // @0xd1ba4
+        }
+        object_wire::write(self, 0x00u, newLength); // @0xd1b88 shared write
+        return; // @0xd1b8c..0xd1b90
+    }
+
+    /* @0xd1b64 LSLS performs 32-bit count<<2 and sets Z from the wrapped
+     * byte count. The zero-byte branch still calls Free unconditionally.
+     */
+    const uint32_t bytes = newLength << 2;
+    if (bytes == 0u) { // @0xd1b68 -> 0xd1bac
+        MemoryManager::Free(reinterpret_cast<const void *>(
+            static_cast<uintptr_t>(oldArray))); // @0xd1bac, including NULL
+        object_wire::write(self, 0x0cu, 0u); // @0xd1bb4
+        object_wire::write(self, 0x04u, 0u); // @0xd1bb8
+        object_wire::write(self, 0x00u, newLength); // @0xd1b88 common write
+        return;
+    }
+
+    /* @0xd1b6c loads pool word 0xd1bc0; ADD at 0xd1b7c resolves to
+     * cARRAY_CLASS.h (0x3326e8). r3=0x11b and [sp]=0 encode the original
+     * line argument and false fifth argument to ReAlloc.
+     */
+    void *const resized = MemoryManager::ReAlloc(
+        reinterpret_cast<void *>(static_cast<uintptr_t>(oldArray)), bytes,
+        kCodeVariableFindAllocSource, 0x11b, false); // @0xd1b80
+    object_wire::write(self, 0x0cu, object_wire::address(resized)); // @0xd1b84
+    object_wire::write(self, 0x00u, newLength); // @0xd1b88
+}
+
+/* Original ARM instruction map for CHashMap<const char*,int,7>::Insert.
+ * The pool is embedded at 0xd2b8c..0xd2b98; the body resumes at 0xd2b9c.
+ * code range 0xd261c..0xd2b88
+ * @0x0d261c push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
+ * @0x0d2620 vpush {d8}
+ * @0x0d2624 sub sp, sp, #0x3c
+ * @0x0d2628 ldr r3, [r0, #4]
+ * @0x0d262c mov fp, r0
+ * @0x0d2630 str r2, [sp, #0x24]
+ * @0x0d2634 ldr r2, [r0, #0xc]
+ * @0x0d2638 str r1, [sp, #0x1c]
+ * @0x0d263c cmp r3, r2
+ * @0x0d2640 bgt #0xd2750
+ * @0x0d2644 add r3, r3, #1
+ * @0x0d2648 ldr r0, [sp, #0x1c]
+ * @0x0d264c str r3, [fp, #4]
+ * @0x0d2650 bl #0x1eeb88
+ * @0x0d2654 ldr r4, [fp, #8]
+ * @0x0d2658 ldr r6, [fp, #0x10]
+ * @0x0d265c bic r0, r0, #0x80000000
+ * @0x0d2660 and r3, r0, r4
+ * @0x0d2664 add r2, r3, r3, lsl #1
+ * @0x0d2668 add r2, r6, r2, lsl #2
+ * @0x0d266c ldr ip, [r2, #8]
+ * @0x0d2670 cmp ip, #0
+ * @0x0d2674 beq #0xd2730
+ * @0x0d2678 ldr r7, [fp]
+ * @0x0d267c mov r1, #0
+ * @0x0d2680 ldr r8, [sp, #0x1c]
+ * @0x0d2684 ldr sb, [sp, #0x24]
+ * @0x0d2688 b #0xd26d0
+ * @0x0d268c ldr sl, [r2]
+ * @0x0d2690 mov r1, r5
+ * @0x0d2694 ldr r5, [r2, #4]
+ * @0x0d2698 str r0, [r2, #8]
+ * @0x0d269c mov r0, ip
+ * @0x0d26a0 str r8, [r2]
+ * @0x0d26a4 mov r8, sl
+ * @0x0d26a8 str sb, [r2, #4]
+ * @0x0d26ac mov sb, r5
+ * @0x0d26b0 add r3, r3, #1
+ * @0x0d26b4 add r1, r1, #1
+ * @0x0d26b8 and r3, r3, r4
+ * @0x0d26bc add r2, r3, r3, lsl #1
+ * @0x0d26c0 add r2, r6, r2, lsl #2
+ * @0x0d26c4 ldr ip, [r2, #8]
+ * @0x0d26c8 cmp ip, #0
+ * @0x0d26cc beq #0xd2728
+ * @0x0d26d0 add r5, r7, r3
+ * @0x0d26d4 and sl, ip, r4
+ * @0x0d26d8 rsb r5, sl, r5
+ * @0x0d26dc and r5, r5, r4
+ * @0x0d26e0 cmp r5, r1
+ * @0x0d26e4 blt #0xd268c
+ * @0x0d26e8 cmp r1, r5
+ * @0x0d26ec bne #0xd26b0
+ * @0x0d26f0 cmp r0, ip
+ * @0x0d26f4 bne #0xd26b0
+ * @0x0d26f8 ldr ip, [r2]
+ * @0x0d26fc cmp r8, ip
+ * @0x0d2700 bne #0xd26b0
+ * @0x0d2704 ldr r3, [fp, #4]
+ * @0x0d2708 str r8, [sp, #0x1c]
+ * @0x0d270c str r8, [r2]
+ * @0x0d2710 sub r3, r3, #1
+ * @0x0d2714 str sb, [r2, #4]
+ * @0x0d2718 str r0, [r2, #8]
+ * @0x0d271c str sb, [sp, #0x24]
+ * @0x0d2720 str r3, [fp, #4]
+ * @0x0d2724 b #0xd2744
+ * @0x0d2728 str r8, [sp, #0x1c]
+ * @0x0d272c str sb, [sp, #0x24]
+ * @0x0d2730 ldr ip, [sp, #0x1c]
+ * @0x0d2734 str r0, [r2, #8]
+ * @0x0d2738 str ip, [r2]
+ * @0x0d273c ldr ip, [sp, #0x24]
+ * @0x0d2740 str ip, [r2, #4]
+ * @0x0d2744 add sp, sp, #0x3c
+ * @0x0d2748 vpop {d8}
+ * @0x0d274c pop {r4, r5, r6, r7, r8, sb, sl, fp, pc}
+ * @0x0d2750 ldr ip, [r0]
+ * @0x0d2754 mov r3, #1
+ * @0x0d2758 ldr r1, [pc, #0x430]
+ * @0x0d275c mov r2, #0x46
+ * @0x0d2760 str ip, [sp, #0x20]
+ * @0x0d2764 add r1, pc, r1
+ * @0x0d2768 ldr ip, [r0, #0x10]
+ * @0x0d276c str ip, [sp, #0x30]
+ * @0x0d2770 ldr ip, [sp, #0x20]
+ * @0x0d2774 lsl r0, ip, r3
+ * @0x0d2778 str r0, [fp]
+ * @0x0d277c add r4, r0, ip, lsl #2
+ * @0x0d2780 sub r0, r0, #1
+ * @0x0d2784 str r0, [fp, #8]
+ * @0x0d2788 lsl r4, r4, #2
+ * @0x0d278c mov r0, r4
+ * @0x0d2790 bl #0x27ce78
+ * @0x0d2794 mov r2, r4
+ * @0x0d2798 mov r1, #0
+ * @0x0d279c str r0, [fp, #0x10]
+ * @0x0d27a0 bl #0xb65b0
+ * @0x0d27a4 ldr r2, [fp]
+ * @0x0d27a8 vldr s15, [pc, #0x3dc]
+ * @0x0d27ac mov r1, #0
+ * @0x0d27b0 cmp r2, r1
+ * @0x0d27b4 str r1, [fp, #4]
+ * @0x0d27b8 vmov s13, r2
+ * @0x0d27bc vcvt.f32.s32 s14, s13
+ * @0x0d27c0 vmul.f32 s15, s14, s15
+ * @0x0d27c4 vcvt.s32.f32 s15, s15
+ * @0x0d27c8 vstr s15, [fp, #0xc]
+ * @0x0d27cc ble #0xd27ec
+ * @0x0d27d0 add r2, r2, r2, lsl #1
+ * @0x0d27d4 ldr r3, [fp, #0x10]
+ * @0x0d27d8 add r2, r3, r2, lsl #2
+ * @0x0d27dc str r1, [r3, #8]
+ * @0x0d27e0 add r3, r3, #0xc
+ * @0x0d27e4 cmp r3, r2
+ * @0x0d27e8 bne #0xd27dc
+ * @0x0d27ec ldr ip, [sp, #0x20]
+ * @0x0d27f0 cmp ip, #0
+ * @0x0d27f4 ble #0xd295c
+ * @0x0d27f8 ldr ip, [pc, #0x394]
+ * @0x0d27fc vldr s16, [pc, #0x388]
+ * @0x0d2800 add ip, pc, ip
+ * @0x0d2804 str ip, [sp, #0x34]
+ * @0x0d2808 mov ip, #0
+ * @0x0d280c str ip, [sp, #0xc]
+ * @0x0d2810 ldr ip, [pc, #0x380]
+ * @0x0d2814 add ip, pc, ip
+ * @0x0d2818 str ip, [sp, #0x2c]
+ * @0x0d281c ldr ip, [sp, #0x30]
+ * @0x0d2820 str ip, [sp, #8]
+ * @0x0d2824 ldr ip, [sp, #8]
+ * @0x0d2828 ldr r3, [ip, #8]
+ * @0x0d282c cmp r3, #0
+ * @0x0d2830 ble #0xd2934
+ * @0x0d2834 ldr ip, [ip]
+ * @0x0d2838 ldr r3, [fp, #4]
+ * @0x0d283c ldr r2, [fp, #0xc]
+ * @0x0d2840 str ip, [sp, #0x10]
+ * @0x0d2844 ldr ip, [sp, #8]
+ * @0x0d2848 cmp r3, r2
+ * @0x0d284c ldr ip, [ip, #4]
+ * @0x0d2850 str ip, [sp, #0x18]
+ * @0x0d2854 bgt #0xd29a4
+ * @0x0d2858 add r3, r3, #1
+ * @0x0d285c ldr r0, [sp, #0x10]
+ * @0x0d2860 str r3, [fp, #4]
+ * @0x0d2864 bl #0x1eeb88
+ * @0x0d2868 ldr lr, [fp, #8]
+ * @0x0d286c ldr r6, [fp, #0x10]
+ * @0x0d2870 bic r0, r0, #0x80000000
+ * @0x0d2874 and r3, r0, lr
+ * @0x0d2878 add r2, r3, r3, lsl #1
+ * @0x0d287c add r2, r6, r2, lsl #2
+ * @0x0d2880 ldr r1, [r2, #8]
+ * @0x0d2884 cmp r1, #0
+ * @0x0d2888 beq #0xd298c
+ * @0x0d288c ldr r7, [fp]
+ * @0x0d2890 mov r4, #0
+ * @0x0d2894 ldr r8, [sp, #0x10]
+ * @0x0d2898 ldr sb, [sp, #0x18]
+ * @0x0d289c b #0xd28e0
+ * @0x0d28a0 ldr r5, [r2]
+ * @0x0d28a4 ldr r4, [r2, #4]
+ * @0x0d28a8 str r0, [r2, #8]
+ * @0x0d28ac mov r0, r1
+ * @0x0d28b0 str r8, [r2]
+ * @0x0d28b4 mov r8, r5
+ * @0x0d28b8 str sb, [r2, #4]
+ * @0x0d28bc mov sb, r4
+ * @0x0d28c0 add r3, r3, #1
+ * @0x0d28c4 add r4, ip, #1
+ * @0x0d28c8 and r3, r3, lr
+ * @0x0d28cc add r2, r3, r3, lsl #1
+ * @0x0d28d0 add r2, r6, r2, lsl #2
+ * @0x0d28d4 ldr r1, [r2, #8]
+ * @0x0d28d8 cmp r1, #0
+ * @0x0d28dc beq #0xd2984
+ * @0x0d28e0 add ip, r7, r3
+ * @0x0d28e4 and r5, r1, lr
+ * @0x0d28e8 rsb ip, r5, ip
+ * @0x0d28ec and ip, ip, lr
+ * @0x0d28f0 cmp ip, r4
+ * @0x0d28f4 blt #0xd28a0
+ * @0x0d28f8 movne ip, r4
+ * @0x0d28fc bne #0xd28c0
+ * @0x0d2900 cmp r1, r0
+ * @0x0d2904 bne #0xd28c0
+ * @0x0d2908 ldr r4, [r2]
+ * @0x0d290c cmp r8, r4
+ * @0x0d2910 bne #0xd28c0
+ * @0x0d2914 ldr r3, [fp, #4]
+ * @0x0d2918 str r8, [sp, #0x10]
+ * @0x0d291c str r8, [r2]
+ * @0x0d2920 sub r3, r3, #1
+ * @0x0d2924 str sb, [r2, #4]
+ * @0x0d2928 str r1, [r2, #8]
+ * @0x0d292c str sb, [sp, #0x18]
+ * @0x0d2930 str r3, [fp, #4]
+ * @0x0d2934 ldr ip, [sp, #0xc]
+ * @0x0d2938 ldr r0, [sp, #0x20]
+ * @0x0d293c add ip, ip, #1
+ * @0x0d2940 str ip, [sp, #0xc]
+ * @0x0d2944 ldr ip, [sp, #8]
+ * @0x0d2948 add ip, ip, #0xc
+ * @0x0d294c str ip, [sp, #8]
+ * @0x0d2950 ldr ip, [sp, #0xc]
+ * @0x0d2954 cmp ip, r0
+ * @0x0d2958 bne #0xd2824
+ * @0x0d295c ldr r0, [sp, #0x30]
+ * @0x0d2960 bl #0x27c2d0
+ * @0x0d2964 vldr s13, [fp]
+ * @0x0d2968 vcvt.f32.s32 s14, s13
+ * @0x0d296c vldr s15, [pc, #0x218]
+ * @0x0d2970 ldr r3, [fp, #4]
+ * @0x0d2974 vmul.f32 s15, s14, s15
+ * @0x0d2978 vcvt.s32.f32 s15, s15
+ * @0x0d297c vstr s15, [fp, #0xc]
+ * @0x0d2980 b #0xd2644
+ * @0x0d2984 str r8, [sp, #0x10]
+ * @0x0d2988 str sb, [sp, #0x18]
+ * @0x0d298c ldr ip, [sp, #0x10]
+ * @0x0d2990 str r0, [r2, #8]
+ * @0x0d2994 str ip, [r2]
+ * @0x0d2998 ldr ip, [sp, #0x18]
+ * @0x0d299c str ip, [r2, #4]
+ * @0x0d29a0 b #0xd2934
+ * @0x0d29a4 ldr ip, [fp]
+ * @0x0d29a8 mov r3, #1
+ * @0x0d29ac ldr r1, [sp, #0x34]
+ * @0x0d29b0 mov r2, #0x46
+ * @0x0d29b4 str ip, [sp, #0x14]
+ * @0x0d29b8 ldr ip, [fp, #0x10]
+ * @0x0d29bc str ip, [sp, #0x28]
+ * @0x0d29c0 ldr ip, [sp, #0x14]
+ * @0x0d29c4 lsl r0, ip, r3
+ * @0x0d29c8 str r0, [fp]
+ * @0x0d29cc add r4, r0, ip, lsl #2
+ * @0x0d29d0 sub r0, r0, #1
+ * @0x0d29d4 str r0, [fp, #8]
+ * @0x0d29d8 lsl r4, r4, #2
+ * @0x0d29dc mov r0, r4
+ * @0x0d29e0 bl #0x27ce78
+ * @0x0d29e4 mov r2, r4
+ * @0x0d29e8 mov r1, #0
+ * @0x0d29ec str r0, [fp, #0x10]
+ * @0x0d29f0 bl #0xb65b0
+ * @0x0d29f4 ldr r2, [fp]
+ * @0x0d29f8 mov r0, #0
+ * @0x0d29fc str r0, [fp, #4]
+ * @0x0d2a00 cmp r2, r0
+ * @0x0d2a04 vmov s13, r2
+ * @0x0d2a08 vcvt.f32.s32 s15, s13
+ * @0x0d2a0c vmul.f32 s15, s15, s16
+ * @0x0d2a10 vcvt.s32.f32 s15, s15
+ * @0x0d2a14 vstr s15, [fp, #0xc]
+ * @0x0d2a18 ble #0xd2a3c
+ * @0x0d2a1c add r2, r2, r2, lsl #1
+ * @0x0d2a20 ldr r3, [fp, #0x10]
+ * @0x0d2a24 add r2, r3, r2, lsl #2
+ * @0x0d2a28 mov r0, #0
+ * @0x0d2a2c add r3, r3, #0xc
+ * @0x0d2a30 str r0, [r3, #-4]
+ * @0x0d2a34 cmp r3, r2
+ * @0x0d2a38 bne #0xd2a28
+ * @0x0d2a3c ldr ip, [sp, #0x14]
+ * @0x0d2a40 cmp ip, #0
+ * @0x0d2a44 ble #0xd2b5c
+ * @0x0d2a48 ldr r6, [sp, #0x28]
+ * @0x0d2a4c mov ip, #0
+ * @0x0d2a50 str ip, [sp, #4]
+ * @0x0d2a54 ldr r3, [r6, #8]
+ * @0x0d2a58 cmp r3, #0
+ * @0x0d2a5c ble #0xd2b40
+ * @0x0d2a60 ldr r3, [fp, #4]
+ * @0x0d2a64 ldr r2, [fp, #0xc]
+ * @0x0d2a68 ldr r4, [r6]
+ * @0x0d2a6c cmp r3, r2
+ * @0x0d2a70 ldr r5, [r6, #4]
+ * @0x0d2a74 bgt #0xd2b9c
+ * @0x0d2a78 add r3, r3, #1
+ * @0x0d2a7c mov r0, r4
+ * @0x0d2a80 str r3, [fp, #4]
+ * @0x0d2a84 bl #0x1eeb88
+ * @0x0d2a88 ldr lr, [fp, #8]
+ * @0x0d2a8c ldr sb, [fp, #0x10]
+ * @0x0d2a90 bic r0, r0, #0x80000000
+ * @0x0d2a94 and r3, r0, lr
+ * @0x0d2a98 add r2, r3, r3, lsl #1
+ * @0x0d2a9c add r2, sb, r2, lsl #2
+ * @0x0d2aa0 ldr r1, [r2, #8]
+ * @0x0d2aa4 cmp r1, #0
+ * @0x0d2aa8 ldrne sl, [fp]
+ * @0x0d2aac movne r7, #0
+ * @0x0d2ab0 bne #0xd2af8
+ * @0x0d2ab4 b #0xd2b80
+ * @0x0d2ab8 ldr r8, [r2]
+ * @0x0d2abc ldr r7, [r2, #4]
+ * @0x0d2ac0 str r0, [r2, #8]
+ * @0x0d2ac4 mov r0, r1
+ * @0x0d2ac8 str r4, [r2]
+ * @0x0d2acc mov r4, r8
+ * @0x0d2ad0 str r5, [r2, #4]
+ * @0x0d2ad4 mov r5, r7
+ * @0x0d2ad8 add r3, r3, #1
+ * @0x0d2adc add r7, ip, #1
+ * @0x0d2ae0 and r3, r3, lr
+ * @0x0d2ae4 add r2, r3, r3, lsl #1
+ * @0x0d2ae8 add r2, sb, r2, lsl #2
+ * @0x0d2aec ldr r1, [r2, #8]
+ * @0x0d2af0 cmp r1, #0
+ * @0x0d2af4 beq #0xd2b80
+ * @0x0d2af8 add ip, r3, sl
+ * @0x0d2afc and r8, r1, lr
+ * @0x0d2b00 rsb ip, r8, ip
+ * @0x0d2b04 and ip, ip, lr
+ * @0x0d2b08 cmp ip, r7
+ * @0x0d2b0c blt #0xd2ab8
+ * @0x0d2b10 movne ip, r7
+ * @0x0d2b14 bne #0xd2ad8
+ * @0x0d2b18 cmp r1, r0
+ * @0x0d2b1c bne #0xd2ad8
+ * @0x0d2b20 ldr r7, [r2]
+ * @0x0d2b24 cmp r4, r7
+ * @0x0d2b28 bne #0xd2ad8
+ * @0x0d2b2c ldr r3, [fp, #4]
+ * @0x0d2b30 stm r2, {r4, r5}
+ * @0x0d2b34 sub r3, r3, #1
+ * @0x0d2b38 str r1, [r2, #8]
+ * @0x0d2b3c str r3, [fp, #4]
+ * @0x0d2b40 ldr ip, [sp, #4]
+ * @0x0d2b44 add r6, r6, #0xc
+ * @0x0d2b48 ldr r0, [sp, #0x14]
+ * @0x0d2b4c add ip, ip, #1
+ * @0x0d2b50 str ip, [sp, #4]
+ * @0x0d2b54 cmp ip, r0
+ * @0x0d2b58 bne #0xd2a54
+ * @0x0d2b5c ldr r0, [sp, #0x28]
+ * @0x0d2b60 bl #0x27c2d0
+ * @0x0d2b64 vldr s13, [fp]
+ * @0x0d2b68 vcvt.f32.s32 s15, s13
+ * @0x0d2b6c ldr r3, [fp, #4]
+ * @0x0d2b70 vmul.f32 s15, s15, s16
+ * @0x0d2b74 vcvt.s32.f32 s15, s15
+ * @0x0d2b78 vstr s15, [fp, #0xc]
+ * @0x0d2b7c b #0xd2858
+ * @0x0d2b80 stm r2, {r4, r5}
+ * @0x0d2b84 str r0, [r2, #8]
+ * @0x0d2b88 b #0xd2b40
+ * literal pool
+ * @0x0d2b8c .word 0x3f19999a
+ * @0x0d2b90 .word 0x0025e8cc
+ * @0x0d2b94 .word 0x0025e830
+ * @0x0d2b98 .word 0x0025e81c
+ * code range 0xd2b9c..0xd2c80
+ * @0x0d2b9c ldr r8, [fp]
+ * @0x0d2ba0 mov r3, #1
+ * @0x0d2ba4 ldr r1, [sp, #0x2c]
+ * @0x0d2ba8 mov r2, #0x46
+ * @0x0d2bac ldr r7, [fp, #0x10]
+ * @0x0d2bb0 lsl r0, r8, r3
+ * @0x0d2bb4 str r0, [fp]
+ * @0x0d2bb8 add sb, r0, r8, lsl #2
+ * @0x0d2bbc sub r0, r0, #1
+ * @0x0d2bc0 str r0, [fp, #8]
+ * @0x0d2bc4 lsl sb, sb, #2
+ * @0x0d2bc8 mov r0, sb
+ * @0x0d2bcc bl #0x27ce78
+ * @0x0d2bd0 mov r2, sb
+ * @0x0d2bd4 mov r1, #0
+ * @0x0d2bd8 str r0, [fp, #0x10]
+ * @0x0d2bdc bl #0xb65b0
+ * @0x0d2be0 ldr r2, [fp]
+ * @0x0d2be4 mov r0, #0
+ * @0x0d2be8 str r0, [fp, #4]
+ * @0x0d2bec cmp r2, r0
+ * @0x0d2bf0 vmov s13, r2
+ * @0x0d2bf4 vcvt.f32.s32 s15, s13
+ * @0x0d2bf8 vmul.f32 s15, s15, s16
+ * @0x0d2bfc vcvt.s32.f32 s15, s15
+ * @0x0d2c00 vstr s15, [fp, #0xc]
+ * @0x0d2c04 ble #0xd2c28
+ * @0x0d2c08 add r2, r2, r2, lsl #1
+ * @0x0d2c0c ldr r3, [fp, #0x10]
+ * @0x0d2c10 add r2, r3, r2, lsl #2
+ * @0x0d2c14 mov r0, #0
+ * @0x0d2c18 add r3, r3, #0xc
+ * @0x0d2c1c str r0, [r3, #-4]
+ * @0x0d2c20 cmp r3, r2
+ * @0x0d2c24 bne #0xd2c14
+ * @0x0d2c28 cmp r8, #0
+ * @0x0d2c2c movgt sb, r7
+ * @0x0d2c30 movgt sl, #0
+ * @0x0d2c34 ble #0xd2c60
+ * @0x0d2c38 ldr r3, [sb, #8]
+ * @0x0d2c3c mov r0, fp
+ * @0x0d2c40 add sl, sl, #1
+ * @0x0d2c44 cmp r3, #0
+ * @0x0d2c48 ble #0xd2c54
+ * @0x0d2c4c ldm sb, {r1, r2}
+ * @0x0d2c50 bl #0xd261c
+ * @0x0d2c54 cmp sl, r8
+ * @0x0d2c58 add sb, sb, #0xc
+ * @0x0d2c5c bne #0xd2c38
+ * @0x0d2c60 mov r0, r7
+ * @0x0d2c64 bl #0x27c2d0
+ * @0x0d2c68 vldr s13, [fp]
+ * @0x0d2c6c vcvt.f32.s32 s15, s13
+ * @0x0d2c70 ldr r3, [fp, #4]
+ * @0x0d2c74 vmul.f32 s15, s15, s16
+ * @0x0d2c78 vcvt.s32.f32 s15, s15
+ * @0x0d2c7c vstr s15, [fp, #0xc]
+ * @0x0d2c80 b #0xd2a78
+ */
+/*
+ * The object words used by this method are observed at +0x00/+0x04/+0x08/
+ * +0x0c/+0x10. Records are 12 bytes with key/value/hash at +0/+4/+8.
+ * These are access offsets only; no complete CHashMap class type is claimed.
+ */
+namespace {
+constexpr uint32_t kCharMapWord0 = 0x00u;
+constexpr uint32_t kCharMapWord4 = 0x04u;
+constexpr uint32_t kCharMapWord8 = 0x08u;
+constexpr uint32_t kCharMapWord0c = 0x0cu;
+constexpr uint32_t kCharMapWord10 = 0x10u;
+constexpr uint32_t kCharMapRecordStride = 12u;
+constexpr uint32_t kCharMapHashSignBit = 0x80000000u;
+constexpr uint32_t kCharMapGrowthRatioBits = 0x3f19999au;
+
+__attribute__((always_inline)) inline uint32_t char_map_record_address(
+    uint32_t entries, uint32_t index) {
+    const uint32_t threeWords = index + (index << 1);
+    return entries + (threeWords << 2);
+}
+
+__attribute__((always_inline)) inline bool char_map_signed_greater(
+    uint32_t left, uint32_t right) {
+    return arm_signed_less(right, left);
+}
+
+__attribute__((always_inline)) inline bool char_map_signed_positive(
+    uint32_t value) {
+    return arm_signed_less(0u, value);
+}
+
+/* Reset-count threshold block: signed int -> float -> multiply -> signed int,
+ * with the original VFP operation order, constant bits, FPSCR effects and vstr.
+ */
+__attribute__((always_inline)) inline void char_map_reset_threshold(
+    uint32_t mapAddress, uint32_t capacity) {
+    __asm__ volatile(
+        "vmov s15, %[ratio]\n\t"
+        "vmov s13, %[capacity]\n\t"
+        "vcvt.f32.s32 s14, s13\n\t"
+        "vmul.f32 s15, s14, s15\n\t"
+        "vcvt.s32.f32 s15, s15\n\t"
+        "vstr s15, [%[map], #12]"
+        :
+        : [map] "r"(mapAddress), [capacity] "r"(capacity),
+          [ratio] "r"(kCharMapGrowthRatioBits)
+        : "cc", "memory", "s13", "s14", "s15");
+}
+
+/* Post-Free sequence: reload capacity, convert it, live-load +0x04 between
+ * VCVT.F32 and VMUL, then publish +0x0c and return the held count word.
+ */
+__attribute__((always_inline)) inline uint32_t char_map_post_free_threshold(
+    uint32_t mapAddress, uint32_t capacity) {
+    uint32_t postFreeCount;
+    __asm__ volatile(
+        "vmov s15, %[ratio]\n\t"
+        "vmov s13, %[capacity]\n\t"
+        "vcvt.f32.s32 s14, s13\n\t"
+        "ldr %[count], [%[map], #4]\n\t"
+        "vmul.f32 s15, s14, s15\n\t"
+        "vcvt.s32.f32 s15, s15\n\t"
+        "vstr s15, [%[map], #12]"
+        : [count] "=&r"(postFreeCount)
+        : [map] "r"(mapAddress), [capacity] "r"(capacity),
+          [ratio] "r"(kCharMapGrowthRatioBits)
+        : "cc", "memory", "s13", "s14", "s15");
+    return postFreeCount;
+}
+
+__attribute__((always_inline)) inline uint32_t char_map_grow_deep(uint32_t mapAddress);
+__attribute__((always_inline)) inline uint32_t char_map_grow_secondary(uint32_t mapAddress);
+
+__attribute__((always_inline)) inline void char_map_insert_pending_hash_first(
+    uint32_t mapAddress, uint32_t pendingKey, uint32_t pendingValue) {
+    const char *const key = reinterpret_cast<const char *>(
+        static_cast<uintptr_t>(pendingKey));
+    uint32_t pendingHash =
+        CHashMapCalculateHash<const char *>(key); // three original BL sites
+    const uint32_t mask = object_wire::read(mapAddress, kCharMapWord8);
+    const uint32_t entries = object_wire::read(mapAddress, kCharMapWord10);
+    pendingHash &= ~kCharMapHashSignBit; // BIC #0x80000000
+
+    uint32_t index = pendingHash & mask;
+    uint32_t slot = char_map_record_address(entries, index);
+    uint32_t occupantHash = object_wire::read(slot, 0x08u);
+    if (occupantHash == 0u) {
+        /* @0xd2734 / @0xd298c: hash, key, value publication order. */
+        object_wire::write(slot, 0x08u, pendingHash);
+        object_wire::write(slot, 0x00u, pendingKey);
+        object_wire::write(slot, 0x04u, pendingValue);
+        return;
+    }
+
+    /* Capacity is read only once the initial bucket is occupied. */
+    const uint32_t capacity = object_wire::read(mapAddress, kCharMapWord0);
+    uint32_t probeDistance = 0u;
+    for (;;) {
+        const uint32_t occupantDistance =
+            (capacity + index - (occupantHash & mask)) & mask;
+        if (arm_signed_less(occupantDistance, probeDistance)) {
+            /* @0xd268c..0xd26ac and @0xd28a0..0xd28bc: read the displaced
+             * key/value before writing hash/key/value, then carry the old triple.
+             */
+            const uint32_t displacedKey = object_wire::read(slot, 0x00u);
+            const uint32_t displacedValue = object_wire::read(slot, 0x04u);
+            object_wire::write(slot, 0x08u, pendingHash);
+            object_wire::write(slot, 0x00u, pendingKey);
+            object_wire::write(slot, 0x04u, pendingValue);
+            pendingHash = occupantHash;
+            pendingKey = displacedKey;
+            pendingValue = displacedValue;
+            probeDistance = occupantDistance;
+        } else if (occupantDistance == probeDistance &&
+                   occupantHash == pendingHash) {
+            const uint32_t storedKey = object_wire::read(slot, 0x00u);
+            if (storedKey == pendingKey) {
+                /* The actual equality is pointer-word identity; there is no
+                 * CHashMapCompareKeys/strcmp edge in this body.
+                 */
+                const uint32_t count = object_wire::read(mapAddress, kCharMapWord4);
+                object_wire::write(slot, 0x00u, pendingKey);
+                object_wire::write(slot, 0x04u, pendingValue);
+                object_wire::write(slot, 0x08u, pendingHash);
+                object_wire::write(mapAddress, kCharMapWord4, count - 1u);
+                return;
+            }
+        }
+
+        index = (index + 1u) & mask;
+        probeDistance += 1u;
+        slot = char_map_record_address(entries, index);
+        occupantHash = object_wire::read(slot, 0x08u);
+        if (occupantHash == 0u) {
+            /* @0xd2728..0xd2740 / @0xd2984..0xd299c: publish hash/key/value. */
+            object_wire::write(slot, 0x08u, pendingHash);
+            object_wire::write(slot, 0x00u, pendingKey);
+            object_wire::write(slot, 0x04u, pendingValue);
+            return;
+        }
+    }
+}
+
+/* Growth block @0xd2b9c..0xd2c80. This distinct deepest pass re-inserts
+ * occupied records through the real weak Insert symbol, not a local loop body.
+ */
+__attribute__((always_inline)) inline uint32_t char_map_grow_deep(uint32_t mapAddress) {
+    const uint32_t oldCapacity = object_wire::read(mapAddress, kCharMapWord0);
+    const uint32_t oldEntries = object_wire::read(mapAddress, kCharMapWord10);
+    const uint32_t newCapacity = oldCapacity << 1;
+    object_wire::write(mapAddress, kCharMapWord0, newCapacity); // @0xd2bb4
+    const uint32_t bytes = (newCapacity + (oldCapacity << 2)) << 2;
+    object_wire::write(mapAddress, kCharMapWord8, newCapacity - 1u); // @0xd2bc0
+    void *const fresh = MemoryManager::Alloc(
+        bytes, kCodeVariableFindSetSource, 70, true); // @0xd2bcc
+    const uint32_t freshAddress = object_wire::address(fresh);
+    object_wire::write(mapAddress, kCharMapWord10, freshAddress); // @0xd2bd8
+    memset(fresh, 0, bytes); // @0xd2bdc: imported libc call, no null guard
+
+    /* @0xd2be0..0xd2c00: live capacity read, count reset, then VFP threshold. */
+    const uint32_t capacityForThreshold =
+        object_wire::read(mapAddress, kCharMapWord0);
+    object_wire::write(mapAddress, kCharMapWord4, 0u); // @0xd2be8
+    char_map_reset_threshold(mapAddress, capacityForThreshold);
+
+    if (char_map_signed_positive(capacityForThreshold)) { // @0xd2c04
+        const uint32_t clearEntries = object_wire::read(mapAddress, kCharMapWord10);
+        const uint32_t recordWords = capacityForThreshold +
+                                     (capacityForThreshold << 1);
+        const uint32_t clearEnd = clearEntries + (recordWords << 2);
+        uint32_t clearCursor = clearEntries;
+        do {
+            object_wire::write(clearCursor, 0x08u, 0u); // @0xd2c1c
+            clearCursor += kCharMapRecordStride; // @0xd2c18
+        } while (clearCursor != clearEnd); // @0xd2c20..0xd2c24
+    }
+
+    if (char_map_signed_positive(oldCapacity)) { // @0xd2c28..0xd2c34
+        uint32_t cursor = oldEntries;
+        uint32_t index = 0u;
+        do {
+            const uint32_t storedHash = object_wire::read(cursor, 0x08u);
+            if (char_map_signed_positive(storedHash)) { // @0xd2c44..0xd2c48
+                const uint32_t storedKey = object_wire::read(cursor, 0x00u);
+                const uint32_t storedValue = object_wire::read(cursor, 0x04u);
+                CHashMap<const char *, int, 7> *const map =
+                    reinterpret_cast<CHashMap<const char *, int, 7> *>(
+                        static_cast<uintptr_t>(mapAddress));
+                map->Insert(
+                    reinterpret_cast<const char *>(static_cast<uintptr_t>(storedKey)),
+                    static_cast<int>(storedValue)); // @0xd2c50 weak self-edge
+            }
+            index += 1u; // @0xd2c40
+            cursor += kCharMapRecordStride; // @0xd2c58
+        } while (index != oldCapacity); // @0xd2c54..0xd2c5c
+    }
+
+    MemoryManager::Free(reinterpret_cast<const void *>(
+        static_cast<uintptr_t>(oldEntries))); // @0xd2c64, unconditional
+    /* @0xd2c68..0xd2c7c: post-Free capacity conversion, count live-read,
+     * multiplication/conversion, threshold store. Return that held count.
+     */
+    const uint32_t postFreeCapacity = object_wire::read(mapAddress, kCharMapWord0);
+    return char_map_post_free_threshold(mapAddress, postFreeCapacity);
+}
+
+/* Growth block @0xd29a4..0xd2b7c: rehash the current table inline. A deeper
+ * growth re-inserts the partial table; this pass then resumes its held pair.
+ */
+__attribute__((always_inline)) inline uint32_t char_map_grow_secondary(uint32_t mapAddress) {
+    const uint32_t oldCapacity = object_wire::read(mapAddress, kCharMapWord0);
+    const uint32_t oldEntries = object_wire::read(mapAddress, kCharMapWord10);
+    const uint32_t newCapacity = oldCapacity << 1;
+    object_wire::write(mapAddress, kCharMapWord0, newCapacity); // @0xd29cc
+    const uint32_t bytes = (newCapacity + (oldCapacity << 2)) << 2;
+    object_wire::write(mapAddress, kCharMapWord8, newCapacity - 1u); // @0xd29d4
+    void *const fresh = MemoryManager::Alloc(
+        bytes, kCodeVariableFindSetSource, 70, true); // @0xd29e0
+    const uint32_t freshAddress = object_wire::address(fresh);
+    object_wire::write(mapAddress, kCharMapWord10, freshAddress); // @0xd29ec
+    memset(fresh, 0, bytes); // @0xd29f0
+
+    /* @0xd29f4..0xd2a14: count reset precedes threshold conversion. */
+    const uint32_t capacityForThreshold =
+        object_wire::read(mapAddress, kCharMapWord0);
+    object_wire::write(mapAddress, kCharMapWord4, 0u); // @0xd29fc
+    char_map_reset_threshold(mapAddress, capacityForThreshold);
+
+    if (char_map_signed_positive(capacityForThreshold)) { // @0xd2a18
+        const uint32_t clearEntries = object_wire::read(mapAddress, kCharMapWord10);
+        const uint32_t recordWords = capacityForThreshold +
+                                     (capacityForThreshold << 1);
+        const uint32_t clearEnd = clearEntries + (recordWords << 2);
+        uint32_t clearCursor = clearEntries;
+        do {
+            object_wire::write(clearCursor, 0x08u, 0u); // @0xd2a30
+            clearCursor += kCharMapRecordStride; // @0xd2a2c
+        } while (clearCursor != clearEnd); // @0xd2a34..0xd2a38
+    }
+
+    if (char_map_signed_positive(oldCapacity)) { // @0xd2a3c..0xd2a50
+        uint32_t cursor = oldEntries;
+        uint32_t index = 0u;
+        do {
+            const uint32_t storedHash = object_wire::read(cursor, 0x08u);
+            if (char_map_signed_positive(storedHash)) { // @0xd2a54..0xd2a5c
+                const uint32_t count = object_wire::read(mapAddress, kCharMapWord4);
+                const uint32_t oldThreshold =
+                    object_wire::read(mapAddress, kCharMapWord0c);
+                const uint32_t pendingKey = object_wire::read(cursor, 0x00u);
+                const bool needDeeperGrowth =
+                    char_map_signed_greater(count, oldThreshold); // @0xd2a6c
+                const uint32_t pendingValue = object_wire::read(cursor, 0x04u);
+                const uint32_t countToReserve = needDeeperGrowth
+                    ? char_map_grow_deep(mapAddress) // @0xd2a74 -> @0xd2b9c
+                    : count;
+                object_wire::write(mapAddress, kCharMapWord4,
+                                   countToReserve + 1u); // @0xd2a78
+                char_map_insert_pending_hash_first(
+                    mapAddress, pendingKey, pendingValue); // @0xd2a84
+            }
+            index += 1u;
+            cursor += kCharMapRecordStride;
+        } while (index != oldCapacity); // @0xd2b44..0xd2b58
+    }
+
+    MemoryManager::Free(reinterpret_cast<const void *>(
+        static_cast<uintptr_t>(oldEntries))); // @0xd2b60, unconditional
+    /* @0xd2b64..0xd2b78: return the count loaded after Free and publish the
+     * recomputed threshold after that load, matching the original VFP order.
+     */
+    const uint32_t postFreeCapacity = object_wire::read(mapAddress, kCharMapWord0);
+    return char_map_post_free_threshold(mapAddress, postFreeCapacity);
+}
+
+/* Growth block @0xd2750..0xd2980: first expansion pass. Its source-table
+ * entries are reinserted inline; a secondary expansion stays a separate pass.
+ */
+__attribute__((always_inline)) inline uint32_t char_map_grow_primary(uint32_t mapAddress) {
+    const uint32_t oldCapacity = object_wire::read(mapAddress, kCharMapWord0);
+    const uint32_t oldEntries = object_wire::read(mapAddress, kCharMapWord10);
+    const uint32_t newCapacity = oldCapacity << 1;
+    object_wire::write(mapAddress, kCharMapWord0, newCapacity); // @0xd2778
+    const uint32_t bytes = (newCapacity + (oldCapacity << 2)) << 2;
+    object_wire::write(mapAddress, kCharMapWord8, newCapacity - 1u); // @0xd2784
+    void *const fresh = MemoryManager::Alloc(
+        bytes, kCodeVariableFindSetSource, 70, true); // @0xd2790
+    const uint32_t freshAddress = object_wire::address(fresh);
+    object_wire::write(mapAddress, kCharMapWord10, freshAddress); // @0xd279c
+    memset(fresh, 0, bytes); // @0xd27a0
+
+    /* @0xd27a4..0xd27c8: live capacity read, count reset and VFP threshold. */
+    const uint32_t capacityForThreshold =
+        object_wire::read(mapAddress, kCharMapWord0);
+    object_wire::write(mapAddress, kCharMapWord4, 0u); // @0xd27b4
+    char_map_reset_threshold(mapAddress, capacityForThreshold);
+
+    if (char_map_signed_positive(capacityForThreshold)) { // @0xd27cc
+        const uint32_t clearEntries = object_wire::read(mapAddress, kCharMapWord10);
+        const uint32_t recordWords = capacityForThreshold +
+                                     (capacityForThreshold << 1);
+        const uint32_t clearEnd = clearEntries + (recordWords << 2);
+        uint32_t clearCursor = clearEntries;
+        do {
+            object_wire::write(clearCursor, 0x08u, 0u); // @0xd27dc
+            clearCursor += kCharMapRecordStride; // @0xd27e0
+        } while (clearCursor != clearEnd); // @0xd27e4..0xd27e8
+    }
+
+    if (char_map_signed_positive(oldCapacity)) { // @0xd27ec..0xd281c
+        uint32_t cursor = oldEntries;
+        uint32_t index = 0u;
+        do {
+            const uint32_t storedHash = object_wire::read(cursor, 0x08u);
+            if (char_map_signed_positive(storedHash)) { // @0xd2828..0xd2830
+                const uint32_t pendingKey = object_wire::read(cursor, 0x00u);
+                const uint32_t count = object_wire::read(mapAddress, kCharMapWord4);
+                const uint32_t oldThreshold =
+                    object_wire::read(mapAddress, kCharMapWord0c);
+                const bool needSecondaryGrowth =
+                    char_map_signed_greater(count, oldThreshold); // @0xd2854
+                const uint32_t pendingValue = object_wire::read(cursor, 0x04u);
+                const uint32_t countToReserve = needSecondaryGrowth
+                    ? char_map_grow_secondary(mapAddress) // @0xd29a4
+                    : count;
+                object_wire::write(mapAddress, kCharMapWord4,
+                                   countToReserve + 1u); // @0xd2858..0xd2860
+                char_map_insert_pending_hash_first(
+                    mapAddress, pendingKey, pendingValue); // @0xd2864
+            }
+            index += 1u;
+            cursor += kCharMapRecordStride;
+        } while (index != oldCapacity); // @0xd2934..0xd2958
+    }
+
+    MemoryManager::Free(reinterpret_cast<const void *>(
+        static_cast<uintptr_t>(oldEntries))); // @0xd2960, unconditional
+    /* @0xd2964..0xd297c: post-Free threshold write; the count loaded in the
+     * VFP block is returned to the public body for its following +1 write.
+     */
+    const uint32_t postFreeCapacity = object_wire::read(mapAddress, kCharMapWord0);
+    return char_map_post_free_threshold(mapAddress, postFreeCapacity);
+}
+} // namespace
+
+__attribute__((weak, noinline)) void CHashMap<const char *, int, 7>::Insert(
+    const char *key, int value) {
+    const uint32_t mapAddress = object_wire::address(this);
+    const uint32_t keyWord = object_wire::address(key);
+    const uint32_t valueWord = static_cast<uint32_t>(value);
+
+    /* @0xd2628/+0x0c signed grow gate. On growth, the post-Free +0x04 value
+     * is held and incremented at @0xd2644; the threshold is not re-tested.
+     */
+    uint32_t count = object_wire::read(mapAddress, kCharMapWord4);
+    const uint32_t threshold = object_wire::read(mapAddress, kCharMapWord0c);
+    if (char_map_signed_greater(count, threshold)) { // @0xd2640 -> @0xd2750
+        count = char_map_grow_primary(mapAddress); // returns live count @0xd2970
+    }
+
+    object_wire::write(mapAddress, kCharMapWord4, count + 1u); // @0xd2644..0xd264c
+    char_map_insert_pending_hash_first(mapAddress, keyWord, valueWord);
+}
