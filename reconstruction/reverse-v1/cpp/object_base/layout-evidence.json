@@ -1212,9 +1212,7 @@
         "return_use": "cmp r0,#2 at 0x250a64"
       }
     ],
-    "unresolved_direct_providers": [
-      "_Z16FREE_RValue__PreP6RValue @0xc0a7c (STB_WEAK)"
-    ],
+    "unresolved_direct_providers": [],
     "return_surface": "The bool-derived initial status is raw 0/2; selected successful paths return raw 1. JS_DefineOwnProperty tail-branches to this result, JS_Array_DefineOwnProperty passes it through, and freeze/seal compare with 2. Source-level status names are unclaimed.",
     "full_descriptor_layout_claim": false,
     "address_taken_references": [
@@ -1237,6 +1235,22 @@
         "target": "_ZN12YYObjectBase3AddEPKcR6RValuei",
         "va": "0x199b84",
         "provider": "js_put_helpers.cpp; exact static candidate defined O0/O2; consumer relocation confirmed, no combined link"
+      },
+      {
+        "site": "0x2481f4",
+        "target": "_Z16FREE_RValue__PreP6RValue",
+        "va": "0xc0a7c",
+        "binding": "STB_WEAK",
+        "provider": "value_pool.cpp; exact STB_WEAK candidate defined in O0/O2 objects; no combined link",
+        "provider_state": "same_translation_unit_real_definition"
+      },
+      {
+        "site": "0x248238",
+        "target": "_Z16FREE_RValue__PreP6RValue",
+        "va": "0xc0a7c",
+        "binding": "STB_WEAK",
+        "provider": "value_pool.cpp; exact STB_WEAK candidate defined in O0/O2 objects; no combined link",
+        "provider_state": "same_translation_unit_real_definition"
       }
     ],
     "gap": "The exact Add edge at 0x247f38 is supplied by js_put_helpers.cpp; separate O0/O2 consumer R_ARM_CALL relocations were confirmed, but no combined link was performed. Weak FREE_RValue__Pre and Add-family FindOrAllocValue remain unresolved. The weak _RefThing::dec provider is registered. Full descriptor/class layout, complete callers, final link, EHABI, execution and runtime equivalence remain open."
@@ -1276,19 +1290,25 @@
             "site": "0x24e684",
             "target": "_Z16FREE_RValue__PreP6RValue",
             "va": "0xc0a7c",
-            "binding": "STB_WEAK"
+            "binding": "STB_WEAK",
+            "provider": "value_pool.cpp; exact STB_WEAK candidate defined in O0/O2 objects; no combined link",
+            "provider_state": "same_translation_unit_real_definition"
           },
           {
             "site": "0x24e694",
             "target": "_Z16FREE_RValue__PreP6RValue",
             "va": "0xc0a7c",
-            "binding": "STB_WEAK"
+            "binding": "STB_WEAK",
+            "provider": "value_pool.cpp; exact STB_WEAK candidate defined in O0/O2 objects; no combined link",
+            "provider_state": "same_translation_unit_real_definition"
           },
           {
             "site": "0x24e6a0",
             "target": "_Z16FREE_RValue__PreP6RValue",
             "va": "0xc0a7c",
-            "binding": "STB_WEAK"
+            "binding": "STB_WEAK",
+            "provider": "value_pool.cpp; exact STB_WEAK candidate defined in O0/O2 objects; no combined link",
+            "provider_state": "same_translation_unit_real_definition"
           }
         ],
         "got_relocations": []
@@ -1473,7 +1493,9 @@
             "site": "0x249c58",
             "target": "_Z16FREE_RValue__PreP6RValue",
             "va": "0xc0a7c",
-            "binding": "STB_WEAK"
+            "binding": "STB_WEAK",
+            "provider": "value_pool.cpp; exact STB_WEAK candidate defined in O0/O2 objects; no combined link",
+            "provider_state": "same_translation_unit_real_definition"
           },
           {
             "site": "0x249c68",
@@ -2231,7 +2253,7 @@
       ],
       "defined_dynsym_direct_call_sites": 1,
       "anonymous_region_callers_exhaustively_scanned": false,
-      "unresolved_provider": "_Z16FREE_RValue__PreP6RValue@0xc0a7c (STB_WEAK)",
+      "provider": "value_pool.cpp weak provider defined in O0/O2 objects; consumer R_ARM_CALL relocations verified; no combined link",
       "full_object_layout_claim": false,
       "original_executed": false
     },
@@ -2539,8 +2561,7 @@
     "unresolved_named_providers": [
       "_Z14YYCreateStringP6RValuePKc@0xe5258",
       "_Z17F_JSTypeErrorCallR6RValueP9CInstanceS2_iPS_@0x244134",
-      "_Z9F_JSThrowR6RValueP9CInstanceS2_iPS_@0x24e33c",
-      "_Z16FREE_RValue__PreP6RValue@0xc0a7c (STB_WEAK)"
+      "_Z9F_JSThrowR6RValueP9CInstanceS2_iPS_@0x24e33c"
     ],
     "original_executed": false,
     "runtime_equivalence": "not_measured",
@@ -2674,7 +2695,8 @@
             "target": "_Z16FREE_RValue__PreP6RValue",
             "va": "0xc0a7c",
             "binding": "STB_WEAK",
-            "provider_state": "unresolved"
+            "provider_state": "same_translation_unit_real_definition",
+            "provider": "value_pool.cpp; exact STB_WEAK candidate defined in O0/O2 objects; no combined link"
           },
           {
             "site": "0x1994d0",
@@ -2717,7 +2739,8 @@
             "target": "_Z16FREE_RValue__PreP6RValue",
             "va": "0xc0a7c",
             "binding": "STB_WEAK",
-            "provider_state": "unresolved"
+            "provider_state": "same_translation_unit_real_definition",
+            "provider": "value_pool.cpp; exact STB_WEAK candidate defined in O0/O2 objects; no combined link"
           }
         ],
         "local_contract": "If not extensible return. Find named slot; conditional old-value release; duplicate low-word zero stores; then high=0 for false or 0x3ff00000 for true, int at +8, kind 13 at +0x0c.",
@@ -2753,7 +2776,8 @@
             "target": "_Z16FREE_RValue__PreP6RValue",
             "va": "0xc0a7c",
             "binding": "STB_WEAK",
-            "provider_state": "unresolved"
+            "provider_state": "same_translation_unit_real_definition",
+            "provider": "value_pool.cpp; exact STB_WEAK candidate defined in O0/O2 objects; no combined link"
           }
         ],
         "local_contract": "If not extensible return. Find named slot; conditional old-value release; load signed int to VFP; store second int at +8; preserve vcvt.f64.s32 after that store; write kind 0 at +0x0c, then binary64 low/high at +0/+4.",
@@ -2802,7 +2826,8 @@
             "target": "_Z16FREE_RValue__PreP6RValue",
             "va": "0xc0a7c",
             "binding": "STB_WEAK",
-            "provider_state": "unresolved"
+            "provider_state": "same_translation_unit_real_definition",
+            "provider": "value_pool.cpp; exact STB_WEAK candidate defined in O0/O2 objects; no combined link"
           },
           {
             "sites": [
@@ -3030,5 +3055,273 @@
       "fault/format edge cases and EHABI"
     ],
     "original_executed": false
+  },
+  "free_rvalue_pre": {
+    "image_sha256": "3bbedd09ad0cc60f3f3cad86a257275f841d3910c11f05985bcaecc6bc0fbe3a",
+    "symbol": "_Z16FREE_RValue__PreP6RValue",
+    "entry": "0xc0a7c",
+    "size": 2256,
+    "linkage": "STB_WEAK (dynsym; verified via symbol table lookup)",
+    "body_sha256": "b025fcf28206de42167c48a15d7e043742396c22abe44d9adf4c078a2cd31b6d",
+    "word_count": 564,
+    "instruction_words": 564,
+    "pool_words": 0,
+    "pool_addresses": [],
+    "literal_pool_resolution": [],
+    "got_bindings": [],
+    "got_relocation_scan": "No body PC-relative GOT loads and no relocation slot targets 0xc0a7c; no per-slot GOT binding exists for this function.",
+    "tag_gate": {
+      "read": "RValue+0x0c full word",
+      "operation": "BIC #0xff000000",
+      "compare_order": [
+        2,
+        3,
+        1
+      ],
+      "dispatch_sites": [
+        "0xc0a8c",
+        "0xc0a98",
+        "0xc0aa0"
+      ],
+      "examples": {
+        "0x40000001": "enters kind 1",
+        "0x80000001": "enters kind 1",
+        "0x00000005": "returns without release",
+        "0x00000105": "returns without release"
+      }
+    },
+    "array_wire_observations": {
+      "container_offsets": {
+        "refcount": "+0x00",
+        "chunk_table_pointer": "+0x04",
+        "holder_back_reference": "+0x08",
+        "signed_chunk_count": "+0x10"
+      },
+      "chunk_descriptor_bytes": 8,
+      "descriptor_word0": "element count",
+      "descriptor_word4": "RValue data pointer",
+      "rvalue_stride_bytes": 16,
+      "nested_inline_levels": 3,
+      "recursive_provider_call": "0xc122c -> _Z16FREE_RValue__PreP6RValue"
+    },
+    "local_contract": "Kind 1 clears only value+0 and preserves the original repeated count/free/clear/delete ladder; kind 2 clears its holder link only on pointer equality, decrements the signed ref word, leaves value+0 unchanged when count remains positive, otherwise walks chunks and calls YYStrFree on each data array, the chunk table and the array allocation; kind 3 requires aux bit 3 and a nonnull pointer then invokes vtable address-point slot +4, with no refcount or RValue clear. Nested array elements use the same (tag-1)&0x00fffffc gate; levels 0..2 inline kind cleanup and level 3 calls the weak provider for kinds 1..4. No complete nominal RValue, array or RefThing class is claimed.",
+    "direct_calls": [
+      {
+        "target": "_Z17LOCK_RVALUE_MUTEXv",
+        "va": "0x190f2c",
+        "count": 14,
+        "sites": [
+          "0xc0ac0",
+          "0xc0b34",
+          "0xc0b88",
+          "0xc0c90",
+          "0xc0d5c",
+          "0xc0da4",
+          "0xc0ea4",
+          "0xc0f5c",
+          "0xc0fa0",
+          "0xc10a0",
+          "0xc115c",
+          "0xc1198",
+          "0xc12cc",
+          "0xc1304"
+        ]
+      },
+      {
+        "target": "_Z19UNLOCK_RVALUE_MUTEXv",
+        "va": "0x190f30",
+        "count": 13,
+        "sites": [
+          "0xc0ad8",
+          "0xc0ba0",
+          "0xc0ca8",
+          "0xc0d8c",
+          "0xc0ddc",
+          "0xc0ebc",
+          "0xc0f88",
+          "0xc0fd8",
+          "0xc10b8",
+          "0xc1180",
+          "0xc11b0",
+          "0xc12e4",
+          "0xc133c"
+        ],
+        "tail_sites": [
+          "0xc0b74"
+        ]
+      },
+      {
+        "target": "_Z9YYStrFreePKc",
+        "va": "0xdc414",
+        "count": 12,
+        "sites": [
+          "0xc0ccc",
+          "0xc0cf8",
+          "0xc0d08",
+          "0xc0edc",
+          "0xc0f04",
+          "0xc0f14",
+          "0xc10d8",
+          "0xc110c",
+          "0xc111c",
+          "0xc1238",
+          "0xc1260",
+          "0xc126c"
+        ]
+      },
+      {
+        "target": "_Z6YYFreePKv",
+        "va": "0xcef90",
+        "count": 10,
+        "sites": [
+          "0xc0b7c",
+          "0xc0d98",
+          "0xc0dc0",
+          "0xc0f94",
+          "0xc0fbc",
+          "0xc118c",
+          "0xc128c",
+          "0xc12c0",
+          "0xc12f8",
+          "0xc1320"
+        ]
+      },
+      {
+        "target": "_ZdlPv",
+        "va": "0x27d1d0",
+        "count": 10,
+        "sites": [
+          "0xc0ba8",
+          "0xc0dd8",
+          "0xc0de4",
+          "0xc0fd4",
+          "0xc0fe0",
+          "0xc11b8",
+          "0xc12a4",
+          "0xc12ec",
+          "0xc1338",
+          "0xc1344"
+        ]
+      },
+      {
+        "target": "_ZN9_RefThingIPKcE3decEv",
+        "va": "0xc09f8",
+        "count": 4,
+        "sites": [
+          "0xc0dd0",
+          "0xc0fcc",
+          "0xc129c",
+          "0xc1330"
+        ]
+      },
+      {
+        "target": "_Z16FREE_RValue__PreP6RValue",
+        "va": "0xc0a7c",
+        "count": 1,
+        "sites": [
+          "0xc122c"
+        ],
+        "edge": "weak self-call"
+      }
+    ],
+    "indirect_calls": [
+      {
+        "site": "0xc0b14",
+        "register": "r3",
+        "condition": "kind 3; aux bit 3; payload nonnull",
+        "slot_offset": 4
+      },
+      {
+        "site": "0xc0d40",
+        "register": "r3",
+        "condition": "nested kind 3; aux bit 3; payload nonnull",
+        "slot_offset": 4
+      },
+      {
+        "site": "0xc0f44",
+        "register": "r3",
+        "condition": "nested kind 3; aux bit 3; payload nonnull",
+        "slot_offset": 4
+      },
+      {
+        "site": "0xc1148",
+        "register": "r1",
+        "condition": "nested kind 3; aux bit 3; payload nonnull",
+        "slot_offset": 4
+      }
+    ],
+    "observed_object_base_callers": [
+      {
+        "symbol": "_ZN12YYObjectBase8FreeVarsEPS_PP6RValueS3_PP9RVariableS6_",
+        "va": "0x198dac",
+        "sites": [
+          "0x198e14",
+          "0x198f3c"
+        ]
+      },
+      {
+        "symbol": "_Z29JS_DefineOwnProperty_InternalP12YYObjectBasePKcP6RValueb",
+        "va": "0x247d44",
+        "sites": [
+          "0x2481f4",
+          "0x248238"
+        ]
+      },
+      {
+        "symbol": "_Z16JSThrowTypeErrorPKc",
+        "va": "0x24e58c",
+        "sites": [
+          "0x24e684",
+          "0x24e694",
+          "0x24e6a0"
+        ]
+      },
+      {
+        "symbol": "_Z15JS_Argument_PutP12YYObjectBaseP6RValuePKc",
+        "va": "0x2499cc",
+        "sites": [
+          "0x249c58"
+        ]
+      },
+      {
+        "symbol": "_ZN12YYObjectBase3AddEPKcPS_i",
+        "va": "0x19946c",
+        "sites": [
+          "0x1994d4"
+        ]
+      },
+      {
+        "symbol": "_ZN12YYObjectBase3AddEPKcbi",
+        "va": "0x1998e0",
+        "sites": [
+          "0x199958"
+        ]
+      },
+      {
+        "symbol": "_ZN12YYObjectBase3AddEPKcii",
+        "va": "0x199960",
+        "sites": [
+          "0x1999c8"
+        ]
+      },
+      {
+        "symbol": "_ZN12YYObjectBase3AddEPKcR6RValuei",
+        "va": "0x199b84",
+        "sites": [
+          "0x199d58"
+        ]
+      }
+    ],
+    "caller_census_complete": false,
+    "original_executed": false,
+    "gap": "The object_base JS/FreeVars direct edges are registered to the candidate; other module registries were not modified. The whole-image incoming census, YYStrFree candidate body, virtual destructor identity, final link, EHABI, invalid/fault states, concurrency, and runtime equivalence remain open.",
+    "tail_edges": [
+      {
+        "site": "0xc0b74",
+        "target": "_Z19UNLOCK_RVALUE_MUTEXv",
+        "va": "0x190f30",
+        "edge": "unconditional tail branch after stack restore"
+      }
+    ]
   }
 }

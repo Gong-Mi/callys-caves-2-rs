@@ -1,4 +1,16 @@
-## 当前断点：Add(const char*, RValue&, int) 与 JSArrayPut（静态 ARM32 C++）
+## 当前断点：FREE_RValue__Pre（JS / GC 共用 weak provider，静态 ARM32 C++）
+
+固定原件 SHA256 `3bbedd09ad0cc60f3f3cad86a257275f841d3910c11f05985bcaecc6bc0fbe3a`。恢复 `_Z16FREE_RValue__PreP6RValue@0xc0a7c`（2256B / 564 词，dynsym `STB_WEAK`）为 `cpp/object_base/value_pool.cpp` 静态候选；`functions.json` 省略 `boundary`，保留完整 `symbols` 与 `linkage = STB_WEAK (dynsym; verified via symbol table lookup)`。原 body SHA256 `b025fcf28206de42167c48a15d7e043742396c22abe44d9adf4c078a2cd31b6d`，结束 VA exclusive `0xc134c`。
+
+`original-words.tsv` 新增 564/564 原字行（141×4；四段 SHA256：`032d30b13862f6d457dbdbc5293a80f0004c8c0686bb08a778adf3edd3a93b13`、`d72f7dbba791b0958c838795a0bab352798fea247de6b16b95a3d06a454e5875`、`3cd2bcf0f2762653ba2d295178a9c551fe39d18cd2cce332bdd099701f305abb`、`4a9ada6ca3122110a0d904256f5a7ce2a38c8cce33b7fc83c28274db74e7fc74`）。Capstone ARM 逐字核 raw image 全匹配；本体 564 条指令、0 池字、0 GOT 槽。源码 SHA256 `d53af99f4e9d179c19eadf65b15de711e5cfbf3f02b4021463330210a77dcb98`。
+
+保留 `bic tag,#0xff000000` 后按 2/3/1 的精确闸：`0x40000001`、`0x80000001` 进入 kind 1；`5`、`0x105` 不触发释放。kind 1 按原重复计数/清理/删除路径处理；kind 2 保留 holder 比较、signed count 门、四层数组 chunk 遍历及其 YYStrFree 三次释放；kind 3 仅在 aux bit 3 与非空 payload 下调用 vtable `+4`，不计数、不清 RValue。嵌套扫描保留 `(kind-1)&0x00fffffc` 判据；原自调边 `0xc122c` 登记为本体真实弱定义。字段只用 raw 偏移，不声称完整 RValue/array/RefThing 类布局。
+
+本模块同址调用边升级：`YYObjectBase::FreeVars@0x198dac` 两站 `0x198e14/0x198f3c`；`JS_DefineOwnProperty_Internal@0x247d44` 两站 `0x2481f4/0x248238`；`JSThrowTypeError@0x24e58c` 三站；`JS_Argument_Put@0x2499cc` 一站；四个 `YYObjectBase::Add` overload 各一站（`0x1994d4/0x199958/0x1999c8/0x199d58`）。三个同模块消费者 TU 的 O0/O2 对象分别保留 8/2/2 个目标 `R_ARM_CALL` 重定位。全镜像 caller census 未完成，其他模块登记未改。
+
+指定 ARMv7 freestanding C++17 `-Werror` flags 下，完整 `value_pool.cpp` O0/O2 编译通过；对象均为 ELF32 little-endian ARM ET_REL，SHA256 分别 `33a03b12ddb97308a711bb9962279804ce7b4842f68d69292a22b6bae7c3dea0` / `344079ceb7fc8066eec37d158f14b8def932feb08020ba2a37edd68fcc5e58f4`，两档 `llvm-nm` 均显示目标为 `W`。`validation.json` 新节记录输入哈希、四段词表哈希、O0/O2 构建和消费者重定位。未改头文件；未运行测试、verifier、harness、组合链接，未执行候选或原件。`YYStrFree@0xdc414` 仍仅有原件 4B tail-to-`MemoryManager::Free` 证据；四个虚析构目标、完整调用者集合、最终链接、EHABI、故障/并发及运行等价仍未证。
+
+## 上一批：Add(const char*, RValue&, int) 与 JSArrayPut（静态 ARM32 C++）
 
 固定原件 SHA256 `3bbedd09ad0cc60f3f3cad86a257275f841d3910c11f05985bcaecc6bc0fbe3a`。本批两个目标均按 `defined_dynsym` + 完整 GLOBAL 符号名登记：`_ZN12YYObjectBase3AddEPKcR6RValuei@0x199b84`（624B/156词，body SHA256 `5b88a5fa2e87db95b22166cc917885baf4da0ebb5c0cc2d25454689805a71551`）与 `_Z10JSArrayPutP6RValueS0_S0_@0x247c68`（220B/55词，body SHA256 `3c6f6ae020a2e6447f8fa6e43bb655d74a27b8871376aebfe0fbdb218a09b9f1`）。`original-words.tsv` 总新增 211 行（156+55；JSArrayPut 含 54 指令和池字 `0x247d40=0x000ecc7c`）。池字由 `0x247c94` 读取，`0x247c9c` 的 `add r1, pc, r1` 以 PC base `0x247ca4` 解到 `0x334920`，原始字节为 `"Array"`。
 
