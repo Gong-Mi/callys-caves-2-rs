@@ -1,5 +1,5 @@
 {
-  "scope": "ScriptRef/GetCode/local stack and actual GC Context Stack static C++ candidates; no execution or full object/initial-state proof.",
+  "scope": "ScriptRef/GetCode/local stack and actual GC Context Stack static C++ candidates plus the CHashMap hash/compare providers and _Z10murmurhashPKcjj static candidate; no execution or full object/initial-state proof.",
   "base": "4cd8354d5d912b14ad566fd292ad1e26adb4e4b4",
   "shared_receipt": "../memory_manager/validation.json",
   "shared_receipt_sha256": "9e84210f8a7a541f52d75dbe4dc022ed4ac618d6a96a92e0ed9d200fb39abe8c",
@@ -134,6 +134,71 @@
       "full_details": "layout-evidence.json:variable_name_static_writer_survey"
     },
     "module_verifier_run": false,
+    "combined_link_verified": false,
+    "candidate_executed": false,
+    "original_executed": false
+  },
+  "murmurhash_batch": {
+    "image_sha256": "3bbedd09ad0cc60f3f3cad86a257275f841d3910c11f05985bcaecc6bc0fbe3a",
+    "source_path": "reconstruction/reverse-v1/cpp/scripting/code_variable_find_slot_from_name_helpers.cpp",
+    "source_sha256": "14cdabf2e50e085ae03d1c7d3544574f24451555514960d83369f49883db482f",
+    "functions": [
+      {
+        "symbol": "_Z10murmurhashPKcjj",
+        "entry": "0x1eea84",
+        "end": "0x1eeb88",
+        "size": 260,
+        "body_sha256": "fae52f464eb454eaf729d377e5bd73765f1559eb10822fd5c0241d28fbee282a",
+        "instruction_words": 65,
+        "literal_pool_words": 0,
+        "original_word_rows_registered": 65,
+        "direct_call_edge_set": [],
+        "external_call_edge_set": []
+      }
+    ],
+    "caller_edge_upgrade": {
+      "caller": "_Z21CHashMapCalculateHashIPKcEjT_",
+      "site": "0x1eeba4",
+      "target": "_Z10murmurhashPKcjj",
+      "state": "same_translation_unit_definition",
+      "O0_relocation": "R_ARM_CALL",
+      "O2_relocation": "R_ARM_JUMP24"
+    },
+    "compiler": "/data/data/com.termux/files/usr/bin/clang++",
+    "target": "armv7a-linux-androideabi",
+    "common_flags": [
+      "-nostdinc++", "-march=armv7-a", "-marm", "-mfpu=vfpv3", "-mfloat-abi=softfp",
+      "-std=c++17", "-ffreestanding", "-fno-builtin", "-ffp-contract=off",
+      "-fno-sized-deallocation", "-Wall", "-Wextra", "-Werror", "-c"
+    ],
+    "builds": [
+      {
+        "configuration": "O0",
+        "optimization": "-O0",
+        "returncode": 0,
+        "object_path": "/data/data/com.termux/files/home/.hermes/cache/scratch/wl67-murmurhash/scripting-murmurhash-O0.o",
+        "object_sha256": "5051b2bb6b0ed8a6689aefd0000cae9d86df8ec90a2c939e3418552a65ebdefc",
+        "object_class": "ELF32",
+        "machine": "ARM",
+        "flags": "0x5000000",
+        "defined_symbols": ["_Z10murmurhashPKcjj", "_Z21CHashMapCalculateHashIPKcEjT_"],
+        "murmurhash_provider_relocation": "R_ARM_CALL"
+      },
+      {
+        "configuration": "O2",
+        "optimization": "-O2",
+        "returncode": 0,
+        "object_path": "/data/data/com.termux/files/home/.hermes/cache/scratch/wl67-murmurhash/scripting-murmurhash-O2.o",
+        "object_sha256": "a10dca91fe940c2c32ec99f40a24c9a18b1f84cf92cb3c8d0814896803a52c4b",
+        "object_class": "ELF32",
+        "machine": "ARM",
+        "flags": "0x5000000",
+        "defined_symbols": ["_Z10murmurhashPKcjj", "_Z21CHashMapCalculateHashIPKcEjT_"],
+        "murmurhash_provider_relocation": "R_ARM_JUMP24"
+      }
+    ],
+    "module_verifier_run": false,
+    "harness_run": false,
     "combined_link_verified": false,
     "candidate_executed": false,
     "original_executed": false

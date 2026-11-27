@@ -118,7 +118,7 @@
       "isa": "arm",
       "language": "C++",
       "translation_source": "code_variable_find_slot_from_name_helpers.cpp",
-      "translation_source_sha256": "09cca95916066a801f944f5105225620d375856ab883ec9ca5b50937288645fa",
+      "translation_source_sha256": "14cdabf2e50e085ae03d1c7d3544574f24451555514960d83369f49883db482f",
       "translation": "complete_compiled_candidate",
       "semantics": "local_contract_recovered",
       "tier": "bytecode_anchored",
@@ -163,7 +163,7 @@
       "isa": "arm",
       "language": "C++",
       "translation_source": "code_variable_find_slot_from_name_helpers.cpp",
-      "translation_source_sha256": "09cca95916066a801f944f5105225620d375856ab883ec9ca5b50937288645fa",
+      "translation_source_sha256": "14cdabf2e50e085ae03d1c7d3544574f24451555514960d83369f49883db482f",
       "translation": "complete_compiled_candidate",
       "semantics": "local_contract_recovered",
       "tier": "bytecode_anchored",
@@ -202,7 +202,7 @@
       "isa": "arm",
       "language": "C++",
       "translation_source": "code_variable_find_slot_from_name_helpers.cpp",
-      "translation_source_sha256": "09cca95916066a801f944f5105225620d375856ab883ec9ca5b50937288645fa",
+      "translation_source_sha256": "14cdabf2e50e085ae03d1c7d3544574f24451555514960d83369f49883db482f",
       "translation": "complete_compiled_candidate",
       "semantics": "local_contract_recovered",
       "tier": "bytecode_anchored",
@@ -223,10 +223,38 @@
           "symbol": "_Z10murmurhashPKcjj",
           "va": "0x1eea84",
           "size": 260,
-          "edge": "direct_tail_branch_at_0x1eeba4; internal body not restored"
+          "edge": "direct_tail_branch_at_0x1eeba4_to_same_translation_unit_definition; O0 R_ARM_CALL and O2 R_ARM_JUMP24 resolve to _Z10murmurhashPKcjj; final combined link not verified"
         }
       ],
-      "gap": "The provider body is restored as a C++ candidate and is defined in O0/O2 ET_REL objects; its libc strlen import and internal murmurhash dependency are not finally linked or executed. No hash algorithm or runtime-equivalence claim is added beyond the observed call contract."
+      "gap": "The CHashMapCalculateHash provider and murmurhash body are restored in this translation unit; O0/O2 ET_REL relocations resolve the tail edge to the defined symbol. The strlen import and final combined link are unverified; neither function was executed and no runtime-equivalence claim is made."
+    },
+    {
+      "entry": "0x1eea84",
+      "size": 260,
+      "end": "0x1eeb88",
+      "symbols": [
+        "_Z10murmurhashPKcjj"
+      ],
+      "boundary": "defined_dynsym",
+      "body_sha256": "fae52f464eb454eaf729d377e5bd73765f1559eb10822fd5c0241d28fbee282a",
+      "isa": "arm",
+      "language": "C++",
+      "translation_source": "code_variable_find_slot_from_name_helpers.cpp",
+      "translation_source_sha256": "14cdabf2e50e085ae03d1c7d3544574f24451555514960d83369f49883db482f",
+      "translation": "complete_compiled_candidate",
+      "semantics": "local_contract_recovered",
+      "tier": "bytecode_anchored",
+      "phase_complete": false,
+      "original_executed": false,
+      "pool_addresses": [],
+      "code_instruction_count": 65,
+      "literal_pool_word_count": 0,
+      "body_relocations": [],
+      "direct_dependencies": [],
+      "direct_call_edge_set": [],
+      "external_call_edge_set": [],
+      "local_contract": "For (value, byte_length, seed), process byte_length>>2 little-endian 32-bit words in order: word *= 0xcc9e2d51, ROR 17, *= 0x1b873593, XOR into hash, ROR 19, then hash = hash*5 + 0xe6546b64, all modulo 2^32. Pack the 0/1/2/3-byte tail little-endian, apply the same two multipliers and ROR17 to nonempty tails, XOR the full byte_length, then avalanche with XOR>>16, *=0x85ebca6b, XOR>>13, *=0xc2b2ae35, XOR>>16. No struct fields are accessed.",
+      "gap": "The direct callee and external call edge sets are empty; all B/B<cond> transfers are internal control flow. Bytewise little-endian reconstruction avoids source-level unaligned uint32_t aliasing. Original/candidate execution, runtime alignment/fault behavior, EHABI, and final combined link are not measured."
     },
     {
       "entry": "0x1eeba8",
@@ -240,7 +268,7 @@
       "isa": "arm",
       "language": "C++",
       "translation_source": "code_variable_find_slot_from_name_helpers.cpp",
-      "translation_source_sha256": "09cca95916066a801f944f5105225620d375856ab883ec9ca5b50937288645fa",
+      "translation_source_sha256": "14cdabf2e50e085ae03d1c7d3544574f24451555514960d83369f49883db482f",
       "translation": "complete_compiled_candidate",
       "semantics": "local_contract_recovered",
       "tier": "bytecode_anchored",
@@ -600,11 +628,10 @@
   "remaining_internal_dependencies": [
     "CreateArgumentsObject",
     "initial Context Stack array, Top/Max/GC-state ownership and runtime provider bindings",
-    "_Z10murmurhashPKcjj @0x1eea84 internal callee body of the restored char-const-pointer hash provider",
     "g_instanceVarLookup writes are enumerated; map contents and producer/lifecycle contract remain open",
     "g_VarNamesGlobal writes are enumerated; +0x00/+0x04/+0x0c table lifecycle/content contract remains open"
   ],
-  "scope": "Local ScriptRef/GetCode/local stack, actual GC Context Stack helpers, the Code_Variable_Find_Slot_From_Name dispatcher and local/global name helpers, plus same-translation-unit C++ provider candidates for the const-char-pointer hash/compare specializations. O0/O2 ET_REL helper relocations resolve to the provider definitions; murmurhash body, name-table/map producer lifecycle, initial context-stack ownership, final combined link/runtime bindings and execution remain open. No combined link, original/candidate execution or full object/initial-state closure.",
+  "scope": "Local ScriptRef/GetCode/local stack, actual GC Context Stack helpers, the Code_Variable_Find_Slot_From_Name dispatcher and local/global name helpers, plus same-translation-unit C++ provider candidates for the const-char-pointer hash/compare specializations and the recovered _Z10murmurhashPKcjj body. O0/O2 ET_REL relocations resolve the hash tail edge to the local definition; strlen remains an external import. Name-table/map producer lifecycle, initial context-stack ownership, final combined link/runtime bindings and execution remain open. No combined link, original/candidate execution or full object/initial-state closure.",
   "additional_headers_sha256": {
     "context_stack.hpp": "a7df98e62c556e170e868600f3221a9501d2a5345b0bc018175cada666afff61",
     "../object_base/object_helpers.hpp": "1862251f9111786de5ff98fc49dd55593c6fc04f5924306a12ea537f6a9831ad",

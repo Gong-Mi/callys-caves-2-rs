@@ -231,7 +231,7 @@
   "variable_name_helpers": {
     "image_sha256": "3bbedd09ad0cc60f3f3cad86a257275f841d3910c11f05985bcaecc6bc0fbe3a",
     "translation_source": "code_variable_find_slot_from_name_helpers.cpp",
-    "translation_source_sha256": "09cca95916066a801f944f5105225620d375856ab883ec9ca5b50937288645fa",
+    "translation_source_sha256": "14cdabf2e50e085ae03d1c7d3544574f24451555514960d83369f49883db482f",
     "original_word_rows_added": 83,
     "functions": [
       {
@@ -305,7 +305,6 @@
     },
     "open_edges": [
       "g_instanceVarLookup (0x47a178): the pointer cell is named and relocated; its target map contents and lifecycle semantics remain open; writer sites are enumerated in variable_name_static_writer_survey",
-      "_Z10murmurhashPKcjj (0x1eea84): direct tail callee of the restored hash provider; body not restored or link-tested",
       "g_VarNamesGlobal (0x47a19c): +0x00/+0x04/+0x0c raw words and lifecycle semantics remain open; writer sites are enumerated in variable_name_static_writer_survey",
       "strlen: external libc import through PLT/JUMP_SLOT; final combined link/runtime provider not tested",
       "strcmp: named Android libc import through PLT/JUMP_SLOT; final link/runtime provider not tested"
@@ -317,7 +316,7 @@
   "hash_compare_providers": {
     "image_sha256": "3bbedd09ad0cc60f3f3cad86a257275f841d3910c11f05985bcaecc6bc0fbe3a",
     "translation_source": "code_variable_find_slot_from_name_helpers.cpp",
-    "translation_source_sha256": "09cca95916066a801f944f5105225620d375856ab883ec9ca5b50937288645fa",
+    "translation_source_sha256": "14cdabf2e50e085ae03d1c7d3544574f24451555514960d83369f49883db482f",
     "original_word_rows_added": 13,
     "functions": [
       {
@@ -332,7 +331,7 @@
         "body_relocations": [],
         "direct_callees": [
           {"site": "0x1eeb90", "target": "0xb6538", "symbol": "strlen", "plt_got_slot": "0x3f1c78", "relocation": "R_ARM_JUMP_SLOT", "edge": "direct BL to external PLT"},
-          {"site": "0x1eeba4", "target": "0x1eea84", "symbol": "_Z10murmurhashPKcjj", "size": 260, "edge": "direct tail B; internal body remains un-restored"}
+          {"site": "0x1eeba4", "target": "0x1eea84", "symbol": "_Z10murmurhashPKcjj", "size": 260, "edge": "direct tail B at 0x1eeba4; now defined in same TU as _Z10murmurhashPKcjj (source 14cdabf2e50e085ae03d1c7d3544574f24451555514960d83369f49883db482f); O0 R_ARM_CALL/O2 R_ARM_JUMP24 resolve; final combined link not verified"}
         ]
       },
       {
@@ -361,6 +360,49 @@
     "combined_link_verified": false,
     "candidate_executed": false,
     "original_executed": false
+  },
+  "murmurhash_batch": {
+    "image_sha256": "3bbedd09ad0cc60f3f3cad86a257275f841d3910c11f05985bcaecc6bc0fbe3a",
+    "source": "code_variable_find_slot_from_name_helpers.cpp",
+    "source_sha256": "14cdabf2e50e085ae03d1c7d3544574f24451555514960d83369f49883db482f",
+    "symbol": "_Z10murmurhashPKcjj",
+    "entry": "0x1eea84",
+    "end": "0x1eeb88",
+    "size": 260,
+    "dynsym": {"type": "STT_FUNC", "binding": "STB_GLOBAL", "visibility": "STV_DEFAULT", "isa": "ARM", "section": ".text"},
+    "body_sha256": "fae52f464eb454eaf729d377e5bd73765f1559eb10822fd5c0241d28fbee282a",
+    "body_address_mapping": ".text VA equals file offset; body file range [0x1eea84,0x1eeb88)",
+    "code_instruction_count": 65,
+    "literal_pool_word_count": 0,
+    "pool_words": [],
+    "body_relocations": [],
+    "direct_callees": [],
+    "direct_call_edge_set": [],
+    "external_call_edge_set": [],
+    "edge_set_note": "No BL/BLX or external calls in this body; all B/B<cond> transfers remain within the function. The inbound CHashMapCalculateHash tail edge is at 0x1eeba4.",
+    "control_flow_edges": [
+      {"site": "0x1eea98", "target": "0x1eeaf0"},
+      {"site": "0x1eeaec", "target": "0x1eeabc"},
+      {"site": "0x1eeaf8", "target": "0x1eeb80"},
+      {"site": "0x1eeb00", "target": "0x1eeb6c"},
+      {"site": "0x1eeb08", "target": "0x1eeb3c"},
+      {"site": "0x1eeb68", "target": "0x1eeb0c"},
+      {"site": "0x1eeb7c", "target": "0x1eeb40"},
+      {"site": "0x1eeb84", "target": "0x1eeb74"}
+    ],
+    "abi": {"argument_registers": {"value": "r0", "byte_length": "r1", "seed": "r2"}, "return_register": "r0", "calling_convention": "ARM AAPCS32 softfp; ARM state"},
+    "observed_immediates": {"block_multiplier_1": "0xcc9e2d51", "block_multiplier_2": "0x1b873593", "block_addend": "0xe6546b64", "tail_multiplier_1": "0xcc9e2d51", "tail_multiplier_2": "0x1b873593", "avalanche_multiplier_1": "0x85ebca6b", "avalanche_multiplier_2": "0xc2b2ae35", "rotate_right": [17, 19], "avalanche_xor_shifts": [16, 13, 16]},
+    "caller_edge": {"caller": "_Z21CHashMapCalculateHashIPKcEjT_", "site": "0x1eeba4", "kind": "direct tail B", "provider_definition_same_translation_unit": true},
+    "object_builds": [
+      {"configuration": "O0", "optimization": "-O0", "object_path": "/data/data/com.termux/files/home/.hermes/cache/scratch/wl67-murmurhash/scripting-murmurhash-O0.o", "object_sha256": "5051b2bb6b0ed8a6689aefd0000cae9d86df8ec90a2c939e3418552a65ebdefc", "class": "ELF32", "machine": "ARM", "flags": "0x5000000", "provider_edge_relocation": "R_ARM_CALL -> _Z10murmurhashPKcjj"},
+      {"configuration": "O2", "optimization": "-O2", "object_path": "/data/data/com.termux/files/home/.hermes/cache/scratch/wl67-murmurhash/scripting-murmurhash-O2.o", "object_sha256": "a10dca91fe940c2c32ec99f40a24c9a18b1f84cf92cb3c8d0814896803a52c4b", "class": "ELF32", "machine": "ARM", "flags": "0x5000000", "provider_edge_relocation": "R_ARM_JUMP24 -> _Z10murmurhashPKcjj"}
+    ],
+    "compiler": "/data/data/com.termux/files/usr/bin/clang++",
+    "target": "armv7a-linux-androideabi",
+    "common_flags": ["-nostdinc++", "-march=armv7-a", "-marm", "-mfpu=vfpv3", "-mfloat-abi=softfp", "-std=c++17", "-ffreestanding", "-fno-builtin", "-ffp-contract=off", "-fno-sized-deallocation", "-Wall", "-Wextra", "-Werror", "-c"],
+    "original_executed": false,
+    "candidate_executed": false,
+    "combined_link_verified": false
   },
   "variable_name_static_writer_survey": {
     "image_sha256": "3bbedd09ad0cc60f3f3cad86a257275f841d3910c11f05985bcaecc6bc0fbe3a",

@@ -377,3 +377,68 @@ d2054	d20bc	0031bb40	.word	0x0031bb40
 1eeba8	1eebb0	e2700001	rsbs	r0, r0, #1
 1eeba8	1eebb4	33a00000	movlo	r0, #0
 1eeba8	1eebb8	e8bd8008	pop	{r3, pc}
+1eea84	1eea84	e92d03f0	push	{r4, r5, r6, r7, r8, r9}
+1eea84	1eea88	e1a08121	lsr	r8, r1, #2
+1eea84	1eea8c	e2687000	rsb	r7, r8, #0
+1eea84	1eea90	e3570000	cmp	r7, #0
+1eea84	1eea94	e0809108	add	r9, r0, r8, lsl #2
+1eea84	1eea98	0a000014	beq	0x1eeaf0 <_Z10murmurhashPKcjj+0x6c>
+1eea84	1eea9c	e0676f07	rsb	r6, r7, r7, lsl #30
+1eea84	1eeaa0	e3025d51	movw	r5, #0x2d51
+1eea84	1eeaa4	e3034593	movw	r4, #0x3593
+1eea84	1eeaa8	e0897107	add	r7, r9, r7, lsl #2
+1eea84	1eeaac	e1a06106	lsl	r6, r6, #2
+1eea84	1eeab0	e34c5c9e	movt	r5, #0xcc9e
+1eea84	1eeab4	e3414b87	movt	r4, #0x1b87
+1eea84	1eeab8	e3a03000	mov	r3, #0
+1eea84	1eeabc	e797c003	ldr	r12, [r7, r3]
+1eea84	1eeac0	e2833004	add	r3, r3, #4
+1eea84	1eeac4	e1530006	cmp	r3, r6
+1eea84	1eeac8	e00c0c95	mul	r12, r5, r12
+1eea84	1eeacc	e1a0c8ec	ror	r12, r12, #17
+1eea84	1eead0	e00c0c94	mul	r12, r4, r12
+1eea84	1eead4	e022c00c	eor	r12, r2, r12
+1eea84	1eead8	e3062b64	movw	r2, #0x6b64
+1eea84	1eeadc	e34e2654	movt	r2, #0xe654
+1eea84	1eeae0	e1a0c9ec	ror	r12, r12, #19
+1eea84	1eeae4	e08cc10c	add	r12, r12, r12, lsl #2
+1eea84	1eeae8	e08c2002	add	r2, r12, r2
+1eea84	1eeaec	1afffff2	bne	0x1eeabc <_Z10murmurhashPKcjj+0x38>
+1eea84	1eeaf0	e2013003	and	r3, r1, #3
+1eea84	1eeaf4	e3530002	cmp	r3, #2
+1eea84	1eeaf8	0a000020	beq	0x1eeb80 <_Z10murmurhashPKcjj+0xfc>
+1eea84	1eeafc	e3530003	cmp	r3, #3
+1eea84	1eeb00	0a000019	beq	0x1eeb6c <_Z10murmurhashPKcjj+0xe8>
+1eea84	1eeb04	e3530001	cmp	r3, #1
+1eea84	1eeb08	0a00000b	beq	0x1eeb3c <_Z10murmurhashPKcjj+0xb8>
+1eea84	1eeb0c	e0222001	eor	r2, r2, r1
+1eea84	1eeb10	e30cca6b	movw	r12, #0xca6b
+1eea84	1eeb14	e348c5eb	movt	r12, #0x85eb
+1eea84	1eeb18	e30a3e35	movw	r3, #0xae35
+1eea84	1eeb1c	e0222822	eor	r2, r2, r2, lsr #16
+1eea84	1eeb20	e34c32b2	movt	r3, #0xc2b2
+1eea84	1eeb24	e8bd03f0	pop	{r4, r5, r6, r7, r8, r9}
+1eea84	1eeb28	e000029c	mul	r0, r12, r2
+1eea84	1eeb2c	e02006a0	eor	r0, r0, r0, lsr #13
+1eea84	1eeb30	e0000093	mul	r0, r3, r0
+1eea84	1eeb34	e0200820	eor	r0, r0, r0, lsr #16
+1eea84	1eeb38	e12fff1e	bx	lr
+1eea84	1eeb3c	e3a04000	mov	r4, #0
+1eea84	1eeb40	e7d0c108	ldrb	r12, [r0, r8, lsl #2]
+1eea84	1eeb44	e3020d51	movw	r0, #0x2d51
+1eea84	1eeb48	e34c0c9e	movt	r0, #0xcc9e
+1eea84	1eeb4c	e3033593	movw	r3, #0x3593
+1eea84	1eeb50	e024c00c	eor	r12, r4, r12
+1eea84	1eeb54	e3413b87	movt	r3, #0x1b87
+1eea84	1eeb58	e0000c90	mul	r0, r0, r12
+1eea84	1eeb5c	e1a008e0	ror	r0, r0, #17
+1eea84	1eeb60	e0030093	mul	r3, r3, r0
+1eea84	1eeb64	e0222003	eor	r2, r2, r3
+1eea84	1eeb68	eaffffe7	b	0x1eeb0c <_Z10murmurhashPKcjj+0x88>
+1eea84	1eeb6c	e5d94002	ldrb	r4, [r9, #0x2]
+1eea84	1eeb70	e1a04804	lsl	r4, r4, #16
+1eea84	1eeb74	e5d93001	ldrb	r3, [r9, #0x1]
+1eea84	1eeb78	e1844403	orr	r4, r4, r3, lsl #8
+1eea84	1eeb7c	eaffffef	b	0x1eeb40 <_Z10murmurhashPKcjj+0xbc>
+1eea84	1eeb80	e3a04000	mov	r4, #0
+1eea84	1eeb84	eafffffa	b	0x1eeb74 <_Z10murmurhashPKcjj+0xf0>

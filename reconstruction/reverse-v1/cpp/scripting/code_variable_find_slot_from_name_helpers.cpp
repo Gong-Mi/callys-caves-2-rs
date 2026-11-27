@@ -1,30 +1,160 @@
-/* Two C++ name-slot helpers recovered from the pinned ARMv7 ELF.
+/* C++ name-slot helpers and char-const hash providers recovered from the pinned
+ * ARMv7 ELF.
  * Image SHA256: 3bbedd09ad0cc60f3f3cad86a257275f841d3910c11f05985bcaecc6bc0fbe3a.
  * Entries: _Z39Code_Variable_Find_Slot_From_Local_NamePKc @0xd1f74 (224B,
- * body SHA256 5975070a4e732a83169d488259363c39d2327a344551393180c6c80bdc70417d)
- * and _Z40Code_Variable_Find_Slot_From_Global_NamePKc @0xd2054 (108B,
- * body SHA256 b78799f4458a3ed0e54c566f6a7e4a5450c29b9b31a3b2824b6bf3a77d3f426e).
- * tier: bytecode_anchored; this is a static C++ candidate, not execution or
+ * body SHA256 5975070a4e732a83169d488259363c39d2327a344551393180c6c80bdc70417d),
+ * _Z40Code_Variable_Find_Slot_From_Global_NamePKc @0xd2054 (108B,
+ * body SHA256 b78799f4458a3ed0e54c566f6a7e4a5450c29b9b31a3b2824b6bf3a77d3f426e),
+ * _Z21CHashMapCalculateHashIPKcEjT_ @0x1eeb88 (32B, body SHA256
+ * f7a80f18eabb1c8383e7a5c58869c5a61785e37c49e60393e3f432ca0b4d24a2),
+ * _Z19CHashMapCompareKeysIPKcEbT_S2_ @0x1eeba8 (20B, body SHA256
+ * c19c3f629be580aa8eed8a6608a6774cec35d5cf68a42f268a22bceadfe33b8e), and
+ * _Z10murmurhashPKcjj @0x1eea84 (260B, body SHA256
+ * fae52f464eb454eaf729d377e5bd73765f1559eb10822fd5c0241d28fbee282a).
+ * tier: bytecode_anchored; these are static C++ candidates, not execution or
  * runtime-equivalence evidence. Unknown data fields remain raw +0xNN accesses.
- * Open dependencies: the map-object contents reached through g_instanceVarLookup,
- * the g_VarNamesGlobal table producer/state, and both specialized CHashMap helpers.
+ * Open dependencies: the map-object contents reached through g_instanceVarLookup
+ * and the g_VarNamesGlobal table producer/state. These CHashMap providers and
+ * the internal murmurhash body are defined in this TU.
  */
 #include "script_runtime.hpp"
 
 #include <string.h>
 
-/* These declarations preserve the original C++ specialization names. The
- * target library's murmurhash body remains a separate, not-yet-restored
- * internal dependency; it is declared only to preserve this provider's tail
- * call contract.
+/* The hash helper has external C++ linkage with the original mangled name.
+ * Its three register arguments are (value, byte_length, seed), and its return
+ * is the raw 32-bit hash word.  All arithmetic below is uint32_t wraparound.
  */
+__attribute__((noinline)) uint32_t murmurhash(const char *value, uint32_t length, uint32_t seed) {
+    const unsigned char *const bytes =
+        reinterpret_cast<const unsigned char *>(value);
+
+    /* @0x1eea84 push {r4, r5, r6, r7, r8, r9}: callee-save frame, supplied by
+     * the C++ ABI. @0x1eea88 lsr r8, r1, #2 gives the complete-word count.
+     * @0x1eea8c rsb r7, r8, #0; @0x1eea90 cmp r7, #0; @0x1eea94 add
+     * r9, r0, r8, lsl #2; @0x1eea98 beq skip complete-word processing.
+     */
+    const uint32_t blockCount = length >> 2;
+    /* @0x1eea9c rsb r6, r7, r7, lsl #30; @0x1eeaa8 add r7, r9, r7,
+     * lsl #2; @0x1eeaac lsl r6, r6, #2. With uint32_t wrap these compute
+     * blockCount*4 bytes and reset the working pointer to bytes.
+     */
+    const uint32_t blockBytes = blockCount << 2;
+    const unsigned char *tail = bytes;
+    if (blockBytes != 0u) {
+        tail = bytes + blockBytes;
+    }
+
+    uint32_t hash = seed;
+    if (blockCount != 0u) {
+        /* @0x1eeaa0 movw r5, #0x2d51; @0x1eeab0 movt r5, #0xcc9e
+         * produce 0xcc9e2d51. @0x1eeaa4 movw r4, #0x3593;
+         * @0x1eeab4 movt r4, #0x1b87 produce 0x1b873593.
+         */
+        constexpr uint32_t kBlockMultiplier1 = 0xcc9e2d51u;
+        constexpr uint32_t kBlockMultiplier2 = 0x1b873593u;
+        constexpr uint32_t kBlockAddend = 0xe6546b64u;
+        /* @0x1eeab8 mov r3, #0 initializes the byte offset. */
+        uint32_t offset = 0u;
+        do {
+            /* @0x1eeabc ldr r12, [r7, r3]. The original performs one
+             * little-endian 32-bit load; byte assembly avoids C++ alignment
+             * and aliasing assumptions while preserving its word value.
+             */
+            const uint32_t word =
+                static_cast<uint32_t>(bytes[offset]) |
+                (static_cast<uint32_t>(bytes[offset + 1u]) << 8) |
+                (static_cast<uint32_t>(bytes[offset + 2u]) << 16) |
+                (static_cast<uint32_t>(bytes[offset + 3u]) << 24);
+            /* @0x1eeac0 add r3, r3, #4; @0x1eeac4 cmp r3, r6. The
+             * compare's loop decision is consumed at the original BNE below.
+             */
+            offset += 4u;
+
+            /* @0x1eeac8 mul r12, r5, r12; @0x1eeacc ror r12, r12, #17;
+             * @0x1eead0 mul r12, r4, r12: key-word mix, with the two
+             * multipliers formed from the immediate halves above.
+             */
+            uint32_t mixed = word * kBlockMultiplier1;
+            mixed = (mixed >> 17) | (mixed << 15);
+            mixed *= kBlockMultiplier2;
+            /* @0x1eead4 eor r12, r2, r12 folds the mixed word into hash.
+             * @0x1eead8 movw r2, #0x6b64; @0x1eeadc movt r2, #0xe654
+             * form 0xe6546b64. @0x1eeae0 ror r12, r12, #19;
+             * @0x1eeae4 add r12, r12, r12, lsl #2; @0x1eeae8 add r2,
+             * r12, r2 implement ROR19 then *5 + 0xe6546b64.
+             */
+            hash ^= mixed;
+            hash = (hash >> 19) | (hash << 13);
+            hash = hash * 5u + kBlockAddend;
+            /* @0x1eeaec bne returns to 0x1eeabc while offset != blockBytes. */
+        } while (offset != blockBytes);
+    }
+
+    /* @0x1eeaf0 and r3, r1, #3; @0x1eeaf4 cmp r3, #2 and @0x1eeaf8
+     * beq select the two-byte path; @0x1eeafc cmp r3, #3 and @0x1eeb00
+     * beq select three bytes; @0x1eeb04 cmp r3, #1 and @0x1eeb08 beq
+     * select one byte. The zero-byte path skips tail mixing.
+     */
+    const uint32_t remainder = length & 3u;
+    uint32_t tailWord = 0u;
+    if (remainder == 3u) {
+        /* @0x1eeb6c ldrb r4, [r9, #0x2]; @0x1eeb70 lsl r4, r4, #16;
+         * @0x1eeb74 ldrb r3, [r9, #0x1]; @0x1eeb78 orr r4, r4, r3,
+         * lsl #8. This is the high 16 bits of the little-endian tail word.
+         */
+        tailWord = static_cast<uint32_t>(tail[2]) << 16;
+        tailWord |= static_cast<uint32_t>(tail[1]) << 8;
+    } else if (remainder == 2u) {
+        /* @0x1eeb80 mov r4, #0; @0x1eeb84 b 0x1eeb74; the shared second
+         * byte load/OR above starts at byte 1 and leaves byte 0 clear.
+         */
+        tailWord = 0u;
+        tailWord |= static_cast<uint32_t>(tail[1]) << 8;
+    } else if (remainder == 1u) {
+        /* @0x1eeb3c mov r4, #0 establishes the one-byte path's high bits. */
+        tailWord = 0u;
+    }
+
+    if (remainder != 0u) {
+        /* @0x1eeb40 ldrb r12, [r0, r8, lsl #2] loads tail byte 0;
+         * @0x1eeb44 movw r0, #0x2d51; @0x1eeb48 movt r0, #0xcc9e
+         * form 0xcc9e2d51; @0x1eeb4c movw r3, #0x3593;
+         * @0x1eeb54 movt r3, #0x1b87 form 0x1b873593.
+         */
+        uint32_t mixedTail = tailWord ^ static_cast<uint32_t>(tail[0]);
+        /* @0x1eeb50 eor r12, r4, r12; @0x1eeb58 mul r0, r0, r12;
+         * @0x1eeb5c ror r0, r0, #17; @0x1eeb60 mul r3, r3, r0;
+         * @0x1eeb64 eor r2, r2, r3; @0x1eeb68 b to 0x1eeb0c.
+         * @0x1eeb7c b to 0x1eeb40 joins the two-/three-byte paths here.
+         */
+        mixedTail *= 0xcc9e2d51u;
+        mixedTail = (mixedTail >> 17) | (mixedTail << 15);
+        mixedTail *= 0x1b873593u;
+        hash ^= mixedTail;
+    }
+
+    /* @0x1eeb0c eor r2, r2, r1 incorporates the full byte length even when
+     * there is no tail. @0x1eeb10 movw r12, #0xca6b; @0x1eeb14 movt r12,
+     * #0x85eb form 0x85ebca6b. @0x1eeb18 movw r3, #0xae35;
+     * @0x1eeb20 movt r3, #0xc2b2 form 0xc2b2ae35.
+     * @0x1eeb24 pop {r4, r5, r6, r7, r8, r9} restores callee-saved
+     * temporaries before the original final mixing sequence.
+     */
+    hash ^= length;
+    hash ^= hash >> 16;                 // @0x1eeb1c
+    hash *= 0x85ebca6bu;                // @0x1eeb28 mul r0, r12, r2
+    hash ^= hash >> 13;                 // @0x1eeb2c
+    hash *= 0xc2b2ae35u;                // @0x1eeb30 mul r0, r3, r0
+    hash ^= hash >> 16;                 // @0x1eeb34
+    return hash;                        // @0x1eeb38 bx lr
+}
+
 template <typename Key>
 uint32_t CHashMapCalculateHash(Key value);
 
 template <typename Key>
 bool CHashMapCompareKeys(Key left, Key right);
-
-uint32_t murmurhash(const char *value, uint32_t length, uint32_t seed);
 
 template <>
 __attribute__((noinline)) uint32_t CHashMapCalculateHash<const char *>(const char *value) {

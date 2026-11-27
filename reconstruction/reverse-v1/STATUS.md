@@ -1,6 +1,27 @@
 # 状态与定性
 
-## 当前断点：char const* CHashMap providers 与变量名全局写者普查（静态 C++）
+## 当前断点：murmurhash 原生 C++ body（静态 ARM32）
+
+恢复 `_Z10murmurhashPKcjj@0x1eea84`（260B/65 词，GLOBAL FUNC，ARM）为同一
+`cpp/scripting/code_variable_find_slot_from_name_helpers.cpp` 中的真实 C++ 定义；原字 body SHA256
+`fae52f464eb454eaf729d377e5bd73765f1559eb10822fd5c0241d28fbee282a`，65/65 原字行已登记，
+无 literal-pool 字。逐字常量按原指令半字合成：`0xcc9e2d51`、`0x1b873593`、
+`0xe6546b64`、`0x85ebca6b`、`0xc2b2ae35`；轮转为 ROR 17/19，长度尾处理及最终混合按 ARM
+分支/访存序恢复。函数体无直接/外部调用边；仅局部 B/B<cond> 控制流边。没有结构字段访问。
+
+同 TU 现提供真实 `_Z10murmurhashPKcjj` 定义，`CHashMapCalculateHash` 的原 `0x1eeba4` 尾边不再
+是未定义依赖。O0/O2 ARM ELF32 对象均定义目标符号并解析内部边，重定位分别为
+`R_ARM_CALL` / `R_ARM_JUMP24`；对象 SHA256 为
+`5051b2bb6b0ed8a6689aefd0000cae9d86df8ec90a2c939e3418552a65ebdefc`、
+`a10dca91fe940c2c32ec99f40a24c9a18b1f84cf92cb3c8d0814896803a52c4b`。源码 SHA256
+`14cdabf2e50e085ae03d1c7d3544574f24451555514960d83369f49883db482f`。构建选项按本批约定的
+`armv7a-linux-androideabi`、ARMv7-A/MARM/VFPv3/softfp、C++17 freestanding 组合，完整登记在
+`cpp/scripting/validation.json`。
+
+这是静态候选及 ET_REL provider 边证据：未运行原件/候选，未跑模块 verifier 或 harness，未做组合链接。
+`strlen` 仍为外部 libc 边；表/map 生产生命周期、EHABI、运行时对齐/故障行为和原件等价仍未证。
+
+## 上一批：char const* CHashMap providers 与变量名全局写者普查（静态 C++）
 
 恢复 `_Z21CHashMapCalculateHashIPKcEjT_@0x1eeb88`（32B/8 词）与
 `_Z19CHashMapCompareKeysIPKcEbT_S2_@0x1eeba8`（20B/5 词），加入
