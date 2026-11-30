@@ -1753,5 +1753,164 @@
   ],
   "parent_receipt": "/data/data/com.termux/files/home/.hermes/reports/cally-find-or-alloc-value-r2-parent/parent-acceptance-r2.json",
   "review_receipt": "/data/data/com.termux/files/home/.hermes/reports/cally-find-or-alloc-value-r1-20261128/review/caller-abi-r1.json"
+ },
+ "find_or_alloc_value_registration_r3": {
+  "scope": "Parent registration/word-ledger repair and gate closeout for previously accepted FindOrAllocValue candidate; no source body change.",
+  "base_head": "cae8d1f5e031726e1817d724310841989561ef37",
+  "image_sha256": "3bbedd09ad0cc60f3f3cad86a257275f841d3910c11f05985bcaecc6bc0fbe3a",
+  "input_sha256": {
+   "reconstruction/reverse-v1/cpp/object_base/find_or_alloc_value.cpp": "8f5d53116efdba784661192d7443f603e9cac38c723b07c603fc1501491121d1",
+   "reconstruction/reverse-v1/cpp/object_base/functions.json": "2009cec065c6f7b34a97b7ea5992879156bc3a161c01cd77957cae152a82ddaf",
+   "reconstruction/reverse-v1/cpp/object_base/original-words.tsv": "7f15b51fda189464bff7697e2ba6e6943f8ec0fdc1791038222bef6699f91ab9"
+  },
+  "original_word_rows": 12,
+  "module_gate": {
+   "ok": true,
+   "error_count": 0,
+   "functions_checked": 90,
+   "symbols_checked": 92,
+   "word_rows_seen": 5395,
+   "report_sha256": "21aa9da23b1805b5a38a840e3a39d7a0478e541742c9e1b14b2a08d90583e320"
+  },
+  "parent_receipt": "/data/data/com.termux/files/home/.hermes/reports/cally-js-error-string-r2-parent/parent-acceptance-r2.json",
+  "parent_receipt_sha256": "f3da93851f5547be89ce3ffb09aa58b8d6d15bd9b8f03e4ac97f150bbbd0feae",
+  "unverified_boundaries": [
+   "No combined link or runtime execution; indirect/data callers remain open."
+  ]
+ },
+ "yy_create_string_f_js_type_error_call_batch_r2": {
+  "scope": "Two static ARM32 C++ candidates; parent independently rebuilt O0/O2, reconciled original word windows and ran the object_base module gate.",
+  "base_head": "cae8d1f5e031726e1817d724310841989561ef37",
+  "image_sha256": "3bbedd09ad0cc60f3f3cad86a257275f841d3910c11f05985bcaecc6bc0fbe3a",
+  "input_sha256": {
+   "reconstruction/reverse-v1/cpp/object_base/yy_create_string.cpp": "d78d861acbf7e6654a812a10ac4e87b93bcf2039a3670965a15c6c2ccfa51ea7",
+   "reconstruction/reverse-v1/cpp/object_base/f_js_type_error_call.cpp": "f068bbd449dbbc987d376e9e32c356242e14ed2ca6e40f88e5ca5bca0c490126",
+   "reconstruction/reverse-v1/cpp/object_base/functions.json": "2009cec065c6f7b34a97b7ea5992879156bc3a161c01cd77957cae152a82ddaf",
+   "reconstruction/reverse-v1/cpp/object_base/original-words.tsv": "7f15b51fda189464bff7697e2ba6e6943f8ec0fdc1791038222bef6699f91ab9"
+  },
+  "bodies": {
+   "YYCreateString": {
+    "entry": "0xe5258",
+    "size": 116,
+    "words": 29,
+    "body_sha256": "3692ee9e004305dfb639797857a650796c0d50b779968051ccb56449198d82b0",
+    "translation_source_sha256": "d78d861acbf7e6654a812a10ac4e87b93bcf2039a3670965a15c6c2ccfa51ea7",
+    "O0_sha256": "e61db955ae30bc9828f23f9311aeedc817d9d22d079f1124809cc5bd6b0c1202",
+    "O2_sha256": "0d461b3a4b63271092ec319ad001498df227c60a2d47731e066f4359009b73a0"
+   },
+   "F_JSTypeErrorCall": {
+    "entry": "0x244134",
+    "size": 80,
+    "words": 20,
+    "instruction_words": 18,
+    "pool_words": 2,
+    "body_sha256": "b8fc0a47587bc855add4036fb0a3c59cc763288e34dc8a3430c611533800eb4c",
+    "translation_source_sha256": "f068bbd449dbbc987d376e9e32c356242e14ed2ca6e40f88e5ca5bca0c490126",
+    "O0_sha256": "25e6c01bd15c9484f41b3707af423365e1d8ab6cf76f4bb4298fd4124bcdc091",
+    "O2_sha256": "dba7bf49192d9b539a208ad9a16708aee48a43aef074da9abcab032ddccc5149"
+   }
+  },
+  "module_gate": {
+   "report": "/data/data/com.termux/files/home/.hermes/reports/cally-js-error-string-r2-parent/object-base-gate-r3.json",
+   "report_sha256": "21aa9da23b1805b5a38a840e3a39d7a0478e541742c9e1b14b2a08d90583e320",
+   "ok": true,
+   "error_count": 0,
+   "functions_checked": 90,
+   "symbols_checked": 92,
+   "word_rows_seen": 5395
+  },
+  "parent_receipt": "/data/data/com.termux/files/home/.hermes/reports/cally-js-error-string-r2-parent/parent-acceptance-r2.json",
+  "parent_receipt_sha256": "f3da93851f5547be89ce3ffb09aa58b8d6d15bd9b8f03e4ac97f150bbbd0feae",
+  "unverified_boundaries": [
+   "No combined link or execution.",
+   "YYStrDup@0xdb8c8 body and NativeErrorCall@0x243de0 body remain unrecovered.",
+   "g_pAsyncLoadBuffers source-level type, producer and runtime contents unknown.",
+   "Complete RValue/YYObjectBase layouts, fault/unwind/concurrency and runtime equivalence unmeasured."
+  ]
+ },
+ "find_or_alloc_value_registration_r4": {
+  "scope": "Final registration and raw-word ledger closeout for FindOrAllocValue static candidate after r2 candidate commit; preserves prior report and corrects ordering of original-words.tsv.",
+  "base_head": "cae8d1f5e031726e1817d724310841989561ef37",
+  "image_sha256": "3bbedd09ad0cc60f3f3cad86a257275f841d3910c11f05985bcaecc6bc0fbe3a",
+  "input_sha256": {
+   "reconstruction/reverse-v1/cpp/object_base/find_or_alloc_value.cpp": "8f5d53116efdba784661192d7443f603e9cac38c723b07c603fc1501491121d1",
+   "reconstruction/reverse-v1/cpp/object_base/functions.json": "2009cec065c6f7b34a97b7ea5992879156bc3a161c01cd77957cae152a82ddaf",
+   "reconstruction/reverse-v1/cpp/object_base/original-words.tsv": "e1e39d10ffcf56ce675920d3d00f4c1e5700242a3ab9ed95bb99f475f6755a65"
+  },
+  "word_rows": 12,
+  "module_gate": {
+   "report": "/data/data/com.termux/files/home/.hermes/reports/cally-js-error-string-r2-parent/object-base-gate-r4.json",
+   "report_sha256": "21aa9da23b1805b5a38a840e3a39d7a0478e541742c9e1b14b2a08d90583e320",
+   "ok": true,
+   "error_count": 0,
+   "functions_checked": 90,
+   "symbols_checked": 92,
+   "word_rows_seen": 5395
+  },
+  "parent_receipt": "/data/data/com.termux/files/home/.hermes/reports/cally-js-error-string-r2-parent/parent-acceptance-r3.json",
+  "parent_receipt_sha256": "94a830fd6683ffa33b73d3697599d516b7df04bc2d3476de3786aedd5dbd4443",
+  "unverified": [
+   "No combined link/execution; indirect and data-reference caller classes open."
+  ]
+ },
+ "yy_create_string_f_js_type_error_call_batch_r3": {
+  "scope": "Parent independently verifies two ARM32 static candidates and the original-word ledger; no execution/link equivalence.",
+  "base_head": "cae8d1f5e031726e1817d724310841989561ef37",
+  "image_sha256": "3bbedd09ad0cc60f3f3cad86a257275f841d3910c11f05985bcaecc6bc0fbe3a",
+  "input_sha256": {
+   "reconstruction/reverse-v1/cpp/object_base/yy_create_string.cpp": "d78d861acbf7e6654a812a10ac4e87b93bcf2039a3670965a15c6c2ccfa51ea7",
+   "reconstruction/reverse-v1/cpp/object_base/f_js_type_error_call.cpp": "f068bbd449dbbc987d376e9e32c356242e14ed2ca6e40f88e5ca5bca0c490126",
+   "reconstruction/reverse-v1/cpp/object_base/functions.json": "2009cec065c6f7b34a97b7ea5992879156bc3a161c01cd77957cae152a82ddaf",
+   "reconstruction/reverse-v1/cpp/object_base/original-words.tsv": "e1e39d10ffcf56ce675920d3d00f4c1e5700242a3ab9ed95bb99f475f6755a65"
+  },
+  "original_words": {
+   "YYCreateString": 29,
+   "F_JSTypeErrorCall": 20,
+   "legacy_FindOrAllocValue": 12,
+   "all_gate_verified": true
+  },
+  "objects": {
+   "yy_create_string-O0": {
+    "sha256": "e61db955ae30bc9828f23f9311aeedc817d9d22d079f1124809cc5bd6b0c1202",
+    "worker_byte_identical": true,
+    "return_code": 0
+   },
+   "yy_create_string-O2": {
+    "sha256": "0d461b3a4b63271092ec319ad001498df227c60a2d47731e066f4359009b73a0",
+    "worker_byte_identical": true,
+    "return_code": 0
+   },
+   "f_js_type_error_call-O0": {
+    "sha256": "25e6c01bd15c9484f41b3707af423365e1d8ab6cf76f4bb4298fd4124bcdc091",
+    "worker_byte_identical": true,
+    "return_code": 0
+   },
+   "f_js_type_error_call-O2": {
+    "sha256": "dba7bf49192d9b539a208ad9a16708aee48a43aef074da9abcab032ddccc5149",
+    "worker_byte_identical": true,
+    "return_code": 0
+   }
+  },
+  "module_gate": {
+   "report": "/data/data/com.termux/files/home/.hermes/reports/cally-js-error-string-r2-parent/object-base-gate-r4.json",
+   "report_sha256": "21aa9da23b1805b5a38a840e3a39d7a0478e541742c9e1b14b2a08d90583e320",
+   "ok": true,
+   "error_count": 0,
+   "functions_checked": 90,
+   "symbols_checked": 92,
+   "word_rows_seen": 5395
+  },
+  "literal_resolution": {
+   "pool_0x24417c": "R_ARM_RELATIVE GOT slot 0x3ed9e4 -> 4-byte GLOBAL OBJECT g_pAsyncLoadBuffers@0x47a134; following LDR reads its current word",
+   "pool_0x244180": "PC+8 ADD resolves to .rodata VA 0x355974 -> TypeError\\0"
+  },
+  "parent_receipt": "/data/data/com.termux/files/home/.hermes/reports/cally-js-error-string-r2-parent/parent-acceptance-r3.json",
+  "parent_receipt_sha256": "94a830fd6683ffa33b73d3697599d516b7df04bc2d3476de3786aedd5dbd4443",
+  "unverified": [
+   "No combined link or runtime execution.",
+   "YYStrDup@0xdb8c8 and NativeErrorCall@0x243de0 bodies remain unrestored.",
+   "g_pAsyncLoadBuffers source-level type, producer/runtime value unknown.",
+   "Complete RValue/YYObjectBase layouts, failure/unwind/fault/concurrency semantics and source-level return spellings remain unverified."
+  ]
  }
 }

@@ -1,10 +1,17 @@
-## 当前断点：YYCreateString(PKc)@0xe5258 + F_JSTypeErrorCall@0x244134（下一批）
+## 当前断点：YYStrDup@0xdb8c8 + NativeErrorCall@0x243de0（下一批直接依赖）
 
-`_Z14YYCreateStringP6RValuePKc@0xe5258` 116B/29 words、`_Z17F_JSTypeErrorCallR6RValueP9CInstanceS2_iPS_@0x244134` 80B/20 words，均为 Add(Pvi)/JS 写链的未恢复直接依赖。object_base remaining_internal_dependencies 里已恢复的 Code_Variable_Find_Slot_From_Name@0xd21ec（scripting 模块）与 FindOrAllocValue@0x196bc4（本批）不再列为断点候选。
+上一批静态恢复 YYCreateString@0xe5258 与 F_JSTypeErrorCall@0x244134。前者唯一未恢复直接依赖 YYStrDup；后者尾调 NativeErrorCall。下一批沿这两条原件直接边恢复，不把 NativeErrorCall 扩大成整个错误处理链。
 
+## 上一批：YYCreateString(PKc)@0xe5258 + F_JSTypeErrorCall@0x244134（r2 父级验收静态候选）
+
+固定原件 SHA-256 `3bbedd09ad0cc60f3f3cad86a257275f841d3910c11f05985bcaecc6bc0fbe3a`。YYCreateString：116B/29 words，恢复 tag-mask/释放条件、12B 字符串记录 `{str, refcount=1, len}` 与源指针 null 时只跳过 strlen、不跳过 YYStrDup 的调用合同。F_JSTypeErrorCall：80B/20 words（18 指令+2 池字）；独立解出 GOT 槽 `0x3ed9e4` -> 4B GLOBAL OBJECT `g_pAsyncLoadBuffers@0x47a134`，池字 `0x244180` -> `.rodata` 字符串 `TypeError\0`，参数按 NativeErrorCall ABI 重排。
+
+父级独立 ARMv7 O0/O2 重编与 worker 4 个对象逐字节一致；`original-words.tsv` 保留原 5334 行并只追加 FindOrAllocValue/YYCreateString/F_JSTypeErrorCall 共 61 词。object_base module gate 最终 `ok=true`/0 errors/90 functions/92 symbols/5395 word rows。FindOrAllocValue 函数登记与既有候选状态同步已补齐；父级验收回执 r3：`~/.hermes/reports/cally-js-error-string-r2-parent/parent-acceptance-r3.json`。未组合链接或执行；YYStrDup、NativeErrorCall 本体仍未恢复，RValue/YYObjectBase 完整布局、g_pAsyncLoadBuffers 生产者/值及运行等价仍未证。
 ## 上一批：FindOrAllocValue@0x196bc4（r2 静态候选收口，父级验收 ef52411）
 
 下一完整方法 `_ZN12YYObjectBase16FindOrAllocValueEPKc@0x196bc4` 为 48B / 12 个 ARM32 指令字，尚未恢复或登记。原字直接调用 `_Z38Code_Variable_FindAlloc_Slot_From_NameP12YYObjectBasePKc@0xd2c84`，并在另一分支尾转 `InternalGetYYVar@0x196a70`；父级 full-image immediate BL/BLX census 为 10 站 / 10 个具名 callers，间接/函数指针/数据引用仍未穷尽。此处的 10/10 仅是固定原件 immediate BL/BLX census，不代表 indirect/function-pointer/data 引用闭合。
+
+**历史断点更正（ef52411 / 5561a2f 已收口）：**上述「尚未恢复或登记」是派工前快照。当前已有 `cpp/object_base/find_or_alloc_value.cpp` 静态候选，12/12 原字登记；父级 O0/O2 重编与 worker 对象字节一致，module gate 通过。保持未证边界：无组合链接/运行，完整布局、源码级返回型及 indirect/data 调用面未证。
 
 ## 上一批：SetArrayEntry + Add(const char*, void*, int)（r3 静态验收与三路限域复审通过）
 

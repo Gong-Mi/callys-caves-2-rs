@@ -4552,27 +4552,39 @@
         {
           "symbol": "_Z12JS_Array_PutP12YYObjectBaseP6RValuePKc",
           "va": "0x24861c",
-          "call_sites": ["0x248680"]
+          "call_sites": [
+            "0x248680"
+          ]
         },
         {
           "symbol": "_Z31JS_String_prototype_split_RegExR6RValueP12YYObjectBasePKciiPS_",
           "va": "0x2486b8",
-          "call_sites": ["0x248878", "0x248904", "0x248a20"]
+          "call_sites": [
+            "0x248878",
+            "0x248904",
+            "0x248a20"
+          ]
         },
         {
           "symbol": "_Z26JS_Array_DefineOwnPropertyP12YYObjectBasePKcP6RValueb",
           "va": "0x248ac4",
-          "call_sites": ["0x248b28"]
+          "call_sites": [
+            "0x248b28"
+          ]
         },
         {
           "symbol": "_Z25JS_String_prototype_matchR6RValueP9CInstanceS2_iPS_",
           "va": "0x256398",
-          "call_sites": ["0x256628"]
+          "call_sites": [
+            "0x256628"
+          ]
         },
         {
           "symbol": "_Z24JS_RegExp_prototype_execR6RValueP9CInstanceS2_iPS_",
           "va": "0x257248",
-          "call_sites": ["0x25752c"]
+          "call_sites": [
+            "0x25752c"
+          ]
         }
       ],
       "caller_scan": {
@@ -4753,19 +4765,26 @@
         {
           "symbol": "_Z10JSArrayPutP6RValueS0_S0_",
           "va": "0x247c68",
-          "call_sites": ["0x247d00"],
+          "call_sites": [
+            "0x247d00"
+          ],
           "consumer_module": "object_base"
         },
         {
           "symbol": "_Z23JS_Array_prototype_pushR6RValueP9CInstanceS2_iPS_",
           "va": "0x24f7f8",
-          "call_sites": ["0x24f944"],
+          "call_sites": [
+            "0x24f944"
+          ],
           "consumer_module": "object_base"
         },
         {
           "symbol": "_Z25JS_Array_prototype_concatR6RValueP9CInstanceS2_iPS_",
           "va": "0x259af8",
-          "call_sites": ["0x259be8", "0x259c4c"],
+          "call_sites": [
+            "0x259be8",
+            "0x259c4c"
+          ],
           "consumer_module": "object_base"
         }
       ],
@@ -4839,25 +4858,34 @@
         {
           "symbol": "_Z31JS_SetupBuiltinAccessorFunctionPFbP9CInstanceiP6RValueEi",
           "va": "0x23ff10",
-          "call_sites": ["0x23ff5c"],
+          "call_sites": [
+            "0x23ff5c"
+          ],
           "consumer_module": "object_base"
         },
         {
           "symbol": "_Z14JS_StringSetupv",
           "va": "0x24269c",
-          "call_sites": ["0x242ab4"],
+          "call_sites": [
+            "0x242ab4"
+          ],
           "consumer_module": "object_base"
         },
         {
           "symbol": "_Z10JSArrayPutP6RValueS0_S0_",
           "va": "0x247c68",
-          "call_sites": ["0x247d24"],
+          "call_sites": [
+            "0x247d24"
+          ],
           "consumer_module": "object_base"
         },
         {
           "symbol": "_Z9JS_StringR6RValueP9CInstanceS2_iPS_",
           "va": "0x2583e4",
-          "call_sites": ["0x2585a4", "0x258748"],
+          "call_sites": [
+            "0x2585a4",
+            "0x258748"
+          ],
           "consumer_module": "object_base"
         }
       ],
@@ -4871,6 +4899,291 @@
       },
       "return_surface": "Return type is not encoded by the symbol and this JSArrayPut caller discards the callee result; candidate uses void without asserting source spelling.",
       "gap": "FindOrAllocValue remains an unresolved named internal provider. Parent full-image direct BL/BLX census found 10 sites across 10 defined callers of FindOrAllocValue and 5 sites across 4 callers of Add(Pvi); indirect/function-pointer/data references remain open. Full object/value layout, final link, EHABI, faults and runtime equivalence remain unproved."
+    },
+    {
+      "entry": "0xe5258",
+      "size": 116,
+      "boundary": "defined_dynsym",
+      "symbols": [
+        "_Z14YYCreateStringP6RValuePKc"
+      ],
+      "binding": "STB_GLOBAL",
+      "body_sha256": "3692ee9e004305dfb639797857a650796c0d50b779968051ccb56449198d82b0",
+      "isa": "arm",
+      "language": "C++",
+      "translation_source": "yy_create_string.cpp",
+      "translation_source_sha256": "d78d861acbf7e6654a812a10ac4e87b93bcf2039a3670965a15c6c2ccfa51ea7",
+      "translation": "complete_compiled_candidate",
+      "semantics": "local_contract_recovered",
+      "tier": "bytecode_anchored",
+      "phase_complete": false,
+      "original_executed": false,
+      "word_count": 29,
+      "instruction_words": 29,
+      "pool_words": 0,
+      "pool_addresses": [],
+      "candidate_abi_note": "Candidate void(RValue*, const char*); the mangled symbol does not encode return spelling. RValue remains opaque and only offsets +0, +8, +0xc are accessed. The allocated string record is observed as three 32-bit words {str, refcount, len}; no complete type/ownership API is asserted.",
+      "local_contract": "Read the full RValue kind at +0xc; compute wrapping uint32_t(kind-1), clear bits 24..31 and 0..1, and call FREE_RValue__Pre iff the result is nonzero. Then, in order, clear value+8, clear value+0, set value+0xc=5; operator new(12); call strlen only when source is nonnull (otherwise length=0); store length at record+8; call YYStrDup(source) unconditionally; store {returned pointer,1} at record+0/+4; publish value+0xc=1 followed by value+0=record. No +4 value word write or added null/size guard.",
+      "direct_dependencies": [
+        {
+          "name": "_Z16FREE_RValue__PreP6RValue",
+          "va": "0xc0a7c",
+          "call_sites": [
+            "0xe527c"
+          ],
+          "binding": "STB_WEAK",
+          "provider": "value_pool.cpp",
+          "provider_state": "same_module_restored; separate TU; no combined link"
+        },
+        {
+          "name": "_Znwj",
+          "va": "0x27c524",
+          "call_sites": [
+            "0xe5298"
+          ],
+          "provider": "../memory_manager/memory_operators.cpp",
+          "provider_state": "restored_other_module; no combined link"
+        },
+        {
+          "name": "strlen",
+          "va": "0xb6538",
+          "call_sites": [
+            "0xe52a8"
+          ],
+          "condition": "source != null",
+          "provider_state": "external_libc_import"
+        },
+        {
+          "name": "_Z8YYStrDupPKc",
+          "va": "0xdb8c8",
+          "call_sites": [
+            "0xe52b4"
+          ],
+          "provider_state": "named_unrestored_internal"
+        }
+      ],
+      "observed_callers": [
+        {
+          "symbol": "_Z16JSThrowTypeErrorPKc",
+          "va": "0x24e58c",
+          "call_sites": [
+            "0x24e5cc"
+          ],
+          "consumer_module": "object_base"
+        }
+      ],
+      "caller_census": "This is a known direct call site from the registered JSThrowTypeError body, not a complete image caller census.",
+      "gap": "YYStrDup remains an unresolved internal provider; FREE_RValue__Pre and operator new are registered in other TUs/modules but no combined link was run. Allocation failure/unwind, invalid pointers, complete RValue/string layout, full caller census, final link and runtime behavior remain unmeasured."
+    },
+    {
+      "entry": "0x244134",
+      "size": 80,
+      "boundary": "defined_dynsym",
+      "symbols": [
+        "_Z17F_JSTypeErrorCallR6RValueP9CInstanceS2_iPS_"
+      ],
+      "binding": "STB_GLOBAL",
+      "body_sha256": "b8fc0a47587bc855add4036fb0a3c59cc763288e34dc8a3430c611533800eb4c",
+      "isa": "arm",
+      "language": "C++",
+      "translation_source": "f_js_type_error_call.cpp",
+      "translation_source_sha256": "f068bbd449dbbc987d376e9e32c356242e14ed2ca6e40f88e5ca5bca0c490126",
+      "translation": "complete_compiled_candidate",
+      "semantics": "local_contract_recovered",
+      "tier": "bytecode_anchored",
+      "phase_complete": false,
+      "original_executed": false,
+      "word_count": 20,
+      "instruction_words": 18,
+      "pool_words": 2,
+      "pool_addresses": [
+        "0x24417c",
+        "0x244180"
+      ],
+      "candidate_abi_note": "Candidate void(RValue&, CInstance*, CInstance*, int, RValue*); CInstance and RValue remain opaque. NativeErrorCall parameter order is fixed by its mangled signature and the original caller-side register/stack setup. The return spelling is not encoded; the registered JSThrowTypeError caller discards this call result.",
+      "local_contract": "Read the 4-byte global object g_pAsyncLoadBuffers through GOT slot 0x3ed9e4 and pass its current loaded word as NativeErrorCall argument 2, not the slot address. Materialize the verified NUL-terminated string TypeError from pool word 0x244180 + the ADD instruction's PC+8 base. Reorder arguments to NativeErrorCall(const char*, YYObjectBase*, RValue&, CInstance*, CInstance*, int, RValue*): TypeError, global word, original RValue&, original CInstance* argument 1, original CInstance* argument 2, original int, original stack argument.",
+      "got_bindings": [
+        {
+          "pool_word_va": "0x24417c",
+          "pool_word": "0x001ad590",
+          "load_site": "0x24413c",
+          "indirect_load_site": "0x24414c",
+          "pc_base": "0x244154",
+          "slot_va": "0x3ed9e4",
+          "relocation": "R_ARM_RELATIVE",
+          "slot_file_offset": "0x3ec9e4",
+          "slot_raw_word": "0x0047a134",
+          "target_symbol": "g_pAsyncLoadBuffers",
+          "target_va": "0x47a134",
+          "target_type": "OBJECT",
+          "target_binding": "GLOBAL",
+          "target_size_bytes": 4,
+          "value_load_site": "0x244154"
+        }
+      ],
+      "pool_add_pairs": [
+        {
+          "pool_va": "0x244180",
+          "pool_word": "0x00111814",
+          "add_site": "0x244158",
+          "pc_base": "0x244160",
+          "target_va": "0x355974",
+          "section": ".rodata",
+          "bytes_hex": "547970654572726f7200",
+          "string": "TypeError"
+        }
+      ],
+      "direct_dependencies": [
+        {
+          "name": "_Z15NativeErrorCallPKcP12YYObjectBaseR6RValueP9CInstanceS6_iPS3_",
+          "va": "0x243de0",
+          "call_sites": [
+            "0x244170"
+          ],
+          "provider_state": "named_unrestored_internal; body intentionally not recovered"
+        }
+      ],
+      "observed_callers": [
+        {
+          "symbol": "_Z16JSThrowTypeErrorPKc",
+          "va": "0x24e58c",
+          "call_sites": [
+            "0x24e5e4"
+          ],
+          "consumer_module": "object_base"
+        }
+      ],
+      "caller_census": "This is a known direct call site from the registered JSThrowTypeError body, not a complete image caller census.",
+      "gap": "NativeErrorCall body is intentionally not recovered. g_pAsyncLoadBuffers is identified as a 4-byte GLOBAL OBJECT at 0x47a134, but its source-level type, producer and runtime contents are unknown. No combined link or execution was performed; full caller census, return spelling and runtime behavior remain unmeasured."
+    },
+    {
+      "entry": "0x196bc4",
+      "size": 48,
+      "boundary": "defined_dynsym",
+      "symbols": [
+        "_ZN12YYObjectBase16FindOrAllocValueEPKc"
+      ],
+      "binding": "STB_GLOBAL",
+      "body_sha256": "e574ad27db74288ba5ff844adfb4c65e5c6ed9c1c61572d1c357be47cee219cf",
+      "isa": "arm",
+      "language": "C++",
+      "translation_source": "find_or_alloc_value.cpp",
+      "translation_source_sha256": "8f5d53116efdba784661192d7443f603e9cac38c723b07c603fc1501491121d1",
+      "translation": "complete_compiled_candidate",
+      "semantics": "local_contract_recovered",
+      "tier": "bytecode_anchored",
+      "phase_complete": false,
+      "original_executed": false,
+      "word_count": 12,
+      "instruction_words": 12,
+      "pool_words": 0,
+      "pool_addresses": [],
+      "candidate_abi_note": "Candidate RValue* runtime r0 pointer ABI based on the direct-caller consumer audit; this does not recover original source return spelling. YYObjectBase/RValue remain opaque; only receiver word +0x04 is reloaded and slot address returned.",
+      "local_contract": "Call Code_Variable_FindAlloc_Slot_From_Name(this,name) first and keep its signed slot. Then reload receiver+0x04. If nonzero, return modulo-2^32 base+(uint32_t(slot)<<4) as an RValue* without pointer arithmetic. If zero, tail-return InternalGetYYVar(slot) with original signed slot. Do not cache the base across the resolver call; add no null/range/negative-slot guards.",
+      "direct_dependencies": [
+        {
+          "name": "_Z38Code_Variable_FindAlloc_Slot_From_NameP12YYObjectBasePKc",
+          "va": "0xd2c84",
+          "call_sites": [
+            "0x196bcc"
+          ],
+          "provider": "../scripting/code_variable_find_slot_from_name_helpers.cpp",
+          "provider_state": "restored_other_module_static_candidate; no combined link"
+        },
+        {
+          "name": "_ZN12YYObjectBase16InternalGetYYVarEi",
+          "va": "0x196a70",
+          "call_sites": [
+            "0x196bf0"
+          ],
+          "provider": "object_allocation.cpp",
+          "provider_state": "same_module_static_candidate; no combined link"
+        }
+      ],
+      "observed_callers": [
+        {
+          "symbol": "_Z5DoPopjPhPKhP6VMExec",
+          "va": "0xe65e4",
+          "call_sites": [
+            "0xe7be4"
+          ],
+          "consumer_module": "vm_exec"
+        },
+        {
+          "symbol": "_ZN12YYObjectBase3AddEPKcPS_i",
+          "va": "0x19946c",
+          "call_sites": [
+            "0x199494"
+          ],
+          "consumer_module": "object_base"
+        },
+        {
+          "symbol": "_ZN12YYObjectBase3AddEPKcbi",
+          "va": "0x1998e0",
+          "call_sites": [
+            "0x199908"
+          ],
+          "consumer_module": "object_base"
+        },
+        {
+          "symbol": "_ZN12YYObjectBase3AddEPKcii",
+          "va": "0x199960",
+          "call_sites": [
+            "0x199988"
+          ],
+          "consumer_module": "object_base"
+        },
+        {
+          "symbol": "_ZN12YYObjectBase3AddEPKcdi",
+          "va": "0x1999d0",
+          "call_sites": [
+            "0x1999f8"
+          ],
+          "consumer_module": "object_base"
+        },
+        {
+          "symbol": "_ZN12YYObjectBase3AddEPKcxi",
+          "va": "0x199a3c",
+          "call_sites": [
+            "0x199a64"
+          ],
+          "consumer_module": "object_base"
+        },
+        {
+          "symbol": "_ZN12YYObjectBase3AddEPKcS1_i",
+          "va": "0x199aa8",
+          "call_sites": [
+            "0x199ad0"
+          ],
+          "consumer_module": "object_base"
+        },
+        {
+          "symbol": "_ZN12YYObjectBase3AddEPKcPvi",
+          "va": "0x199b20",
+          "call_sites": [
+            "0x199b48"
+          ],
+          "consumer_module": "object_base"
+        },
+        {
+          "symbol": "_ZN12YYObjectBase3AddEPKcR6RValuei",
+          "va": "0x199b84",
+          "call_sites": [
+            "0x199bac"
+          ],
+          "consumer_module": "object_base"
+        },
+        {
+          "symbol": "_ZN12YYObjectBase7AddNullEPKci",
+          "va": "0x199df4",
+          "call_sites": [
+            "0x199e18"
+          ],
+          "consumer_module": "object_base"
+        }
+      ],
+      "caller_census": "Independent full-image immediate A32 BL/BLX census: 10 sites / 10 unique defined callers; all consume r0 as a slot pointer. Indirect, function-pointer and data references remain open.",
+      "gap": "No combined link or final provider resolution. No original/candidate execution. Complete YYObjectBase/RValue layout and original source-level return spelling remain unknown; allocation/unwind/fault/concurrency behavior unmeasured."
     }
   ],
   "not_whole_library_completion": true,
@@ -4882,8 +5195,6 @@
     "_ZN12YYObjectBase16FindOrAllocValueEPKc@0x196bc4 (restored as cpp/object_base/find_or_alloc_value.cpp static ARM32 C++ candidate; parent r2 closeout ef52411: O0/O2 rebuild byte-identical, module gate ok, indirect/data references remain open)",
     "CHashMap<int,RValue*,3>::Insert",
     "YYError and getter targets",
-    "YYCreateString@0xe5258",
-    "F_JSTypeErrorCall@0x244134",
     "F_JSThrow@0x24e33c"
   ],
   "remaining_scope": [
