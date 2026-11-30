@@ -1,4 +1,8 @@
-## 当前断点：FindOrAllocValue@0x196bc4（下一直接依赖）
+## 当前断点：YYCreateString(PKc)@0xe5258 + F_JSTypeErrorCall@0x244134（下一批）
+
+`_Z14YYCreateStringP6RValuePKc@0xe5258` 116B/29 words、`_Z17F_JSTypeErrorCallR6RValueP9CInstanceS2_iPS_@0x244134` 80B/20 words，均为 Add(Pvi)/JS 写链的未恢复直接依赖。object_base remaining_internal_dependencies 里已恢复的 Code_Variable_Find_Slot_From_Name@0xd21ec（scripting 模块）与 FindOrAllocValue@0x196bc4（本批）不再列为断点候选。
+
+## 上一批：FindOrAllocValue@0x196bc4（r2 静态候选收口，父级验收 ef52411）
 
 下一完整方法 `_ZN12YYObjectBase16FindOrAllocValueEPKc@0x196bc4` 为 48B / 12 个 ARM32 指令字，尚未恢复或登记。原字直接调用 `_Z38Code_Variable_FindAlloc_Slot_From_NameP12YYObjectBasePKc@0xd2c84`，并在另一分支尾转 `InternalGetYYVar@0x196a70`；父级 full-image immediate BL/BLX census 为 10 站 / 10 个具名 callers，间接/函数指针/数据引用仍未穷尽。此处的 10/10 仅是固定原件 immediate BL/BLX census，不代表 indirect/function-pointer/data 引用闭合。
 
