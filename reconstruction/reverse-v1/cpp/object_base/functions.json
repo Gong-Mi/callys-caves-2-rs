@@ -4879,7 +4879,7 @@
     "YYObjectBase constructor C1/C2",
     "Code_Variable_Find_Slot_From_Name C++ ABI provider@0xd21ec (separate C candidate is not this symbol)",
     "Code_Variable_FindAlloc_Slot_From_Name@0xd2c84",
-    "_ZN12YYObjectBase16FindOrAllocValueEPKc@0x196bc4 (unrestored direct provider of Add(Pvi); 10 immediate BL/BLX sites across 10 defined callers; indirect/data references remain open)",
+    "_ZN12YYObjectBase16FindOrAllocValueEPKc@0x196bc4 (restored as cpp/object_base/find_or_alloc_value.cpp static ARM32 C++ candidate; parent r2 closeout ef52411: O0/O2 rebuild byte-identical, module gate ok, indirect/data references remain open)",
     "CHashMap<int,RValue*,3>::Insert",
     "YYError and getter targets",
     "YYCreateString@0xe5258",
