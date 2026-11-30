@@ -4,7 +4,7 @@
   "header_sha256": "b2243ad0b88c073855c0a8c9721c5803d2133526769fb5942ae3458b5377304d",
   "header_path": "script_runtime.hpp",
   "canonical_api_header": "../vm_exec/vm_exec.hpp",
-  "canonical_api_header_sha256": "1887d564102a65dfe45a5f1127044d9db5069460e31af0a2643f70fc99b2dec0",
+  "canonical_api_header_sha256": "cb6a8e7d8792ddc91777e8dd328a484b5614259ad750a353d5616d8c6c17cd2d",
   "functions": [
     {
       "entry": "0x249590",
