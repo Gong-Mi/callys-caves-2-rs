@@ -25,3 +25,15 @@ C is compiled separately at O0 and O2 for each ABI. For C versus original only,
 compare the low byte of x86 bool returns; all other bytes including the 64-byte
 texture window must agree. QEMU verifies final memory, not access ordering.
 `vectors.h` is generated in the temp directory. No original code is committed.
+
+## Size and shared limit
+
+Run `$PREFIX/bin/python3 -B size_cross.py /path/to/base.apk` in this directory.
+The harness generates `size_inputs.h` privately. For each ABI it reads the ELF
+initial MAX_TEXTURE_SIZE, then changes that word before every case and checks
+(getter, rounded size, final limit). Includes a repeated 2048 sweep after 4096.
+Unicorn originals, Linux-user originals and C O0/O2 must all match the same
+bit-length formula. Negative controls run on ARMv7 O2. The C file is a semantic
+intermediate, not a recovered C++ class. No GL initialization or assumption
+about device limits. The excluded high-input/high-cap pairs can reach signed
+wrap and are not execution-tested. No inferred call edge to the NPOT marker.
