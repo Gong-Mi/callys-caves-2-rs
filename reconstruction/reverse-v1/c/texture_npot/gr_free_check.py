@@ -28,7 +28,7 @@ def globals_for(so):
 
 
 def machine(data,orig,g):
-    vm,_=emulator(data,[NUM,TABLE,RESIZE,ALLOC,*EXT.values(),*g.values()])
+    vm,_=emulator(data,[NUM,TABLE,0x48ffb0,RESIZE,ALLOC,*EXT.values(),*g.values()])
     entries=ENTRIES
     if not orig:
         table=ELFFile(io.BytesIO(data)).get_section_by_name('.symtab')
@@ -45,12 +45,14 @@ def machine(data,orig,g):
     swap=change=absent=False
     def observe(cpu,pc,size,name):
         arg=cpu.reg_read(a.UC_ARM_REG_R0); ret=0
-        if name=='surface_get': ret=0 if absent else SURF
         if name=='reset_target' and change: put(SURF+4,2)
         if name=='FreeTexture' and swap: put(TABLE+4,NEW)
         trace.append((name,arg if name in ('surface_get','FreeTexture') else None))
         cpu.reg_write(a.UC_ARM_REG_R0,ret);cpu.reg_write(a.UC_ARM_REG_PC,cpu.reg_read(a.UC_ARM_REG_LR))
-    for name,pc in EXT.items():vm.hook_add(u.UC_HOOK_CODE,observe,begin=pc,end=pc,user_data=name)
+    for name,pc in EXT.items():
+        if name!='surface_get':vm.hook_add(u.UC_HOOK_CODE,observe,begin=pc,end=pc,user_data=name)
+    getter=EXT['surface_get'] if orig else table.get_symbol_by_name('surface_get')[0]['st_value']
+    vm.hook_add(u.UC_HOOK_CODE,lambda cpu,pc,size,ctx: trace.append(('surface_get',cpu.reg_read(a.UC_ARM_REG_R0))),begin=getter,end=getter)
     def run(case):
         nonlocal swap,change,absent
         kind,index,active,has,match,current,swap,change,absent=case
@@ -61,6 +63,13 @@ def machine(data,orig,g):
             vm.mem_write(p,b'\x5a'*32);put(p,TEX+i*16 if i!=1 or has else 0)
             vm.mem_write(p+16,bytes([active if i==1 else 1]))
         put(SURF,19,1,23,29,31)
+        # Surface 17 shares bucket 1 with key 1, but points to a different texture.
+        buckets,node,other=OBJ+1792,OBJ+2048,OBJ+2304
+        put(0x48ffb0,buckets,7,0)
+        put(buckets+8,node,0)
+        put(node,0,0 if absent else node+32,1,other)
+        put(node+32,0,0,17,SURF)
+        put(other,19,0,23,29,31)
         put(g['targets'],*[index if match in (i,4) else 90+i for i in range(4)])
         put(g['current_index'],index if current else 99)
         put(g['flag_a'],7);put(g['flag_b'],8)
@@ -108,9 +117,11 @@ def main():
     require([names[g[k]] for k in ('targets','current_index','flag_a','flag_b')]==
             ['currenttargets','g_ApplicationSurface','g_ApplicationWidth','g_ApplicationHeight'],'global identities')
     defs=dict({names[v]:v for v in g.values()},**EXT,tex_numb=NUM,gr_table=TABLE,resize_slots=RESIZE,allocate_slot=ALLOC)
+    del defs['surface_get']
+    defs['g_surfaces']=0x48ffb0
     with tempfile.TemporaryDirectory() as td:
         def run(opt,mutant=None):
-            data=compile_c(Path(td),'gr_texture_free_only',['gr_free.c','alloc_slot.c'],defs,opt,mutant)
+            data=compile_c(Path(td),'gr_texture_free_only',['gr_free.c','alloc_slot.c','surface_get.c'],defs,opt,mutant)
             fn=machine(data,False,g)
             return [fn(c) for c in cases]
         for opt in ('-O0','-O2'):

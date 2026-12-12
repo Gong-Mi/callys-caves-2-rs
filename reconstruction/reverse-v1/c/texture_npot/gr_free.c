@@ -4,8 +4,7 @@ extern volatile int tex_numb;
 extern void FreeTexture(Texture *);
 extern void Graphics_Flush(void);
 extern void reset_target(void);
-typedef struct { uint32_t opaque; int texture_index; uint32_t word8,word12; } SurfacePrefix;
-extern SurfacePrefix *surface_get(int);
+#include "surface_get.h"
 extern volatile int currenttargets[4],g_ApplicationSurface;
 extern volatile uint32_t g_ApplicationWidth,g_ApplicationHeight;
 
