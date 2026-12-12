@@ -155,13 +155,36 @@ def sha256_file(path: Path) -> str:
     return digest.hexdigest()
 
 
-def read_word_rows(path: Path) -> list[dict]:
+def read_ledger(main: Path, index: Path | None) -> list[dict]:
+    """Optional explicit list of sibling headerless TSVs; --words is standalone."""
+    rows = read_word_rows(main)
+    if index is None or not index.exists():
+        return rows
+    names = json.loads(index.read_text(encoding="utf-8"))
+    if (not isinstance(names, list) or not names or
+            not all(isinstance(n, str) and Path(n).name == n and n.endswith('.words.tsv') for n in names)
+            or len(set(names)) != len(names)):
+        raise ValueError(f"{index}: expected unique sibling *.words.tsv names")
+    for name in names:
+        path = index.parent / name
+        if path.is_symlink() or not path.is_file():
+            raise ValueError(f"{path}: expected regular shard file")
+        part = read_word_rows(path, headerless=True)
+        if not part:
+            raise ValueError(f"{path}: empty shard")
+        for row in part:
+            row['line'] = f"{name}:{row['line']}"
+        rows.extend(part)
+    return rows
+
+
+def read_word_rows(path: Path, *, headerless: bool = False) -> list[dict]:
     with path.open("r", encoding="utf-8", newline="") as stream:
-        reader = csv.DictReader(stream, delimiter="\t")
+        reader = csv.DictReader(stream, fieldnames=WORD_FIELDS if headerless else None, delimiter="\t")
         if reader.fieldnames != WORD_FIELDS:
             raise ValueError(f"{path}: expected TSV fields {WORD_FIELDS!r}")
         rows = []
-        for line, row in enumerate(reader, start=2):
+        for line, row in enumerate(reader, start=1 if headerless else 2):
             if None in row:
                 raise ValueError(f"{path}:{line}: too many fields")
             if any(row.get(field) is None for field in WORD_FIELDS):
@@ -549,7 +572,7 @@ def verify_module(
                 f"additional header SHA mismatch {relative}: manifest={expected_sha} actual={actual_sha}"
             )
 
-    word_rows = read_word_rows(words_file)
+    word_rows = read_ledger(words_file, None if words_path else module / "word-shards.json")
     errors.extend(verify_word_rows(parsed_functions, word_rows, read_vaddr))
     return {
         "ok": not errors,

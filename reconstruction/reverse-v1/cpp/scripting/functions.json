@@ -1249,15 +1249,15 @@
       "entry": "0x1110a0",
       "size": 144,
       "symbols": [
-        "_Z10UTF8ToASCIIPKc"
+        "_Z11UTF8ToASCIIPKc"
       ],
-      "boundary": "parent_derived_local_symbol",
+      "boundary": "defined_dynsym",
       "boundary_note": "next defined symbol _Z12YYGML_stringRK6RValue at 0x111130",
       "body_sha256": "f859d3cae090d7dbeb21c1781c1017f1c2983f988875f5ceb6a428e75c424e70",
       "isa": "arm",
       "language": "C++",
       "translation_source": "utf8_ascii.cpp",
-      "translation_source_sha256": "4555da3c58a85362c1552bdc550f02f668bab684989829d88a543dbe4d03597f",
+      "translation_source_sha256": "5dee5348da3282d0759ef05e632f33c75405eecb5e2992b9d53794c59dec6e9a",
       "translation": "complete_compiled_candidate",
       "semantics": "local_contract_recovered",
       "tier": "bytecode_anchored",
@@ -2147,7 +2147,7 @@
   "scope": "Local ScriptRef/GetCode/local stack, actual GC Context Stack helpers, Code_Variable_Find_Slot_From_Name, FindAlloc, Find_Set dispatch/lookup bodies, Variable_BuiltIn_Find/Find_Name, and same-TU hash/compare/murmurhash providers. Find_Set now resolves its tail edge to the same-TU Variable_BuiltIn_Find definition in O0/O2 ET_REL objects. Code_Variable_Init restores initial map/name-table storage setup; YYStrDup remains a named extern, and CHashMap<const char*,int,7>::Insert and weak cARRAY_OF_POINTERS::setLength remain same-TU candidates. Later table/map contents, final combined link/runtime bindings and execution remain open. No combined link, original/candidate execution or full object/initial-state closure.",
   "additional_headers_sha256": {
     "context_stack.hpp": "a7df98e62c556e170e868600f3221a9501d2a5345b0bc018175cada666afff61",
-    "../object_base/object_helpers.hpp": "1862251f9111786de5ff98fc49dd55593c6fc04f5924306a12ea537f6a9831ad",
+    "../object_base/object_helpers.hpp": "1ef189d88ab479821032e42af091543fa7d9800f42602e236869f961555d409b",
     "../object_base/object_internal.hpp": "7e32a08e93e8d2c5de64e7a692860d252d87dd96304544a4c734886b4d6adb74",
     "../vm_buffer/vm_buffer.hpp": "b768327c3d07accf4f0824b6e70c229831225af339cab593fe9c357fd274ad12",
     "../memory_manager/cbucket_classes.hpp": "40923b744ecd55952b038fef0bc07af137ef3a7adefa6b25382c8fd415727554",

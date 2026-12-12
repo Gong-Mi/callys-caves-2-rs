@@ -328,5 +328,31 @@ class VerifyModuleTests(unittest.TestCase):
             verifier.read_word_rows(self.words_file)
 
 
+class SplitLedgerTests(unittest.TestCase):
+    def test_shards(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            main = root / 'original-words.tsv'
+            main.write_text('\t'.join(verifier.WORD_FIELDS) + '\n1000\t1000\t1\ta\tb\n')
+            part = root / 'a.words.tsv'
+            part.write_text('1000\t1004\t2\tc\td\n')
+            index = root / 'word-shards.json'
+            index.write_text('["a.words.tsv"]')
+            rows = verifier.read_ledger(main, index)
+            self.assertEqual([r['word'] for r in rows], [1, 2])
+            self.assertEqual(len(verifier.read_ledger(main, None)), 1)
+            part.write_text('1000\t1000\t1\ta\tb\n')
+            errors = verifier.verify_word_rows([dict(entry='1000', size=8, isa='arm', symbols=['f'])],
+                                               verifier.read_ledger(main, index), lambda *args: bytes.fromhex('01000000'))
+            self.assertTrue(any('duplicate' in e for e in errors), errors)
+            part.write_text('1000\t1004\t2\n')
+            with self.assertRaises(ValueError):
+                verifier.read_ledger(main, index)
+            for invalid in [['../a.words.tsv'], ['a.words.tsv'] * 2, []]:
+                index.write_text(json.dumps(invalid))
+                with self.assertRaises(ValueError):
+                    verifier.read_ledger(main, index)
+
+
 if __name__ == "__main__":
     unittest.main()

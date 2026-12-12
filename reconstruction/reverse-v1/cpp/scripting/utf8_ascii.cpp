@@ -1,5 +1,5 @@
-/* tier: bytecode_anchored. Static recovery of _Z10UTF8ToASCIIPKc (0x1110a0,
- * 144B = 36 words; LOCAL symbol -- no dynsym entry; boundary parent-derived:
+/* tier: bytecode_anchored. Static recovery of _Z11UTF8ToASCIIPKc (0x1110a0,
+ * 144B = 36 words; defined .dynsym entry; size confirmed by st_size:
  * next defined symbol _Z12YYGML_stringRK6RValue at 0x111130) from original
  * image libyoyo_armv7.so (ARMv7 ELF32), SHA256
  * 3bbedd09ad0cc60f3f3cad86a257275f841d3910c11f05985bcaecc6bc0fbe3a
@@ -35,7 +35,7 @@ extern "C" unsigned int utf8_strlen(const unsigned char *str);
 /* utf8_extract_char -- scripting/utf8_core.cpp (batch 12, recovered). */
 extern "C" int utf8_extract_char(unsigned char **str);
 
-char *UTF8ToASCII(const char *str) { // LOCAL symbol @0x1110a0, 144B
+char *UTF8ToASCII(const char *str) { // .dynsym symbol @0x1110a0, 144B
     /* 0x1110a4 subs r5,r0,#0 / 0x1110a8 sub sp,#12 / 0x1110ac beq 0x111124
      * 0x111124 mov r0,r5 : null arg -> returns the null pointer as-is
      * 0x111128 b 0x11111c : epilogue */
