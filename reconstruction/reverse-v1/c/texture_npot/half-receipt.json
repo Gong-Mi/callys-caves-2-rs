@@ -1,0 +1,142 @@
+{
+  "apk": "d608f4557ad66326de36268b9ab062afec839344e57d85afb6220405ea8cd8c9",
+  "so": "3bbedd09ad0cc60f3f3cad86a257275f841d3910c11f05985bcaecc6bc0fbe3a",
+  "runs": {
+    "original": {
+      "elf": "5194dec819b4b7d695bb674af19340d4b36ed0ef9495e13114350b7cb731e326",
+      "stream": "036c3a8bb05a0f5b060882429f3634fec2c80b593607504a280fc21a2ae1415a"
+    },
+    "-O0": {
+      "elf": "a43aba0b3a6e5014dfb7095e3c7431d72ee7e73262ca56fb1210a55281848fcc",
+      "stream": "036c3a8bb05a0f5b060882429f3634fec2c80b593607504a280fc21a2ae1415a"
+    },
+    "-O2": {
+      "elf": "2a339edcbe705313b92a9897fda1fe874c6bf57cd315b7f7169755a96c5ed081",
+      "stream": "036c3a8bb05a0f5b060882429f3634fec2c80b593607504a280fc21a2ae1415a"
+    }
+  },
+  "cases": 95,
+  "controls": {
+    "round": 29,
+    "alpha": 29,
+    "stride": 29
+  },
+  "control_cases": 91,
+  "witnesses": [
+    {
+      "input": [
+        1024,
+        1024,
+        2,
+        1
+      ],
+      "report_internal_cached": [
+        256,
+        256,
+        512,
+        512,
+        512,
+        512
+      ],
+      "first_pixel": "00000000"
+    },
+    {
+      "input": [
+        2048,
+        2048,
+        2,
+        1
+      ],
+      "report_internal_cached": [
+        512,
+        512,
+        1024,
+        1024,
+        1024,
+        1024
+      ],
+      "first_pixel": "e9ead2ff"
+    },
+    {
+      "input": [
+        1024,
+        2048,
+        2,
+        1
+      ],
+      "report_internal_cached": [
+        256,
+        512,
+        512,
+        1024,
+        512,
+        1024
+      ],
+      "first_pixel": "00000000"
+    },
+    {
+      "input": [
+        128,
+        256,
+        2,
+        1
+      ],
+      "report_internal_cached": [
+        32,
+        64,
+        64,
+        128,
+        64,
+        128
+      ],
+      "first_pixel": "7c4627ff"
+    },
+    {
+      "input": [
+        13,
+        7,
+        2,
+        1
+      ],
+      "report_internal_cached": [
+        3,
+        1,
+        6,
+        3,
+        6,
+        3
+      ],
+      "first_pixel": "816f65a7"
+    },
+    {
+      "input": [
+        2,
+        2,
+        2,
+        1
+      ],
+      "report_internal_cached": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "first_pixel": "3f3f3f3f"
+    }
+  ],
+  "numpy": "2.5.5",
+  "qemu": "qemu-arm version 11.1.4",
+  "sources": {
+    "half_rgba.c": "ae3484e0740412f286d3270ed0f82b4b2b1f4671289372c97e194829c2cfd2ac",
+    "half_guest.c": "73dfc129bfde133ecd9b689f7f6742eedf73d770bd6b4d980fea41a10af29980",
+    "half_check.py": "ff729a3316762743b4b9409b6fe073841a9e2038de212b41530125b39808c3a4",
+    "png_read.c": "1c5cf0ca9f349e77573ae93c2821285d82cc03633f9248cf39dd663c214b1ca7",
+    "copy_check.py": "5649600b9100725dfd76bb9ed4632e2aa19f07588d5f33b346b9465be218c7a8",
+    "cross.py": "08f3d426bd4d853c5c1e3d7800780dadcc021158b01fe0f36e5b46a03ebc954e",
+    "route_check.py": "8af35f1339317834462078cfb390563054042c3aa5a3ace8d65ddf371fe3f8e2",
+    "check.py": "4c63bba0be355e2784af596747f4a44a88f7f5bd7f37e5281364576f127001e9"
+  },
+  "scope": "ARMv7 ReadPNGFile + HalfTextureRGBA; injected decoded pixels, not libpng or GL; positive factors"
+}
