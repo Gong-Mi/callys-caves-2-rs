@@ -29,10 +29,13 @@ def globals_for(so):
 
 def machine(data,orig,g):
     vm,_=emulator(data,[NUM,TABLE,0x48ffb0,RESIZE,ALLOC,*EXT.values(),*g.values()])
-    entries=ENTRIES
+    entries=dict(ENTRIES,surface_get_width=0x1714d4,surface_get_height=0x171518,
+                 surface_get_texture=0x17155c,surface_exists=0x1714c0)
+    getter=EXT['surface_get']
     if not orig:
         table=ELFFile(io.BytesIO(data)).get_section_by_name('.symtab')
-        entries={name:table.get_symbol_by_name(name)[0]['st_value'] for name in ENTRIES}
+        getter=table.get_symbol_by_name('surface_get')[0]['st_value']
+        entries={name:table.get_symbol_by_name(name)[0]['st_value'] for name in entries}
     def put(p,*v):vm.mem_write(p,struct.pack('<%dI'%len(v),*[i&0xffffffff for i in v]))
     def word(p):return struct.unpack('<I',vm.mem_read(p,4))[0]
     def call(name,index):
@@ -51,7 +54,8 @@ def machine(data,orig,g):
         cpu.reg_write(a.UC_ARM_REG_R0,ret);cpu.reg_write(a.UC_ARM_REG_PC,cpu.reg_read(a.UC_ARM_REG_LR))
     for name,pc in EXT.items():
         if name!='surface_get':vm.hook_add(u.UC_HOOK_CODE,observe,begin=pc,end=pc,user_data=name)
-    getter=EXT['surface_get'] if orig else table.get_symbol_by_name('surface_get')[0]['st_value']
+    def visible(key):
+        return [call(n,key) for n in ('surface_get_width','surface_get_height','surface_get_texture','surface_exists')]
     vm.hook_add(u.UC_HOOK_CODE,lambda cpu,pc,size,ctx: trace.append(('surface_get',cpu.reg_read(a.UC_ARM_REG_R0))),begin=getter,end=getter)
     def run(case):
         nonlocal swap,change,absent
@@ -73,14 +77,18 @@ def machine(data,orig,g):
         put(g['targets'],*[index if match in (i,4) else 90+i for i in range(4)])
         put(g['current_index'],index if current else 99)
         put(g['flag_a'],7);put(g['flag_b'],8)
+        before=visible(index) if kind=='gr_texture_free_only' else None
+        trace.clear()
         result=call(kind,index)
+        release_events=list(trace)
+        after=visible(index) if before is not None else None
         if kind=='gr_texture_free':result=None
         snapshot=bytes(vm.mem_read(SLOT,96))+bytes(vm.mem_read(ALT,32))
         free=[i for i in range(3) if call('gr_texture_exists',i)==0]
         reuse=call('alloc_slot',0) if free else None
         require(reuse==(min(free) if free else None),'first free')
-        return [result,list(trace),snapshot.hex(),[word(SURF+4*i) for i in range(5)],
-                word(g['flag_a']),word(g['flag_b']),word(NUM),word(TABLE),reuse]
+        return [result,release_events,snapshot.hex(),[word(SURF+4*i) for i in range(5)],
+                word(g['flag_a']),word(g['flag_b']),word(NUM),word(TABLE),reuse,before,after]
     return run
 
 
@@ -96,7 +104,14 @@ def main():
     original=machine(so,True,g);ref=[original(c) for c in cases]
     for c,row in zip(cases,ref):
         k,i,b,p,m,current,swap,change,absent=c
-        result,trace,raw,surface,fa,fb,num,length,reuse=row
+        result,trace,raw,surface,fa,fb,num,length,reuse,before,after=row
+        if before is not None:
+            missing=0xffffffff
+            if absent:
+                require(before==after==[7,8,missing,0],'absent application')
+            else:
+                require(before==([7,8,1,1] if current else [23,29,1,1]),'before release')
+                require(after==([1,1,missing,1] if current else [0,0,missing,1]),'after release')
         require((num,length)==(3,3),'count changed')
         if k=='gr_texture_exists':require(result==(b if i==1 else 0),'active byte')
         if k=='gr_texture_free' and i==1 and b:
@@ -121,7 +136,7 @@ def main():
     defs['g_surfaces']=0x48ffb0
     with tempfile.TemporaryDirectory() as td:
         def run(opt,mutant=None):
-            data=compile_c(Path(td),'gr_texture_free_only',['gr_free.c','alloc_slot.c','surface_get.c'],defs,opt,mutant)
+            data=compile_c(Path(td),'gr_texture_free_only',['gr_free.c','alloc_slot.c','surface_get.c','surface_dims.c'],defs,opt,mutant)
             fn=machine(data,False,g)
             return [fn(c) for c in cases]
         for opt in ('-O0','-O2'):
@@ -133,7 +148,9 @@ def main():
             out=run('-O2',('gr_free.c',old,new))
             controls[name]=sum(x!=y for x,y in zip(ref,out));require(controls[name],name)
     print(json.dumps(dict(so=sha(so),cases=len(cases),trace=sha(json.dumps(ref).encode()),controls=controls,
-        scope='ARMv7, controlled external calls, real slot scan after release; no GPU or allocator')))
+        same_instance=sum(row[-1] is not None for row in ref),
+        observations=sorted({tuple(row[-1]) for row in ref if row[-1] is not None}),
+        scope='ARMv7 same-instance getters across Free_Only; external graphics calls controlled; no GPU or allocator')))
 
 
 if __name__=='__main__':main()
