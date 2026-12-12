@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import csv
 import hashlib
+import io
 import json
 import sys
 from collections import defaultdict
@@ -155,12 +156,20 @@ def sha256_file(path: Path) -> str:
     return digest.hexdigest()
 
 
-def read_ledger(main: Path, index: Path | None) -> list[dict]:
+def ledger_text(path: Path, inputs: dict[str, str] | None) -> str:
+    """Hash exactly the bytes parsed, without a second filesystem read."""
+    data = path.read_bytes()
+    if inputs is not None:
+        inputs[str(path)] = hashlib.sha256(data).hexdigest()
+    return data.decode("utf-8")
+
+
+def read_ledger(main: Path, index: Path | None, *, inputs: dict[str, str] | None = None) -> list[dict]:
     """Optional explicit list of sibling headerless TSVs; --words is standalone."""
-    rows = read_word_rows(main)
+    rows = read_word_rows(main, inputs=inputs)
     if index is None or not index.exists():
         return rows
-    names = json.loads(index.read_text(encoding="utf-8"))
+    names = json.loads(ledger_text(index, inputs))
     if (not isinstance(names, list) or not names or
             not all(isinstance(n, str) and Path(n).name == n and n.endswith('.words.tsv') for n in names)
             or len(set(names)) != len(names)):
@@ -169,7 +178,7 @@ def read_ledger(main: Path, index: Path | None) -> list[dict]:
         path = index.parent / name
         if path.is_symlink() or not path.is_file():
             raise ValueError(f"{path}: expected regular shard file")
-        part = read_word_rows(path, headerless=True)
+        part = read_word_rows(path, headerless=True, inputs=inputs)
         if not part:
             raise ValueError(f"{path}: empty shard")
         for row in part:
@@ -178,8 +187,9 @@ def read_ledger(main: Path, index: Path | None) -> list[dict]:
     return rows
 
 
-def read_word_rows(path: Path, *, headerless: bool = False) -> list[dict]:
-    with path.open("r", encoding="utf-8", newline="") as stream:
+def read_word_rows(path: Path, *, headerless: bool = False,
+                   inputs: dict[str, str] | None = None) -> list[dict]:
+    with io.StringIO(ledger_text(path, inputs), newline="") as stream:
         reader = csv.DictReader(stream, fieldnames=WORD_FIELDS if headerless else None, delimiter="\t")
         if reader.fieldnames != WORD_FIELDS:
             raise ValueError(f"{path}: expected TSV fields {WORD_FIELDS!r}")
@@ -333,7 +343,8 @@ def verify_module(
     image = image_path.resolve()
     functions_file = (functions_path or module / "functions.json").resolve()
     words_file = (words_path or module / "original-words.tsv").resolve()
-    manifest = json.loads(functions_file.read_text(encoding="utf-8"))
+    ledger_inputs: dict[str, str] = {}
+    manifest = json.loads(ledger_text(functions_file, ledger_inputs))
     if not isinstance(manifest, dict):
         raise ValueError("functions.json root must be an object")
     if manifest.get("schema") != SCHEMA:
@@ -572,7 +583,8 @@ def verify_module(
                 f"additional header SHA mismatch {relative}: manifest={expected_sha} actual={actual_sha}"
             )
 
-    word_rows = read_ledger(words_file, None if words_path else module / "word-shards.json")
+    word_rows = read_ledger(words_file, None if words_path else module / "word-shards.json",
+                            inputs=ledger_inputs)
     errors.extend(verify_word_rows(parsed_functions, word_rows, read_vaddr))
     return {
         "ok": not errors,
@@ -586,6 +598,7 @@ def verify_module(
         "primary_header_checked": primary_header_checked,
         "canonical_header_checked": canonical_header_checked,
         "additional_headers_checked": additional_headers_checked,
+        "ledger_input_sha256": ledger_inputs,
         "word_rows_seen": len(word_rows),
         "error_count": len(errors),
         "errors": errors[:100],

@@ -180,6 +180,31 @@ class VerifyModuleTests(unittest.TestCase):
         )
         return patch.object(verifier, "load_elf", return_value=fake)
 
+    def test_report_binds_actual_shards_and_override(self):
+        main = self.words_file
+        header, body = main.read_bytes().split(b"\n", 1)
+        part = self.module / "extra.words.tsv"
+        index = self.module / "word-shards.json"
+        index.write_text('["extra.words.tsv"]')
+        part.write_bytes(body)
+        main.write_bytes(header + b"\n")
+        with self.run_fake_elf():
+            report = verifier.verify_module(self.module, self.image)
+        self.assertTrue(report["ok"], report["errors"])
+        self.assertEqual(report["ledger_input_sha256"], {
+            str(p.resolve()): hashlib.sha256(p.read_bytes()).hexdigest()
+            for p in (main, part, index, self.functions_file)})
+        part.write_bytes(body + b"\n")
+        with self.run_fake_elf():
+            changed = verifier.verify_module(self.module, self.image)
+        self.assertTrue(changed["ok"])
+        self.assertNotEqual(report["ledger_input_sha256"], changed["ledger_input_sha256"])
+        with self.run_fake_elf():
+            override = verifier.verify_module(self.module, self.image, words_path=main)
+        self.assertFalse(override["ok"])
+        self.assertEqual(set(override["ledger_input_sha256"]),
+                         {str(main.resolve()), str(self.functions_file.resolve())})
+
     def test_matching_manifest_and_elf_inputs_pass(self) -> None:
         with self.run_fake_elf():
             report = verifier.verify_module(self.module, self.image)
