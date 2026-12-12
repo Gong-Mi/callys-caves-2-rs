@@ -216,6 +216,22 @@ class VerifyModuleTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "expected TSV fields"):
             verifier.read_word_rows(main)
 
+    def test_malformed_tsv_returns_json_input_error(self):
+        import csv
+        args = ["verify_cpp_module.py", "--module", str(self.module), "--image", str(self.image)]
+        prefix = self.words_file.read_bytes().rstrip(b"\r\n").rsplit(b"\t", 1)[0] + b"\t"
+        for label, field in (("unterminated", b'"broken'),
+                             ("oversize", b"x" * (csv.field_size_limit() + 1))):
+            with self.subTest(label=label):
+                self.words_file.write_bytes(prefix + field + b"\n")
+                stdout = io.StringIO()
+                with self.run_fake_elf(), patch.object(sys, "argv", args), contextlib.redirect_stdout(stdout):
+                    status = verifier.main()
+                self.assertEqual(status, 2)
+                result = json.loads(stdout.getvalue())
+                self.assertEqual(result["kind"], "input_error")
+                self.assertIn(self.words_file.name, result["error"])
+
     def test_duplicate_manifest_keys_are_input_errors(self):
         args = ["verify_cpp_module.py", "--module", str(self.module), "--image", str(self.image)]
         original = json.dumps(self.manifest)

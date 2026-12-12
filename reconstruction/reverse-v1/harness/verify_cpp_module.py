@@ -189,8 +189,15 @@ def read_ledger(main: Path, index: Path | None, *, inputs: dict[str, str] | None
 
 def read_word_rows(path: Path, *, headerless: bool = False,
                    inputs: dict[str, str] | None = None) -> list[dict]:
-    with io.StringIO(ledger_text(path, inputs), newline="") as stream:
-        reader = csv.DictReader(stream, fieldnames=WORD_FIELDS if headerless else None, delimiter="\t")
+    try:
+        return _parse_word_rows(path, ledger_text(path, inputs), headerless)
+    except csv.Error as exc:
+        raise ValueError(f"{path}: invalid TSV: {exc}") from exc
+
+
+def _parse_word_rows(path: Path, text: str, headerless: bool) -> list[dict]:
+    with io.StringIO(text, newline="") as stream:
+        reader = csv.DictReader(stream, fieldnames=WORD_FIELDS if headerless else None, delimiter="\t", strict=True)
         # Only the second column name differs in legacy ledgers. Keep the
         # original bytes in the receipt and apply the same VA checks below.
         if reader.fieldnames == ["entry", "address", "word", "mnemonic", "operands"]:
