@@ -2,7 +2,7 @@
   "apk": "d608f4557ad66326de36268b9ab062afec839344e57d85afb6220405ea8cd8c9",
   "source": "4b987079ad396626203c37a4d54faade310c3f5ff46d62b744eec1691a851347",
   "unicorn": "2.1.4",
-  "harness": "a80f0f55c024d6765eb2be5b78355f8e7b3a828d557ade0eeb36ccc68d167e13",
+  "harness": "4c63bba0be355e2784af596747f4a44a88f7f5bd7f37e5281364576f127001e9",
   "controls": {
     "signed": [
       "arm",

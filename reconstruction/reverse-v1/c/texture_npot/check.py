@@ -12,7 +12,7 @@ NAMES = ['_Z13_IsPowerOfTwoi', '_Z20_SetTextureNPOTFlagsP7Texture']
 sha = lambda data: hashlib.sha256(data).hexdigest()
 
 
-def verify(data, abi, candidate=False):
+def verify(data, abi, candidate=False, records=None):
     elf = ELFFile(io.BytesIO(data))
     table = elf.get_section_by_name('.symtab' if candidate else '.dynsym')
     addresses = [table.get_symbol_by_name(n)[0]['st_value'] for n in
@@ -75,6 +75,8 @@ def verify(data, abi, candidate=False):
 
     values = sorted({(2**n+d) & 0xffffffff for n in range(33) for d in (-1,0,1)})
     raw = [call(addresses[0], v) for v in values]
+    if records is not None:
+        records.extend(struct.pack('<I', r) for r in raw)
     for v, r in zip(values, raw):
         if (r & (255 if abi == 'x86' else 0xffffffff)) != int(v.bit_count()==1):
             raise ValueError((abi, v, r))
@@ -96,6 +98,8 @@ def verify(data, abi, candidate=False):
 
         if vm.mem_read(OBJ-16,64) != buf or trace != events:
             raise ValueError((abi, width, height, flags, trace, events))
+        if records is not None:
+            records.append(bytes(vm.mem_read(OBJ-16, 64)))
         cases += 1
     return dict(sha256=sha(data), entries=list(map(hex,addresses)), scalar=len(values),
                 texture=cases, raw_512=hex(raw[values.index(512)]))
