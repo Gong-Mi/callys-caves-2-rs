@@ -1,0 +1,155 @@
+{
+  "apk": "d608f4557ad66326de36268b9ab062afec839344e57d85afb6220405ea8cd8c9",
+  "source": "4b987079ad396626203c37a4d54faade310c3f5ff46d62b744eec1691a851347",
+  "unicorn": "2.1.4",
+  "harness": "a80f0f55c024d6765eb2be5b78355f8e7b3a828d557ade0eeb36ccc68d167e13",
+  "controls": {
+    "signed": [
+      "arm",
+      2147483648,
+      0
+    ],
+    "overwrite": [
+      "arm",
+      0,
+      0,
+      0,
+      [
+        [
+          "r",
+          4,
+          4
+        ],
+        [
+          "r",
+          16,
+          4
+        ],
+        [
+          "w",
+          16,
+          4
+        ]
+      ],
+      [
+        [
+          "r",
+          4,
+          4
+        ],
+        [
+          "w",
+          16,
+          4
+        ]
+      ]
+    ],
+    "eager": [
+      "arm",
+      0,
+      0,
+      0,
+      [
+        [
+          "r",
+          4,
+          4
+        ],
+        [
+          "r",
+          16,
+          4
+        ],
+        [
+          "w",
+          16,
+          4
+        ]
+      ],
+      [
+        [
+          "r",
+          4,
+          4
+        ],
+        [
+          "r",
+          8,
+          4
+        ],
+        [
+          "r",
+          16,
+          4
+        ],
+        [
+          "w",
+          16,
+          4
+        ]
+      ]
+    ]
+  },
+  "results": {
+    "x86": {
+      "sha256": "b6eda9c2fc450fb5f0f6e36e028f3c4b3e38d686ae0fb7c8e4ef2111f56ff0db",
+      "entries": [
+        "0x1a46f0",
+        "0x1a4710"
+      ],
+      "scalar": 94,
+      "texture": 324,
+      "raw_512": "0x101"
+    },
+    "mips": {
+      "sha256": "9a698cc78aa680e1b00c354fad3902d83148b56ceeea83716c687d5ba5bb8880",
+      "entries": [
+        "0x1ce828",
+        "0x1ce848"
+      ],
+      "scalar": 94,
+      "texture": 324,
+      "raw_512": "0x1"
+    },
+    "armeabi": {
+      "sha256": "9100d734d2b7757d994d21fde8ba607cb3dc20348eb959290277aa6d494551c2",
+      "entries": [
+        "0x1886bc",
+        "0x1886d8"
+      ],
+      "scalar": 94,
+      "texture": 324,
+      "raw_512": "0x1"
+    },
+    "armeabi-v7a": {
+      "sha256": "3bbedd09ad0cc60f3f3cad86a257275f841d3910c11f05985bcaecc6bc0fbe3a",
+      "entries": [
+        "0x180ad0",
+        "0x180aec"
+      ],
+      "scalar": 94,
+      "texture": 324,
+      "raw_512": "0x1"
+    },
+    "-O0": {
+      "sha256": "43822a071519aaf77d92bc39d94278b2c2418ebbf8abecb8d47443b87c883746",
+      "entries": [
+        "0x200ec",
+        "0x20140"
+      ],
+      "scalar": 94,
+      "texture": 324,
+      "raw_512": "0x1"
+    },
+    "-O2": {
+      "sha256": "7a6e2c4fa0704e5e923172b74abb712c0a61d12e8bb0f0d90e3c156eb5ae6b08",
+      "entries": [
+        "0x200ec",
+        "0x20108"
+      ],
+      "scalar": 94,
+      "texture": 324,
+      "raw_512": "0x1"
+    }
+  }
+}
