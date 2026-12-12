@@ -20,6 +20,8 @@ python3 do_neg_diff.py --no-run # 只重读最近一份回执的门结果
 # Termux 可显式指定 PY="$PREFIX/bin/python3"；不自动切换环境或安装依赖。
 PY=${PY:-python3}
 # 可选 --require-llvm 检查 LLVM 命令是否在 PATH，不代表编译或链接通过。
+# 另可运行 "$PY" -B check_static_env.py --smoke-llvm：用临时 C/C++ 输入验证宿主编译、
+# ld.lld -r 和双工具符号读取，再用 pyelftools 检查定义；不执行产物，不验证目标 ABI。
 "$PY" -B check_static_env.py &&
   "$PY" -B verify_cpp_module.py --module ../cpp/object_base --image "${IMAGE:?请指定固定原件路径}" &&
   "$PY" -B test_verify_cpp_module.py
