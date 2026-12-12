@@ -191,6 +191,10 @@ def read_word_rows(path: Path, *, headerless: bool = False,
                    inputs: dict[str, str] | None = None) -> list[dict]:
     with io.StringIO(ledger_text(path, inputs), newline="") as stream:
         reader = csv.DictReader(stream, fieldnames=WORD_FIELDS if headerless else None, delimiter="\t")
+        # Only the second column name differs in legacy ledgers. Keep the
+        # original bytes in the receipt and apply the same VA checks below.
+        if reader.fieldnames == ["entry", "address", "word", "mnemonic", "operands"]:
+            reader.fieldnames = WORD_FIELDS
         if reader.fieldnames != WORD_FIELDS:
             raise ValueError(f"{path}: expected TSV fields {WORD_FIELDS!r}")
         rows = []
@@ -331,6 +335,16 @@ def resolve_module_file(module: Path, cpp_root: Path, relative: object, label: s
     return resolved
 
 
+def unique_manifest_fields(pairs: list[tuple[str, object]]) -> dict[str, object]:
+    """Do not let a later key silently replace an earlier evidence claim."""
+    result: dict[str, object] = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f"duplicate manifest key: {key!r}")
+        result[key] = value
+    return result
+
+
 def verify_module(
     module_dir: Path,
     image_path: Path,
@@ -344,7 +358,8 @@ def verify_module(
     functions_file = (functions_path or module / "functions.json").resolve()
     words_file = (words_path or module / "original-words.tsv").resolve()
     ledger_inputs: dict[str, str] = {}
-    manifest = json.loads(ledger_text(functions_file, ledger_inputs))
+    manifest = json.loads(ledger_text(functions_file, ledger_inputs),
+                          object_pairs_hook=unique_manifest_fields)
     if not isinstance(manifest, dict):
         raise ValueError("functions.json root must be an object")
     if manifest.get("schema") != SCHEMA:
@@ -391,12 +406,15 @@ def verify_module(
             errors.append(f"function 0x{entry:x}: cannot read body: {exc}")
         else:
             actual_body_sha = hashlib.sha256(body).hexdigest()
-            expected_body_sha = str(function.get("body_sha256", "")).lower()
-            if actual_body_sha != expected_body_sha:
-                errors.append(
-                    f"function 0x{entry:x}: body SHA mismatch manifest={expected_body_sha} "
-                    f"actual={actual_body_sha}"
-                )
+            keys = [k for k in ("body_sha256", "original_body_sha256") if k in function]
+            # Missing both is an error. When both are present neither may shadow the other.
+            for field in keys or ["body_sha256"]:
+                expected_body_sha = str(function.get(field, "")).lower()
+                if actual_body_sha != expected_body_sha:
+                    errors.append(
+                        f"function 0x{entry:x}: body SHA mismatch manifest={expected_body_sha} "
+                        f"actual={actual_body_sha} field={field}"
+                    )
 
         names = function.get("symbols", [])
         boundary = function.get("boundary")

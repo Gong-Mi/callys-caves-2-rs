@@ -205,6 +205,50 @@ class VerifyModuleTests(unittest.TestCase):
         self.assertEqual(set(override["ledger_input_sha256"]),
                          {str(main.resolve()), str(self.functions_file.resolve())})
 
+    def test_legacy_address_is_va_only_in_exact_header(self):
+        main = self.words_file
+        data = main.read_bytes().replace(b"\tva\t", b"\taddress\t", 1)
+        main.write_bytes(data)
+        with self.run_fake_elf():
+            report = verifier.verify_module(self.module, self.image)
+        self.assertTrue(report["ok"], report["errors"])
+        main.write_bytes(data.replace(b"entry\taddress", b"address\tentry", 1))
+        with self.assertRaisesRegex(ValueError, "expected TSV fields"):
+            verifier.read_word_rows(main)
+
+    def test_duplicate_manifest_keys_are_input_errors(self):
+        args = ["verify_cpp_module.py", "--module", str(self.module), "--image", str(self.image)]
+        original = json.dumps(self.manifest)
+        for key in ("image_sha256", "body_sha256"):
+            with self.subTest(key=key):
+                token = json.dumps(key) + ":"
+                self.functions_file.write_text(original.replace(token, token + ' "wrong", ' + token, 1))
+                stdout = io.StringIO()
+                with self.run_fake_elf(), patch.object(sys, "argv", args), contextlib.redirect_stdout(stdout):
+                    status = verifier.main()
+                self.assertEqual(status, 2)
+                report = json.loads(stdout.getvalue())
+                self.assertEqual(report["kind"], "input_error")
+                self.assertIn(key, report["error"])
+
+    def test_legacy_body_hash_is_checked_not_ignored(self):
+        fn = self.manifest["functions"][0]
+        digest = fn.pop("body_sha256")
+        fn["original_body_sha256"] = digest
+        self.write_manifest()
+        with self.run_fake_elf():
+            report = verifier.verify_module(self.module, self.image)
+        self.assertTrue(report["ok"], report["errors"])
+        fn["original_body_sha256"] = "0" * 64
+        for both in (False, True):
+            if both:
+                fn["body_sha256"] = digest
+            self.write_manifest()
+            with self.run_fake_elf():
+                report = verifier.verify_module(self.module, self.image)
+            self.assertFalse(report["ok"])
+            self.assertTrue(any("SHA mismatch" in e for e in report["errors"]))
+
     def test_matching_manifest_and_elf_inputs_pass(self) -> None:
         with self.run_fake_elf():
             report = verifier.verify_module(self.module, self.image)

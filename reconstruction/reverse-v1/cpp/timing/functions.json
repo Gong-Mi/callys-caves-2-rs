@@ -2,6 +2,7 @@
   "schema": "cally-readable-cpp/1",
   "image_sha256": "3bbedd09ad0cc60f3f3cad86a257275f841d3910c11f05985bcaecc6bc0fbe3a",
   "original_abi": "ARM32 little-endian softfp",
+  "header_path": "timing.hpp",
   "header_sha256": "78bd35b19dc968c91bb90c7f96e6c3bac3cd6c17e64891347d3ceedbc2f27bfa",
   "not_whole_library_completion": true,
   "not_additive_with_prior_language_candidates": true,

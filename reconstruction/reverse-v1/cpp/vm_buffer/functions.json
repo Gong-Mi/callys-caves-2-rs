@@ -5,6 +5,7 @@
   "not_whole_library_completion": true,
   "not_additive_with_c_registry": true,
   "source_names_not_original_spelling": true,
+  "header_path": "vm_buffer.hpp",
   "header_sha256": "87749fafd9205ffe9af6585d0071c79acebf2cc839e9a15a05f2bbf2b3fc0f70",
   "functions": [
     {

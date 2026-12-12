@@ -5,6 +5,7 @@
   "not_whole_library_completion": true,
   "not_additive_with_c_registry": true,
   "source_names_not_original_spelling": true,
+  "header_path": "ccode.hpp",
   "header_sha256": "a0de43f2d3a8a1c329e54a87e9115521c35301c2a662dea36c72a349cd4b2642",
   "functions": [
     {
