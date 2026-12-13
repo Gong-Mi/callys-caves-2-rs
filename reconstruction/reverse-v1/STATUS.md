@@ -1,10 +1,10 @@
-## 当前断点：Graphics::SetSamplerState(int, eSamplerState, uint)@0x1804b0（ARMv7 采样状态写入链）
+## 当前断点：RenderStateManager::Flush()@0x168134（ARMv7 渲染状态脏位刷新链）
 
-2026-12-13 推进（本地提交，未推送）：`UpdateCurrentTextureSettings(int)@0x180ed4`（196B，`_Z28UpdateCurrentTextureSettingsi`）已完成语义 C 恢复（`c/texture_npot/update_current_settings.c`），并通过双函数真链接对拍：`update_current_settings.c + current_settings.c`（`settings()` 真链接，无桩）对拍原件 `0x180ed4 → 0x180b28`，O0/O2/O2-noinline 三档各 211 例、520 个事件（`glActiveTexture` + `glTexParameterf/glTexEnvf` + 终态）0 mismatch，4/4 源码突变负控检出（`update-current-settings-receipt.json`）。关键时序已闭合：`glActiveTexture(0x84c0 + stage)` 用旧 stage 发参，回调后重读 `g_CurrActiveTexture` 再查 `_pLastTexture[new_stage]`；`g_UsingGL2==0` 前置调用 `settings()` 后重读 `g_UsingGL2`。已登记入 `c/texture_npot/functions.json`，`equivalence_axis_4=not_measured`。
+2026-12-13 推进（本地提交，未推送）：`Graphics::SetSamplerState(int, eSamplerState, uint)@0x1804b0`（260B，`_ZN8Graphics15SetSamplerStateEi13eSamplerStatej`）已完成语义 C 恢复（`c/texture_npot/set_sampler_state.c`），并通过三函数真链接对拍：`set_sampler_state.c + update_current_settings.c + current_settings.c`（无内部桩）对拍原件 `0x1804b0 → 0x180ed4 → 0x180b28`，O0/O2/O2-noinline 三档各 192 例、1,020 个事件及 9×9 表项/相邻全局快照 0 mismatch，4/4 源码突变负控检出（`set-sampler-state-receipt.json`）。已登记入 `c/texture_npot/functions.json`，`equivalence_axis_4=not_measured`。
 
-上一提交 `127ef8f` 已闭合 `_SetCurrentTextureSettings@0x180b28` 单体对拍（三档各 2,292 例、11,241 事件 0 mismatch，4/4 负控）及与 `_InvalidateTextureState@0x182598` 的真链接组合（180 例 × 3 档 0 mismatch）。
+**关键原件实测发现（off-by-one 边界行为）**：`0x1804bc` 为 `bxhi`（无符号严格 `stage > 8` 才返回），并非 `>= 8`。`stage == 8` 被放行：向 `table + 0x20` 写入 `value`（`state=0` 踩 `g_ColourWriteEnable@0x3f288c`，`state=1..4,6..8` 踩下一张表的 `[0]`，`state=5` 踩 `g_CullMode@0x4a23f0`），随后尾调 `UpdateCurrentTextureSettings(8)`（其中 `_pLastTexture[8]` 别名为 `g_CurrentFrameBuffer@0x4a2f48`）。`stage >= 9`（含负数无符号形式）直接返回；`state > 8` 不写表但仍尾调刷新。C 侧用字节基址存储忠实保留该行为，未按常识「修正」。另实测 Mag/Min/Mip 表选择子写入 ≥3 时，`_SetCurrentTextureSettings` 的 3×3 矩阵索引无边界检查（与原件一致）。
 
-下一可闭合直接边：`Graphics::SetSamplerState(int, eSamplerState, uint)@0x1804b0`（在 `0x1804fc` 尾调 `UpdateCurrentTextureSettings(stage)`，是 `g_TextureFilterMag/Min/Mip`、`g_TextureWrapModeU/V`、`g_TextureMaxAniso`、`g_TextureMipBias`、`g_TextureMinMip/MaxMip` 等采样表的写入者，恢复后可将「采样状态写入 → 更新当前纹理 → GL」上游生产链打通）。另一未闭合边：YYStrDup → `memLogPushContext@0x27b948` / `memLogPopContext@0x27b94c`（各 4B 桩）。`c/texture_npot/` 其余 19 个昨日 C 文件的统一清册回填仍待普查。
+至此「采样表写入 → 当前纹理更新 → GL 参数下发」三函数链已闭合。上游唯一立即数调用点为 `RenderStateManager::Flush()@0x168134`（`0x16825c` 在 64 位脏位掩码循环中逐项调用 `SetSamplerState(stage, state, value)`）。另一未闭合边：YYStrDup → `memLogPushContext@0x27b948` / `memLogPopContext@0x27b94c`（各 4B 桩）。`c/texture_npot/` 其余 19 个昨日 C 文件的统一清册回填仍待普查。
 
 ## 上一批：YYStrDup / NativeErrorCall 的直接依赖（11-30 断点存档）
 

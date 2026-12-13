@@ -133,12 +133,13 @@ def map_candidate(vm: ucmod.Uc, orig_pages: set[int], cand: dict) -> None:
 
 def seed(vm: ucmod.Uc, defs: dict[str, int], *, gl2: int, stage: int, curr: int,
          slot0: bool, actual: bool, slot_stage: bool, mutate_active_to: int | None = None,
-         mutate_gl2_at_param: tuple[int, int] | None = None) -> None:
+         mutate_gl2_at_param: tuple[int, int] | None = None,
+         r1: int = 0, r2: int = 0) -> None:
     objs = {1: inv.OBJ, 2: inv.OTHER}
     vm.mem_write(defs["g_UsingGL2"], struct.pack("<i", gl2))
     vm.mem_write(defs["g_CurrActiveTexture"], struct.pack("<I", curr))
     vm.mem_write(defs["_pLastActualTexture"], struct.pack("<I", inv.OBJ if actual else 0))
-    for i in range(8):
+    for i in range(9):
         ptr = inv.OBJ if (i == 0 and slot0) or (i == stage and slot_stage) else 0
         vm.mem_write(defs["_pLastTexture"] + 4 * i, struct.pack("<I", ptr))
     for obj in objs.values():
@@ -167,6 +168,8 @@ def seed(vm: ucmod.Uc, defs: dict[str, int], *, gl2: int, stage: int, curr: int,
     for r in range(13):
         vm.reg_write(getattr(arm, f"UC_ARM_REG_R{r}"), 0)
     vm.reg_write(arm.UC_ARM_REG_R0, stage & 0xFFFFFFFF)
+    vm.reg_write(arm.UC_ARM_REG_R1, r1 & 0xFFFFFFFF)
+    vm.reg_write(arm.UC_ARM_REG_R2, r2 & 0xFFFFFFFF)
     vm.reg_write(arm.UC_ARM_REG_SP, oracle.STACK)
     vm.reg_write(arm.UC_ARM_REG_LR, oracle.STOP)
 
@@ -201,6 +204,12 @@ def run(vm: ucmod.Uc, defs: dict[str, int], entry: int, extra_slot: tuple[int, b
           vm.hook_add(ucmod.UC_HOOK_CODE, param_obs, begin=oracle.ENV_HOOK, end=oracle.ENV_HOOK, user_data="glTexEnvf")]
     try:
         vm.emu_start(entry, oracle.STOP, count=50000)
+    except ucmod.UcError as exc:
+        raise RuntimeError({"entry": hex(entry), "error": str(exc),
+                            "pc": hex(vm.reg_read(arm.UC_ARM_REG_PC)),
+                            "lr": hex(vm.reg_read(arm.UC_ARM_REG_LR)),
+                            "sp": hex(vm.reg_read(arm.UC_ARM_REG_SP)),
+                            "events": events}) from exc
     finally:
         for h in hs:
             vm.hook_del(h)
