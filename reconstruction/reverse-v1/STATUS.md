@@ -1,7 +1,12 @@
-## 当前断点：YYStrDup@0xdb8c8 + NativeErrorCall@0x243de0（下一批直接依赖）
+## 暂停断点：YYStrDup / NativeErrorCall 的直接依赖（未派工）
 
-上一批静态恢复 YYCreateString@0xe5258 与 F_JSTypeErrorCall@0x244134。前者唯一未恢复直接依赖 YYStrDup；后者尾调 NativeErrorCall。下一批沿这两条原件直接边恢复，不把 NativeErrorCall 扩大成整个错误处理链。
+依用户要求，当前批次收口后暂停，不启动下一批。可继续的未闭合直接边：YYStrDup -> memLogPushContext@0x27b948 / memLogPopContext@0x27b94c（两者 dynsym 各 4B，body 尚未独立恢复）及 MemoryManager::Alloc（已存在另一模块静态候选，无组合链接）；NativeErrorCall -> YYGetString@0xd04d0、JS_StandardBuiltInObjectConstructor@0x23cabc、YYObjectBase::Add(const char*,const char*,int)@0x199aa8、vmGetCallStack@0xdb934。没有为这些目标派工。
 
+## 上一批：YYStrDup@0xdb8c8 + NativeErrorCall@0x243de0（r1 静态候选，父级验收）
+
+YYStrDup 108B/27 words：null 输入仍 push/pop context、返回 null；非 null 按 strlen+1 分配并 memcpy（含 NUL），tag/file/line/zero 参数逐项锚定。NativeErrorCall 452B/113 words（105 指令+8 池字）：完整恢复七路径和字段写序，池/GOT 解析逐项落账。原件 SHA 3bbedd09…；两个候选的原字注释与原件全字一致（YYStrDup 27/27、NativeErrorCall 113/113）。父级独立 O0/O2 重编共 4 个对象，逐字节与 worker 产物匹配；object_base module gate `ok=true`/0 errors/92 functions/94 symbols/5535 word rows。父级回执 `~/.hermes/reports/cally-yy-native-r2-parent/parent-acceptance-r1.json`；validation.json 已追加批次记录。
+
+未组合链接、未运行原件或候选，不称行为等价。YYStrDup source return spelling、NativeErrorCall return spelling、NativeErrorCall 七个外部 provider、全局生产者/布局及运行行为未证。
 ## 上一批：YYCreateString(PKc)@0xe5258 + F_JSTypeErrorCall@0x244134（r2 父级验收静态候选）
 
 固定原件 SHA-256 `3bbedd09ad0cc60f3f3cad86a257275f841d3910c11f05985bcaecc6bc0fbe3a`。YYCreateString：116B/29 words，恢复 tag-mask/释放条件、12B 字符串记录 `{str, refcount=1, len}` 与源指针 null 时只跳过 strlen、不跳过 YYStrDup 的调用合同。F_JSTypeErrorCall：80B/20 words（18 指令+2 池字）；独立解出 GOT 槽 `0x3ed9e4` -> 4B GLOBAL OBJECT `g_pAsyncLoadBuffers@0x47a134`，池字 `0x244180` -> `.rodata` 字符串 `TypeError\0`，参数按 NativeErrorCall ABI 重排。

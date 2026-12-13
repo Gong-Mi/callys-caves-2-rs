@@ -4959,7 +4959,8 @@
           "call_sites": [
             "0xe52b4"
           ],
-          "provider_state": "named_unrestored_internal"
+          "provider_state": "same_module_static_candidate; no combined link",
+          "provider": "yy_strdup.cpp"
         }
       ],
       "observed_callers": [
@@ -5040,7 +5041,8 @@
           "call_sites": [
             "0x244170"
           ],
-          "provider_state": "named_unrestored_internal; body intentionally not recovered"
+          "provider_state": "same_module_static_candidate; no combined link",
+          "provider": "native_error_call.cpp"
         }
       ],
       "observed_callers": [
@@ -5184,6 +5186,265 @@
       ],
       "caller_census": "Independent full-image immediate A32 BL/BLX census: 10 sites / 10 unique defined callers; all consume r0 as a slot pointer. Indirect, function-pointer and data references remain open.",
       "gap": "No combined link or final provider resolution. No original/candidate execution. Complete YYObjectBase/RValue layout and original source-level return spelling remain unknown; allocation/unwind/fault/concurrency behavior unmeasured."
+    },
+    {
+      "entry": "0xdb8c8",
+      "size": 108,
+      "boundary": "defined_dynsym",
+      "symbols": [
+        "_Z8YYStrDupPKc"
+      ],
+      "binding": "STB_GLOBAL",
+      "body_sha256": "99699e085de0d9ab921419d501b3f8e40db163586bafd7af016826f0302e2642",
+      "isa": "arm",
+      "language": "C++",
+      "translation_source": "yy_strdup.cpp",
+      "translation_source_sha256": "49cb15a7688d48d4290d6cfc8e63a2ad8508b35a3559469aa42eb0cec7b14408",
+      "translation": "complete_compiled_candidate",
+      "semantics": "local_contract_recovered",
+      "tier": "bytecode_anchored",
+      "phase_complete": false,
+      "original_executed": false,
+      "word_count": 27,
+      "instruction_words": 25,
+      "pool_words": 2,
+      "pool_addresses": [
+        "0xdb92c",
+        "0xdb930"
+      ],
+      "candidate_abi_note": "Candidate char*(const char*) pointer-return ABI; original source return spelling is not encoded by this mangled name.",
+      "local_contract": "Always push context \"string copy\" before testing source. Null source skips strlen/Alloc/memcpy, returns null, but still pops context. Non-null: size=strlen(source)+1; MemoryManager::Alloc(size, resolved VM_Exec.cpp file tag, line 0x2cbd (11453), true); memcpy copies size bytes including NUL; return allocated pointer. No alloc-null check is added because original has none.",
+      "pool_add_pairs": [
+        {
+          "pool_va": "0xdb92c",
+          "pool_word": "0x0025739c",
+          "load_site": "0xdb8d0",
+          "add_site": "0xdb8d4",
+          "target_va": "0x332c78",
+          "string": "string copy"
+        },
+        {
+          "pool_va": "0xdb930",
+          "pool_word": "0x00256e84",
+          "load_site": "0xdb8f0",
+          "add_site": "0xdb8f8",
+          "target_va": "0x332784",
+          "string": "jni/../jni/yoyo/../../../Files/Code/VM_Exec.cpp"
+        }
+      ],
+      "direct_dependencies": [
+        {
+          "name": "_Z17memLogPushContextPKc",
+          "va": "0x27b948",
+          "call_sites": [
+            "0xdb8d8"
+          ],
+          "provider_state": "defined_dynsym_body_not_registered_here"
+        },
+        {
+          "name": "strlen",
+          "va": "0xb6538",
+          "call_sites": [
+            "0xdb8e8"
+          ],
+          "provider_state": "external_libc_import",
+          "plt": "0xb6538",
+          "got_slot": "0x3f1c78"
+        },
+        {
+          "name": "_ZN13MemoryManager5AllocEjPKcib",
+          "va": "0x27ce78",
+          "call_sites": [
+            "0xdb904"
+          ],
+          "provider": "../memory_manager/memory_alloc.cpp",
+          "provider_state": "restored_other_module_static_candidate; no combined link"
+        },
+        {
+          "name": "memcpy",
+          "va": "0xb65bc",
+          "call_sites": [
+            "0xdb914"
+          ],
+          "provider_state": "external_libc_import",
+          "plt": "0xb65bc",
+          "got_slot": "0x3f1ca4"
+        },
+        {
+          "name": "_Z16memLogPopContextv",
+          "va": "0x27b94c",
+          "call_sites": [
+            "0xdb918"
+          ],
+          "provider_state": "defined_dynsym_body_not_registered_here"
+        }
+      ],
+      "observed_callers": [
+        {
+          "symbol": "_Z14YYCreateStringP6RValuePKc",
+          "va": "0xe5258",
+          "call_sites": [
+            "0xe52b4"
+          ],
+          "consumer_module": "object_base"
+        }
+      ],
+      "caller_census": "Known direct caller YYCreateString only; not a complete full-image direct or indirect caller census.",
+      "gap": "No combined link or execution. Context helpers are not restored here; MemoryManager::Alloc is a separate static candidate. Allocation failure, invalid source, full caller census and runtime behavior remain unmeasured."
+    },
+    {
+      "entry": "0x243de0",
+      "size": 452,
+      "boundary": "defined_dynsym",
+      "symbols": [
+        "_Z15NativeErrorCallPKcP12YYObjectBaseR6RValueP9CInstanceS6_iPS3_"
+      ],
+      "binding": "STB_GLOBAL",
+      "body_sha256": "b41755ef126b91d23064a50bc731e60b15ff95fef0f25c33e7f6cf6519ad3cf5",
+      "isa": "arm",
+      "language": "C++",
+      "translation_source": "native_error_call.cpp",
+      "translation_source_sha256": "3073b8fbf2719ca5c78d8c9aa85a46d978bdc6721fccd71862700690e2a07676",
+      "translation": "complete_compiled_candidate",
+      "semantics": "local_contract_recovered",
+      "tier": "bytecode_anchored",
+      "phase_complete": false,
+      "original_executed": false,
+      "word_count": 113,
+      "instruction_words": 105,
+      "pool_words": 8,
+      "pool_addresses": [
+        "0x243f84",
+        "0x243f88",
+        "0x243f8c",
+        "0x243f90",
+        "0x243f94",
+        "0x243f98",
+        "0x243f9c",
+        "0x243fa0"
+      ],
+      "candidate_abi_note": "Candidate void(const char*, YYObjectBase*, RValue&, CInstance*, CInstance*, int, RValue*), matching observed mangling/argument layout. Original return spelling is not encoded; known caller discards r0. Full RValue/YYObjectBase layouts are not asserted.",
+      "direct_dependencies": [
+        {
+          "name": "_Z11YYGetStringPK6RValuei",
+          "va": "0xd04d0",
+          "call_sites": [
+            "0x243e1c"
+          ],
+          "provider_state": "defined_dynsym_body_not_registered_here"
+        },
+        {
+          "name": "_Z35JS_StandardBuiltInObjectConstructorR6RValueP9CInstanceS2_iPS_",
+          "va": "0x23cabc",
+          "call_sites": [
+            "0x243e38"
+          ],
+          "provider_state": "defined_dynsym_body_not_registered_here"
+        },
+        {
+          "name": "_Z22DeterminePotentialRootP12YYObjectBaseS0_",
+          "va": "0x191710",
+          "call_sites": [
+            "0x243e4c",
+            "0x243ef8",
+            "0x243f14"
+          ],
+          "provider_state": "original_body_is_bx_lr; candidate not registered"
+        },
+        {
+          "name": "_ZN12YYObjectBase3AddEPKcS1_i",
+          "va": "0x199aa8",
+          "call_sites": [
+            "0x243e7c",
+            "0x243e94",
+            "0x243eb0"
+          ],
+          "provider_state": "defined_dynsym_body_not_registered_here"
+        },
+        {
+          "name": "_Z14vmGetCallStackv",
+          "va": "0xdb934",
+          "call_sites": [
+            "0x243e98"
+          ],
+          "provider_state": "defined_dynsym_body_not_registered_here"
+        },
+        {
+          "name": "_ZN12YYObjectBase5AllocEjib",
+          "va": "0x19198c",
+          "call_sites": [
+            "0x243ec8"
+          ],
+          "provider": "object_allocation.cpp",
+          "provider_state": "same_module_static_candidate; no combined link"
+        },
+        {
+          "name": "_ZN12YYObjectBase3AddEPKcPS_i",
+          "va": "0x19946c",
+          "call_sites": [
+            "0x243ee0"
+          ],
+          "provider": "js_put_helpers.cpp",
+          "provider_state": "same_module_static_candidate; no combined link"
+        },
+        {
+          "name": "_ZN12YYObjectBase16InternalGetYYVarEi",
+          "va": "0x196a70",
+          "call_sites": [
+            "0x243f40",
+            "0x243f50",
+            "0x243f6c"
+          ],
+          "provider": "object_allocation.cpp",
+          "provider_state": "same_module_static_candidate; no combined link"
+        },
+        {
+          "name": "g_nInstanceVariables",
+          "va": "0x47a134",
+          "got_slot": "0x3edd1c",
+          "call_sites": [
+            "0x243ec0"
+          ],
+          "size_bytes": 4,
+          "provider_state": "GLOBAL OBJECT; producer/runtime value unknown"
+        },
+        {
+          "name": "g_YYJSStandardBuiltInObjectPrototype",
+          "va": "0x756450",
+          "got_slot": "0x3edca8",
+          "call_sites": [
+            "0x243eec"
+          ],
+          "size_bytes": 4,
+          "provider_state": "GLOBAL OBJECT; producer/runtime value unknown"
+        }
+      ],
+      "observed_callers": [
+        {
+          "symbol": "_Z17F_JSTypeErrorCallR6RValueP9CInstanceS2_iPS_",
+          "va": "0x244134",
+          "call_sites": [
+            "0x244170"
+          ],
+          "consumer_module": "object_base"
+        }
+      ],
+      "caller_census": "Known direct caller F_JSTypeErrorCall only; not a full-image caller census.",
+      "literal_pool_resolution": {
+        "pc_relative_strings": [
+          "",
+          "Error",
+          "message",
+          "name",
+          "callstack",
+          "constructor"
+        ],
+        "got_slots": [
+          "g_nInstanceVariables@0x47a134",
+          "g_YYJSStandardBuiltInObjectPrototype@0x756450"
+        ]
+      },
+      "gap": "No combined link/execution. YYGetString, JS_StandardBuiltInObjectConstructor, Add(char const*,char const*,int), vmGetCallStack remain outside this batch; g_nInstanceVariables/prototype producers and runtime contents unknown. Full caller census, return spelling, complete layouts and behavioral equivalence unverified."
     }
   ],
   "not_whole_library_completion": true,

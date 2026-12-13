@@ -1912,5 +1912,82 @@
    "g_pAsyncLoadBuffers source-level type, producer/runtime value unknown.",
    "Complete RValue/YYObjectBase layouts, failure/unwind/fault/concurrency semantics and source-level return spellings remain unverified."
   ]
+ },
+ "yystrdup_native_error_call_batch_r1": {
+  "scope": "Two direct static ARM32 C++ providers for YYCreateString and F_JSTypeErrorCall; parent raw-word review, independent O0/O2 rebuild and object_base module gate passed.",
+  "base_head": "33a9d47",
+  "image_sha256": "3bbedd09ad0cc60f3f3cad86a257275f841d3910c11f05985bcaecc6bc0fbe3a",
+  "input_sha256": {
+   "reconstruction/reverse-v1/cpp/object_base/yy_strdup.cpp": "49cb15a7688d48d4290d6cfc8e63a2ad8508b35a3559469aa42eb0cec7b14408",
+   "reconstruction/reverse-v1/cpp/object_base/native_error_call.cpp": "3073b8fbf2719ca5c78d8c9aa85a46d978bdc6721fccd71862700690e2a07676",
+   "reconstruction/reverse-v1/cpp/object_base/functions.json": "37c26a3615aef905c696831fe2ac1839d569751d54f56e861c522c48fb6f2d7c",
+   "reconstruction/reverse-v1/cpp/object_base/original-words.tsv": "4e90b4ed361b2bc768c7fb442fdb4330a6187886f4bfb23372834e1b21f629e5",
+   "reconstruction/reverse-v1/cpp/scripting/functions.json": "2ca37eb693442a493c2bfb50fdf8cd65c720b3849c7eada1880b8c3acc44136b"
+  },
+  "bodies": {
+   "YYStrDup": {
+    "entry": "0xdb8c8",
+    "size": 108,
+    "words": 27,
+    "sha256": "99699e085de0d9ab921419d501b3f8e40db163586bafd7af016826f0302e2642"
+   },
+   "NativeErrorCall": {
+    "entry": "0x243de0",
+    "size": 452,
+    "words": 113,
+    "instructions": 105,
+    "literal_pool_words": 8,
+    "sha256": "b41755ef126b91d23064a50bc731e60b15ff95fef0f25c33e7f6cf6519ad3cf5"
+   }
+  },
+  "parent_rebuilds": {
+   "yy_strdup-O0": {
+    "sha256": "12ecd29aaad617e247f83ea69457fe9a53cd16e56daa284c33f6da616d8b4e16",
+    "rc": 0,
+    "worker_byte_identical": true
+   },
+   "yy_strdup-O2": {
+    "sha256": "8dee23b99c6ccabaf41605fa0b0ade06ba88d30ba81fe9ec45ada9da29efc525",
+    "rc": 0,
+    "worker_byte_identical": true
+   },
+   "native_error_call-O0": {
+    "sha256": "f02d9fae0b04144b4085c4159090a80e1839c765298db48ef957dd431560e7d4",
+    "rc": 0,
+    "worker_byte_identical": true
+   },
+   "native_error_call-O2": {
+    "sha256": "c459907188338a59b321934c375c3ced3eac347675d71ab393d95e146dd5d0f0",
+    "rc": 0,
+    "worker_byte_identical": true
+   }
+  },
+  "word_ledger": {
+   "previous_rows_preserved": 5395,
+   "new_rows_appended": 140,
+   "final_rows": 5535,
+   "comment_words_match_pinned_body": true
+  },
+  "module_gate": {
+   "path": "/data/data/com.termux/files/home/.hermes/reports/cally-yy-native-r2-parent/object-base-gate-r2.json",
+   "sha256": "37739132873cad0ef06eb75683e08bc0e774d4c669c0ab049dc79ca0768ad1c1",
+   "ok": true,
+   "errors": 0,
+   "functions": 92,
+   "symbols": 94,
+   "word_rows": 5535
+  },
+  "literal_resolution": {
+   "got_slot_0x3ed9e4": "R_ARM_RELATIVE -> 4-byte GLOBAL OBJECT g_pAsyncLoadBuffers@0x47a134; runtime value unknown",
+   "rodata_0x355974": "TypeError\\0"
+  },
+  "parent_receipt": "/data/data/com.termux/files/home/.hermes/reports/cally-yy-native-r2-parent/parent-acceptance-r1.json",
+  "parent_receipt_sha256": "de39ec5505acf8be9b07af2b2284673e69ca2e7d6f7f7f7cac93d5d8227da42c",
+  "unverified_boundaries": [
+   "No combined link, tests, runtime or original/candidate execution.",
+   "YYStrDup context helpers and NativeErrorCall external providers remain unresolved.",
+   "MemoryManager provider is another static candidate; no combined provider selection verified.",
+   "Full caller census, source-level return spellings, complete object layouts, allocation-failure/unwind and runtime equivalence are not claimed."
+  ]
  }
 }
