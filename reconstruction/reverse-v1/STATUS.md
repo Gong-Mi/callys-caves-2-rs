@@ -1,10 +1,15 @@
-## 当前断点：RenderStateManager::Flush()@0x168134（ARMv7 渲染状态脏位刷新链）
+## 当前断点：Graphics::SetRenderState@0x17fd24 与跨 ABI 对拍（ARMv7 五函数生产链已闭合）
 
-2026-12-13 推进（本地提交，未推送）：`Graphics::SetSamplerState(int, eSamplerState, uint)@0x1804b0`（260B，`_ZN8Graphics15SetSamplerStateEi13eSamplerStatej`）已完成语义 C 恢复（`c/texture_npot/set_sampler_state.c`），并通过三函数真链接对拍：`set_sampler_state.c + update_current_settings.c + current_settings.c`（无内部桩）对拍原件 `0x1804b0 → 0x180ed4 → 0x180b28`，O0/O2/O2-noinline 三档各 192 例、1,020 个事件及 9×9 表项/相邻全局快照 0 mismatch，4/4 源码突变负控检出（`set-sampler-state-receipt.json`）。已登记入 `c/texture_npot/functions.json`，`equivalence_axis_4=not_measured`。
+2026-12-13 推进（本地提交，未推送）：`RenderStateManager::SetSamplerState@0x167ef4`（152B）与 `RenderStateManager::Flush@0x168134`（352B）已完成语义 C 恢复（`c/texture_npot/render_state_flush.c`），并通过两层父级对拍（`render-state-flush-receipt.json`）：
+- **Layer 1（RSM 双函数）**：27 例 × 3 档（含 slot=80..89 越界别名），2,048 字节对象全镜像 0 mismatch；
+- **Layer 2（五函数全链真链接）**：`rsm_flush → set_sampler_state → update_settings → settings → GL hooks` 对拍原件 `0x168134 → 0x1804b0 → 0x180ed4 → 0x180b28`，10 例 × 3 档事件流 + 对象镜像 + 采样表 0 mismatch，4/4 源码突变负控检出。
 
-**关键原件实测发现（off-by-one 边界行为）**：`0x1804bc` 为 `bxhi`（无符号严格 `stage > 8` 才返回），并非 `>= 8`。`stage == 8` 被放行：向 `table + 0x20` 写入 `value`（`state=0` 踩 `g_ColourWriteEnable@0x3f288c`，`state=1..4,6..8` 踩下一张表的 `[0]`，`state=5` 踩 `g_CullMode@0x4a23f0`），随后尾调 `UpdateCurrentTextureSettings(8)`（其中 `_pLastTexture[8]` 别名为 `g_CurrentFrameBuffer@0x4a2f48`）。`stage >= 9`（含负数无符号形式）直接返回；`state > 8` 不写表但仍尾调刷新。C 侧用字节基址存储忠实保留该行为，未按常识「修正」。另实测 Mag/Min/Mip 表选择子写入 ≥3 时，`_SetCurrentTextureSettings` 的 3×3 矩阵索引无边界检查（与原件一致）。
+关键已证事实：
+1. `total_dirty(+944)` 在 `SetSamplerState` 中是**直接覆盖** `render_state_dirty(+0) | updated_sampler_dirty(+8)`（`0x167f4c ldrd [r0]`，非 `|=`，由 Layer 1 首例外加 B 线 46/46 轨迹交叉证实）。
+2. ARM 32 位寄存器移位语义：`slot = stage*10 + state >= 64` 时只写 `sampler_current[slot]`，不置 `sampler_dirty` 位，`Flush` 亦不刷；`slot=80` 时 `current[80]` 别名 `total_dirty` 低 32 位，`committed[slot>=80]` 别名 `render_state_current[slot-80]`，C 侧均用字节基址读写保留。
+3. `Flush` 第一段（36 个普通渲染状态）回调后重读 `current[i]` 并写回 `+0x10+4*i`（即 `render_state_committed[36]`），末尾清零 `+0/+8/+944`。
 
-至此「采样表写入 → 当前纹理更新 → GL 参数下发」三函数链已闭合。上游唯一立即数调用点为 `RenderStateManager::Flush()@0x168134`（`0x16825c` 在 64 位脏位掩码循环中逐项调用 `SetSamplerState(stage, state, value)`）。另一未闭合边：YYStrDup → `memLogPushContext@0x27b948` / `memLogPopContext@0x27b94c`（各 4B 桩）。`c/texture_npot/` 其余 19 个昨日 C 文件的统一清册回填仍待普查。
+五函数采样链（`RenderStateManager` → `Graphics::SetSamplerState` → `UpdateCurrentTextureSettings` → `_SetCurrentTextureSettings` → GL）已闭合。下一可闭合直接边：`Graphics::SetRenderState@0x17fd24`（第一段 36 个普通渲染状态的唯一外部桩）；或按既定「先单体后跨 ABI」路线，将已闭合的采样链放到 ARM64/x86 原件上做跨 ABI 对比。另一未闭合边：YYStrDup → `memLogPushContext@0x27b948` / `memLogPopContext@0x27b94c`（各 4B 桩）。`c/texture_npot/` 其余 19 个昨日 C 文件的统一清册回填仍待普查。
 
 ## 上一批：YYStrDup / NativeErrorCall 的直接依赖（11-30 断点存档）
 
