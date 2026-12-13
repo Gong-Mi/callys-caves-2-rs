@@ -1,10 +1,10 @@
-## 当前断点：UpdateCurrentTextureSettings@0x180ed4（ARMv7 纹理设置链）
+## 当前断点：Graphics::SetSamplerState(int, eSamplerState, uint)@0x1804b0（ARMv7 采样状态写入链）
 
-2026-12-13 推进（本地提交，未推送）：`_SetCurrentTextureSettings@0x180b28`（940B，WEAK `_Z26_SetCurrentTextureSettingsv`）已完成语义 C 恢复（`c/texture_npot/current_settings.c`）并通过父级直接执行原件机器指令的交叉对拍：O0/O2/O2-no-inline 三档各 2,292 例、11,241 个 GL 事件（目标/pname/float 位模式/回调 stage 突变）0 mismatch，4/4 负控检出（`current-settings-receipt.json`）。进一步与既有 `_InvalidateTextureState@0x182598`（`invalidate_texture.c`）+ `life.c` 真链接（`settings` 不打桩），180 例 × 3 档 0 mismatch（`invalidate_chain_check.py`）。两函数已登记入 `c/texture_npot/functions.json`，`equivalence_axis_4=not_measured`（未接真实 GL 驱动/真机）。
+2026-12-13 推进（本地提交，未推送）：`UpdateCurrentTextureSettings(int)@0x180ed4`（196B，`_Z28UpdateCurrentTextureSettingsi`）已完成语义 C 恢复（`c/texture_npot/update_current_settings.c`），并通过双函数真链接对拍：`update_current_settings.c + current_settings.c`（`settings()` 真链接，无桩）对拍原件 `0x180ed4 → 0x180b28`，O0/O2/O2-noinline 三档各 211 例、520 个事件（`glActiveTexture` + `glTexParameterf/glTexEnvf` + 终态）0 mismatch，4/4 源码突变负控检出（`update-current-settings-receipt.json`）。关键时序已闭合：`glActiveTexture(0x84c0 + stage)` 用旧 stage 发参，回调后重读 `g_CurrActiveTexture` 再查 `_pLastTexture[new_stage]`；`g_UsingGL2==0` 前置调用 `settings()` 后重读 `g_UsingGL2`。已登记入 `c/texture_npot/functions.json`，`equivalence_axis_4=not_measured`。
 
-本批纠正了 12-13 凌晨初稿的骨架级错译：MAG_FILTER 误读 Mip 表（实为 `g_TextureFilterMag`）、回调后未按原位重读 `g_CurrActiveTexture`、3×3 MIN_FILTER 常量矩阵因 ARM `add lr,pc,lr` 的 PC=+8 算偏 2 词（真实 VA `0x35dbc0`：`{{9984,9985,9985},{9986,9987,9987},{9986,9987,9987}}`）、`flags` bit5 的 `ubfx` 实为无条件执行（bit2 仅门控 wrap 覆盖）、`0x8501` 在 LODBiasExt 下走 `FuncPtr_glTexEnvf(0x8500,...)` 而非 `glTexParameterf`、aniso 钳制为有符号 int32 比较。
+上一提交 `127ef8f` 已闭合 `_SetCurrentTextureSettings@0x180b28` 单体对拍（三档各 2,292 例、11,241 事件 0 mismatch，4/4 负控）及与 `_InvalidateTextureState@0x182598` 的真链接组合（180 例 × 3 档 0 mismatch）。
 
-下一可闭合直接边：`UpdateCurrentTextureSettings(int)@0x180ed4`（196B：GL2/状态守卫 → 需要时 `BL settings` → 检查目标状态 ==1 → stage 变化时写回并 `FuncPtr_glActiveTexture(0x84c0+stage)` 后重读 stage → per-stage 槽非空则尾调 `B settings`）。另一未闭合边：YYStrDup → `memLogPushContext@0x27b948` / `memLogPopContext@0x27b94c`（各 4B 桩）。`c/texture_npot/` 其余 19 个昨日 C 文件的统一清册回填仍待普查。对象线 YYStrDup / NativeErrorCall 静态候选已在前一提交 `8cecc1c` 单独落袋。
+下一可闭合直接边：`Graphics::SetSamplerState(int, eSamplerState, uint)@0x1804b0`（在 `0x1804fc` 尾调 `UpdateCurrentTextureSettings(stage)`，是 `g_TextureFilterMag/Min/Mip`、`g_TextureWrapModeU/V`、`g_TextureMaxAniso`、`g_TextureMipBias`、`g_TextureMinMip/MaxMip` 等采样表的写入者，恢复后可将「采样状态写入 → 更新当前纹理 → GL」上游生产链打通）。另一未闭合边：YYStrDup → `memLogPushContext@0x27b948` / `memLogPopContext@0x27b94c`（各 4B 桩）。`c/texture_npot/` 其余 19 个昨日 C 文件的统一清册回填仍待普查。
 
 ## 上一批：YYStrDup / NativeErrorCall 的直接依赖（11-30 断点存档）
 

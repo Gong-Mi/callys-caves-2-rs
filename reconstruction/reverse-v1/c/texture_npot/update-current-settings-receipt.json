@@ -1,0 +1,68 @@
+{
+ "schema": "update-current-settings-parent-diff/v1",
+ "original": {
+  "sha256": "3bbedd09ad0cc60f3f3cad86a257275f841d3910c11f05985bcaecc6bc0fbe3a",
+  "symbol": "_Z28UpdateCurrentTextureSettingsi",
+  "va": "0x180ed4",
+  "size": 196,
+  "linked_callee": "_Z26_SetCurrentTextureSettingsv@0x180b28"
+ },
+ "candidate": {
+  "sources": [
+   "update_current_settings.c",
+   "current_settings.c"
+  ],
+  "source_sha256": {
+   "update_current_settings.c": "180fdb6ee103ea7fa6eae1093e278e1e278cfb4fdcbea6892c566a1030bea46b",
+   "update_current_settings.h": "a7e7a9b66374d0ae40d5184fef9c24204a0b9479d1ca00526c4114488ac83c28",
+   "current_settings.c": "569d21a6683933950d31dbf32a5fa760906e9041ecbd1e896fbc24829e34f13b",
+   "current_settings.h": "b4097084742376b5f5a9bdad89654cede2f37ed298be8fc3942daaaa6f59c287"
+  }
+ },
+ "equivalence_axis_4": "not_measured",
+ "scope": "ARMv7 two-function real-linked chain differential under Unicorn against pinned original; synthetic GL hooks; no live GL driver or hardware execution.",
+ "configs": [
+  {
+   "configuration": "O0",
+   "cases": 211,
+   "events_compared": 520,
+   "mismatches": 0,
+   "candidate_sha256": "b0a1ffc138bd22dcd551380e02a4b82c5e5f7cc0c664dd0a21b19f3b03ccbe66",
+   "negative_controls": []
+  },
+  {
+   "configuration": "O2",
+   "cases": 211,
+   "events_compared": 520,
+   "mismatches": 0,
+   "candidate_sha256": "291230d6e8e0f62e2d86a7bb315271dec95c3126d71ae4f01f973b223b32e03b",
+   "negative_controls": [
+    {
+     "id": "NC1_no_stage_reload",
+     "detected": true
+    },
+    {
+     "id": "NC2_no_backend_reload",
+     "detected": true
+    },
+    {
+     "id": "NC3_wrong_texture_unit_base",
+     "detected": true
+    },
+    {
+     "id": "NC4_wrong_slot_checked",
+     "detected": true
+    }
+   ]
+  },
+  {
+   "configuration": "O2-noinline",
+   "cases": 211,
+   "events_compared": 520,
+   "mismatches": 0,
+   "candidate_sha256": "b5455fb52f19a8c00b61f2721547ee9710e4dbe4fd703205b3da750faa87dec3",
+   "negative_controls": []
+  }
+ ],
+ "PASS": true
+}
