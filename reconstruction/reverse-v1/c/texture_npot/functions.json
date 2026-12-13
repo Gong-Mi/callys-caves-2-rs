@@ -1,0 +1,71 @@
+{
+ "schema": "cally-readable-native/1",
+ "module": "texture_npot",
+ "image_sha256": "3bbedd09ad0cc60f3f3cad86a257275f841d3910c11f05985bcaecc6bc0fbe3a",
+ "original_abi": "ARM32 little-endian base AAPCS, softfp core-register floats",
+ "header": "current_settings.h",
+ "header_sha256": "b4097084742376b5f5a9bdad89654cede2f37ed298be8fc3942daaaa6f59c287",
+ "additional_headers_sha256": {
+  "life.h": "c08be2448a8267e37628bf1b4bf3523d788b5df07b464aabb8c9253a5cc7ebc2"
+ },
+ "equivalence_axis_4": "not_measured",
+ "coverage_note": "Currently registers the two functions closed by parent original-execution differential and real-linked chain gates in this batch. Other C files in this directory (yesterday's texture/PNG/Surface/FBO chain) still carry per-batch *-receipt.json files and await full registry backfill.",
+ "functions": [
+  {
+   "entry": "0x180b28",
+   "size": 940,
+   "symbols": [
+    "_Z26_SetCurrentTextureSettingsv"
+   ],
+   "binding": "STB_WEAK",
+   "body_sha256": "a91f438ed780fb81f86c88dd3b89badb57efb78b65d411afb238ee28ca385a30",
+   "isa": "arm",
+   "language": "C",
+   "translation_source": "current_settings.c",
+   "translation_source_sha256": "569d21a6683933950d31dbf32a5fa760906e9041ecbd1e896fbc24829e34f13b",
+   "translation": "complete_compiled_candidate",
+   "semantics": "local_contract_recovered",
+   "tier": "bytecode_anchored",
+   "phase_complete": false,
+   "original_executed": true,
+   "equivalence_axis_4": "not_measured",
+   "gates": {
+    "unit": "wl72_cs_a_check.py (O0/O2/O2-no-inline synthetic callbacks)",
+    "original_diff": "current_settings_diff.py: 2292 cases x 3 opt levels, 11241 GL events/config, 0 mismatch; 4/4 negative controls detected",
+    "chain": "invalidate_chain_check.py: 180 cases x 3 opt levels real-linked with invalidate_texture.c, 0 mismatch"
+   },
+   "open_boundaries": [
+    "Live GL driver / real hardware execution not measured",
+    "Out-of-range filter table selectors (>2) and null GL function pointers not exercised",
+    "UpdateCurrentTextureSettings@0x180ed4 caller not yet reconstructed"
+   ]
+  },
+  {
+   "entry": "0x182598",
+   "size": 260,
+   "symbols": [
+    "_Z23_InvalidateTextureStatev"
+   ],
+   "binding": "STB_GLOBAL",
+   "body_sha256": "25704886802035324ee8644256a984c39ee08fa8e076f6add295493fa57d6c8a",
+   "isa": "arm",
+   "language": "C",
+   "translation_source": "invalidate_texture.c",
+   "translation_source_sha256": "b547cb06ace49691a8570e3c55aa0a4d2313286b6d633d49bd1e2bcffad1f7e0",
+   "translation": "complete_compiled_candidate",
+   "semantics": "local_contract_recovered",
+   "tier": "bytecode_anchored",
+   "phase_complete": false,
+   "original_executed": true,
+   "equivalence_axis_4": "not_measured",
+   "gates": {
+    "unit_and_life_link": "invalidate_texture_check.py (settings stubbed)",
+    "real_settings_chain": "invalidate_chain_check.py: invalidate_texture.c + life.c + current_settings.c, 180 cases x 3 opt levels, 0 mismatch"
+   },
+   "open_boundaries": [
+    "create@0x182104 and GL delete entry points observed via controlled hooks",
+    "Live GL driver / real hardware execution not measured"
+   ]
+  }
+ ]
+}
