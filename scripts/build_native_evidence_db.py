@@ -289,6 +289,8 @@ def build_db(out_path: Path) -> dict[str, Any]:
                 for sname, ssha in cand["source_sha256"].items():
                     if isinstance(sname, str):
                         src_pairs[sname] = ssha if isinstance(ssha, str) else None
+            elif isinstance(cand.get("source"), str) and isinstance(cand.get("source_sha256"), str):
+                src_pairs[cand["source"]] = cand["source_sha256"]
             elif isinstance(cand.get("sources"), list):
                 for sname in cand["sources"]:
                     if isinstance(sname, str):

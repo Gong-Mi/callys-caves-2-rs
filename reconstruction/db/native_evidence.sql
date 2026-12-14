@@ -80,6 +80,17 @@ CREATE TABLE diff_script (
     sha256              TEXT NOT NULL
 );
 
+CREATE TABLE diff_run (
+    id                  INTEGER PRIMARY KEY AUTOINCREMENT,
+    script_path         TEXT NOT NULL,
+    script_sha256       TEXT NOT NULL,
+    git_head            TEXT,
+    ran_at              TEXT NOT NULL,      -- ISO-8601 UTC
+    exit_code           INTEGER NOT NULL,
+    duration_sec        REAL NOT NULL,
+    summary_line        TEXT
+);
+
 CREATE INDEX idx_fn_module ON native_function(module_path);
 CREATE INDEX idx_fn_entry ON native_function(entry_va);
 CREATE INDEX idx_fn_sha_status ON native_function(sha_status);
