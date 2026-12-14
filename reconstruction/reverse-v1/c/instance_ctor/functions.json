@@ -1,0 +1,43 @@
+{
+ "schema": "cally-readable-native/1",
+ "module": "instance_ctor",
+ "image_sha256": "3bbedd09ad0cc60f3f3cad86a257275f841d3910c11f05985bcaecc6bc0fbe3a",
+ "equivalence_axis_4": "not_measured",
+ "coverage_note": "Factual registry for recovered semantic C source files (pending structured v1 reconciliation/receipts).",
+ "functions": [
+  {
+   "entry": "0x001994dc",
+   "symbols": [
+    "_ZN9CInstanceC2Effiib"
+   ],
+   "isa": "arm",
+   "language": "C",
+   "translation_source": "src/instance_ctor.c",
+   "translation_source_sha256": "fddb85b9bde5bb3ca43d36742aa59693b22f84e3c6d4401675d6f6776239c71f",
+   "translation": "semantic_c_intermediate",
+   "semantics": "pending_structured_reconciliation",
+   "tier": "bytecode_anchored",
+   "phase_complete": false,
+   "original_executed": false,
+   "equivalence_axis_4": "not_measured",
+   "size": 1028
+  },
+  {
+   "entry": "0x0019324c",
+   "symbols": [
+    "_ZN9CInstance14SetObjectIndexEib"
+   ],
+   "isa": "arm",
+   "language": "C",
+   "translation_source": "src/set_object_index.c",
+   "translation_source_sha256": "60dfbae9ffe1e8e4a53b249876f4dc1ee620b17c8c9503c901474ed37f54e07d",
+   "translation": "semantic_c_intermediate",
+   "semantics": "pending_structured_reconciliation",
+   "tier": "bytecode_anchored",
+   "phase_complete": false,
+   "original_executed": false,
+   "equivalence_axis_4": "not_measured",
+   "size": 284
+  }
+ ]
+}

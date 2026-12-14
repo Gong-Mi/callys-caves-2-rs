@@ -1,0 +1,41 @@
+{
+ "schema": "cally-readable-native/1",
+ "module": "variable_names",
+ "image_sha256": "3bbedd09ad0cc60f3f3cad86a257275f841d3910c11f05985bcaecc6bc0fbe3a",
+ "equivalence_axis_4": "not_measured",
+ "coverage_note": "Factual registry for recovered semantic C source files (pending structured v1 reconciliation/receipts).",
+ "functions": [
+  {
+   "entry": "0x000d21ec",
+   "symbols": [
+    "_Z33Code_Variable_Find_Slot_From_NameP12YYObjectBasePKc"
+   ],
+   "isa": "arm",
+   "language": "C",
+   "translation_source": "src/find_slot_from_name.c",
+   "translation_source_sha256": "b1a5176f4ad2bb0e50e080ec74e5b0dc2f03c965abcab09e3b55c50d8d43664d",
+   "translation": "semantic_c_intermediate",
+   "semantics": "pending_structured_reconciliation",
+   "tier": "bytecode_anchored",
+   "phase_complete": false,
+   "original_executed": false,
+   "equivalence_axis_4": "not_measured"
+  },
+  {
+   "entry": "0x001f3f8c",
+   "symbols": [
+    "_Z22Variable_GetObjectNameii"
+   ],
+   "isa": "arm",
+   "language": "C",
+   "translation_source": "src/get_object_name.c",
+   "translation_source_sha256": "f3aab48cd15db83095bb95941071696724583ee2b2dfe0595a4631ad267a87f2",
+   "translation": "semantic_c_intermediate",
+   "semantics": "pending_structured_reconciliation",
+   "tier": "bytecode_anchored",
+   "phase_complete": false,
+   "original_executed": false,
+   "equivalence_axis_4": "not_measured"
+  }
+ ]
+}

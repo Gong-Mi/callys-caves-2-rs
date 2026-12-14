@@ -1,0 +1,60 @@
+{
+ "schema": "cally-readable-native/1",
+ "module": "variable_ops",
+ "image_sha256": "3bbedd09ad0cc60f3f3cad86a257275f841d3910c11f05985bcaecc6bc0fbe3a",
+ "equivalence_axis_4": "not_measured",
+ "coverage_note": "Factual registry for recovered semantic C source files (pending structured v1 reconciliation/receipts).",
+ "functions": [
+  {
+   "entry": "0x000d773c",
+   "symbols": [
+    "_Z19DoConvIntToVariablejPhPKhP6VMExec"
+   ],
+   "isa": "arm",
+   "language": "C",
+   "translation_source": "src/conv_int.c",
+   "translation_source_sha256": "5aea97c27deb8c1914226782aa404d368de5f2b8fd821a0d92b8387f42317dae",
+   "translation": "semantic_c_intermediate",
+   "semantics": "pending_structured_reconciliation",
+   "tier": "bytecode_anchored",
+   "phase_complete": false,
+   "original_executed": false,
+   "equivalence_axis_4": "not_measured",
+   "size": 36
+  },
+  {
+   "entry": "0x000d25fc",
+   "symbols": [
+    "_Z23Code_Variable_Find_NamePKcii"
+   ],
+   "isa": "arm",
+   "language": "C",
+   "translation_source": "src/find_name.c",
+   "translation_source_sha256": "e199d617ad083668d17885976484b8d736cd0fc4a43465b9c153fbd6cc4fa706",
+   "translation": "semantic_c_intermediate",
+   "semantics": "pending_structured_reconciliation",
+   "tier": "bytecode_anchored",
+   "phase_complete": false,
+   "original_executed": false,
+   "equivalence_axis_4": "not_measured",
+   "size": 28
+  },
+  {
+   "entry": "0x000e1f5c",
+   "symbols": [
+    "_Z18DoPopLocalVariablejPhPKhP6VMExec"
+   ],
+   "isa": "arm",
+   "language": "C",
+   "translation_source": "src/pop_local.c",
+   "translation_source_sha256": "2047909d5812cf75cb804435ee15b9c66342199f86dd81aa4c2510f1a64dba84",
+   "translation": "semantic_c_intermediate",
+   "semantics": "pending_structured_reconciliation",
+   "tier": "bytecode_anchored",
+   "phase_complete": false,
+   "original_executed": false,
+   "equivalence_axis_4": "not_measured",
+   "size": 184
+  }
+ ]
+}

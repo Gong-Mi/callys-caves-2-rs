@@ -1,0 +1,60 @@
+{
+ "schema": "cally-readable-native/1",
+ "module": "room_update",
+ "image_sha256": "3bbedd09ad0cc60f3f3cad86a257275f841d3910c11f05985bcaecc6bc0fbe3a",
+ "equivalence_axis_4": "not_measured",
+ "coverage_note": "Factual registry for recovered semantic C source files (pending structured v1 reconciliation/receipts).",
+ "functions": [
+  {
+   "entry": "0x001abd9c",
+   "symbols": [
+    "_ZN5CRoom12UpdateActiveEv"
+   ],
+   "isa": "arm",
+   "language": "C",
+   "translation_source": "src/CRoom_UpdateActive.c",
+   "translation_source_sha256": "29fd8a8b35dc655d1a210edf109ae3bef9e55ea86c717d636ac7d301fa0240c6",
+   "translation": "semantic_c_intermediate",
+   "semantics": "pending_structured_reconciliation",
+   "tier": "bytecode_anchored",
+   "phase_complete": false,
+   "original_executed": false,
+   "equivalence_axis_4": "not_measured",
+   "size": 464
+  },
+  {
+   "entry": "0x001d3074",
+   "symbols": [
+    "_Z27ProcessActivateDeactveListsv"
+   ],
+   "isa": "arm",
+   "language": "C",
+   "translation_source": "src/ProcessActivateDeactveLists.c",
+   "translation_source_sha256": "9ad7c7cffd251cf4567e1fff599678f06e2a61ad580cf015797fdbb286c5a49d",
+   "translation": "semantic_c_intermediate",
+   "semantics": "pending_structured_reconciliation",
+   "tier": "bytecode_anchored",
+   "phase_complete": false,
+   "original_executed": false,
+   "equivalence_axis_4": "not_measured",
+   "size": 48
+  },
+  {
+   "entry": "0x001d30a4",
+   "symbols": [
+    "_Z17UpdateActiveListsv"
+   ],
+   "isa": "arm",
+   "language": "C",
+   "translation_source": "src/UpdateActiveLists.c",
+   "translation_source_sha256": "995319e84715c06e9a36e204f82c22acde320fc9ce7620af6c953c0c2366d70a",
+   "translation": "semantic_c_intermediate",
+   "semantics": "pending_structured_reconciliation",
+   "tier": "bytecode_anchored",
+   "phase_complete": false,
+   "original_executed": false,
+   "equivalence_axis_4": "not_measured",
+   "size": 192
+  }
+ ]
+}

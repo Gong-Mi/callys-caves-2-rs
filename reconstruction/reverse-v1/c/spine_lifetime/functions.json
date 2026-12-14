@@ -1,0 +1,127 @@
+{
+ "schema": "cally-readable-native/1",
+ "module": "spine_lifetime",
+ "image_sha256": "3bbedd09ad0cc60f3f3cad86a257275f841d3910c11f05985bcaecc6bc0fbe3a",
+ "equivalence_axis_4": "not_measured",
+ "coverage_note": "Factual registry for recovered semantic C source files (pending structured v1 reconciliation/receipts).",
+ "functions": [
+  {
+   "entry": "0x284120",
+   "symbols": [
+    "spAtlas_dispose"
+   ],
+   "isa": "arm",
+   "language": "C",
+   "translation_source": "src/atlas_dispose.c",
+   "translation_source_sha256": "f90ed70bd1456421d8f8008337f6e8aedef895881eb3fb5b441fbbdeaed9e798",
+   "translation": "semantic_c_intermediate",
+   "semantics": "pending_structured_reconciliation",
+   "tier": "bytecode_anchored",
+   "phase_complete": false,
+   "original_executed": false,
+   "equivalence_axis_4": "not_measured",
+   "size": 84
+  },
+  {
+   "entry": "0x2840b8",
+   "symbols": [
+    "spAtlasPage_dispose"
+   ],
+   "isa": "arm",
+   "language": "C",
+   "translation_source": "src/atlas_dispose.c",
+   "translation_source_sha256": "f90ed70bd1456421d8f8008337f6e8aedef895881eb3fb5b441fbbdeaed9e798",
+   "translation": "semantic_c_intermediate",
+   "semantics": "pending_structured_reconciliation",
+   "tier": "bytecode_anchored",
+   "phase_complete": false,
+   "original_executed": false,
+   "equivalence_axis_4": "not_measured",
+   "size": 32
+  },
+  {
+   "entry": "0x2840f4",
+   "symbols": [
+    "spAtlasRegion_dispose"
+   ],
+   "isa": "arm",
+   "language": "C",
+   "translation_source": "src/atlas_dispose.c",
+   "translation_source_sha256": "f90ed70bd1456421d8f8008337f6e8aedef895881eb3fb5b441fbbdeaed9e798",
+   "translation": "semantic_c_intermediate",
+   "semantics": "pending_structured_reconciliation",
+   "tier": "bytecode_anchored",
+   "phase_complete": false,
+   "original_executed": false,
+   "equivalence_axis_4": "not_measured",
+   "size": 44
+  },
+  {
+   "entry": "0xbd814",
+   "symbols": [
+    "_spAtlasPage_disposeTexture"
+   ],
+   "isa": "arm",
+   "language": "C",
+   "translation_source": "src/atlas_texture.c",
+   "translation_source_sha256": "f6eae8b23a6a4ae01cb0d01b2f0006f3fd38997dbf88a45dcaacf7faf95edbe5",
+   "translation": "semantic_c_intermediate",
+   "semantics": "pending_structured_reconciliation",
+   "tier": "bytecode_anchored",
+   "phase_complete": false,
+   "original_executed": false,
+   "equivalence_axis_4": "not_measured"
+  },
+  {
+   "entry": "0x28b734",
+   "symbols": [
+    "spSkeletonJson_create"
+   ],
+   "isa": "arm",
+   "language": "C",
+   "translation_source": "src/spine_json_lifetime.c",
+   "translation_source_sha256": "131408ec90b9889bc1efdd2102b411d97b274236e8c7bc0e81d73f388d7d30f6",
+   "translation": "semantic_c_intermediate",
+   "semantics": "pending_structured_reconciliation",
+   "tier": "bytecode_anchored",
+   "phase_complete": false,
+   "original_executed": false,
+   "equivalence_axis_4": "not_measured",
+   "size": 24
+  },
+  {
+   "entry": "0x28b74c",
+   "symbols": [
+    "spSkeletonJson_dispose"
+   ],
+   "isa": "arm",
+   "language": "C",
+   "translation_source": "src/spine_json_lifetime.c",
+   "translation_source_sha256": "131408ec90b9889bc1efdd2102b411d97b274236e8c7bc0e81d73f388d7d30f6",
+   "translation": "semantic_c_intermediate",
+   "semantics": "pending_structured_reconciliation",
+   "tier": "bytecode_anchored",
+   "phase_complete": false,
+   "original_executed": false,
+   "equivalence_axis_4": "not_measured",
+   "size": 56
+  },
+  {
+   "entry": "0x28b700",
+   "symbols": [
+    "spSkeletonJson_createWithLoader"
+   ],
+   "isa": "arm",
+   "language": "C",
+   "translation_source": "src/spine_json_lifetime.c",
+   "translation_source_sha256": "131408ec90b9889bc1efdd2102b411d97b274236e8c7bc0e81d73f388d7d30f6",
+   "translation": "semantic_c_intermediate",
+   "semantics": "pending_structured_reconciliation",
+   "tier": "bytecode_anchored",
+   "phase_complete": false,
+   "original_executed": false,
+   "equivalence_axis_4": "not_measured",
+   "size": 52
+  }
+ ]
+}

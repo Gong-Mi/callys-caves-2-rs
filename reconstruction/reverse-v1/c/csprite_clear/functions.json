@@ -1,0 +1,26 @@
+{
+ "schema": "cally-readable-native/1",
+ "module": "csprite_clear",
+ "image_sha256": "3bbedd09ad0cc60f3f3cad86a257275f841d3910c11f05985bcaecc6bc0fbe3a",
+ "equivalence_axis_4": "not_measured",
+ "coverage_note": "Factual registry for recovered semantic C source files (pending structured v1 reconciliation/receipts).",
+ "functions": [
+  {
+   "entry": "0x1e6b4c",
+   "symbols": [
+    "_ZN7CSprite5ClearEv"
+   ],
+   "isa": "arm",
+   "language": "C",
+   "translation_source": "src/csprite_clear.c",
+   "translation_source_sha256": "9a9210b710700dfc8a4049d0eef25cbb16c53afd2b48cb5fedd20bcf920a5bf7",
+   "translation": "semantic_c_intermediate",
+   "semantics": "pending_structured_reconciliation",
+   "tier": "bytecode_anchored",
+   "phase_complete": false,
+   "original_executed": false,
+   "equivalence_axis_4": "not_measured",
+   "size": 356
+  }
+ ]
+}

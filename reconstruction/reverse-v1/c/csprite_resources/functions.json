@@ -1,0 +1,60 @@
+{
+ "schema": "cally-readable-native/1",
+ "module": "csprite_resources",
+ "image_sha256": "3bbedd09ad0cc60f3f3cad86a257275f841d3910c11f05985bcaecc6bc0fbe3a",
+ "equivalence_axis_4": "not_measured",
+ "coverage_note": "Factual registry for recovered semantic C source files (pending structured v1 reconciliation/receipts).",
+ "functions": [
+  {
+   "entry": "0x1e68b0",
+   "symbols": [
+    "_ZN7CSprite12ClearSWFDataEv"
+   ],
+   "isa": "arm",
+   "language": "C",
+   "translation_source": "src/clear_swf.c",
+   "translation_source_sha256": "8274bbebac24819c317aa0f05825c057aff6f89eb72616e475d6ed6f81475979",
+   "translation": "semantic_c_intermediate",
+   "semantics": "pending_structured_reconciliation",
+   "tier": "bytecode_anchored",
+   "phase_complete": false,
+   "original_executed": false,
+   "equivalence_axis_4": "not_measured",
+   "size": 668
+  },
+  {
+   "entry": "0x1e3b58",
+   "symbols": [
+    "_ZN7CSprite8FreeMaskEv"
+   ],
+   "isa": "arm",
+   "language": "C",
+   "translation_source": "src/free_resources.c",
+   "translation_source_sha256": "669b1fa39ef5ff4b8abe035653df35d1d9751bcb821e5c9c4fbbc8e0ee2a3885",
+   "translation": "semantic_c_intermediate",
+   "semantics": "pending_structured_reconciliation",
+   "tier": "bytecode_anchored",
+   "phase_complete": false,
+   "original_executed": false,
+   "equivalence_axis_4": "not_measured",
+   "size": 116
+  },
+  {
+   "entry": "0x1e56fc",
+   "symbols": [
+    "_ZN7CSprite11FreeTextureEv"
+   ],
+   "isa": "arm",
+   "language": "C",
+   "translation_source": "src/free_resources.c",
+   "translation_source_sha256": "669b1fa39ef5ff4b8abe035653df35d1d9751bcb821e5c9c4fbbc8e0ee2a3885",
+   "translation": "semantic_c_intermediate",
+   "semantics": "pending_structured_reconciliation",
+   "tier": "bytecode_anchored",
+   "phase_complete": false,
+   "original_executed": false,
+   "equivalence_axis_4": "not_measured",
+   "size": 76
+  }
+ ]
+}

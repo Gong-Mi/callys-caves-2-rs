@@ -1,0 +1,25 @@
+{
+ "schema": "cally-readable-native/1",
+ "module": "variable_resolve",
+ "image_sha256": "3bbedd09ad0cc60f3f3cad86a257275f841d3910c11f05985bcaecc6bc0fbe3a",
+ "equivalence_axis_4": "not_measured",
+ "coverage_note": "Factual registry for recovered semantic C source files (pending structured v1 reconciliation/receipts).",
+ "functions": [
+  {
+   "entry": "0x1f3ce0",
+   "symbols": [
+    "_Z17Variable_GetValueiiiP6RValue"
+   ],
+   "isa": "arm",
+   "language": "C",
+   "translation_source": "src/variable_resolve.c",
+   "translation_source_sha256": "1ded6227cd9af79e1ea4ddf5fd76ea72f5ad378aa2a2b6b4839a97aeab7739dc",
+   "translation": "semantic_c_intermediate",
+   "semantics": "pending_structured_reconciliation",
+   "tier": "bytecode_anchored",
+   "phase_complete": false,
+   "original_executed": false,
+   "equivalence_axis_4": "not_measured"
+  }
+ ]
+}

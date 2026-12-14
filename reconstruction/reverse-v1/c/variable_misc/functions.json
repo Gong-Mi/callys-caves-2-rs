@@ -1,0 +1,77 @@
+{
+ "schema": "cally-readable-native/1",
+ "module": "variable_misc",
+ "image_sha256": "3bbedd09ad0cc60f3f3cad86a257275f841d3910c11f05985bcaecc6bc0fbe3a",
+ "equivalence_axis_4": "not_measured",
+ "coverage_note": "Factual registry for recovered semantic C source files (pending structured v1 reconciliation/receipts).",
+ "functions": [
+  {
+   "entry": "0x001178b8",
+   "symbols": [
+    "_Z24DoVariableInstanceExistsP9CInstancePKc"
+   ],
+   "isa": "arm",
+   "language": "C",
+   "translation_source": "src/do_variable_instance_exists.c",
+   "translation_source_sha256": "a061916566363fdc432378424177891b78de6979573937cbe2670029e1610d4c",
+   "translation": "semantic_c_intermediate",
+   "semantics": "pending_structured_reconciliation",
+   "tier": "bytecode_anchored",
+   "phase_complete": false,
+   "original_executed": false,
+   "equivalence_axis_4": "not_measured",
+   "size": 132
+  },
+  {
+   "entry": "0x001f4da8",
+   "symbols": [
+    "_Z20Variable_BuiltIn_AddPKcPFbP9CInstanceiP6RValueES6_b"
+   ],
+   "isa": "arm",
+   "language": "C",
+   "translation_source": "src/variable_builtin_add.c",
+   "translation_source_sha256": "105fc4101c1e3368b0bc5ad5ba0ffebd18e1ab86a4cbcb9b42df08c9ba67593d",
+   "translation": "semantic_c_intermediate",
+   "semantics": "pending_structured_reconciliation",
+   "tier": "bytecode_anchored",
+   "phase_complete": false,
+   "original_executed": false,
+   "equivalence_axis_4": "not_measured",
+   "size": 680
+  },
+  {
+   "entry": "0x000d2228",
+   "symbols": [
+    "_Z22Variable_GetName_ScopePKcii"
+   ],
+   "isa": "arm",
+   "language": "C",
+   "translation_source": "src/variable_getname_scope.c",
+   "translation_source_sha256": "746aa9ebea4c6e9329423aac686c3746d6b1f01d3936ec8290c72253c8daa0e9",
+   "translation": "semantic_c_intermediate",
+   "semantics": "pending_structured_reconciliation",
+   "tier": "bytecode_anchored",
+   "phase_complete": false,
+   "original_executed": false,
+   "equivalence_axis_4": "not_measured",
+   "size": 684
+  },
+  {
+   "entry": "0x001f3354",
+   "symbols": [
+    "_Z20Variable_Global_Initv"
+   ],
+   "isa": "arm",
+   "language": "C",
+   "translation_source": "src/variable_global_init.c",
+   "translation_source_sha256": "d8d59f21fc4feb8e6cfeb1748fc827f09207d08a2938180db1d83321ce0d6bad",
+   "translation": "semantic_c_intermediate",
+   "semantics": "pending_structured_reconciliation",
+   "tier": "bytecode_anchored",
+   "phase_complete": false,
+   "original_executed": false,
+   "equivalence_axis_4": "not_measured",
+   "size": 104
+  }
+ ]
+}
