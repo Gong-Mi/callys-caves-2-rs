@@ -1,0 +1,280 @@
+{
+  "schema": "cally-readable-native/1",
+  "module": "runner_jni",
+  "image_sha256": "3bbedd09ad0cc60f3f3cad86a257275f841d3910c11f05985bcaecc6bc0fbe3a",
+  "equivalence_axis_4": "not_measured",
+  "coverage_note": "First minimal runtime batch of RunnerJNILib JNI entry points (6 functions, 692 B) recovered from libyoyo_armv7.so with exact instruction anchors and resolved GOT/callee symbols.",
+  "functions": [
+    {
+      "entry": "0x00294c18",
+      "symbols": [
+        "Java_com_yoyogames_runner_RunnerJNILib_initGLFuncs"
+      ],
+      "isa": "arm",
+      "language": "C",
+      "translation_source": "runner_jni_runtime.c",
+      "translation_source_sha256": "698a769ae90ea29355ac03c6ad8f0121e00776f4d1399c00300843ab24ef3561",
+      "body_sha256": "c5d9db74e583095975b6c6eba78dd89d55c3d7e5d5e94fa41293d3e049ccba23",
+      "translation": "semantic_c_intermediate",
+      "semantics": "local_contract_recovered",
+      "tier": "bytecode_anchored",
+      "phase_complete": false,
+      "original_executed": false,
+      "equivalence_axis_4": "not_measured",
+      "size": 32,
+      "calls": [
+        {
+          "addr": "0x0028fce4",
+          "symbol": "_Z15ImportGLLibraryv",
+          "kind": "bl"
+        }
+      ],
+      "globals": [
+        {
+          "addr": "0x003f26dc",
+          "got": "0x003f0410",
+          "symbol": "g_UsingGL2",
+          "section": ".data",
+          "size": 4
+        }
+      ]
+    },
+    {
+      "entry": "0x00294c38",
+      "symbols": [
+        "Java_com_yoyogames_runner_RunnerJNILib_canFlip"
+      ],
+      "isa": "arm",
+      "language": "C",
+      "translation_source": "runner_jni_runtime.c",
+      "translation_source_sha256": "698a769ae90ea29355ac03c6ad8f0121e00776f4d1399c00300843ab24ef3561",
+      "body_sha256": "a3db7ea2405cf18e09f7357abb085060006188a5f94996e67ca89e21b18397c1",
+      "translation": "semantic_c_intermediate",
+      "semantics": "local_contract_recovered",
+      "tier": "bytecode_anchored",
+      "phase_complete": false,
+      "original_executed": false,
+      "equivalence_axis_4": "not_measured",
+      "size": 20,
+      "calls": [],
+      "globals": [
+        {
+          "addr": "0x003f26c8",
+          "got": "0x003f045c",
+          "symbol": "g_fFlip",
+          "section": ".data",
+          "size": 1
+        }
+      ]
+    },
+    {
+      "entry": "0x00292640",
+      "symbols": [
+        "Java_com_yoyogames_runner_RunnerJNILib_KeyEvent"
+      ],
+      "isa": "arm",
+      "language": "C",
+      "translation_source": "runner_jni_runtime.c",
+      "translation_source_sha256": "698a769ae90ea29355ac03c6ad8f0121e00776f4d1399c00300843ab24ef3561",
+      "body_sha256": "651b4045d7e2da881ddb63c73b99944f323f3aaa06421545c9d92ee0a1d15eab",
+      "translation": "semantic_c_intermediate",
+      "semantics": "local_contract_recovered",
+      "tier": "bytecode_anchored",
+      "phase_complete": false,
+      "original_executed": false,
+      "equivalence_axis_4": "not_measured",
+      "size": 32,
+      "calls": [
+        {
+          "addr": "0x00290614",
+          "symbol": "setJNIEnv",
+          "kind": "bl"
+        },
+        {
+          "addr": "0x0018ef50",
+          "symbol": "_Z23RegisterAndroidKeyEventii",
+          "kind": "b_tail"
+        }
+      ],
+      "globals": []
+    },
+    {
+      "entry": "0x002925d4",
+      "symbols": [
+        "Java_com_yoyogames_runner_RunnerJNILib_Pause"
+      ],
+      "isa": "arm",
+      "language": "C",
+      "translation_source": "runner_jni_runtime.c",
+      "translation_source_sha256": "698a769ae90ea29355ac03c6ad8f0121e00776f4d1399c00300843ab24ef3561",
+      "body_sha256": "9bfd74ff695409e08f2b71084c992577b60f03c86db1d75555b68a877e06e6c4",
+      "translation": "semantic_c_intermediate",
+      "semantics": "local_contract_recovered",
+      "tier": "bytecode_anchored",
+      "phase_complete": false,
+      "original_executed": false,
+      "equivalence_axis_4": "not_measured",
+      "size": 64,
+      "calls": [
+        {
+          "addr": "0x00290614",
+          "symbol": "setJNIEnv",
+          "kind": "bl"
+        },
+        {
+          "addr": "0x000b6d60",
+          "symbol": "alcPauseCurrentDevice@plt",
+          "kind": "bl"
+        },
+        {
+          "addr": "0x0018e8ec",
+          "symbol": "_Z17ForgetAllGamePadsv",
+          "kind": "bl"
+        },
+        {
+          "addr": "0x00159d44",
+          "symbol": "RaiseOSPauseEvent",
+          "kind": "b_tail"
+        }
+      ],
+      "globals": [
+        {
+          "addr": "0x003eb70c",
+          "got": "0x003ed71c",
+          "symbol": "dbg_csol",
+          "section": ".data.rel.ro",
+          "size": 4
+        }
+      ]
+    },
+    {
+      "entry": "0x00292588",
+      "symbols": [
+        "Java_com_yoyogames_runner_RunnerJNILib_Resume"
+      ],
+      "isa": "arm",
+      "language": "C",
+      "translation_source": "runner_jni_runtime.c",
+      "translation_source_sha256": "698a769ae90ea29355ac03c6ad8f0121e00776f4d1399c00300843ab24ef3561",
+      "body_sha256": "703ce83ad1f41d54bfe58ebdcaeb0834921e4f4a593bc47662a0110e6314c9db",
+      "translation": "semantic_c_intermediate",
+      "semantics": "local_contract_recovered",
+      "tier": "bytecode_anchored",
+      "phase_complete": false,
+      "original_executed": false,
+      "equivalence_axis_4": "not_measured",
+      "size": 76,
+      "calls": [
+        {
+          "addr": "0x00290614",
+          "symbol": "setJNIEnv",
+          "kind": "bl"
+        },
+        {
+          "addr": "0x000b6d54",
+          "symbol": "alcResumeCurrentDevice@plt",
+          "kind": "bl"
+        }
+      ],
+      "globals": [
+        {
+          "addr": "0x003eb70c",
+          "got": "0x003ed71c",
+          "symbol": "dbg_csol",
+          "section": ".data.rel.ro",
+          "size": 4
+        },
+        {
+          "addr": "0x007577bc",
+          "got": "0x003f1944",
+          "symbol": "g_AndroidResume",
+          "section": ".bss",
+          "size": 1
+        }
+      ]
+    },
+    {
+      "entry": "0x00291c6c",
+      "symbols": [
+        "Java_com_yoyogames_runner_RunnerJNILib_TouchEvent"
+      ],
+      "isa": "arm",
+      "language": "C",
+      "translation_source": "runner_jni_runtime.c",
+      "translation_source_sha256": "698a769ae90ea29355ac03c6ad8f0121e00776f4d1399c00300843ab24ef3561",
+      "body_sha256": "294e11ed7340f0fb39dfb83d72ea3767a1b790bf03676f0a47b0f392a520f551",
+      "translation": "semantic_c_intermediate",
+      "semantics": "local_contract_recovered",
+      "tier": "bytecode_anchored",
+      "phase_complete": false,
+      "original_executed": false,
+      "equivalence_axis_4": "not_measured",
+      "size": 468,
+      "calls": [
+        {
+          "addr": "0x00290614",
+          "symbol": "setJNIEnv",
+          "kind": "bl"
+        }
+      ],
+      "globals": [
+        {
+          "addr": "0x003f26c0",
+          "got": "0x003efea4",
+          "symbol": "g_DeviceWidth",
+          "section": ".data",
+          "size": 4
+        },
+        {
+          "addr": "0x003f26bc",
+          "got": "0x003efea8",
+          "symbol": "g_DeviceHeight",
+          "section": ".data",
+          "size": 4
+        },
+        {
+          "addr": "0x00756d48",
+          "got": "0x003f194c",
+          "symbol": "g_localInputEvents",
+          "section": ".bss",
+          "size": 2560
+        },
+        {
+          "addr": "0x00535700",
+          "got": "0x003f0634",
+          "symbol": "g_DoMouseButton",
+          "section": ".bss",
+          "size": 40
+        },
+        {
+          "addr": "0x0053468c",
+          "got": "0x003efba4",
+          "symbol": "g_MousePosX",
+          "section": ".bss",
+          "size": 40
+        },
+        {
+          "addr": "0x00534664",
+          "got": "0x003efba0",
+          "symbol": "g_MousePosY",
+          "section": ".bss",
+          "size": 40
+        },
+        {
+          "addr": "0x005346b8",
+          "got": "0x003f0378",
+          "symbol": "g_MouseX",
+          "section": ".bss",
+          "size": 4
+        },
+        {
+          "addr": "0x005346b4",
+          "got": "0x003f037c",
+          "symbol": "g_MouseY",
+          "section": ".bss",
+          "size": 4
+        }
+      ]
+    }
+  ]
+}

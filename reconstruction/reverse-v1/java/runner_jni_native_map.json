@@ -7,7 +7,7 @@
     "dynsym_matched": 46,
     "dynsym_missing": 2,
     "total_matched_bytes": 18064,
-    "in_native_evidence_db": 0,
+    "in_native_evidence_db": 6,
     "missing_methods": [
       "ExpandCompressedFile",
       "OFNotify"
@@ -221,8 +221,9 @@
       "found_in_dynsym": true,
       "entry_va": "0x292640",
       "size_bytes": 32,
-      "in_native_evidence_db": false,
-      "re_status": "not_started"
+      "in_native_evidence_db": true,
+      "re_status": "semantic_c_intermediate",
+      "module_path": "reconstruction/reverse-v1/c/runner_jni"
     },
     {
       "java_method": "LoadPicForUserWithUrl",
@@ -271,8 +272,9 @@
       "found_in_dynsym": true,
       "entry_va": "0x2925d4",
       "size_bytes": 64,
-      "in_native_evidence_db": false,
-      "re_status": "not_started"
+      "in_native_evidence_db": true,
+      "re_status": "semantic_c_intermediate",
+      "module_path": "reconstruction/reverse-v1/c/runner_jni"
     },
     {
       "java_method": "Process",
@@ -301,8 +303,9 @@
       "found_in_dynsym": true,
       "entry_va": "0x292588",
       "size_bytes": 76,
-      "in_native_evidence_db": false,
-      "re_status": "not_started"
+      "in_native_evidence_db": true,
+      "re_status": "semantic_c_intermediate",
+      "module_path": "reconstruction/reverse-v1/c/runner_jni"
     },
     {
       "java_method": "SetAchievementsAvailable",
@@ -341,8 +344,9 @@
       "found_in_dynsym": true,
       "entry_va": "0x291c6c",
       "size_bytes": 468,
-      "in_native_evidence_db": false,
-      "re_status": "not_started"
+      "in_native_evidence_db": true,
+      "re_status": "semantic_c_intermediate",
+      "module_path": "reconstruction/reverse-v1/c/runner_jni"
     },
     {
       "java_method": "callreward",
@@ -361,8 +365,9 @@
       "found_in_dynsym": true,
       "entry_va": "0x294c38",
       "size_bytes": 20,
-      "in_native_evidence_db": false,
-      "re_status": "not_started"
+      "in_native_evidence_db": true,
+      "re_status": "semantic_c_intermediate",
+      "module_path": "reconstruction/reverse-v1/c/runner_jni"
     },
     {
       "java_method": "dsListAddInt",
@@ -461,8 +466,9 @@
       "found_in_dynsym": true,
       "entry_va": "0x294c18",
       "size_bytes": 32,
-      "in_native_evidence_db": false,
-      "re_status": "not_started"
+      "in_native_evidence_db": true,
+      "re_status": "semantic_c_intermediate",
+      "module_path": "reconstruction/reverse-v1/c/runner_jni"
     },
     {
       "java_method": "jCreateDsMap",
