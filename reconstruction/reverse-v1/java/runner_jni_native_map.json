@@ -1,0 +1,498 @@
+{
+  "schema": "cally-jni-native-map/1",
+  "dex_sha256": "52513c64db17d96ed35af96f3b473a6dbdd10d0aa063386503c35ca826f58c4d",
+  "so_sha256": "3bbedd09ad0cc60f3f3cad86a257275f841d3910c11f05985bcaecc6bc0fbe3a",
+  "summary": {
+    "dex_native_methods": 48,
+    "dynsym_matched": 46,
+    "dynsym_missing": 2,
+    "total_matched_bytes": 18064,
+    "in_native_evidence_db": 0,
+    "missing_methods": [
+      "ExpandCompressedFile",
+      "OFNotify"
+    ]
+  },
+  "entries": [
+    {
+      "java_method": "BackKeyLongPressEvent",
+      "signature": "()V",
+      "expected_dynsym": "Java_com_yoyogames_runner_RunnerJNILib_BackKeyLongPressEvent",
+      "found_in_dynsym": true,
+      "entry_va": "0x292f5c",
+      "size_bytes": 40,
+      "in_native_evidence_db": false,
+      "re_status": "not_started"
+    },
+    {
+      "java_method": "CloudResultData",
+      "signature": "([BII)V",
+      "expected_dynsym": "Java_com_yoyogames_runner_RunnerJNILib_CloudResultData",
+      "found_in_dynsym": true,
+      "entry_va": "0x2941a4",
+      "size_bytes": 316,
+      "in_native_evidence_db": false,
+      "re_status": "not_started"
+    },
+    {
+      "java_method": "CloudResultString",
+      "signature": "(Ljava/lang/String;II)V",
+      "expected_dynsym": "Java_com_yoyogames_runner_RunnerJNILib_CloudResultString",
+      "found_in_dynsym": true,
+      "entry_va": "0x2942e0",
+      "size_bytes": 268,
+      "in_native_evidence_db": false,
+      "re_status": "not_started"
+    },
+    {
+      "java_method": "CreateAsynEventWithDSMap",
+      "signature": "(II)V",
+      "expected_dynsym": "Java_com_yoyogames_runner_RunnerJNILib_CreateAsynEventWithDSMap",
+      "found_in_dynsym": true,
+      "entry_va": "0x293d40",
+      "size_bytes": 32,
+      "in_native_evidence_db": false,
+      "re_status": "not_started"
+    },
+    {
+      "java_method": "CreateVersionDSMap",
+      "signature": "(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I",
+      "expected_dynsym": "Java_com_yoyogames_runner_RunnerJNILib_CreateVersionDSMap",
+      "found_in_dynsym": true,
+      "entry_va": "0x293778",
+      "size_bytes": 1192,
+      "in_native_evidence_db": false,
+      "re_status": "not_started"
+    },
+    {
+      "java_method": "DsMapAddDouble",
+      "signature": "(ILjava/lang/String;D)V",
+      "expected_dynsym": "Java_com_yoyogames_runner_RunnerJNILib_DsMapAddDouble",
+      "found_in_dynsym": true,
+      "entry_va": "0x293c20",
+      "size_bytes": 112,
+      "in_native_evidence_db": false,
+      "re_status": "not_started"
+    },
+    {
+      "java_method": "DsMapAddString",
+      "signature": "(ILjava/lang/String;Ljava/lang/String;)V",
+      "expected_dynsym": "Java_com_yoyogames_runner_RunnerJNILib_DsMapAddString",
+      "found_in_dynsym": true,
+      "entry_va": "0x293c90",
+      "size_bytes": 176,
+      "in_native_evidence_db": false,
+      "re_status": "not_started"
+    },
+    {
+      "java_method": "ExpandCompressedFile",
+      "signature": "(Ljava/lang/String;Ljava/lang/String;)[Ljava/lang/String;",
+      "expected_dynsym": "Java_com_yoyogames_runner_RunnerJNILib_ExpandCompressedFile",
+      "found_in_dynsym": false,
+      "entry_va": null,
+      "size_bytes": null,
+      "in_native_evidence_db": false,
+      "re_status": "missing_in_dynsym_unverified"
+    },
+    {
+      "java_method": "GCMPushResult",
+      "signature": "(Ljava/lang/String;IZ)V",
+      "expected_dynsym": "Java_com_yoyogames_runner_RunnerJNILib_GCMPushResult",
+      "found_in_dynsym": true,
+      "entry_va": "0x294c4c",
+      "size_bytes": 112,
+      "in_native_evidence_db": false,
+      "re_status": "not_started"
+    },
+    {
+      "java_method": "GetAppID",
+      "signature": "(I)Ljava/lang/String;",
+      "expected_dynsym": "Java_com_yoyogames_runner_RunnerJNILib_GetAppID",
+      "found_in_dynsym": true,
+      "entry_va": "0x292614",
+      "size_bytes": 44,
+      "in_native_evidence_db": false,
+      "re_status": "not_started"
+    },
+    {
+      "java_method": "GetSaveFileName",
+      "signature": "(Ljava/lang/String;)Ljava/lang/String;",
+      "expected_dynsym": "Java_com_yoyogames_runner_RunnerJNILib_GetSaveFileName",
+      "found_in_dynsym": true,
+      "entry_va": "0x292968",
+      "size_bytes": 172,
+      "in_native_evidence_db": false,
+      "re_status": "not_started"
+    },
+    {
+      "java_method": "HttpProgress",
+      "signature": "([BIILjava/lang/String;Ljava/lang/String;I)V",
+      "expected_dynsym": "Java_com_yoyogames_runner_RunnerJNILib_HttpProgress",
+      "found_in_dynsym": true,
+      "entry_va": "0x292f84",
+      "size_bytes": 496,
+      "in_native_evidence_db": false,
+      "re_status": "not_started"
+    },
+    {
+      "java_method": "HttpResult",
+      "signature": "([BIILjava/lang/String;Ljava/lang/String;)V",
+      "expected_dynsym": "Java_com_yoyogames_runner_RunnerJNILib_HttpResult",
+      "found_in_dynsym": true,
+      "entry_va": "0x292d08",
+      "size_bytes": 596,
+      "in_native_evidence_db": false,
+      "re_status": "not_started"
+    },
+    {
+      "java_method": "HttpResultString",
+      "signature": "(Ljava/lang/String;II)V",
+      "expected_dynsym": "Java_com_yoyogames_runner_RunnerJNILib_HttpResultString",
+      "found_in_dynsym": true,
+      "entry_va": "0x293174",
+      "size_bytes": 260,
+      "in_native_evidence_db": false,
+      "re_status": "not_started"
+    },
+    {
+      "java_method": "IAPConsumeEvent",
+      "signature": "(Ljava/lang/String;)V",
+      "expected_dynsym": "Java_com_yoyogames_runner_RunnerJNILib_IAPConsumeEvent",
+      "found_in_dynsym": true,
+      "entry_va": "0x294b88",
+      "size_bytes": 88,
+      "in_native_evidence_db": false,
+      "re_status": "not_started"
+    },
+    {
+      "java_method": "IAPProductDetailsReceived",
+      "signature": "(Ljava/lang/String;)V",
+      "expected_dynsym": "Java_com_yoyogames_runner_RunnerJNILib_IAPProductDetailsReceived",
+      "found_in_dynsym": true,
+      "entry_va": "0x294ad8",
+      "size_bytes": 88,
+      "in_native_evidence_db": false,
+      "re_status": "not_started"
+    },
+    {
+      "java_method": "IAPProductPurchaseEvent",
+      "signature": "(Ljava/lang/String;)V",
+      "expected_dynsym": "Java_com_yoyogames_runner_RunnerJNILib_IAPProductPurchaseEvent",
+      "found_in_dynsym": true,
+      "entry_va": "0x294b30",
+      "size_bytes": 88,
+      "in_native_evidence_db": false,
+      "re_status": "not_started"
+    },
+    {
+      "java_method": "IAPRestoreEvent",
+      "signature": "(I)V",
+      "expected_dynsym": "Java_com_yoyogames_runner_RunnerJNILib_IAPRestoreEvent",
+      "found_in_dynsym": true,
+      "entry_va": "0x294be0",
+      "size_bytes": 24,
+      "in_native_evidence_db": false,
+      "re_status": "not_started"
+    },
+    {
+      "java_method": "IAPStoreLoadEvent",
+      "signature": "(I)V",
+      "expected_dynsym": "Java_com_yoyogames_runner_RunnerJNILib_IAPStoreLoadEvent",
+      "found_in_dynsym": true,
+      "entry_va": "0x294ac0",
+      "size_bytes": 24,
+      "in_native_evidence_db": false,
+      "re_status": "not_started"
+    },
+    {
+      "java_method": "InputResult",
+      "signature": "(Ljava/lang/String;II)V",
+      "expected_dynsym": "Java_com_yoyogames_runner_RunnerJNILib_InputResult",
+      "found_in_dynsym": true,
+      "entry_va": "0x292c58",
+      "size_bytes": 176,
+      "in_native_evidence_db": false,
+      "re_status": "not_started"
+    },
+    {
+      "java_method": "KeyEvent",
+      "signature": "(II)V",
+      "expected_dynsym": "Java_com_yoyogames_runner_RunnerJNILib_KeyEvent",
+      "found_in_dynsym": true,
+      "entry_va": "0x292640",
+      "size_bytes": 32,
+      "in_native_evidence_db": false,
+      "re_status": "not_started"
+    },
+    {
+      "java_method": "LoadPicForUserWithUrl",
+      "signature": "(Ljava/lang/String;Ljava/lang/String;)V",
+      "expected_dynsym": "Java_com_yoyogames_runner_RunnerJNILib_LoadPicForUserWithUrl",
+      "found_in_dynsym": true,
+      "entry_va": "0x29401c",
+      "size_bytes": 392,
+      "in_native_evidence_db": false,
+      "re_status": "not_started"
+    },
+    {
+      "java_method": "LoginResult",
+      "signature": "(Ljava/lang/String;Ljava/lang/String;I)V",
+      "expected_dynsym": "Java_com_yoyogames_runner_RunnerJNILib_LoginResult",
+      "found_in_dynsym": true,
+      "entry_va": "0x2949f4",
+      "size_bytes": 204,
+      "in_native_evidence_db": false,
+      "re_status": "not_started"
+    },
+    {
+      "java_method": "OFNotify",
+      "signature": "(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+      "expected_dynsym": "Java_com_yoyogames_runner_RunnerJNILib_OFNotify",
+      "found_in_dynsym": false,
+      "entry_va": null,
+      "size_bytes": null,
+      "in_native_evidence_db": false,
+      "re_status": "missing_in_dynsym_unverified"
+    },
+    {
+      "java_method": "OnLoginSuccess",
+      "signature": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+      "expected_dynsym": "Java_com_yoyogames_runner_RunnerJNILib_OnLoginSuccess",
+      "found_in_dynsym": true,
+      "entry_va": "0x293374",
+      "size_bytes": 1028,
+      "in_native_evidence_db": false,
+      "re_status": "not_started"
+    },
+    {
+      "java_method": "Pause",
+      "signature": "(I)V",
+      "expected_dynsym": "Java_com_yoyogames_runner_RunnerJNILib_Pause",
+      "found_in_dynsym": true,
+      "entry_va": "0x2925d4",
+      "size_bytes": 64,
+      "in_native_evidence_db": false,
+      "re_status": "not_started"
+    },
+    {
+      "java_method": "Process",
+      "signature": "(IIFFFIIF)I",
+      "expected_dynsym": "Java_com_yoyogames_runner_RunnerJNILib_Process",
+      "found_in_dynsym": true,
+      "entry_va": "0x294518",
+      "size_bytes": 1244,
+      "in_native_evidence_db": false,
+      "re_status": "not_started"
+    },
+    {
+      "java_method": "RenderSplash",
+      "signature": "(Ljava/lang/String;Ljava/lang/String;IIIIII)V",
+      "expected_dynsym": "Java_com_yoyogames_runner_RunnerJNILib_RenderSplash",
+      "found_in_dynsym": true,
+      "entry_va": "0x291e40",
+      "size_bytes": 1864,
+      "in_native_evidence_db": false,
+      "re_status": "not_started"
+    },
+    {
+      "java_method": "Resume",
+      "signature": "(I)V",
+      "expected_dynsym": "Java_com_yoyogames_runner_RunnerJNILib_Resume",
+      "found_in_dynsym": true,
+      "entry_va": "0x292588",
+      "size_bytes": 76,
+      "in_native_evidence_db": false,
+      "re_status": "not_started"
+    },
+    {
+      "java_method": "SetAchievementsAvailable",
+      "signature": "(Z)V",
+      "expected_dynsym": "Java_com_yoyogames_runner_RunnerJNILib_SetAchievementsAvailable",
+      "found_in_dynsym": true,
+      "entry_va": "0x292a7c",
+      "size_bytes": 28,
+      "in_native_evidence_db": false,
+      "re_status": "not_started"
+    },
+    {
+      "java_method": "SetKeyValue",
+      "signature": "(IILjava/lang/String;)V",
+      "expected_dynsym": "Java_com_yoyogames_runner_RunnerJNILib_SetKeyValue",
+      "found_in_dynsym": true,
+      "entry_va": "0x292660",
+      "size_bytes": 776,
+      "in_native_evidence_db": false,
+      "re_status": "not_started"
+    },
+    {
+      "java_method": "Startup",
+      "signature": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;I)V",
+      "expected_dynsym": "Java_com_yoyogames_runner_RunnerJNILib_Startup",
+      "found_in_dynsym": true,
+      "entry_va": "0x29062c",
+      "size_bytes": 5696,
+      "in_native_evidence_db": false,
+      "re_status": "not_started"
+    },
+    {
+      "java_method": "TouchEvent",
+      "signature": "(IIFF)V",
+      "expected_dynsym": "Java_com_yoyogames_runner_RunnerJNILib_TouchEvent",
+      "found_in_dynsym": true,
+      "entry_va": "0x291c6c",
+      "size_bytes": 468,
+      "in_native_evidence_db": false,
+      "re_status": "not_started"
+    },
+    {
+      "java_method": "callreward",
+      "signature": "(IILjava/lang/String;)V",
+      "expected_dynsym": "Java_com_yoyogames_runner_RunnerJNILib_callreward",
+      "found_in_dynsym": true,
+      "entry_va": "0x2943ec",
+      "size_bytes": 300,
+      "in_native_evidence_db": false,
+      "re_status": "not_started"
+    },
+    {
+      "java_method": "canFlip",
+      "signature": "()Z",
+      "expected_dynsym": "Java_com_yoyogames_runner_RunnerJNILib_canFlip",
+      "found_in_dynsym": true,
+      "entry_va": "0x294c38",
+      "size_bytes": 20,
+      "in_native_evidence_db": false,
+      "re_status": "not_started"
+    },
+    {
+      "java_method": "dsListAddInt",
+      "signature": "(II)V",
+      "expected_dynsym": "Java_com_yoyogames_runner_RunnerJNILib_dsListAddInt",
+      "found_in_dynsym": true,
+      "entry_va": "0x292c38",
+      "size_bytes": 32,
+      "in_native_evidence_db": false,
+      "re_status": "not_started"
+    },
+    {
+      "java_method": "dsListAddString",
+      "signature": "(ILjava/lang/String;)V",
+      "expected_dynsym": "Java_com_yoyogames_runner_RunnerJNILib_dsListAddString",
+      "found_in_dynsym": true,
+      "entry_va": "0x292bd4",
+      "size_bytes": 100,
+      "in_native_evidence_db": false,
+      "re_status": "not_started"
+    },
+    {
+      "java_method": "dsListCreate",
+      "signature": "()I",
+      "expected_dynsym": "Java_com_yoyogames_runner_RunnerJNILib_dsListCreate",
+      "found_in_dynsym": true,
+      "entry_va": "0x292aa8",
+      "size_bytes": 16,
+      "in_native_evidence_db": false,
+      "re_status": "not_started"
+    },
+    {
+      "java_method": "dsMapAddInt",
+      "signature": "(ILjava/lang/String;I)V",
+      "expected_dynsym": "Java_com_yoyogames_runner_RunnerJNILib_dsMapAddInt",
+      "found_in_dynsym": true,
+      "entry_va": "0x292b68",
+      "size_bytes": 108,
+      "in_native_evidence_db": false,
+      "re_status": "not_started"
+    },
+    {
+      "java_method": "dsMapAddString",
+      "signature": "(ILjava/lang/String;Ljava/lang/String;)V",
+      "expected_dynsym": "Java_com_yoyogames_runner_RunnerJNILib_dsMapAddString",
+      "found_in_dynsym": true,
+      "entry_va": "0x292ab8",
+      "size_bytes": 176,
+      "in_native_evidence_db": false,
+      "re_status": "not_started"
+    },
+    {
+      "java_method": "dsMapCreate",
+      "signature": "()I",
+      "expected_dynsym": "Java_com_yoyogames_runner_RunnerJNILib_dsMapCreate",
+      "found_in_dynsym": true,
+      "entry_va": "0x292a98",
+      "size_bytes": 16,
+      "in_native_evidence_db": false,
+      "re_status": "not_started"
+    },
+    {
+      "java_method": "getGuiHeight",
+      "signature": "()I",
+      "expected_dynsym": "Java_com_yoyogames_runner_RunnerJNILib_getGuiHeight",
+      "found_in_dynsym": true,
+      "entry_va": "0x292a48",
+      "size_bytes": 52,
+      "in_native_evidence_db": false,
+      "re_status": "not_started"
+    },
+    {
+      "java_method": "getGuiWidth",
+      "signature": "()I",
+      "expected_dynsym": "Java_com_yoyogames_runner_RunnerJNILib_getGuiWidth",
+      "found_in_dynsym": true,
+      "entry_va": "0x292a14",
+      "size_bytes": 52,
+      "in_native_evidence_db": false,
+      "re_status": "not_started"
+    },
+    {
+      "java_method": "iCadeEventDispatch",
+      "signature": "(IZ)V",
+      "expected_dynsym": "Java_com_yoyogames_runner_RunnerJNILib_iCadeEventDispatch",
+      "found_in_dynsym": true,
+      "entry_va": "0x294bf8",
+      "size_bytes": 16,
+      "in_native_evidence_db": false,
+      "re_status": "not_started"
+    },
+    {
+      "java_method": "initGLFuncs",
+      "signature": "(I)I",
+      "expected_dynsym": "Java_com_yoyogames_runner_RunnerJNILib_initGLFuncs",
+      "found_in_dynsym": true,
+      "entry_va": "0x294c18",
+      "size_bytes": 32,
+      "in_native_evidence_db": false,
+      "re_status": "not_started"
+    },
+    {
+      "java_method": "jCreateDsMap",
+      "signature": "([Ljava/lang/String;[Ljava/lang/String;[D)I",
+      "expected_dynsym": "Java_com_yoyogames_runner_RunnerJNILib_jCreateDsMap",
+      "found_in_dynsym": true,
+      "entry_va": "0x293d60",
+      "size_bytes": 700,
+      "in_native_evidence_db": false,
+      "re_status": "not_started"
+    },
+    {
+      "java_method": "onItemPurchase",
+      "signature": "(Ljava/lang/String;I)V",
+      "expected_dynsym": "Java_com_yoyogames_runner_RunnerJNILib_onItemPurchase",
+      "found_in_dynsym": true,
+      "entry_va": "0x293278",
+      "size_bytes": 252,
+      "in_native_evidence_db": false,
+      "re_status": "not_started"
+    },
+    {
+      "java_method": "registerGamepadConnected",
+      "signature": "(III)V",
+      "expected_dynsym": "Java_com_yoyogames_runner_RunnerJNILib_registerGamepadConnected",
+      "found_in_dynsym": true,
+      "entry_va": "0x294c08",
+      "size_bytes": 16,
+      "in_native_evidence_db": false,
+      "re_status": "not_started"
+    }
+  ]
+}
