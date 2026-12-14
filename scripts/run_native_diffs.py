@@ -37,6 +37,11 @@ def git_head() -> str | None:
         return None
 
 
+SCRIPT_ARGS = {
+    "reconstruction/reverse-v1/c/spine_level_a/tools/level_a_diff.py": ["--run"],
+}
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--db", type=Path, default=DEFAULT_DB)
@@ -77,9 +82,10 @@ def main() -> int:
         full = ROOT / rel_path
         t0 = time.monotonic()
         ran_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
+        extra_args = SCRIPT_ARGS.get(rel_path, [])
         try:
             proc = subprocess.run(
-                [sys.executable, str(full)],
+                [sys.executable, str(full), *extra_args],
                 cwd=full.parent,
                 capture_output=True,
                 text=True,

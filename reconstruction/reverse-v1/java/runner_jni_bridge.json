@@ -1,0 +1,1298 @@
+{
+  "schema": "cally-dex-class-bridge/1",
+  "dex_sha256": "52513c64db17d96ed35af96f3b473a6dbdd10d0aa063386503c35ca826f58c4d",
+  "class": {
+    "descriptor": "Lcom/yoyogames/runner/RunnerJNILib;",
+    "superclass": "Ljava/lang/Object;",
+    "source_file": "RunnerJNILib.java",
+    "static_fields": [
+      {
+        "name": "eOF_AchievementSendFail",
+        "type": "I",
+        "access_flags": "0x19"
+      },
+      {
+        "name": "eOF_AchievementSendOK",
+        "type": "I",
+        "access_flags": "0x19"
+      },
+      {
+        "name": "eOF_HighScoreSendFail",
+        "type": "I",
+        "access_flags": "0x19"
+      },
+      {
+        "name": "eOF_HighScoreSendOK",
+        "type": "I",
+        "access_flags": "0x19"
+      },
+      {
+        "name": "eOF_UserLoggedIn",
+        "type": "I",
+        "access_flags": "0x19"
+      },
+      {
+        "name": "eOF_UserLoggedOut",
+        "type": "I",
+        "access_flags": "0x19"
+      },
+      {
+        "name": "mAdNum",
+        "type": "I",
+        "access_flags": "0xa"
+      },
+      {
+        "name": "mAdX",
+        "type": "I",
+        "access_flags": "0xa"
+      },
+      {
+        "name": "mAdY",
+        "type": "I",
+        "access_flags": "0xa"
+      },
+      {
+        "name": "mPlaybackStateStored",
+        "type": "Z",
+        "access_flags": "0xa"
+      },
+      {
+        "name": "mStoredPlaybackLoop",
+        "type": "Z",
+        "access_flags": "0xa"
+      },
+      {
+        "name": "mStoredPlaybackOffset",
+        "type": "J",
+        "access_flags": "0xa"
+      },
+      {
+        "name": "mStoredPlaybackPosition",
+        "type": "I",
+        "access_flags": "0xa"
+      },
+      {
+        "name": "mStoredPlaybackSessionId",
+        "type": "I",
+        "access_flags": "0xa"
+      },
+      {
+        "name": "mStoredPlaybackSize",
+        "type": "J",
+        "access_flags": "0xa"
+      },
+      {
+        "name": "mStoredVolume",
+        "type": "F",
+        "access_flags": "0xa"
+      },
+      {
+        "name": "m_runnerFacebook",
+        "type": "Lcom/vdogames/callyscaves2/RunnerFacebook;",
+        "access_flags": "0x9"
+      },
+      {
+        "name": "ms_context",
+        "type": "Landroid/content/Context;",
+        "access_flags": "0x9"
+      },
+      {
+        "name": "ms_exitcalled",
+        "type": "Z",
+        "access_flags": "0x9"
+      },
+      {
+        "name": "ms_mp",
+        "type": "Landroid/media/MediaPlayer;",
+        "access_flags": "0x9"
+      },
+      {
+        "name": "ms_versionName",
+        "type": "Ljava/lang/String;",
+        "access_flags": "0x9"
+      }
+    ],
+    "instance_fields": [],
+    "direct_methods": [
+      {
+        "name": "<clinit>",
+        "signature": "()V",
+        "access_flags": "0x10008",
+        "is_native": false,
+        "is_static": true,
+        "has_code": true
+      },
+      {
+        "name": "<init>",
+        "signature": "()V",
+        "access_flags": "0x10001",
+        "is_native": false,
+        "is_static": false,
+        "has_code": true
+      },
+      {
+        "name": "AchievementEvent",
+        "signature": "(Ljava/lang/String;)V",
+        "access_flags": "0x9",
+        "is_native": false,
+        "is_static": true,
+        "has_code": true
+      },
+      {
+        "name": "AchievementGetInfo",
+        "signature": "(Ljava/lang/String;)V",
+        "access_flags": "0x9",
+        "is_native": false,
+        "is_static": true,
+        "has_code": true
+      },
+      {
+        "name": "AchievementLoadFriends",
+        "signature": "()V",
+        "access_flags": "0x9",
+        "is_native": false,
+        "is_static": true,
+        "has_code": true
+      },
+      {
+        "name": "AchievementLoadLeaderboard",
+        "signature": "(Ljava/lang/String;III)V",
+        "access_flags": "0x9",
+        "is_native": false,
+        "is_static": true,
+        "has_code": true
+      },
+      {
+        "name": "AchievementLoadPic",
+        "signature": "(Ljava/lang/String;)V",
+        "access_flags": "0x9",
+        "is_native": false,
+        "is_static": true,
+        "has_code": true
+      },
+      {
+        "name": "AchievementLogin",
+        "signature": "()V",
+        "access_flags": "0x9",
+        "is_native": false,
+        "is_static": true,
+        "has_code": true
+      },
+      {
+        "name": "AchievementLoginStatus",
+        "signature": "()I",
+        "access_flags": "0x9",
+        "is_native": false,
+        "is_static": true,
+        "has_code": true
+      },
+      {
+        "name": "AchievementLogout",
+        "signature": "()V",
+        "access_flags": "0x9",
+        "is_native": false,
+        "is_static": true,
+        "has_code": true
+      },
+      {
+        "name": "AchievementShow",
+        "signature": "(ILjava/lang/String;I)V",
+        "access_flags": "0x9",
+        "is_native": false,
+        "is_static": true,
+        "has_code": true
+      },
+      {
+        "name": "AcquireInAppPurchase",
+        "signature": "(Ljava/lang/String;Ljava/lang/String;I)V",
+        "access_flags": "0x9",
+        "is_native": false,
+        "is_static": true,
+        "has_code": true
+      },
+      {
+        "name": "AdsDisplayHeight",
+        "signature": "(I)I",
+        "access_flags": "0x9",
+        "is_native": false,
+        "is_static": true,
+        "has_code": true
+      },
+      {
+        "name": "AdsDisplayWidth",
+        "signature": "(I)I",
+        "access_flags": "0x9",
+        "is_native": false,
+        "is_static": true,
+        "has_code": true
+      },
+      {
+        "name": "AdsEvent",
+        "signature": "(Ljava/lang/String;)V",
+        "access_flags": "0x9",
+        "is_native": false,
+        "is_static": true,
+        "has_code": true
+      },
+      {
+        "name": "AdsEventPreload",
+        "signature": "(Ljava/lang/String;)V",
+        "access_flags": "0x9",
+        "is_native": false,
+        "is_static": true,
+        "has_code": true
+      },
+      {
+        "name": "AdsSetup",
+        "signature": "(Ljava/lang/String;)V",
+        "access_flags": "0x9",
+        "is_native": false,
+        "is_static": true,
+        "has_code": true
+      },
+      {
+        "name": "BackKeyLongPressEvent",
+        "signature": "()V",
+        "access_flags": "0x109",
+        "is_native": true,
+        "is_static": true,
+        "has_code": false
+      },
+      {
+        "name": "CallExtensionFunction",
+        "signature": "(Ljava/lang/String;Ljava/lang/String;I[D[Ljava/lang/Object;)Ljava/lang/Object;",
+        "access_flags": "0x9",
+        "is_native": false,
+        "is_static": true,
+        "has_code": true
+      },
+      {
+        "name": "CallExtensionFunction",
+        "signature": "(Ljava/lang/String;Ljava/lang/String;I[Ljava/lang/Object;)Ljava/lang/Object;",
+        "access_flags": "0x9",
+        "is_native": false,
+        "is_static": true,
+        "has_code": true
+      },
+      {
+        "name": "CheckPermission",
+        "signature": "(Ljava/lang/String;)I",
+        "access_flags": "0x9",
+        "is_native": false,
+        "is_static": true,
+        "has_code": true
+      },
+      {
+        "name": "ClearGamepads",
+        "signature": "()V",
+        "access_flags": "0x9",
+        "is_native": false,
+        "is_static": true,
+        "has_code": true
+      },
+      {
+        "name": "CloudResultData",
+        "signature": "([BII)V",
+        "access_flags": "0x109",
+        "is_native": true,
+        "is_static": true,
+        "has_code": false
+      },
+      {
+        "name": "CloudResultString",
+        "signature": "(Ljava/lang/String;II)V",
+        "access_flags": "0x109",
+        "is_native": true,
+        "is_static": true,
+        "has_code": false
+      },
+      {
+        "name": "ConsumeInAppPurchase",
+        "signature": "(Ljava/lang/String;Ljava/lang/String;)V",
+        "access_flags": "0x9",
+        "is_native": false,
+        "is_static": true,
+        "has_code": true
+      },
+      {
+        "name": "CreateAsynEventWithDSMap",
+        "signature": "(II)V",
+        "access_flags": "0x109",
+        "is_native": true,
+        "is_static": true,
+        "has_code": false
+      },
+      {
+        "name": "CreateVersionDSMap",
+        "signature": "(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I",
+        "access_flags": "0x109",
+        "is_native": true,
+        "is_static": true,
+        "has_code": false
+      },
+      {
+        "name": "DisableAds",
+        "signature": "(I)V",
+        "access_flags": "0x9",
+        "is_native": false,
+        "is_static": true,
+        "has_code": true
+      },
+      {
+        "name": "DownloadFileTo",
+        "signature": "(Ljava/lang/String;Ljava/lang/String;)Z",
+        "access_flags": "0x9",
+        "is_native": false,
+        "is_static": true,
+        "has_code": true
+      },
+      {
+        "name": "DsMapAddDouble",
+        "signature": "(ILjava/lang/String;D)V",
+        "access_flags": "0x109",
+        "is_native": true,
+        "is_static": true,
+        "has_code": false
+      },
+      {
+        "name": "DsMapAddString",
+        "signature": "(ILjava/lang/String;Ljava/lang/String;)V",
+        "access_flags": "0x109",
+        "is_native": true,
+        "is_static": true,
+        "has_code": false
+      },
+      {
+        "name": "DumpUsedMemory",
+        "signature": "()V",
+        "access_flags": "0x9",
+        "is_native": false,
+        "is_static": true,
+        "has_code": true
+      },
+      {
+        "name": "EnableAds",
+        "signature": "(III)V",
+        "access_flags": "0x9",
+        "is_native": false,
+        "is_static": true,
+        "has_code": true
+      },
+      {
+        "name": "EnableInAppBilling",
+        "signature": "([Ljava/lang/String;)V",
+        "access_flags": "0x9",
+        "is_native": false,
+        "is_static": true,
+        "has_code": true
+      },
+      {
+        "name": "ExitApplication",
+        "signature": "()V",
+        "access_flags": "0x9",
+        "is_native": false,
+        "is_static": true,
+        "has_code": true
+      },
+      {
+        "name": "ExpandCompressedFile",
+        "signature": "(Ljava/lang/String;Ljava/lang/String;)[Ljava/lang/String;",
+        "access_flags": "0x109",
+        "is_native": true,
+        "is_static": true,
+        "has_code": false
+      },
+      {
+        "name": "FacebookAccessToken",
+        "signature": "()Ljava/lang/String;",
+        "access_flags": "0x9",
+        "is_native": false,
+        "is_static": true,
+        "has_code": true
+      },
+      {
+        "name": "FacebookCheckPermission",
+        "signature": "(Ljava/lang/String;)Z",
+        "access_flags": "0x9",
+        "is_native": false,
+        "is_static": true,
+        "has_code": true
+      },
+      {
+        "name": "FacebookDialog",
+        "signature": "(Ljava/lang/String;[Ljava/lang/String;I)V",
+        "access_flags": "0x9",
+        "is_native": false,
+        "is_static": true,
+        "has_code": true
+      },
+      {
+        "name": "FacebookGraphRequest",
+        "signature": "(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;I)V",
+        "access_flags": "0x9",
+        "is_native": false,
+        "is_static": true,
+        "has_code": true
+      },
+      {
+        "name": "FacebookInit",
+        "signature": "(Ljava/lang/String;)V",
+        "access_flags": "0x9",
+        "is_native": false,
+        "is_static": true,
+        "has_code": true
+      },
+      {
+        "name": "FacebookInviteDialog",
+        "signature": "(Ljava/lang/String;[Ljava/lang/String;I)V",
+        "access_flags": "0x9",
+        "is_native": false,
+        "is_static": true,
+        "has_code": true
+      },
+      {
+        "name": "FacebookLogin",
+        "signature": "([Ljava/lang/String;)V",
+        "access_flags": "0x9",
+        "is_native": false,
+        "is_static": true,
+        "has_code": true
+      },
+      {
+        "name": "FacebookLoginStatus",
+        "signature": "()Ljava/lang/String;",
+        "access_flags": "0x9",
+        "is_native": false,
+        "is_static": true,
+        "has_code": true
+      },
+      {
+        "name": "FacebookLogout",
+        "signature": "()V",
+        "access_flags": "0x9",
+        "is_native": false,
+        "is_static": true,
+        "has_code": true
+      },
+      {
+        "name": "FacebookRequestPermissions",
+        "signature": "([Ljava/lang/String;Z)I",
+        "access_flags": "0x9",
+        "is_native": false,
+        "is_static": true,
+        "has_code": true
+      },
+      {
+        "name": "FacebookUserId",
+        "signature": "()Ljava/lang/String;",
+        "access_flags": "0x9",
+        "is_native": false,
+        "is_static": true,
+        "has_code": true
+      },
+      {
+        "name": "GCMPushResult",
+        "signature": "(Ljava/lang/String;IZ)V",
+        "access_flags": "0x109",
+        "is_native": true,
+        "is_static": true,
+        "has_code": false
+      },
+      {
+        "name": "GamepadAxesValues",
+        "signature": "(I)[F",
+        "access_flags": "0x9",
+        "is_native": false,
+        "is_static": true,
+        "has_code": true
+      },
+      {
+        "name": "GamepadButtonValues",
+        "signature": "(I)[F",
+        "access_flags": "0x9",
+        "is_native": false,
+        "is_static": true,
+        "has_code": true
+      },
+      {
+        "name": "GamepadConnected",
+        "signature": "(I)Z",
+        "access_flags": "0x9",
+        "is_native": false,
+        "is_static": true,
+        "has_code": true
+      },
+      {
+        "name": "GamepadDescription",
+        "signature": "(I)Ljava/lang/String;",
+        "access_flags": "0x9",
+        "is_native": false,
+        "is_static": true,
+        "has_code": true
+      },
+      {
+        "name": "GamepadGMLMapping",
+        "signature": "(II)I",
+        "access_flags": "0x9",
+        "is_native": false,
+        "is_static": true,
+        "has_code": true
+      },
+      {
+        "name": "GamepadsCount",
+        "signature": "()I",
+        "access_flags": "0x9",
+        "is_native": false,
+        "is_static": true,
+        "has_code": true
+      },
+      {
+        "name": "GetAppID",
+        "signature": "(I)Ljava/lang/String;",
+        "access_flags": "0x109",
+        "is_native": true,
+        "is_static": true,
+        "has_code": false
+      },
+      {
+        "name": "GetApplicationContext",
+        "signature": "()Landroid/content/Context;",
+        "access_flags": "0x9",
+        "is_native": false,
+        "is_static": true,
+        "has_code": true
+      },
+      {
+        "name": "GetDefaultFrameBuffer",
+        "signature": "()I",
+        "access_flags": "0x9",
+        "is_native": false,
+        "is_static": true,
+        "has_code": true
+      },
+      {
+        "name": "GetInAppPurchaseDetail",
+        "signature": "(Ljava/lang/String;)V",
+        "access_flags": "0x9",
+        "is_native": false,
+        "is_static": true,
+        "has_code": true
+      },
+      {
+        "name": "GetSaveFileName",
+        "signature": "(Ljava/lang/String;)Ljava/lang/String;",
+        "access_flags": "0x109",
+        "is_native": true,
+        "is_static": true,
+        "has_code": false
+      },
+      {
+        "name": "GetUDID",
+        "signature": "()Ljava/lang/String;",
+        "access_flags": "0x9",
+        "is_native": false,
+        "is_static": true,
+        "has_code": true
+      },
+      {
+        "name": "HasVsyncHandler",
+        "signature": "()I",
+        "access_flags": "0x9",
+        "is_native": false,
+        "is_static": true,
+        "has_code": true
+      },
+      {
+        "name": "HttpGet",
+        "signature": "(Ljava/lang/String;I)V",
+        "access_flags": "0x9",
+        "is_native": false,
+        "is_static": true,
+        "has_code": true
+      },
+      {
+        "name": "HttpGetHeaders",
+        "signature": "(Ljava/net/HttpURLConnection;)Ljava/lang/String;",
+        "access_flags": "0xa",
+        "is_native": false,
+        "is_static": true,
+        "has_code": true
+      },
+      {
+        "name": "HttpPost",
+        "signature": "(Ljava/lang/String;Ljava/lang/String;I)V",
+        "access_flags": "0x9",
+        "is_native": false,
+        "is_static": true,
+        "has_code": true
+      },
+      {
+        "name": "HttpProgress",
+        "signature": "([BIILjava/lang/String;Ljava/lang/String;I)V",
+        "access_flags": "0x109",
+        "is_native": true,
+        "is_static": true,
+        "has_code": false
+      },
+      {
+        "name": "HttpRequest",
+        "signature": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;[BI)V",
+        "access_flags": "0x9",
+        "is_native": false,
+        "is_static": true,
+        "has_code": true
+      },
+      {
+        "name": "HttpResult",
+        "signature": "([BIILjava/lang/String;Ljava/lang/String;)V",
+        "access_flags": "0x109",
+        "is_native": true,
+        "is_static": true,
+        "has_code": false
+      },
+      {
+        "name": "HttpResultString",
+        "signature": "(Ljava/lang/String;II)V",
+        "access_flags": "0x109",
+        "is_native": true,
+        "is_static": true,
+        "has_code": false
+      },
+      {
+        "name": "IAPConsumeEvent",
+        "signature": "(Ljava/lang/String;)V",
+        "access_flags": "0x109",
+        "is_native": true,
+        "is_static": true,
+        "has_code": false
+      },
+      {
+        "name": "IAPProductDetailsReceived",
+        "signature": "(Ljava/lang/String;)V",
+        "access_flags": "0x109",
+        "is_native": true,
+        "is_static": true,
+        "has_code": false
+      },
+      {
+        "name": "IAPProductPurchaseEvent",
+        "signature": "(Ljava/lang/String;)V",
+        "access_flags": "0x109",
+        "is_native": true,
+        "is_static": true,
+        "has_code": false
+      },
+      {
+        "name": "IAPRestoreEvent",
+        "signature": "(I)V",
+        "access_flags": "0x109",
+        "is_native": true,
+        "is_static": true,
+        "has_code": false
+      },
+      {
+        "name": "IAPStoreLoadEvent",
+        "signature": "(I)V",
+        "access_flags": "0x109",
+        "is_native": true,
+        "is_static": true,
+        "has_code": false
+      },
+      {
+        "name": "IncrementAchievement",
+        "signature": "(Ljava/lang/String;F)V",
+        "access_flags": "0x9",
+        "is_native": false,
+        "is_static": true,
+        "has_code": true
+      },
+      {
+        "name": "Init",
+        "signature": "()V",
+        "access_flags": "0x9",
+        "is_native": false,
+        "is_static": true,
+        "has_code": true
+      },
+      {
+        "name": "Init",
+        "signature": "(Landroid/content/Context;)V",
+        "access_flags": "0x9",
+        "is_native": false,
+        "is_static": true,
+        "has_code": true
+      },
+      {
+        "name": "InputResult",
+        "signature": "(Ljava/lang/String;II)V",
+        "access_flags": "0x109",
+        "is_native": true,
+        "is_static": true,
+        "has_code": false
+      },
+      {
+        "name": "InputString",
+        "signature": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+        "access_flags": "0x9",
+        "is_native": false,
+        "is_static": true,
+        "has_code": true
+      },
+      {
+        "name": "InputStringAsync",
+        "signature": "(Ljava/lang/String;Ljava/lang/String;I)V",
+        "access_flags": "0x9",
+        "is_native": false,
+        "is_static": true,
+        "has_code": true
+      },
+      {
+        "name": "KeyEvent",
+        "signature": "(II)V",
+        "access_flags": "0x109",
+        "is_native": true,
+        "is_static": true,
+        "has_code": false
+      },
+      {
+        "name": "LeaveRating",
+        "signature": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+        "access_flags": "0x9",
+        "is_native": false,
+        "is_static": true,
+        "has_code": true
+      },
+      {
+        "name": "LoadPicForUserWithUrl",
+        "signature": "(Ljava/lang/String;Ljava/lang/String;)V",
+        "access_flags": "0x109",
+        "is_native": true,
+        "is_static": true,
+        "has_code": false
+      },
+      {
+        "name": "LoginResult",
+        "signature": "(Ljava/lang/String;Ljava/lang/String;I)V",
+        "access_flags": "0x109",
+        "is_native": true,
+        "is_static": true,
+        "has_code": false
+      },
+      {
+        "name": "MoveAds",
+        "signature": "(III)V",
+        "access_flags": "0x9",
+        "is_native": false,
+        "is_static": true,
+        "has_code": true
+      },
+      {
+        "name": "OFNotify",
+        "signature": "(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+        "access_flags": "0x109",
+        "is_native": true,
+        "is_static": true,
+        "has_code": false
+      },
+      {
+        "name": "OnLoginSuccess",
+        "signature": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+        "access_flags": "0x109",
+        "is_native": true,
+        "is_static": true,
+        "has_code": false
+      },
+      {
+        "name": "OpenAchievements",
+        "signature": "()V",
+        "access_flags": "0x9",
+        "is_native": false,
+        "is_static": true,
+        "has_code": true
+      },
+      {
+        "name": "OpenLeaderboards",
+        "signature": "()V",
+        "access_flags": "0x9",
+        "is_native": false,
+        "is_static": true,
+        "has_code": true
+      },
+      {
+        "name": "OpenURL",
+        "signature": "(Ljava/lang/String;)V",
+        "access_flags": "0x9",
+        "is_native": false,
+        "is_static": true,
+        "has_code": true
+      },
+      {
+        "name": "OsGetInfo",
+        "signature": "()I",
+        "access_flags": "0x9",
+        "is_native": false,
+        "is_static": true,
+        "has_code": true
+      },
+      {
+        "name": "Pause",
+        "signature": "(I)V",
+        "access_flags": "0x109",
+        "is_native": true,
+        "is_static": true,
+        "has_code": false
+      },
+      {
+        "name": "PauseMP3",
+        "signature": "()V",
+        "access_flags": "0x9",
+        "is_native": false,
+        "is_static": true,
+        "has_code": true
+      },
+      {
+        "name": "PlayMP3",
+        "signature": "(Ljava/lang/String;I)V",
+        "access_flags": "0x9",
+        "is_native": false,
+        "is_static": true,
+        "has_code": true
+      },
+      {
+        "name": "PlayingMP3",
+        "signature": "()Z",
+        "access_flags": "0x9",
+        "is_native": false,
+        "is_static": true,
+        "has_code": true
+      },
+      {
+        "name": "Process",
+        "signature": "(IIFFFIIF)I",
+        "access_flags": "0x109",
+        "is_native": true,
+        "is_static": true,
+        "has_code": false
+      },
+      {
+        "name": "PushCancelLocalNotification",
+        "signature": "(I)I",
+        "access_flags": "0x9",
+        "is_native": false,
+        "is_static": true,
+        "has_code": true
+      },
+      {
+        "name": "PushGetLocalNotification",
+        "signature": "(II)I",
+        "access_flags": "0x9",
+        "is_native": false,
+        "is_static": true,
+        "has_code": true
+      },
+      {
+        "name": "PushLocalNotification",
+        "signature": "(FLjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+        "access_flags": "0x9",
+        "is_native": false,
+        "is_static": true,
+        "has_code": true
+      },
+      {
+        "name": "RenderSplash",
+        "signature": "(Ljava/lang/String;Ljava/lang/String;IIIIII)V",
+        "access_flags": "0x109",
+        "is_native": true,
+        "is_static": true,
+        "has_code": false
+      },
+      {
+        "name": "RequestPermission",
+        "signature": "(Ljava/lang/String;)V",
+        "access_flags": "0x9",
+        "is_native": false,
+        "is_static": true,
+        "has_code": true
+      },
+      {
+        "name": "RestoreInAppPurchases",
+        "signature": "()V",
+        "access_flags": "0x9",
+        "is_native": false,
+        "is_static": true,
+        "has_code": true
+      },
+      {
+        "name": "RestoreMP3State",
+        "signature": "()V",
+        "access_flags": "0x9",
+        "is_native": false,
+        "is_static": true,
+        "has_code": true
+      },
+      {
+        "name": "RestrictOrientation",
+        "signature": "(ZZZZZ)V",
+        "access_flags": "0x9",
+        "is_native": false,
+        "is_static": true,
+        "has_code": true
+      },
+      {
+        "name": "Resume",
+        "signature": "(I)V",
+        "access_flags": "0x109",
+        "is_native": true,
+        "is_static": true,
+        "has_code": false
+      },
+      {
+        "name": "ResumeMP3",
+        "signature": "()V",
+        "access_flags": "0x9",
+        "is_native": false,
+        "is_static": true,
+        "has_code": true
+      },
+      {
+        "name": "SendAchievement",
+        "signature": "(Ljava/lang/String;F)V",
+        "access_flags": "0x9",
+        "is_native": false,
+        "is_static": true,
+        "has_code": true
+      },
+      {
+        "name": "SendHighScore",
+        "signature": "(Ljava/lang/String;I)V",
+        "access_flags": "0x9",
+        "is_native": false,
+        "is_static": true,
+        "has_code": true
+      },
+      {
+        "name": "SetAchievementsAvailable",
+        "signature": "(Z)V",
+        "access_flags": "0x109",
+        "is_native": true,
+        "is_static": true,
+        "has_code": false
+      },
+      {
+        "name": "SetKeyValue",
+        "signature": "(IILjava/lang/String;)V",
+        "access_flags": "0x109",
+        "is_native": true,
+        "is_static": true,
+        "has_code": false
+      },
+      {
+        "name": "SetLaunchedFromPlayer",
+        "signature": "(Ljava/lang/String;Z)V",
+        "access_flags": "0x9",
+        "is_native": false,
+        "is_static": true,
+        "has_code": true
+      },
+      {
+        "name": "SetMP3Volume",
+        "signature": "(F)V",
+        "access_flags": "0x9",
+        "is_native": false,
+        "is_static": true,
+        "has_code": true
+      },
+      {
+        "name": "SetThreadPriority",
+        "signature": "(I)V",
+        "access_flags": "0x9",
+        "is_native": false,
+        "is_static": true,
+        "has_code": true
+      },
+      {
+        "name": "ShowLogin",
+        "signature": "(Ljava/lang/String;Ljava/lang/String;I)V",
+        "access_flags": "0x9",
+        "is_native": false,
+        "is_static": true,
+        "has_code": true
+      },
+      {
+        "name": "ShowMessage",
+        "signature": "(Ljava/lang/String;)V",
+        "access_flags": "0x9",
+        "is_native": false,
+        "is_static": true,
+        "has_code": true
+      },
+      {
+        "name": "ShowMessageAsync",
+        "signature": "(Ljava/lang/String;I)V",
+        "access_flags": "0x9",
+        "is_native": false,
+        "is_static": true,
+        "has_code": true
+      },
+      {
+        "name": "ShowQuestion",
+        "signature": "(Ljava/lang/String;)I",
+        "access_flags": "0x9",
+        "is_native": false,
+        "is_static": true,
+        "has_code": true
+      },
+      {
+        "name": "ShowQuestionAsync",
+        "signature": "(Ljava/lang/String;I)V",
+        "access_flags": "0x9",
+        "is_native": false,
+        "is_static": true,
+        "has_code": true
+      },
+      {
+        "name": "Startup",
+        "signature": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;I)V",
+        "access_flags": "0x109",
+        "is_native": true,
+        "is_static": true,
+        "has_code": false
+      },
+      {
+        "name": "StopMP3",
+        "signature": "()V",
+        "access_flags": "0x9",
+        "is_native": false,
+        "is_static": true,
+        "has_code": true
+      },
+      {
+        "name": "StoreMP3State",
+        "signature": "()V",
+        "access_flags": "0x9",
+        "is_native": false,
+        "is_static": true,
+        "has_code": true
+      },
+      {
+        "name": "TouchEvent",
+        "signature": "(IIFF)V",
+        "access_flags": "0x109",
+        "is_native": true,
+        "is_static": true,
+        "has_code": false
+      },
+      {
+        "name": "UsingGL2",
+        "signature": "()I",
+        "access_flags": "0x9",
+        "is_native": false,
+        "is_static": true,
+        "has_code": true
+      },
+      {
+        "name": "WaitForVsync",
+        "signature": "()V",
+        "access_flags": "0x9",
+        "is_native": false,
+        "is_static": true,
+        "has_code": true
+      },
+      {
+        "name": "access$000",
+        "signature": "(Ljava/net/HttpURLConnection;)Ljava/lang/String;",
+        "access_flags": "0x1008",
+        "is_native": false,
+        "is_static": true,
+        "has_code": true
+      },
+      {
+        "name": "analyticsEvent",
+        "signature": "(Ljava/lang/String;)V",
+        "access_flags": "0x9",
+        "is_native": false,
+        "is_static": true,
+        "has_code": true
+      },
+      {
+        "name": "analyticsEventExt",
+        "signature": "(Ljava/lang/String;[Ljava/lang/String;)V",
+        "access_flags": "0x9",
+        "is_native": false,
+        "is_static": true,
+        "has_code": true
+      },
+      {
+        "name": "callreward",
+        "signature": "(IILjava/lang/String;)V",
+        "access_flags": "0x109",
+        "is_native": true,
+        "is_static": true,
+        "has_code": false
+      },
+      {
+        "name": "canFlip",
+        "signature": "()Z",
+        "access_flags": "0x109",
+        "is_native": true,
+        "is_static": true,
+        "has_code": false
+      },
+      {
+        "name": "checkFBInitialised",
+        "signature": "(Ljava/lang/String;)Z",
+        "access_flags": "0xa",
+        "is_native": false,
+        "is_static": true,
+        "has_code": true
+      },
+      {
+        "name": "cloudStringSave",
+        "signature": "(Ljava/lang/String;Ljava/lang/String;I)V",
+        "access_flags": "0x9",
+        "is_native": false,
+        "is_static": true,
+        "has_code": true
+      },
+      {
+        "name": "cloudSynchronise",
+        "signature": "(I)V",
+        "access_flags": "0x9",
+        "is_native": false,
+        "is_static": true,
+        "has_code": true
+      },
+      {
+        "name": "dsListAddInt",
+        "signature": "(II)V",
+        "access_flags": "0x109",
+        "is_native": true,
+        "is_static": true,
+        "has_code": false
+      },
+      {
+        "name": "dsListAddString",
+        "signature": "(ILjava/lang/String;)V",
+        "access_flags": "0x109",
+        "is_native": true,
+        "is_static": true,
+        "has_code": false
+      },
+      {
+        "name": "dsListCreate",
+        "signature": "()I",
+        "access_flags": "0x109",
+        "is_native": true,
+        "is_static": true,
+        "has_code": false
+      },
+      {
+        "name": "dsMapAddInt",
+        "signature": "(ILjava/lang/String;I)V",
+        "access_flags": "0x109",
+        "is_native": true,
+        "is_static": true,
+        "has_code": false
+      },
+      {
+        "name": "dsMapAddString",
+        "signature": "(ILjava/lang/String;Ljava/lang/String;)V",
+        "access_flags": "0x109",
+        "is_native": true,
+        "is_static": true,
+        "has_code": false
+      },
+      {
+        "name": "dsMapCreate",
+        "signature": "()I",
+        "access_flags": "0x109",
+        "is_native": true,
+        "is_static": true,
+        "has_code": false
+      },
+      {
+        "name": "getGuiHeight",
+        "signature": "()I",
+        "access_flags": "0x109",
+        "is_native": true,
+        "is_static": true,
+        "has_code": false
+      },
+      {
+        "name": "getGuiWidth",
+        "signature": "()I",
+        "access_flags": "0x109",
+        "is_native": true,
+        "is_static": true,
+        "has_code": false
+      },
+      {
+        "name": "iCadeEventDispatch",
+        "signature": "(IZ)V",
+        "access_flags": "0x109",
+        "is_native": true,
+        "is_static": true,
+        "has_code": false
+      },
+      {
+        "name": "initGLFuncs",
+        "signature": "(I)I",
+        "access_flags": "0x109",
+        "is_native": true,
+        "is_static": true,
+        "has_code": false
+      },
+      {
+        "name": "isNetworkConnected",
+        "signature": "()Z",
+        "access_flags": "0x9",
+        "is_native": false,
+        "is_static": true,
+        "has_code": true
+      },
+      {
+        "name": "jCreateDsMap",
+        "signature": "([Ljava/lang/String;[Ljava/lang/String;[D)I",
+        "access_flags": "0x109",
+        "is_native": true,
+        "is_static": true,
+        "has_code": false
+      },
+      {
+        "name": "onItemPurchase",
+        "signature": "(Ljava/lang/String;I)V",
+        "access_flags": "0x109",
+        "is_native": true,
+        "is_static": true,
+        "has_code": false
+      },
+      {
+        "name": "powersaveEnable",
+        "signature": "(Z)V",
+        "access_flags": "0x9",
+        "is_native": false,
+        "is_static": true,
+        "has_code": true
+      },
+      {
+        "name": "registerGamepadConnected",
+        "signature": "(III)V",
+        "access_flags": "0x109",
+        "is_native": true,
+        "is_static": true,
+        "has_code": false
+      },
+      {
+        "name": "setSystemUIVisibilityFlags",
+        "signature": "(I)V",
+        "access_flags": "0x9",
+        "is_native": false,
+        "is_static": true,
+        "has_code": true
+      }
+    ],
+    "virtual_methods": []
+  },
+  "native_method_count": 48,
+  "java_method_count": 99
+}

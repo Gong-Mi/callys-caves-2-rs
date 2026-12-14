@@ -1450,8 +1450,11 @@
       "instance_fields_count": 0,
       "direct_methods_count": 147,
       "virtual_methods_count": 0,
-      "re_status": "stub_only_probe",
-      "stub_path": "reconstruction/live-mem/shell32/stubsrc/com/yoyogames/runner/RunnerJNILib.java"
+      "re_status": "jni_surface_extracted",
+      "stub_path": "reconstruction/live-mem/shell32/stubsrc/com/yoyogames/runner/RunnerJNILib.java",
+      "bridge_artifact": "reconstruction/reverse-v1/java/runner_jni_bridge.json",
+      "native_method_count": 48,
+      "java_method_count": 99
     }
   ]
 }
