@@ -14,15 +14,22 @@
       "address_range": "0x28d19c-0x28d1dc (B1 allocation half, 244 B block starts here)",
       "translation_source": "src/spine_read_animations.c",
       "semantics": "events = Json_getItem(tree, \"events\"); NULL -> return NULL with no writes. count = events->unk_0c (Json size); data+0x2c = count BEFORE _malloc(count<<2, SkeletonJson.c tag, 1028); child = events->child (loaded after _malloc); data+0x30 = array (published even when child==NULL); return child.",
-      "keys": ["events"],
+      "keys": [
+        "events"
+      ],
       "malloc_anchors": [
-        {"site": "0x28d1cc", "line": 1028, "size": "count << 2 (32-bit wrap)"}
+        {
+          "site": "0x28d1cc",
+          "line": 1028,
+          "size": "count << 2 (32-bit wrap)"
+        }
       ],
       "quirks": [
         "0x28d1b0 beq 0x28d290: absent key skips to B2 with neither count nor array written",
         "0x28d1c0 str r0,[r9,#0x2c] executes before 0x28d1cc _malloc",
         "0x28d1d8 str r0,[r9,#0x30] executes before the 0x28d1dc child==NULL branch, so an empty child list still publishes count+array"
-      ]
+      ],
+      "translation_source_sha256": "d2aebd3c6b2cd70e223a61f6ac211a606256885eed0f8003b5be814f6fb4bbb2"
     },
     {
       "name": "readSkeletonData_eventsSegment",
@@ -30,17 +37,31 @@
       "address_range": "0x28d19c-0x28d290 (B1 whole block, 244 B / 61 insns)",
       "translation_source": "src/spine_read_animations.c",
       "semantics": "eventsArray first (malloc 1028). Then one spEventData per child of the events node: name argument is child->name (+0x1c, the Json member key — there is NO Json_getString(\"name\") in this build); intValue = Json_getInt(child,\"int\",0) -> +0x04; floatValue = Json_getFloat(child,\"float\",0.0f) -> +0x08 (softfp bits); stringValue = Json_getString(child,\"string\",0), and when non-NULL a _malloc(strlen+1, tag, 1034)+strcpy copy -> +0x0c. Each record is published into the reloaded data->events array at a byte cursor (+=4), then child = child->next.",
-      "keys": ["events", "int", "float", "string"],
+      "keys": [
+        "events",
+        "int",
+        "float",
+        "string"
+      ],
       "malloc_anchors": [
-        {"site": "0x28d1cc", "line": 1028, "size": "eventsCount << 2"},
-        {"site": "0x28d268", "line": 1034, "size": "strlen(string_value) + 1"}
+        {
+          "site": "0x28d1cc",
+          "line": 1028,
+          "size": "eventsCount << 2"
+        },
+        {
+          "site": "0x28d268",
+          "line": 1034,
+          "size": "strlen(string_value) + 1"
+        }
       ],
       "quirks": [
         "loop head 0x28d20c; back edge 0x28d28c bne 0x28d20c",
         "loop is driven by the child linked list (0x28d284 ldr r4,[r4]; 0x28d288 cmp; 0x28d28c bne), never by the declared count",
         "data->events base is re-read after every creator/JSON/strlen/strcpy call (0x28d278)",
         "no error path in this block: no setError, no dispose, no NULL check on spEventData_create"
-      ]
+      ],
+      "translation_source_sha256": "d2aebd3c6b2cd70e223a61f6ac211a606256885eed0f8003b5be814f6fb4bbb2"
     },
     {
       "name": "readSkeletonData_animationsArray",
@@ -48,9 +69,15 @@
       "address_range": "0x28d290-0x28d2d4 (B2, 68 B / 17 insns)",
       "translation_source": "src/spine_read_animations.c",
       "semantics": "animations = Json_getItem(tree, \"animations\"); NULL -> return NULL (parent goes to 0x28e7a4 Json_dispose + return data). count = animations->unk_0c; array = _malloc(count<<2, tag, 1043); child = animations->child (loaded after _malloc); data+0x38 = array (published even when child==NULL); str child -> [sp,#0x1c]; return child. data+0x34 (animationsCount) is NOT written here.",
-      "keys": ["animations"],
+      "keys": [
+        "animations"
+      ],
       "malloc_anchors": [
-        {"site": "0x28d2bc", "line": 1043, "size": "animationsCount << 2"}
+        {
+          "site": "0x28d2bc",
+          "line": 1043,
+          "size": "animationsCount << 2"
+        }
       ],
       "quirks": [
         "0x28d2a4 beq 0x28e7a4: absent key ends the segment with no writes",
@@ -58,7 +85,8 @@
         "0x28d2cc str r0,[r9,#0x38]: array published before the 0x28d2d0 child==NULL branch",
         "0x28d2d0 beq-not-taken falls straight through into B3's preamble (the only entry to 0x28d2d4)",
         "animationsCount (+0x34) is incremented per animation at 0x28e784, not initialised here"
-      ]
+      ],
+      "translation_source_sha256": "d2aebd3c6b2cd70e223a61f6ac211a606256885eed0f8003b5be814f6fb4bbb2"
     },
     {
       "name": "readSkeletonData_animationFrameInit",
@@ -66,14 +94,20 @@
       "address_range": "0x28d2d4-0x28d314 (B3 preamble, 17 of B3's 56 insns; the block ends at 0x28d3b4)",
       "translation_source": "src/spine_read_animations.c",
       "semantics": "Executed ONCE per animations array, on B2's fall-through, and never re-entered: the outer loop's back edge is 0x28e79c bne 0x28d318, i.e. it re-enters at the lookup half. Caches four key literals into the frame: +0x4c \"bones\" (pool 0x28c9f8 / add 0x28d2e4 -> 0x357b88), +0x50 \"slots\" (0x28c9fc / 0x28d2f0 -> 0x357b90), +0x54 \"ik\" (0x28ca00 / 0x28d2f8 -> 0x357bfc), +0x58 \"transform\" (0x28ca04 / 0x28d300 -> 0x357c48). Writes 0x55555556 into +0x48 ([sp,#0x60]) from movw 0x5556 (0x28d2d8) + movt 0x5555 (0x28d2e0). Spills data (r9) into +0x00 ([sp,#0x18]) and the spSkeletonJson pointer (r8) into +0x08 ([sp,#0x20]). No allocation, no Json access, no branch.",
-      "keys": ["bones", "slots", "ik", "transform"],
+      "keys": [
+        "bones",
+        "slots",
+        "ik",
+        "transform"
+      ],
       "malloc_anchors": [],
       "quirks": [
         "0x28d304 str r1,[sp,#0x60] is the ONLY write of 0x55555556 in the whole 13044-byte function",
         "0x28d310 str r9,[sp,#0x18] / 0x28d314 str r8,[sp,#0x20] are register spills for later blocks (0x28e774, 0x28ea48/0x28ea50); not data products of this block",
         "the frame slice's +0x24/+0x28/+0x30/+0x3c/+0x40/+0x44/+0x5c slots belong to later blocks (B5+ and the deform error path) and are never touched here",
         "no malloc: B3/B3b/B4 request no memory, so no tag/line assertion applies to them"
-      ]
+      ],
+      "translation_source_sha256": "d2aebd3c6b2cd70e223a61f6ac211a606256885eed0f8003b5be814f6fb4bbb2"
     },
     {
       "name": "readSkeletonData_animationKeys",
@@ -81,7 +115,16 @@
       "address_range": "0x28d318-0x28d3b0 (B3 lookup half; loop head 0x28d318, back edge 0x28e79c, 39 insns)",
       "translation_source": "src/spine_read_animations.c",
       "semantics": "Per animation: eight Json_getItem(animation_node, key) calls in address order with results stored to bones [sp,#0x30] (0x28d328), slots -> r4 (0x28d338), ik [sp,#0x34] (0x28d348), transform [sp,#0x38] (0x28d35c), paths [sp,#0x44] (0x28d370), deform [sp,#0x50] (0x28d384), drawOrder [sp,#0x28] (0x28d398), events [sp,#0x4c] (0x28d3ac). The first four use the cached literals from +0x4c..+0x58; the last four rebuild the literal from the pool each iteration (0x28d354/58 paths->0x357e5c, 0x28d368/6c deform->0x357de4, 0x28d37c/80 drawOrder->0x357e64, 0x28d390/94 events->0x357d94). Ends with 0x28d3a4 ldr r1,[sp,#0x28]; 0x28d3a8 cmp; 0x28d3b0 beq 0x28eb28. The slots node stays in r4 and is returned here because B4 re-reads r4 at 0x28d3e4 and 0x28d4c8.",
-      "keys": ["bones", "slots", "ik", "transform", "paths", "deform", "drawOrder", "events"],
+      "keys": [
+        "bones",
+        "slots",
+        "ik",
+        "transform",
+        "paths",
+        "deform",
+        "drawOrder",
+        "events"
+      ],
       "malloc_anchors": [],
       "quirks": [
         "loop head is inside this block (0x28d318), the preamble above is loop-invariant",
@@ -89,7 +132,8 @@
         "the lookup node is [sp,#0x1c], the animation node — NOT the root tree (root is [sp,#0x24])",
         "no NULL guard on the animation node; a NULL node would fault exactly as the original does",
         "no allocation and no error path"
-      ]
+      ],
+      "translation_source_sha256": "d2aebd3c6b2cd70e223a61f6ac211a606256885eed0f8003b5be814f6fb4bbb2"
     },
     {
       "name": "readSkeletonData_animationLegacyDrawOrder",
@@ -97,14 +141,17 @@
       "address_range": "0x28eb28-0x28eb40 (B3b, 24 B / 6 insns, out of line at the function tail)",
       "translation_source": "src/spine_read_animations.c",
       "semantics": "Reached only from 0x28d3b0 beq 0x28eb28 when the \"drawOrder\" lookup returned NULL. Re-runs Json_getItem(animation_node, \"draworder\") (pool 0x28eb24 / add 0x28eb30 -> 0x357e70, lowercase legacy key), stores the result UNCONDITIONALLY into [sp,#0x28] (0x28eb38), then b 0x28d3b4 (B4). No NULL test follows the store.",
-      "keys": ["draworder"],
+      "keys": [
+        "draworder"
+      ],
       "malloc_anchors": [],
       "quirks": [
         "store is unconditional: on a second miss it overwrites the slot with the NULL it already held",
         "Json_getItem compares case-insensitively (0x287414 bl strcasecmp@plt), so \"drawOrder\" and \"draworder\" are the same query and this retry can never find a node the first lookup missed",
         "with both spellings present, getItem returns the FIRST matching child in list order — not a priority for the camelCase key",
         "whole block is 6 insns with one bl and one b; nothing else is touched"
-      ]
+      ],
+      "translation_source_sha256": "d2aebd3c6b2cd70e223a61f6ac211a606256885eed0f8003b5be814f6fb4bbb2"
     },
     {
       "name": "readSkeletonData_animationTimelines",
@@ -112,7 +159,16 @@
       "address_range": "0x28d3b4-0x28d4ec (B4, 312 B / 78 insns)",
       "translation_source": "src/spine_read_animations.c",
       "semantics": "Sums a timeline count per animation group and calls spAnimation_create(animation_node->name, total), then zeroes the created record's +0x08 and publishes slots->child. Sum shape per instruction: bones = sum of child->unk_0c over bones->child chain (0x28d3d0..0x28d3e0, zero-fast paths 0x28ea80 when bones==NULL and 0x28ea40 when bones->child==NULL); slots = same over slots->child (0x28d3f8..0x28d408, skipped when r4==NULL); ik = ik->unk_0c once (0x28d418, no child loop); transform = transform->unk_0c once (0x28d42c); paths = sum over paths->child (0x28d44c..0x28d45c); deform = double loop over deform->child (skins) then skin->child (slots), summing slot->unk_0c (0x28d478..0x28d4a0); drawOrder and events each +1 when the node is non-NULL (0x28d4b4/0x28d4bc). Then 0x28d4c0 ldr r0,[r2,#0x1c] with r2=[sp,#0x1c] -> the animation member key; 0x28d4c4 bl spAnimation_create; 0x28d4d4 str r3(=0),[r0,#0x8]; if r4 != 0 then [sp,#0x2c] = r4->child (0x28d4dc/0x28d4e4) and the B5 loop is entered when that child is non-NULL.",
-      "keys": ["bones", "slots", "ik", "transform", "paths", "deform", "drawOrder", "events"],
+      "keys": [
+        "bones",
+        "slots",
+        "ik",
+        "transform",
+        "paths",
+        "deform",
+        "drawOrder",
+        "events"
+      ],
       "malloc_anchors": [],
       "quirks": [
         "0x28d3bc beq 0x28ea80 and 0x28d3c8 beq 0x28ea40 are out-of-line zero-total paths: 0x28ea80 ldr r3,[sp,#0x30] (bones==NULL -> 0), 0x28ea40 mov r3,r2 (child==NULL -> 0); both b 0x28d3e4",
@@ -122,7 +178,8 @@
         "create arguments: r0 = Json member key of the animation node (no Json_getString(\"name\")), r1 = the summed count",
         "0x28d4c8/0x28d4d8 beq 0x28d640: slots absent skips the sp+0x2c spill entirely, so a stale frame slot survives",
         "spAnimation_create's own body is a synthetic boundary here; +0x08 is written twice (creator: arg1 at 0x281304, then 0 at 0x28d4d4)"
-      ]
+      ],
+      "translation_source_sha256": "d2aebd3c6b2cd70e223a61f6ac211a606256885eed0f8003b5be814f6fb4bbb2"
     }
   ],
   "spSkeletonData_layout_additions": {
@@ -230,5 +287,8 @@
     "receipt_schema": "cally-animations-b3b4-check/1",
     "receipt": "harness/receipts/animations_b3b4_check-*.json"
   },
-  "depends_on": ["json_interface", "spine_alloc"]
+  "depends_on": [
+    "json_interface",
+    "spine_alloc"
+  ]
 }

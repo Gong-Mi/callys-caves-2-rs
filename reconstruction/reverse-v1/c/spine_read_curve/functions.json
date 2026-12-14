@@ -24,10 +24,21 @@
         "argument_contract": "element 0..3 → cx1,cy1,cx2,cy2 of spCurveTimeline_setCurve(self, frameIndex, cx1, cy1, cx2, cy2) (6 AAPCS words: r0,r1,r2,r3,[sp],[sp,#4])",
         "string_match": "case-SENSITIVE strcmp at 0x28b398 (unlike Json_getItem's strcasecmp key lookup); \"STEPPED\"/\"catmullrom\"/\"\" are silently ignored"
       },
-      "keys": ["curve", "stepped"],
+      "keys": [
+        "curve",
+        "stepped"
+      ],
       "key_literals": {
-        "curve": {"va": "0x357aec", "pool_word": "0x28b3f4", "add_site": "0x28b360"},
-        "stepped": {"va": "0x357af4", "pool_word": "0x28b3f8", "add_site": "0x28b394"}
+        "curve": {
+          "va": "0x357aec",
+          "pool_word": "0x28b3f4",
+          "add_site": "0x28b360"
+        },
+        "stepped": {
+          "va": "0x357af4",
+          "pool_word": "0x28b3f8",
+          "add_site": "0x28b394"
+        }
       },
       "quirks": [
         "absent 'curve' (0x28b36c beq 0x28b384): plain return, no timeline write, no allocation",
@@ -36,16 +47,50 @@
         "no NULL guard on curve->child before the +0x18 load at 0x28b3c8 — a zero-element curve array faults (proven by fixture/check.c -DCURVE_NULL_PROBE: qemu exit -11)"
       ],
       "callers": [
-        {"site": "0x28d7d0", "timeline": "spTranslateTimeline", "arg_form": "r0=frame r1=timeline r2=index (after spTranslateTimeline_setFrame)"},
-        {"site": "0x28d9b0", "timeline": "spColorTimeline", "arg_form": "r0=frame r1=timeline r2=index (after spColorTimeline_setFrame)"},
-        {"site": "0x28daf0", "timeline": "spRotateTimeline", "arg_form": "r0=frame r1=timeline r2=index (after spRotateTimeline_setFrame)"},
-        {"site": "0x28dc48", "timeline": "spIkConstraintTimeline", "arg_form": "r0=frame r1=timeline r2=index (after spIkConstraintTimeline_setFrame)"},
-        {"site": "0x28de0c", "timeline": "spTransformConstraintTimeline", "arg_form": "r0=frame r1=timeline r2=index (after spTransformConstraintTimeline_setFrame)"},
-        {"site": "0x28dff4", "timeline": "spPathConstraintPositionTimeline", "arg_form": "r0=frame r1=timeline r2=index (after spPathConstraintPositionTimeline_setFrame)"},
-        {"site": "0x28e2a8", "timeline": "spDeformTimeline", "arg_form": "r0=frame r1=timeline r2=index (after spDeformTimeline_setFrame)"},
-        {"site": "0x28e9b0", "timeline": "spPathConstraintMixTimeline", "arg_form": "r0=frame r1=timeline r2=index (after spPathConstraintMixTimeline_setFrame)"}
+        {
+          "site": "0x28d7d0",
+          "timeline": "spTranslateTimeline",
+          "arg_form": "r0=frame r1=timeline r2=index (after spTranslateTimeline_setFrame)"
+        },
+        {
+          "site": "0x28d9b0",
+          "timeline": "spColorTimeline",
+          "arg_form": "r0=frame r1=timeline r2=index (after spColorTimeline_setFrame)"
+        },
+        {
+          "site": "0x28daf0",
+          "timeline": "spRotateTimeline",
+          "arg_form": "r0=frame r1=timeline r2=index (after spRotateTimeline_setFrame)"
+        },
+        {
+          "site": "0x28dc48",
+          "timeline": "spIkConstraintTimeline",
+          "arg_form": "r0=frame r1=timeline r2=index (after spIkConstraintTimeline_setFrame)"
+        },
+        {
+          "site": "0x28de0c",
+          "timeline": "spTransformConstraintTimeline",
+          "arg_form": "r0=frame r1=timeline r2=index (after spTransformConstraintTimeline_setFrame)"
+        },
+        {
+          "site": "0x28dff4",
+          "timeline": "spPathConstraintPositionTimeline",
+          "arg_form": "r0=frame r1=timeline r2=index (after spPathConstraintPositionTimeline_setFrame)"
+        },
+        {
+          "site": "0x28e2a8",
+          "timeline": "spDeformTimeline",
+          "arg_form": "r0=frame r1=timeline r2=index (after spDeformTimeline_setFrame)"
+        },
+        {
+          "site": "0x28e9b0",
+          "timeline": "spPathConstraintMixTimeline",
+          "arg_form": "r0=frame r1=timeline r2=index (after spPathConstraintMixTimeline_setFrame)"
+        }
       ],
-      "check": "tools/check_curve.py + fixture/check.c — 4 configs (O0/O2/O3/ubsan) x 9 tests green, 8 named teeth, missing-body compile refusal, zero-element SIGSEGV probe; receipt harness/receipts/curve_check-20261108T103809.json"
+      "check": "tools/check_curve.py + fixture/check.c — 4 configs (O0/O2/O3/ubsan) x 9 tests green, 8 named teeth, missing-body compile refusal, zero-element SIGSEGV probe; receipt harness/receipts/curve_check-20261108T103809.json",
+      "translation_source": "src/spine_read_curve.c",
+      "translation_source_sha256": "f5d19218f2f7a1bb099068dd83584b80da6514f969ab89dd39c6c8ab70585c0b"
     }
   ],
   "json_layout_used": {

@@ -103,7 +103,8 @@
         "B14 reuses [sp+0x50] for the malloc tag (0x28e0a0) after loading the deform node from it, so the tag literal replaces the map pointer in that slot.",
         "The frame loop is skipped entirely when the attachment node has no child (0x28e180 beq 0x28e2c4), but the buffer is still allocated and freed and the timeline is still published with an all-zero frames array.",
         "The weight/bone stream pointer at +0x14 is only compared against NULL; no element is dereferenced anywhere in B14/B14b."
-      ]
+      ],
+      "translation_source_sha256": "e7dbca90ce9ea97705a0722a5a5644c63fd7d1384c443b7e120f5e0f9cbf0d26"
     },
     {
       "name": "readSkeletonData_deformVertexFloatCount / readSkeletonData_deformWeightedDivide3",
@@ -124,7 +125,8 @@
         "question": "census §7 open #8: the [sp+0x60] 0x55555556 constant — who else reads it and what is its signedness",
         "answer": "Exactly one writer (B3: 0x28d2d8 movw r1,#0x5556 ; 0x28d2e0 movt r1,#0x5555 ; 0x28d304 str r1,[sp,#0x60]) and exactly one reader in the whole 13044-byte function (0x28e128 ldrne r1,[sp,#0x60]). B13 and B17 never touch it. The sequence smull + sub ... asr#31 is signed division by 3 truncating toward zero; the checker proves C's `/ 3` equals a bit-exact smull model over 25 values including INT_MIN and INT_MAX. INT_MIN -> 2*(-715827882) = -1431655764, and the lsl#2 byte size wraps to 0xAAAAAAB0.",
         "status": "CLOSED"
-      }
+      },
+      "translation_source_sha256": "e7dbca90ce9ea97705a0722a5a5644c63fd7d1384c443b7e120f5e0f9cbf0d26"
     },
     {
       "name": "readSkeletonData_deformTimelineFrames",
@@ -150,7 +152,8 @@
         "The non-weighted base addend runs over the WHOLE floatCount-float buffer, including the zero-filled prefix and tail, not just the copied elements. frame_base_add pins this with base 10/20/30/40 and deltas 1/2 -> 10,20,31,42.",
         "When the vertices key is absent and the attachment is non-weighted, the buffer is left at its previous contents but is not the published pointer; setFrame receives attachment+0x1c instead.",
         "There is no bounds check between the JSON array length and floatCount: a longer array writes past the buffer and makes (floatCount-written) negative, i.e. a huge tail memset. The fixture never drives that shape; the mutants are designed so this unbounded path is not hit before a named assertion fires."
-      ]
+      ],
+      "translation_source_sha256": "e7dbca90ce9ea97705a0722a5a5644c63fd7d1384c443b7e120f5e0f9cbf0d26"
     },
     {
       "name": "readSkeletonData_drawOrderSlotNotFound",
@@ -164,7 +167,13 @@
       "semantics": "spAnimation_dispose(animation) (0x28e8b8..0x28e8bc) -> name = Json_getString(offsetsNode,\"slot\",0) (0x28e8c4..0x28e8cc) -> _spSkeletonJson_setError(parser, NULL, \"Slot not found: \", name) (0x28e8d0..0x28e8e4) -> spSkeletonData_dispose(data) (0x28da48) -> return 0.",
       "json_argument": "0x28e8d4 mov r1,#0 — the NULL form. Not the root tree, not the offsets node: the checker's e6_json_argument mutant proves Json_dispose is never called on the node (free_hits(node)==0).",
       "caller_correction": "The task/census heading calls this the deform-path error. Measured: the ONLY predecessor of 0x28e8ac in the whole function is 0x28e464 `beq 0x28e8ac` in the drawOrder offsets loop, after 0x28e45c cmn r0,#1 found findSlotIndex == -1. The deform family stores that result at [sp+0x3c] and never tests it. The register context read from B15: r11 = [sp+0x38] = animation (stored at 0x28e3b0), r8 = [sp+0x20] = parser, r7 = the failing offsets array element, [sp+0x34] = the \"slot\" literal (materialised at 0x28e384/0x28e394 from pool 0x28ead8 -> 0x357f54).",
-      "message_literal": {"va": "0x357e7c", "pool_word": "0x28eb0c", "add_site": "0x28e8d8", "text": "Slot not found: "}
+      "message_literal": {
+        "va": "0x357e7c",
+        "pool_word": "0x28eb0c",
+        "add_site": "0x28e8d8",
+        "text": "Slot not found: "
+      },
+      "translation_source_sha256": "e7dbca90ce9ea97705a0722a5a5644c63fd7d1384c443b7e120f5e0f9cbf0d26"
     }
   ],
   "layout_additions": {

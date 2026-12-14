@@ -24,11 +24,32 @@
       },
       "semantics": "if bonesJson == NULL (0x28d640..0x28d648) or bonesJson->child == NULL (0x28d64c..0x28d658) return 1. Five key pointers are materialised once (0x28d65c..0x28d694): \"rotate\" -> [sp+0x3c], \"scale\" -> [sp+0x40], \"translate\" -> [sp+0x48], \"shear\" -> [sp+0x54], \"time\" -> [sp+0x30]. Loop over bone nodes: boneIndex = spSkeletonData_findBoneIndex(data, boneNode->name) (0x28d698..0x28d6a0); -1 (0x28d6a4 cmn r0,#1) -> E2; timelineNode = boneNode->child, NULL -> next bone. Per timeline node: type = timelineNode->name (+0x1c) and a strcmp chain rotate (0x28d6cc) / scale (0x28d6e0) / translate (0x28d6f4) / shear (0x28d708); no match -> E3 (0x28d71c). Branch priority rotate -> translate -> scale -> shear. Back edges: 0x28d824 timelineNode = timelineNode->next, 0x28d834 boneNode = boneNode->next (r6 restored from [sp+0x58] because B10 clobbers it).",
       "key_literals": {
-        "rotate": {"va": "0x357ec8", "pool_word": "0x28ca2c", "add_site": "0x28d664"},
-        "scale": {"va": "0x357ed0", "pool_word": "0x28ca30", "add_site": "0x28d670"},
-        "translate": {"va": "0x357ed8", "pool_word": "0x28ca34", "add_site": "0x28d678"},
-        "shear": {"va": "0x357ee4", "pool_word": "0x28ca38", "add_site": "0x28d680"},
-        "time": {"va": "0x34c1d4", "pool_word": "0x28ca3c", "add_site": "0x28d688", "note": "stored to [sp+0x30], overwriting the bones-node spill"}
+        "rotate": {
+          "va": "0x357ec8",
+          "pool_word": "0x28ca2c",
+          "add_site": "0x28d664"
+        },
+        "scale": {
+          "va": "0x357ed0",
+          "pool_word": "0x28ca30",
+          "add_site": "0x28d670"
+        },
+        "translate": {
+          "va": "0x357ed8",
+          "pool_word": "0x28ca34",
+          "add_site": "0x28d678"
+        },
+        "shear": {
+          "va": "0x357ee4",
+          "pool_word": "0x28ca38",
+          "add_site": "0x28d680"
+        },
+        "time": {
+          "va": "0x34c1d4",
+          "pool_word": "0x28ca3c",
+          "add_site": "0x28d688",
+          "note": "stored to [sp+0x30], overwriting the bones-node spill"
+        }
       },
       "bone_index_source": {
         "finding": "NOT a pointer scan and NOT spSkeletonData_findBone (0x28afbc, returns a pointer). The block calls the distinct .dynsym symbol spSkeletonData_findBoneIndex at 0x28b018 (bl at 0x28d6a0, word 0xebfff65c) and compares the result with -1 (0x28d6a4 cmn r0,#1).",
@@ -42,7 +63,8 @@
         "the bone node spill at [sp+0x58] is written only when the bone has timeline children (0x28d6b8 strne): B10 uses r6 as a scratch key register",
         "the 0x28d730..0x28d73c fall-through into B6b (s16 = 1.0, r4 = 0) is unreachable in the original: every matching type has already branched",
         "the original performs all four strcmps before branching; the C if-chain is equivalent because the four literals are distinct"
-      ]
+      ],
+      "translation_source_sha256": "899f3068f92b3fd88384a67d077346d27c42179eb43adc9ddf2ce7669b4c82b2"
     },
     {
       "name": "readSkeletonData_boneXYTimeline",
@@ -62,11 +84,28 @@
       },
       "semantics": "frame = timelineJson->child (0x28d740); timeline->boneIndex (+0x14) = boneIndex (0x28d744); no frames -> tail (0x28d74c). Frame loop head 0x28d768 with frameIndex = 0 set at 0x28d754: time, x, y through Json_getFloat; s17 = x*s16 (0x28d79c), s15 = s16*y (0x28d7b8); setFrame(timeline, frameIndex, time, x*s16, y*s16) with x in r3 and y at [sp]; then readCurve(frame, timeline, frameIndex); frame = frame->next; ++frameIndex.",
       "tail": "0x28d7e4..0x28d820: declared = Json+0x0c; wordIndex = (declared-1)*3 (`sub r2,r2,#1` then `add r2,r2,r2,lsl#1`); animation->timelineCount = count+1; timelines[count] = timeline; last = frames[wordIndex] (frames at +0x10, `add r3,r3,r2,lsl#2`); animation->duration = (duration > last) ? duration : last.",
-      "keys": ["time", "x", "y"],
+      "keys": [
+        "time",
+        "x",
+        "y"
+      ],
       "key_literals": {
-        "time": {"va": "0x34c1d4", "slot": "[sp+0x30]"},
-        "x": {"va": "0x33087c", "pool_word": "0x28ca40", "add_site": "0x28d75c", "register": "r10"},
-        "y": {"va": "0x330880", "pool_word": "0x28ca44", "add_site": "0x28d760", "slot": "[sp+0x2c]"}
+        "time": {
+          "va": "0x34c1d4",
+          "slot": "[sp+0x30]"
+        },
+        "x": {
+          "va": "0x33087c",
+          "pool_word": "0x28ca40",
+          "add_site": "0x28d75c",
+          "register": "r10"
+        },
+        "y": {
+          "va": "0x330880",
+          "pool_word": "0x28ca44",
+          "add_site": "0x28d760",
+          "slot": "[sp+0x2c]"
+        }
       },
       "setframe_abi": "spTranslateTimeline_setFrame(timeline, frameIndex, time, x, y): r0=timeline, r1=frameIndex, r2=time, r3=x, [sp]=y (softfp; the original vmov r3,s17 and vstr s15,[sp]). One call site (0x28d7c0) serves translate, scale AND shear: spScaleTimeline_setFrame (0x282b1c) and spShearTimeline_setFrame (0x282b38) are 4-byte `b spTranslateTimeline_setFrame` thunks.",
       "frame_stride": "3 floats per frame: frames[i*3+0]=time, [+1]=x, [+2]=y (real setter 0x282ad4: 0x282ae8 `add r1,r0,r1,lsl#2` after 0x282ad4 `add r1,r1,r1,lsl#1`). The tail reads frames[3*(declared-1)].",
@@ -74,7 +113,8 @@
         "the frame loop is driven by the child list, while the tail indexes frames[3*(declared-1)]; a short child list leaves never-written slots, declared == 0 reads frames[0xFFFFFFFD]",
         "x is evaluated before y and multiplied as x*s16, y as s16*y (operand order preserved because VFP NaN quieting depends on it)",
         "the timeline record's +0x14 is written before the frame==NULL test (0x28d744 precedes 0x28d748)"
-      ]
+      ],
+      "translation_source_sha256": "899f3068f92b3fd88384a67d077346d27c42179eb43adc9ddf2ce7669b4c82b2"
     },
     {
       "name": "readSkeletonData_boneRotateTimeline",
@@ -94,13 +134,27 @@
       "semantics": "timeline = spRotateTimeline_create(timelineJson->unk_0c) (0x28da74/0x28da78); frame = timelineJson->child (0x28da7c); timeline->boneIndex (+0x14) = boneIndex (0x28da88); no frames -> tail. Frame loop head 0x28daa8 with the index in r9: time = Json_getFloat(frame,\"time\",0), angle = Json_getFloat(frame,\"angle\",0); spRotateTimeline_setFrame(timeline, frameIndex, time, angle); readCurve(frame, timeline, frameIndex); frame = frame->next; ++frameIndex.",
       "frame_index_source": "r9 arrives as 0 from the dispatch: 0x28d6d0 `subs r9,r0,#0` writes the rotate strcmp result into r9 and the branch at 0x28d6d4 is taken only when it is 0. B10 has no explicit clear.",
       "tail": "0x28db0c..0x28db40: count = animation->timelineCount; duration; timelines = animation->timelines; declared = Json+0x0c; timelineCount = count+1; timelines[count] = timeline; last = frames[declared*2-2] (`add r3,r3,r2,lsl#3` then `vldr s15,[r3,#-8]`); duration = (duration > last) ? duration : last; b 0x28d824.",
-      "keys": ["time", "angle"],
+      "keys": [
+        "time",
+        "angle"
+      ],
       "key_literals": {
-        "time": {"va": "0x34c1d4", "pool_word": "0x28ea88", "add_site": "0x28da9c", "register": "r6/r7"},
-        "angle": {"va": "0x330884", "pool_word": "0x28ea8c", "add_site": "0x28daa0", "register": "r10"}
+        "time": {
+          "va": "0x34c1d4",
+          "pool_word": "0x28ea88",
+          "add_site": "0x28da9c",
+          "register": "r6/r7"
+        },
+        "angle": {
+          "va": "0x330884",
+          "pool_word": "0x28ea8c",
+          "add_site": "0x28daa0",
+          "register": "r10"
+        }
       },
       "setframe_abi": "spRotateTimeline_setFrame(timeline, frameIndex, time, angle): r0=timeline, r1=frameIndex, r2=time, r3=angle.",
-      "frame_stride": "2 floats per frame: frames[i*2+0]=time, [+1]=angle (real setter 0x282aac `add r1,r0,r1,lsl#3`, stores at [r1] and [r1,#4]). The tail reads frames[2*(declared-1)] via frames[declared*2] with a -8 byte displacement."
+      "frame_stride": "2 floats per frame: frames[i*2+0]=time, [+1]=angle (real setter 0x282aac `add r1,r0,r1,lsl#3`, stores at [r1] and [r1,#4]). The tail reads frames[2*(declared-1)] via frames[declared*2] with a -8 byte displacement.",
+      "translation_source_sha256": "899f3068f92b3fd88384a67d077346d27c42179eb43adc9ddf2ce7669b4c82b2"
     },
     {
       "name": "readSkeletonData_boneNotFound",
@@ -127,7 +181,8 @@
         "the json argument is the animation node, so this error path disposes part of the JSON tree — unlike E1 (r1 = 0, 0x28da38) and E3 (r4 = 0)",
         "the animation is disposed BEFORE the error text is formatted; the half-built skeleton data AFTER it",
         "the message copy is a line-90 SkeletonJson.c allocation through _malloc"
-      ]
+      ],
+      "translation_source_sha256": "899f3068f92b3fd88384a67d077346d27c42179eb43adc9ddf2ce7669b4c82b2"
     },
     {
       "name": "readSkeletonData_invalidTimelineTypeForBone",
@@ -153,7 +208,8 @@
       "quirks": [
         "the json argument is 0 even though the register is not cleared — a register-allocation artifact of the four-way strcmp fold, verified from the instruction stream",
         "the offending text is the timeline node's JSON member key, not a string value"
-      ]
+      ],
+      "translation_source_sha256": "899f3068f92b3fd88384a67d077346d27c42179eb43adc9ddf2ce7669b4c82b2"
     },
     {
       "name": "spSkeletonData_findBoneIndex",
@@ -173,18 +229,75 @@
         "the count is signed; a negative stored word behaves like an empty table",
         "the loop condition is i != count, not i < count (guarded by the count > 0 test)",
         "duplicate bone names resolve to the first index"
-      ]
+      ],
+      "translation_source_sha256": "899f3068f92b3fd88384a67d077346d27c42179eb43adc9ddf2ce7669b4c82b2"
     }
   ],
   "caller_blocks": [
-    {"block": "B6", "range": "0x28d640-0x28d740", "size": 256, "insns": 64, "role": "bones loop head + findBoneIndex + strcmp dispatch", "function": "readSkeletonData_boneTimelines"},
-    {"block": "B6b", "range": "0x28d740-0x28d840", "size": 256, "insns": 64, "role": "translate/scale/shear frame loop + publish tail + shared back edges", "function": "readSkeletonData_boneXYTimeline"},
-    {"block": "B9", "range": "0x28da54-0x28da74", "size": 32, "insns": 8, "role": "translate select: s16 = parser->scale; spTranslateTimeline_create; b 0x28d740", "function": "inlined in readSkeletonData_boneTimelines"},
-    {"block": "B10", "range": "0x28da74-0x28db48", "size": 212, "insns": 53, "role": "rotate timeline (time + angle) + publish tail", "function": "readSkeletonData_boneRotateTimeline"},
-    {"block": "B11", "range": "0x28db48-0x28db5c", "size": 20, "insns": 5, "role": "scale select: vmov.f32 s16,#1.0; spScaleTimeline_create; b 0x28d740", "function": "inlined in readSkeletonData_boneTimelines"},
-    {"block": "B11b", "range": "0x28dbb4-0x28dbc4", "size": 16, "insns": 4, "role": "shear select: spShearTimeline_create; vmov.f32 s16,#1.0; b 0x28d740", "function": "inlined in readSkeletonData_boneTimelines"},
-    {"block": "E2", "range": "0x28db5c-0x28db88", "size": 44, "insns": 11, "role": "\"Bone not found: \"", "function": "readSkeletonData_boneNotFound"},
-    {"block": "E3", "range": "0x28db88-0x28dbb4", "size": 44, "insns": 11, "role": "\"Invalid timeline type for a bone: \"", "function": "readSkeletonData_invalidTimelineTypeForBone"}
+    {
+      "block": "B6",
+      "range": "0x28d640-0x28d740",
+      "size": 256,
+      "insns": 64,
+      "role": "bones loop head + findBoneIndex + strcmp dispatch",
+      "function": "readSkeletonData_boneTimelines"
+    },
+    {
+      "block": "B6b",
+      "range": "0x28d740-0x28d840",
+      "size": 256,
+      "insns": 64,
+      "role": "translate/scale/shear frame loop + publish tail + shared back edges",
+      "function": "readSkeletonData_boneXYTimeline"
+    },
+    {
+      "block": "B9",
+      "range": "0x28da54-0x28da74",
+      "size": 32,
+      "insns": 8,
+      "role": "translate select: s16 = parser->scale; spTranslateTimeline_create; b 0x28d740",
+      "function": "inlined in readSkeletonData_boneTimelines"
+    },
+    {
+      "block": "B10",
+      "range": "0x28da74-0x28db48",
+      "size": 212,
+      "insns": 53,
+      "role": "rotate timeline (time + angle) + publish tail",
+      "function": "readSkeletonData_boneRotateTimeline"
+    },
+    {
+      "block": "B11",
+      "range": "0x28db48-0x28db5c",
+      "size": 20,
+      "insns": 5,
+      "role": "scale select: vmov.f32 s16,#1.0; spScaleTimeline_create; b 0x28d740",
+      "function": "inlined in readSkeletonData_boneTimelines"
+    },
+    {
+      "block": "B11b",
+      "range": "0x28dbb4-0x28dbc4",
+      "size": 16,
+      "insns": 4,
+      "role": "shear select: spShearTimeline_create; vmov.f32 s16,#1.0; b 0x28d740",
+      "function": "inlined in readSkeletonData_boneTimelines"
+    },
+    {
+      "block": "E2",
+      "range": "0x28db5c-0x28db88",
+      "size": 44,
+      "insns": 11,
+      "role": "\"Bone not found: \"",
+      "function": "readSkeletonData_boneNotFound"
+    },
+    {
+      "block": "E3",
+      "range": "0x28db88-0x28dbb4",
+      "size": 44,
+      "insns": 11,
+      "role": "\"Invalid timeline type for a bone: \"",
+      "function": "readSkeletonData_invalidTimelineTypeForBone"
+    }
   ],
   "layout_additions": {
     "bone_timeline_record": "+0x00 uint32 type, +0x04 void* vtable, +0x08 float* curves ((frameCount-1)*19, _spCurveTimeline_init 0x2816d8), +0x0c int32 frameFloatCount (= frameCount*frameStep, 0x282a60/0x282a70), +0x10 float* frames (0x282a74/0x282a78), +0x14 int32 boneIndex (written ONLY by this family: 0x28d744 / 0x28da88)",
@@ -195,13 +308,39 @@
     "spAnimation": "+0x04 float duration, +0x08 timelineCount, +0x0c void** timelines (unchanged from the slots module)"
   },
   "synthetic_boundaries": [
-    {"name": "spTranslateTimeline_create / spRotateTimeline_create / spScaleTimeline_create / spShearTimeline_create", "address": "0x282abc / 0x282a90 / 0x282b04 / 0x282b20", "reason": "bodies not recovered in this batch; the fixture creators allocate a zeroed record with the real layout (curves NULL, frameFloatCount = count*frameStep, frames = count*frameStep floats) and record the declared count and the kind"},
-    {"name": "spTranslateTimeline_setFrame / spRotateTimeline_setFrame", "address": "0x282ad4 / 0x282aa8", "reason": "argument recorders that also model the disassembled stores so the publish tails read the same shape the real setters produce"},
-    {"name": "spScaleTimeline_setFrame / spShearTimeline_setFrame", "address": "0x282b1c / 0x282b38", "reason": "deliberately NOT provided: they are 4-byte branches onto the translate setter and the caller has a single call site at 0x28d7c0, so any call from the reconstruction fails the link"},
-    {"name": "spCurveTimeline_setStepped / spCurveTimeline_setCurve", "address": "0x2817c0 / 0x2817d8", "reason": "readCurve's dependency, not this family's; the doubles record (kind, frame, timeline, curve words)"},
-    {"name": "fixture heap / allocator roster / libc providers / hand-built Json nodes", "reason": "test scaffolding only; qemu executes the reconstructed C"}
+    {
+      "name": "spTranslateTimeline_create / spRotateTimeline_create / spScaleTimeline_create / spShearTimeline_create",
+      "address": "0x282abc / 0x282a90 / 0x282b04 / 0x282b20",
+      "reason": "bodies not recovered in this batch; the fixture creators allocate a zeroed record with the real layout (curves NULL, frameFloatCount = count*frameStep, frames = count*frameStep floats) and record the declared count and the kind"
+    },
+    {
+      "name": "spTranslateTimeline_setFrame / spRotateTimeline_setFrame",
+      "address": "0x282ad4 / 0x282aa8",
+      "reason": "argument recorders that also model the disassembled stores so the publish tails read the same shape the real setters produce"
+    },
+    {
+      "name": "spScaleTimeline_setFrame / spShearTimeline_setFrame",
+      "address": "0x282b1c / 0x282b38",
+      "reason": "deliberately NOT provided: they are 4-byte branches onto the translate setter and the caller has a single call site at 0x28d7c0, so any call from the reconstruction fails the link"
+    },
+    {
+      "name": "spCurveTimeline_setStepped / spCurveTimeline_setCurve",
+      "address": "0x2817c0 / 0x2817d8",
+      "reason": "readCurve's dependency, not this family's; the doubles record (kind, frame, timeline, curve words)"
+    },
+    {
+      "name": "fixture heap / allocator roster / libc providers / hand-built Json nodes",
+      "reason": "test scaffolding only; qemu executes the reconstructed C"
+    }
   ],
-  "depends_on": ["json_interface", "spine_read_curve", "spine_json_error", "spine_json_support", "spine_skeleton_data", "spine_alloc"],
+  "depends_on": [
+    "json_interface",
+    "spine_read_curve",
+    "spine_json_error",
+    "spine_json_support",
+    "spine_skeleton_data",
+    "spine_alloc"
+  ],
   "open": [
     "The declared frame count is the word at Json+0x0c; the loop follows the child list. declared == 0 makes the tails read frames[-1] (xy) / frames[-2] (rotate) and the creators receive 0; the fixture never drives a zero declared count, so the original's behaviour there is not asserted.",
     "A frame without an \"x\"/\"y\"/\"angle\"/\"time\" key silently receives 0.0f from Json_getFloat; that is real accessor behaviour, not a guard of this family.",

@@ -21,11 +21,30 @@
         "return": "always 1: every exit (0x28d848, 0x28d858 and the 0x28dca4 fall-through) lands on the transform block at 0x28dca8. There is no error path in this family."
       },
       "semantics": "ikMap == NULL -> 0x28dca8 (0x28d840 ldr / 0x28d844 cmp / 0x28d848 beq). Otherwise constraintNode = ikMap->child (0x28d850); NULL -> 0x28dca8 (0x28d858 beq). Then the three key literals are materialised once outside the loop (0x28d85c..0x28d878: r10 = \"time\", [sp+0x2c] = \"mix\", [sp+0x30] = \"bendPositive\"). Per constraint node (head 0x28d87c, back edge 0x28dca4): name = node->name@+0x1c (0x28d87c), ik = spSkeletonData_findIkConstraint(data, name) (0x28d884, result moved to r5 at 0x28d888 and NEVER null-tested), timeline = spIkConstraintTimeline_create(node->unk_0c) (0x28d88c/0x28d890), then the index scan (readSkeletonData_ikConstraintIndex) and the frame loop (readSkeletonData_ikTimelineFrames), then the tail: animation->timelineCount++ with timelines[count] = timeline (0x28dc70..0x28dc7c), next = node->next (0x28dc84), last = frames[(declared-1)*3] (0x28dc6c/0x28dc78/0x28dc8c), animation->duration = max(duration, last) (0x28dc90..0x28dca0), loop while next != NULL (0x28dc9c/0x28dca4).",
-      "keys": ["time", "mix", "bendPositive"],
+      "keys": [
+        "time",
+        "mix",
+        "bendPositive"
+      ],
       "key_literals": {
-        "time": {"va": "0x34c1d4", "pool_word": "0x28ca48", "add_site": "0x28d868", "role": "kept in r10, consumed by Json_getFloat at 0x28dbe4"},
-        "mix": {"va": "0x357c98", "pool_word": "0x28ca4c", "add_site": "0x28d86c", "role": "spilled to [sp+0x2c] at 0x28d870, consumed at 0x28dbf0"},
-        "bendPositive": {"va": "0x357c88", "pool_word": "0x28ca50", "add_site": "0x28d874", "role": "spilled to [sp+0x30] at 0x28d878, consumed at 0x28dc04"}
+        "time": {
+          "va": "0x34c1d4",
+          "pool_word": "0x28ca48",
+          "add_site": "0x28d868",
+          "role": "kept in r10, consumed by Json_getFloat at 0x28dbe4"
+        },
+        "mix": {
+          "va": "0x357c98",
+          "pool_word": "0x28ca4c",
+          "add_site": "0x28d86c",
+          "role": "spilled to [sp+0x2c] at 0x28d870, consumed at 0x28dbf0"
+        },
+        "bendPositive": {
+          "va": "0x357c88",
+          "pool_word": "0x28ca50",
+          "add_site": "0x28d874",
+          "role": "spilled to [sp+0x30] at 0x28d878, consumed at 0x28dc04"
+        }
       },
       "field_offsets": {
         "spSkeletonData.ikConstraintsCount": "+0x3c (0x28d89c; findIkConstraint 0x28b240; spSkeletonData_dispose DISPOSE_VECTOR(self,0x3c,0x40,spIkConstraintData))",
@@ -46,7 +65,8 @@
         "No error branch exists anywhere in B7/B7b — no _spSkeletonJson_setError call site, which is why the whole family is 156 + 216 bytes with a single exit to 0x28dca8.",
         "The frame loop follows the child list (0x28dbe0 head, 0x28dc58 back edge on r5 != NULL), not the declared count from Json+0x0c; only the create call and the duration index use the declared count.",
         "The constraint loop follows ik->child / node->next, so an \"ik\" object with a single child runs the whole scan+frames+tail exactly once."
-      ]
+      ],
+      "translation_source_sha256": "44c8518ab148db8bffd8307b777681a64c95b7e3236e23ea062dd832a6924047"
     },
     {
       "name": "readSkeletonData_ikConstraintIndex",
@@ -76,7 +96,8 @@
         "0x28dbc8/0x28dbcc are counted inside census §6's B11b span (0x28dbb4 + 28 B / 7 insns = 5 shear insns + these 2). They belong to B7 semantically; no instruction is double-counted.",
         "0x28dbcc is the only writer of THIS record's +0x14; nothing in B7/B7b reads it back. Other timeline families in the same function have their own +0x14 stores (0x28d8f4 color slotIndex, 0x28da88 rotate boneIndex, 0x28dd64 transform index, 0x28df94 / 0x28e918 path indices, 0x28d744 bone timeline), so the offset is a family-local field, not a segment-wide one."
       ],
-      "create_time_value": "open (see the top-level open list): the creator body is a synthetic boundary. Static reading of 0x282a10..0x282a88 shows calloc(1,24,tag,233) at 0x282a30/0x282a40 with no store to +0x14, and neither _spCurveTimeline_init (0x2816d8..0x281714) nor _spTimeline_init (0x281328..0x28135c) writes it, so the original's create-time value is the calloc zero fill (0), not -1. The fixture does not assert 0: it starts the word at a distinctive sentinel so the 'miss writes nothing' property is provable."
+      "create_time_value": "open (see the top-level open list): the creator body is a synthetic boundary. Static reading of 0x282a10..0x282a88 shows calloc(1,24,tag,233) at 0x282a30/0x282a40 with no store to +0x14, and neither _spCurveTimeline_init (0x2816d8..0x281714) nor _spTimeline_init (0x281328..0x28135c) writes it, so the original's create-time value is the calloc zero fill (0), not -1. The fixture does not assert 0: it starts the word at a distinctive sentinel so the 'miss writes nothing' property is provable.",
+      "translation_source_sha256": "44c8518ab148db8bffd8307b777681a64c95b7e3236e23ea062dd832a6924047"
     },
     {
       "name": "readSkeletonData_ikTimelineFrames",
@@ -102,14 +123,23 @@
         "store_shape": "0x282f94 add r1,r1,r1,lsl#1 (index*3) ; 0x282f98 ldr r12,[r0,#0x10] ; 0x282fa8 str r2,[r1] -> frames[i*3+0] = time ; 0x282fac str r3,[r0] -> frames[i*3+1] = mix ; 0x282fb0 vstr s15,[r0,#4] -> frames[i*3+2] = (float)bend with s15 from 0x282f90 vcvt.f32.s32",
         "bend_is_int": "the conversion to float happens inside setFrame; B7b itself compares the raw int at 0x28dc24, so any non-zero value (5, -3, ...) collapses to +1"
       },
-      "keys": ["time", "mix", "bendPositive"],
-      "defaults": {"time": "0.0f (0x28dbe8 mov r2,#0)", "mix": "1.0f (0x28dbf4 mov r2,#1065353216 = 0x3f800000)", "bendPositive": "1 (0x28dc08 mov r2,#1)"},
+      "keys": [
+        "time",
+        "mix",
+        "bendPositive"
+      ],
+      "defaults": {
+        "time": "0.0f (0x28dbe8 mov r2,#0)",
+        "mix": "1.0f (0x28dbf4 mov r2,#1065353216 = 0x3f800000)",
+        "bendPositive": "1 (0x28dc08 mov r2,#1)"
+      },
       "quirks": [
         "The key literal is \"bendPositive\" (0x357c88), not \"bendDirection\"; this independently matches c/spine_read_ik.c's version-marker note for the same build.",
         "A frame with no \"time\"/\"mix\"/\"bendPositive\" keys still reaches setFrame with the three defaults; a frame with no keys at all is exercised by frame_defaults.",
         "Json_getFloat reads +0x18 and Json_getInt reads +0x14 regardless of the node's type word, so the value fields are what the JSON parser wrote, not a per-type dispatch.",
         "readCurve is called AFTER setFrame on every frame, including stepped ones, and receives the same timeline pointer plus the 0-based index."
-      ]
+      ],
+      "translation_source_sha256": "44c8518ab148db8bffd8307b777681a64c95b7e3236e23ea062dd832a6924047"
     }
   ],
   "layout_additions": {
@@ -143,7 +173,10 @@
       "reason": "test scaffolding only; qemu executes the reconstructed C"
     }
   ],
-  "depends_on": ["json_interface", "spine_read_curve"],
+  "depends_on": [
+    "json_interface",
+    "spine_read_curve"
+  ],
   "open": [
     "The +0x14 create-time value cannot be proven from the fixture's synthetic create. Static evidence (calloc(1,24,tag,233) at 0x282a30/0x282a40, no +0x14 store in 0x282a10..0x282a88, 0x2816d8..0x281714 or 0x281328..0x28135c) says it is 0, not -1, but the creator body is unrecovered, so a recovery of 0x282f74 must come before this is promoted from inference to proof. The fixture therefore uses a sentinel instead of asserting a value.",
     "What consumes timeline+0x14 at run time (spIkConstraintTimeline_apply) is not recovered in this batch, so the consequence of a miss leaving index 0 (the timeline silently targeting ikConstraints[0]) is stated from the write side only.",

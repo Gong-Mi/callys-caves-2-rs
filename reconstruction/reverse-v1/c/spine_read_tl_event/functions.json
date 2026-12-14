@@ -22,7 +22,9 @@
         "return": "EVENT_TL_OK 1 (0x28e61c beq 0x28e774 or the publish fall-through), EVENT_TL_ERROR 0 (E5 -> 0x28da44 -> NULL)."
       },
       "semantics": "events_json == NULL -> OK and nothing is created (0x28e614..0x28e61c; the original jumps straight to the animation publish at 0x28e774, which is the outer loop's job here). Otherwise spEventTimeline_create(events_json->unk_0c) (0x28e620/0x28e624, one argument = the declared count), the frame loop follows the CHILD list (0x28e62c/0x28e630), and the publish tail runs even for a zero-frame node (0x28e638 beq 0x28e738): count = animation->timelineCount (0x28e740), timelines = animation->timelines (0x28e744), declared = node->0x0c (0x28e748), timelineCount = count+1 STORED FIRST (0x28e74c/0x28e750), timelines[count] = timeline at the OLD cursor (0x28e754), last = times[declared-1] with a FOUR-byte stride (0x28e758..0x28e760), duration = max(duration,last) via vcmpe/vmrs/vmovgt (0x28e764..0x28e770).",
-      "keys": ["events"],
+      "keys": [
+        "events"
+      ],
       "key_note": "the node itself is resolved by B3 (0x28d38c..0x28d3ac); this module receives the winning pointer.",
       "field_offsets": {
         "spSkeletonData.animationsCount": "+0x34 (0x28e778 ldr r3,[r0,#0x34] ; 0x28e784 str r1,[r0,#0x34])",
@@ -35,7 +37,8 @@
       "quirks": [
         "declared == 0 makes the tail read times[0xffffffff]; the original indexes blindly and the fixture never drives it.",
         "vcmpe/vmovgt only on strictly greater: a NaN on either side keeps `last`."
-      ]
+      ],
+      "translation_source_sha256": "3ff1fd4e96396f4634c66c1ff897b78c9c07a1eefbb5ccda3bbbb23117921e9e"
     },
     {
       "name": "readSkeletonData_eventTimelineFrames",
@@ -47,8 +50,12 @@
         "return": "EVENT_TL_OK 1, or EVENT_TL_ERROR 0 after E5 has run (the miss edge 0x28e6a0 beq 0x28e7b4 never returns to the loop)."
       },
       "semantics": "frame = events_json->child (0x28e62c); NULL -> OK (0x28e630/0x28e638 beq 0x28e738). frameIndex = 0 (0x28e640). Per frame: readSkeletonData_eventFrame; on a handoff run E5 with the FAILING frame and return ERROR; ++frameIndex (0x28e724); frame = frame->next (0x28e72c); back edge 0x28e734 bne 0x28e674.",
-      "calls": ["readSkeletonData_eventFrame", "readSkeletonData_eventNotFound"],
-      "register_note": "the key literals are hoisted before the loop by the original (0x28e63c \"time\" -> [sp+0x28], 0x28e644 \"name\" -> r7, 0x28e64c \"int\" -> r9, 0x28e658 \"float\" -> [sp+0x2c], 0x28e668 \"string\" -> [sp+0x30]); the C re-states each literal at its call site, which is semantics-identical and makes the key pins addressable."
+      "calls": [
+        "readSkeletonData_eventFrame",
+        "readSkeletonData_eventNotFound"
+      ],
+      "register_note": "the key literals are hoisted before the loop by the original (0x28e63c \"time\" -> [sp+0x28], 0x28e644 \"name\" -> r7, 0x28e64c \"int\" -> r9, 0x28e658 \"float\" -> [sp+0x2c], 0x28e668 \"string\" -> [sp+0x30]); the C re-states each literal at its call site, which is semantics-identical and makes the key pins addressable.",
+      "translation_source_sha256": "3ff1fd4e96396f4634c66c1ff897b78c9c07a1eefbb5ccda3bbbb23117921e9e"
     },
     {
       "name": "readSkeletonData_eventFrame",
@@ -60,9 +67,16 @@
         "out_event": "fixture observation only; the original leaves the event only in timeline->events[frameIndex]."
       },
       "semantics": "findEvent(data, Json_getString(frame,\"name\",NULL)) (0x28e674..0x28e68c); NULL -> HANDOFF (0x28e698/0x28e6a0). time = Json_getFloat(frame,\"time\",0.0f) (0x28e690/0x28e694/0x28e6a4); event = spEvent_create(time,eventData) (0x28e6a8/0x28e6ac); event->intValue = Json_getInt(frame,\"int\", eventData+0x04) (0x28e6b0..0x28e6cc); event->floatValue = Json_getFloat(frame,\"float\", eventData+0x08) (0x28e6c4..0x28e6e0); s = Json_getString(frame,\"string\", eventData+0x0c) (0x28e6d8..0x28e6e8); if s != NULL: length = strlen(s), copy = _malloc(length+1, SkeletonJson.c, 494), event->stringValue = copy (event+0x10), strcpy (0x28e6ec..0x28e714); setFrame(timeline, frameIndex, event) (0x28e718..0x28e728).",
-      "keys": ["name", "time", "int", "float", "string"],
+      "keys": [
+        "name",
+        "time",
+        "int",
+        "float",
+        "string"
+      ],
       "malloc_494": "0x28e6fc movw r2,#0x1ee = 494; 0x28e704 add r0,r0,#1; 0x28e708 bl _malloc; tag resolved at 0x28e6f8/0x28e700 to 0x357b08 SkeletonJson.c.",
-      "double_free_answer": "NO double free. The line-494 block is event+0x10 (stringValue), a fresh allocation distinct from (a) the JSON string_value pointer and (b) eventData+0x0c, which B1 allocated at line 1034. spEvent_dispose frees +0x10 then self (0x285b80 / 0x285b90 b _free); spEventData_dispose frees +0x0c then +0x00 then self (0x285bec..). _spEventTimeline_dispose (0x2813c0) is the only runtime caller of spEvent_dispose: it walks frameCount (+0x08) and calls it once per events[i] (0x2813e8), then frees the events array (+0x10) and times (+0x0c)."
+      "double_free_answer": "NO double free. The line-494 block is event+0x10 (stringValue), a fresh allocation distinct from (a) the JSON string_value pointer and (b) eventData+0x0c, which B1 allocated at line 1034. spEvent_dispose frees +0x10 then self (0x285b80 / 0x285b90 b _free); spEventData_dispose frees +0x0c then +0x00 then self (0x285bec..). _spEventTimeline_dispose (0x2813c0) is the only runtime caller of spEvent_dispose: it walks frameCount (+0x08) and calls it once per events[i] (0x2813e8), then frees the events array (+0x10) and times (+0x0c).",
+      "translation_source_sha256": "3ff1fd4e96396f4634c66c1ff897b78c9c07a1eefbb5ccda3bbbb23117921e9e"
     },
     {
       "name": "readSkeletonData_publishAnimation",
@@ -73,7 +87,8 @@
         "signature": "void readSkeletonData_publishAnimation(void* data_raw, void* animation_raw)"
       },
       "semantics": "count = data->animationsCount (+0x34) (0x28e778); table = data->animations (+0x38) (0x28e77c); data->animationsCount = count+1 (0x28e780/0x28e784, STORED FIRST); table[count] = animation (0x28e78c, the OLD cursor in r3); the element index is the PRE-increment count.",
-      "census_open10": "closed. The increment is a single monotonic store at 0x28e784 with no rollback site anywhere in the segment; E5 leaves for 0x28da44 before any publish, and spSkeletonData_dispose reclaims +0x2c/+0x30 and +0x34/+0x38 wholesale, so a partially filled table is never observed. Because the two writes are adjacent plain stores with no callback between them, the order is static evidence (r3 reuse) and the fixture verifies the index/identity semantics instead."
+      "census_open10": "closed. The increment is a single monotonic store at 0x28e784 with no rollback site anywhere in the segment; E5 leaves for 0x28da44 before any publish, and spSkeletonData_dispose reclaims +0x2c/+0x30 and +0x34/+0x38 wholesale, so a partially filled table is never observed. Because the two writes are adjacent plain stores with no callback between them, the order is static evidence (r3 reuse) and the fixture verifies the index/identity semantics instead.",
+      "translation_source_sha256": "3ff1fd4e96396f4634c66c1ff897b78c9c07a1eefbb5ccda3bbbb23117921e9e"
     },
     {
       "name": "readSkeletonData_eventNotFound",
@@ -88,7 +103,8 @@
       "trigger": "0x28e698 subs r8,r0,#0 ; 0x28e6a0 beq 0x28e7b4 — the only predecessor, with r8 == 0.",
       "json_argument": "NULL: 0x28e7b4 mov r4,r8 (r8 == 0) ; 0x28e7dc mov r1,r4. Not the root tree, not the animation node, not the frame.",
       "extra_string": "the frame's \"name\" (re-read with a NULL default after the animation was disposed).",
-      "leak": "the already-created timeline (record + times + events) is never published and never freed; E5 has no _free. The fixture asserts the leak instead of repairing it."
+      "leak": "the already-created timeline (record + times + events) is never published and never freed; E5 has no _free. The fixture asserts the leak instead of repairing it.",
+      "translation_source_sha256": "3ff1fd4e96396f4634c66c1ff897b78c9c07a1eefbb5ccda3bbbb23117921e9e"
     },
     {
       "name": "readSkeletonData_finishAnimations",
@@ -101,7 +117,12 @@
       },
       "semantics": "Json_dispose(root) where root is [sp+0x24], the Json_create result stored at 0x28b8ac — the ROOT tree, not the events node (0x28e7a4/0x28e7a8); then r0 = data (r9, set from [sp+0x18] at 0x28e7a0) and b 0x28bdcc, the loader's shared return epilogue.",
       "why_root": "every string the returned data keeps was copied out of the tree (event string line 494, EventData name line 37, EventData string line 1034), so disposing the whole parse tree here leaves the skeleton data self-contained. That is also why the event+0x10 copy is mandatory rather than an alias.",
-      "predecessors": ["0x28e7a0 fall-through (outer animation loop exhausted)", "0x28d2a4 beq 0x28e7a4 (B2: no \"animations\" member)", "0x28d2d0 beq 0x28e7a4 (B2: no animation children)"]
+      "predecessors": [
+        "0x28e7a0 fall-through (outer animation loop exhausted)",
+        "0x28d2a4 beq 0x28e7a4 (B2: no \"animations\" member)",
+        "0x28d2d0 beq 0x28e7a4 (B2: no animation children)"
+      ],
+      "translation_source_sha256": "3ff1fd4e96396f4634c66c1ff897b78c9c07a1eefbb5ccda3bbbb23117921e9e"
     }
   ],
   "layout_additions": {
@@ -141,10 +162,26 @@
       "body": "r7 = data->eventsCount (+0x2c) (0x28b188); count <= 0 -> NULL (0x28b18c/0x28b190 ble); r6 = data->events (+0x30) (0x28b194); linear scan with strcmp(events[i]->name (+0x00), name) (0x28b1b8/0x28b1bc); i is incremented BEFORE the count compare (0x28b1b4 then 0x28b1a4); returns the pointer or NULL.",
       "status": "body NOT recovered by any module; the fixture provides this exact body and records (name, result, strcmp count)."
     },
-    "spEvent_create": {"address": "0x285b44", "size": 52, "body": "_calloc(1,20,Event.c,36); +0x00 = data; +0x04 = time."},
-    "spEvent_dispose": {"address": "0x285b78", "size": 28, "body": "_free(event+0x10) (0x285b80); _free(event) (0x285b90 b _free)."},
-    "spEventTimeline_create": {"address": "0x282c8c", "size": 136, "body": "_calloc(1,20,Animation.c,611); type 6; +0x08 = frameCount; +0x0c = _calloc(n,4,tag,615); +0x10 = _calloc(n,4,tag,616)."},
-    "spEventTimeline_setFrame": {"address": "0x282d14", "size": 56, "body": "times[i] = event->time (bits at event+0x04, 0x282d28/0x282d38); _free(events[i]) (0x282d3c); events[i] = event (0x282d44). No copy and no dispose: the timeline keeps the caller's spEvent*."},
+    "spEvent_create": {
+      "address": "0x285b44",
+      "size": 52,
+      "body": "_calloc(1,20,Event.c,36); +0x00 = data; +0x04 = time."
+    },
+    "spEvent_dispose": {
+      "address": "0x285b78",
+      "size": 28,
+      "body": "_free(event+0x10) (0x285b80); _free(event) (0x285b90 b _free)."
+    },
+    "spEventTimeline_create": {
+      "address": "0x282c8c",
+      "size": 136,
+      "body": "_calloc(1,20,Animation.c,611); type 6; +0x08 = frameCount; +0x0c = _calloc(n,4,tag,615); +0x10 = _calloc(n,4,tag,616)."
+    },
+    "spEventTimeline_setFrame": {
+      "address": "0x282d14",
+      "size": 56,
+      "body": "times[i] = event->time (bits at event+0x04, 0x282d28/0x282d38); _free(events[i]) (0x282d3c); events[i] = event (0x282d44). No copy and no dispose: the timeline keeps the caller's spEvent*."
+    },
     "fixture": "heap + allocator roster, libc providers, hand-built Json nodes."
   },
   "depends_on": {

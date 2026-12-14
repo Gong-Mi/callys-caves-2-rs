@@ -9,18 +9,86 @@
   "role": "assembly layer: it owns no new original bytes, it wires the sixteen recovered segment/glue modules into the complete spSkeletonJson_readSkeletonData and closes the seven error tails those modules report as codes",
   "parent_original_entry": "0x28b84c spSkeletonJson_readSkeletonData (size 13044, ends 0x28eb40)",
   "assembled_chain": [
-    {"stage": "entry", "range": "0x28b84c..0x28b8f0", "module": "spine_read_entry"},
-    {"stage": "meta", "range": "0x28b8f4..0x28ba40", "module": "spine_read_meta"},
-    {"stage": "bones", "range": "0x28ba40..0x28bbcc", "module": "spine_read_bones"},
-    {"stage": "slots", "range": "0x28bbcc..0x28bdd8", "module": "spine_read_slots"},
-    {"stage": "ik", "range": "0x28bdd8..0x28bff8", "module": "spine_read_ik"},
-    {"stage": "transform", "range": "0x28bff8..0x28c274", "module": "spine_read_transform"},
-    {"stage": "path", "range": "0x28c274..0x28c5ec", "module": "spine_read_path"},
-    {"stage": "skins", "range": "0x28c5ec..0x28ccb8", "modules": ["spine_read_skins", "spine_read_attach_dispatch", "spine_skins_glue", "spine_read_region", "spine_read_mesh", "spine_read_bbox_path", "spine_read_vertices"]},
-    {"stage": "linkedmesh postpass", "range": "0x28ccb8..0x28d19c", "module": "spine_linked_postpass"},
-    {"stage": "events + animations", "range": "0x28d19c..0x28e7a0", "modules": ["spine_read_animations", "spine_animations_loop", "spine_read_tl_slots", "spine_read_tl_bones", "spine_read_tl_ik", "spine_read_tl_transform", "spine_read_tl_path", "spine_read_tl_path_mix", "spine_read_tl_deform", "spine_read_tl_draworder", "spine_read_tl_event"]},
-    {"stage": "B18", "range": "0x28e7a4..0x28e7b0", "module": "spine_read_skeleton"},
-    {"stage": "shared epilogue", "range": "0x28bdcc..0x28bdd4", "module": "spine_read_skeleton"}
+    {
+      "stage": "entry",
+      "range": "0x28b84c..0x28b8f0",
+      "module": "spine_read_entry"
+    },
+    {
+      "stage": "meta",
+      "range": "0x28b8f4..0x28ba40",
+      "module": "spine_read_meta"
+    },
+    {
+      "stage": "bones",
+      "range": "0x28ba40..0x28bbcc",
+      "module": "spine_read_bones"
+    },
+    {
+      "stage": "slots",
+      "range": "0x28bbcc..0x28bdd8",
+      "module": "spine_read_slots"
+    },
+    {
+      "stage": "ik",
+      "range": "0x28bdd8..0x28bff8",
+      "module": "spine_read_ik"
+    },
+    {
+      "stage": "transform",
+      "range": "0x28bff8..0x28c274",
+      "module": "spine_read_transform"
+    },
+    {
+      "stage": "path",
+      "range": "0x28c274..0x28c5ec",
+      "module": "spine_read_path"
+    },
+    {
+      "stage": "skins",
+      "range": "0x28c5ec..0x28ccb8",
+      "modules": [
+        "spine_read_skins",
+        "spine_read_attach_dispatch",
+        "spine_skins_glue",
+        "spine_read_region",
+        "spine_read_mesh",
+        "spine_read_bbox_path",
+        "spine_read_vertices"
+      ]
+    },
+    {
+      "stage": "linkedmesh postpass",
+      "range": "0x28ccb8..0x28d19c",
+      "module": "spine_linked_postpass"
+    },
+    {
+      "stage": "events + animations",
+      "range": "0x28d19c..0x28e7a0",
+      "modules": [
+        "spine_read_animations",
+        "spine_animations_loop",
+        "spine_read_tl_slots",
+        "spine_read_tl_bones",
+        "spine_read_tl_ik",
+        "spine_read_tl_transform",
+        "spine_read_tl_path",
+        "spine_read_tl_path_mix",
+        "spine_read_tl_deform",
+        "spine_read_tl_draworder",
+        "spine_read_tl_event"
+      ]
+    },
+    {
+      "stage": "B18",
+      "range": "0x28e7a4..0x28e7b0",
+      "module": "spine_read_skeleton"
+    },
+    {
+      "stage": "shared epilogue",
+      "range": "0x28bdcc..0x28bdd4",
+      "module": "spine_read_skeleton"
+    }
   ],
   "functions": [
     {
@@ -37,56 +105,71 @@
         "0x28d1b0 / 0x28d2a4 beq (events / animations absent)",
         "0x28e7a4 ldr r0,[sp,#0x24] ; 0x28e7a8 bl Json_dispose ; 0x28e7ac mov r0,r9",
         "0x28bdcc..0x28bdd4 the single shared epilogue"
-      ]
+      ],
+      "translation_source_sha256": "dd5ffc14be9e8726f434363d166627e06f11a06b33bb61542ea6fce89f8e4fc7"
     },
     {
       "name": "tail_ik_bone_not_found",
       "kind": "semantic_gap_closed_here",
       "address_range": "0x28bf00..0x28bf28 (+ the dedicated exit 0x28bf24)",
       "census": "segment_chain_map.md §5.2 gap 1 (inside spine_read_ik's window)",
-      "semantics": "spSkeletonData_dispose(data) -> _spSkeletonJson_setError(self, root, \"IK bone not found: \", name) -> NULL; r0 comes from the explicitly zeroed r10"
+      "semantics": "spSkeletonData_dispose(data) -> _spSkeletonJson_setError(self, root, \"IK bone not found: \", name) -> NULL; r0 comes from the explicitly zeroed r10",
+      "translation_source": "src/spine_read_skeleton.c",
+      "translation_source_sha256": "dd5ffc14be9e8726f434363d166627e06f11a06b33bb61542ea6fce89f8e4fc7"
     },
     {
       "name": "tail_parent_bone_not_found",
       "kind": "semantic_gap_closed_here",
       "address_range": "0x28bf28..0x28bf58 (+ exit 0x28bf54)",
       "census": "segment_chain_map.md §5.2 gap 2 (inside the ik window, belongs to bones)",
-      "semantics": "dispose(data) -> setError(self, root, \"Parent bone not found: \", parent name) -> NULL. The parent name is recovered by re-walking the same bone child list with the same findBone lookup (bones are appended in order and never removed, so the first miss of the re-walk is the failing index)."
+      "semantics": "dispose(data) -> setError(self, root, \"Parent bone not found: \", parent name) -> NULL. The parent name is recovered by re-walking the same bone child list with the same findBone lookup (bones are appended in order and never removed, so the first miss of the re-walk is the failing index).",
+      "translation_source": "src/spine_read_skeleton.c",
+      "translation_source_sha256": "dd5ffc14be9e8726f434363d166627e06f11a06b33bb61542ea6fce89f8e4fc7"
     },
     {
       "name": "tail_locale_fallback",
       "kind": "semantic_gap_closed_here",
       "address_range": "0x28bf58..0x28bf84",
       "census": "segment_chain_map.md §5.2 gap 3",
-      "semantics": "When setlocale(LC_NUMERIC,NULL) returns NULL the original sets \"C\", runs Json_create and then resets the locale to NULL without restoring. The entry module cannot report `saved`, so the assembly probes once, installs \"C\" before entry runs and resets after it."
+      "semantics": "When setlocale(LC_NUMERIC,NULL) returns NULL the original sets \"C\", runs Json_create and then resets the locale to NULL without restoring. The entry module cannot report `saved`, so the assembly probes once, installs \"C\" before entry runs and resets after it.",
+      "translation_source": "src/spine_read_skeleton.c",
+      "translation_source_sha256": "dd5ffc14be9e8726f434363d166627e06f11a06b33bb61542ea6fce89f8e4fc7"
     },
     {
       "name": "tail_transform_bone_not_found",
       "kind": "semantic_gap_closed_here",
       "address_range": "0x28c104..0x28c130",
       "census": "segment_chain_map.md §5.2 gap 4",
-      "semantics": "dispose(data) -> setError(self, root, \"Transform bone not found: \", name) -> NULL"
+      "semantics": "dispose(data) -> setError(self, root, \"Transform bone not found: \", name) -> NULL",
+      "translation_source": "src/spine_read_skeleton.c",
+      "translation_source_sha256": "dd5ffc14be9e8726f434363d166627e06f11a06b33bb61542ea6fce89f8e4fc7"
     },
     {
       "name": "tail_path_bone_not_found",
       "kind": "semantic_gap_closed_here",
       "address_range": "0x28c384..0x28c3b4",
       "census": "segment_chain_map.md §5.2 gap 5",
-      "semantics": "dispose(data) -> setError(self, root, \"Path bone not found: \", name) -> NULL"
+      "semantics": "dispose(data) -> setError(self, root, \"Path bone not found: \", name) -> NULL",
+      "translation_source": "src/spine_read_skeleton.c",
+      "translation_source_sha256": "dd5ffc14be9e8726f434363d166627e06f11a06b33bb61542ea6fce89f8e4fc7"
     },
     {
       "name": "tail_invalid_skeleton_json",
       "kind": "semantic_gap_closed_here",
       "address_range": "0x28c3b4..0x28c3d8",
       "census": "segment_chain_map.md §5.2 gap 6",
-      "semantics": "Json_create failure: Json_getError() -> setError(self, 0-at-that-point, \"Invalid skeleton JSON: \", err) -> NULL; data was never created"
+      "semantics": "Json_create failure: Json_getError() -> setError(self, 0-at-that-point, \"Invalid skeleton JSON: \", err) -> NULL; data was never created",
+      "translation_source": "src/spine_read_skeleton.c",
+      "translation_source_sha256": "dd5ffc14be9e8726f434363d166627e06f11a06b33bb61542ea6fce89f8e4fc7"
     },
     {
       "name": "tail_unknown_attachment_type",
       "kind": "out_of_census_window_gap_closed_here",
       "address_range": "0x28e7f4..0x28e81c",
       "census": "physically inside the animations address range, so census §5.1 (which stops at 0x28d19c) does not list it; animations_segment_map.md §1.3 already assigns these out-of-line attachment tails to the attachment window and no module claims this one",
-      "semantics": "dispatch fall-through 0x28c79c bne 0x28e7f4: dispose(data) -> setError(self, root, \"Unknown attachment type: \", type) -> NULL"
+      "semantics": "dispatch fall-through 0x28c79c bne 0x28e7f4: dispose(data) -> setError(self, root, \"Unknown attachment type: \", type) -> NULL",
+      "translation_source": "src/spine_read_skeleton.c",
+      "translation_source_sha256": "dd5ffc14be9e8726f434363d166627e06f11a06b33bb61542ea6fce89f8e4fc7"
     }
   ],
   "chain_level_state": [
@@ -110,15 +193,36 @@
     "exception": "linkedmesh Skin/Parent-mesh tails: data disposed once, root leaked"
   },
   "depends_on": [
-    "spine_read_entry", "spine_read_meta", "spine_read_bones", "spine_read_slots",
-    "spine_read_ik", "spine_read_transform", "spine_read_path", "spine_read_skins",
-    "spine_read_attach_dispatch", "spine_read_region", "spine_read_mesh",
-    "spine_read_bbox_path", "spine_read_vertices", "spine_skins_glue",
-    "spine_linked_postpass", "spine_read_animations", "spine_animations_loop",
+    "spine_read_entry",
+    "spine_read_meta",
+    "spine_read_bones",
+    "spine_read_slots",
+    "spine_read_ik",
+    "spine_read_transform",
+    "spine_read_path",
+    "spine_read_skins",
+    "spine_read_attach_dispatch",
+    "spine_read_region",
+    "spine_read_mesh",
+    "spine_read_bbox_path",
+    "spine_read_vertices",
+    "spine_skins_glue",
+    "spine_linked_postpass",
+    "spine_read_animations",
+    "spine_animations_loop",
     "the nine spine_read_tl_* families",
-    "json_interface", "spine_json_error", "spine_json_support", "spine_alloc",
-    "spine_skeleton_data", "skeleton_find", "spine_skin", "spine_attachment",
-    "spine_atlas_attachment", "spine_mesh", "spine_region_geometry", "spine_color",
+    "json_interface",
+    "spine_json_error",
+    "spine_json_support",
+    "spine_alloc",
+    "spine_skeleton_data",
+    "skeleton_find",
+    "spine_skin",
+    "spine_attachment",
+    "spine_atlas_attachment",
+    "spine_mesh",
+    "spine_region_geometry",
+    "spine_color",
     "spine_read_curve"
   ],
   "synthetic_boundaries": [
@@ -148,14 +252,30 @@
     "receipt_schema": "cally-skeleton-chain-check/1",
     "receipt_tier": "test_anchored",
     "declared_tests": 20,
-    "variants": ["O0", "O2", "O3", "UBSan trap"],
-    "static_pins": {"word_pins": 46, "pc_relative_literals": 15, "dynsym_pins": 49},
+    "variants": [
+      "O0",
+      "O2",
+      "O3",
+      "UBSan trap"
+    ],
+    "static_pins": {
+      "word_pins": 46,
+      "pc_relative_literals": 15,
+      "dynsym_pins": 49
+    },
     "negative_controls": {
       "segment_order": 2,
       "handoff_mismatch": 2,
       "broken_segment": 3,
       "assembly_layer": 9
     },
-    "compile_guards": ["missing-chain-body", "missing-bones", "missing-slots", "missing-skins-glue", "missing-linked-postpass", "missing-animations-loop"]
+    "compile_guards": [
+      "missing-chain-body",
+      "missing-bones",
+      "missing-slots",
+      "missing-skins-glue",
+      "missing-linked-postpass",
+      "missing-animations-loop"
+    ]
   }
 }

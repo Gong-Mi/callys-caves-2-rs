@@ -122,7 +122,8 @@
         "B13 has a real NULL test (0x28dee0) and a real error block (E7, \"Path constraint not found: \"), unlike ik (0x28d888) and transform, neither of which tests the lookup result and neither of which has a message in §5.4's table.",
         "The scale multiply is unconditional: even the 1.0f arm (0x28e554) feeds a vmul at 0x28dfdc, so a value of -0.0 stays -0.0 through the multiply (0xbf800000*1.0 = 0xbf800000) but a signalling NaN payload could be quieted — the fixture only asserts the arithmetic cases.",
         "declared == 0 makes the tail index frames[(0-1)*2] = frames[-2] in 32-bit wrap arithmetic; the fixture never drives that (same restriction as the ik module)."
-      ]
+      ],
+      "translation_source_sha256": "eb3e53f67ee9d3c7e6ab56fb3b91e7e44705ab46dda2b04637a10f7ce8c3e3e0"
     },
     {
       "name": "readSkeletonData_pathConstraintIndex",
@@ -138,7 +139,8 @@
       "quirks": [
         "A hit on the LAST element is still stored because the increment/compare happens after the successful compare.",
         "count > 0 with a NULL array dereferences NULL at 0x28df00 (original behaviour, not driven by the fixture)."
-      ]
+      ],
+      "translation_source_sha256": "eb3e53f67ee9d3c7e6ab56fb3b91e7e44705ab46dda2b04637a10f7ce8c3e3e0"
     },
     {
       "name": "readSkeletonData_pathPositionScale / readSkeletonData_pathSpacingScale",
@@ -153,7 +155,8 @@
       "quirks": [
         "The spacing test only needs one comparison because the two arms are only 0x24 apart; the fall-through at 0x28e554 is the 1.0f arm and 0x28e558 branches back to the shared prologue at 0x28df88.",
         "Because `bls` is unsigned, a negative spacingMode (e.g. -1) is > 1 and takes the 1.0f arm; a signed `ble` would have scaled it. The fixture's spacing_mode_matrix pins mode -1."
-      ]
+      ],
+      "translation_source_sha256": "eb3e53f67ee9d3c7e6ab56fb3b91e7e44705ab46dda2b04637a10f7ce8c3e3e0"
     },
     {
       "name": "readSkeletonData_pathTimelineFrames",
@@ -171,7 +174,8 @@
           "readCurve(frame,t,i)                              0x28b34c (real, anonymous) 0x28dff4"
         ]
       },
-      "semantics": "frame = timelineNode->child; NULL skips the whole loop (0x28dfa0 beq 0x28e010 on the caller side). Per frame: time (0x28dfb4), value via the node name (0x28dfc8), scaled at 0x28dfdc, setFrame (0x28dfe4), readCurve (0x28dff4), frame = frame->next (0x28dff8), frameIndex++ (0x28dffc), loop while frame != NULL (0x28e008)."
+      "semantics": "frame = timelineNode->child; NULL skips the whole loop (0x28dfa0 beq 0x28e010 on the caller side). Per frame: time (0x28dfb4), value via the node name (0x28dfc8), scaled at 0x28dfdc, setFrame (0x28dfe4), readCurve (0x28dff4), frame = frame->next (0x28dff8), frameIndex++ (0x28dffc), loop while frame != NULL (0x28e008).",
+      "translation_source_sha256": "eb3e53f67ee9d3c7e6ab56fb3b91e7e44705ab46dda2b04637a10f7ce8c3e3e0"
     },
     {
       "name": "readSkeletonData_pathConstraintNotFound",
@@ -183,7 +187,8 @@
         "return": "PATH_TL_ERROR (0): 0x28da4c mov r0,#0 ; 0x28da50 b 0x28bdcc"
       },
       "semantics": "spAnimation_dispose(animation) (0x28ea54) -> _spSkeletonJson_setError(parser, animationJson, \"Path constraint not found: \", pathNode->name) (0x28ea58..0x28ea6c) -> spSkeletonData_dispose(data) (0x28da48) -> return NULL.",
-      "json_argument": "0x28ea60 ldr r1,[sp+0x1c] = the CURRENT ANIMATION NODE (0x28d2c8 stored animations->child there). Read from this block, not assumed: the bones family uses the same shape, the slot family uses the root/NULL forms."
+      "json_argument": "0x28ea60 ldr r1,[sp+0x1c] = the CURRENT ANIMATION NODE (0x28d2c8 stored animations->child there). Read from this block, not assumed: the bones family uses the same shape, the slot family uses the root/NULL forms.",
+      "translation_source_sha256": "eb3e53f67ee9d3c7e6ab56fb3b91e7e44705ab46dda2b04637a10f7ce8c3e3e0"
     }
   ],
   "layout_additions": {

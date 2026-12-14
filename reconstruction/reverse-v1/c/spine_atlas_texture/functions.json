@@ -8,11 +8,13 @@
       "isa": "arm",
       "symbol": "_spAtlasPage_createTexture",
       "role_label": "atlas page texture creation: preloaded global → save file → bundle",
-      "aliases": ["_spAtlasPage_createTexture"],
+      "aliases": [
+        "_spAtlasPage_createTexture"
+      ],
       "size": 304,
       "original_body_sha256": null,
       "translation_source": "src/spine_atlas_texture.c",
-      "translation_source_sha256": null,
+      "translation_source_sha256": "b1807e1527e7f3290d164362002d93fb1925cad378a691908cb5cf5e67305ab2",
       "translation": "complete_compiled_candidate",
       "semantics": "local_control_and_data_flow_recovered",
       "phase_complete": true,
@@ -23,11 +25,13 @@
       "isa": "arm",
       "symbol": "_spAtlasPage_disposeTexture",
       "role_label": "atlas page texture free: gated by global byte flag",
-      "aliases": ["_spAtlasPage_disposeTexture"],
+      "aliases": [
+        "_spAtlasPage_disposeTexture"
+      ],
       "size": 40,
       "original_body_sha256": null,
       "translation_source": "src/spine_atlas_texture.c",
-      "translation_source_sha256": null,
+      "translation_source_sha256": "b1807e1527e7f3290d164362002d93fb1925cad378a691908cb5cf5e67305ab2",
       "translation": "complete_compiled_candidate",
       "semantics": "local_control_and_data_flow_recovered",
       "phase_complete": true,

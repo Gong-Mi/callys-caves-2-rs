@@ -21,7 +21,10 @@
         "return": "DRAWORDER_TL_OK 1 (0x28e340 beq 0x28e614 or fall-through 0x28e610 -> 0x28e614), DRAWORDER_TL_HANDOFF_SLOT_NOT_FOUND 2 (0x28e464 beq 0x28e8ac, outside this module)."
       },
       "semantics": "drawOrder_json == NULL -> event block (0x28e338..0x28e340). Otherwise spDrawOrderTimeline_create(declared frame count, slotsCount) (0x28e344..0x28e354) and the handle is spilled to [sp+0x2c] (0x28e358). frame = node->child (0x28e35c/0x28e360); NULL goes straight to the publish tail (0x28e368 beq 0x28e5d4) so a zero-frame drawOrder still creates and publishes a timeline. After the frame loop the tail runs: count = animation->timelineCount (0x28e5dc), timelines = animation->timelines (0x28e5e0), declared = node->0x0c (0x28e5e4), timelineCount = count+1 stored FIRST (0x28e5e8/0x28e5ec), timelines[count] = timeline at the OLD cursor (0x28e5f4), last = times[declared-1] (0x28e5f8..0x28e600, FOUR-byte stride), duration = max(duration, last) via vcmpe/vmrs/vmovgt (0x28e604..0x28e610).",
-      "keys": ["drawOrder", "draworder"],
+      "keys": [
+        "drawOrder",
+        "draworder"
+      ],
       "key_note": "the two spellings are resolved by the parent B3 block (0x28d380 / 0x28eb28..0x28eb40), not here; this module receives the winning node.",
       "field_offsets": {
         "spSkeletonData.slotsCount": "+0x18 (0x28e350; corroborated by spSkeletonData_findSlotIndex 0x28b0d4 which loads the same word as its own count)",
@@ -39,7 +42,8 @@
         "A zero-frame drawOrder object still creates and publishes a timeline: 0x28e354 create runs BEFORE the 0x28e368 child test.",
         "declared == 0 makes the tail index times[0xffffffff] (0x28e5fc add with r2 = 0 then vldr [r3,#-4]); the original reads it blindly and the fixture never drives it.",
         "The duration compare is vcmpe + vmrs + vmovgt, i.e. strictly greater wins, so a NaN last time keeps the old duration."
-      ]
+      ],
+      "translation_source_sha256": "21c24df1b222d8c2978cb242de8946349b9e3940ffea307469edd7b2458c0c10"
     },
     {
       "name": "readSkeletonData_drawOrderTimelineFrames",
@@ -60,7 +64,8 @@
         "spDrawOrderTimeline_setFrame(t,i,time,order)       0x282ddc (synthetic) 0x28e5b8"
       ],
       "no_readcurve": "census §2.9 says the 8 readCurve call sites do not include this family, and the checker proves it by scanning every aligned word of the three translated windows: the BL set is exactly {create, setFrame, _malloc x2, _free x2, Json_getItem, Json_getString, Json_getFloat, Json_getInt, findSlotIndex, setError, spAnimation_dispose} and no BL targets the anonymous readCurve entry 0x28b34c. This module therefore has no readCurve link gate.",
-      "register_note": "r9 = frame, r4 = offsets node then reused as `original`, r7 = offsets entry, r11 = the line-442 array, r6 = the line-445 array, r5 = `unmoved`, r8 = data, r10 = frameIndex. r11 (the animation pointer) is spilled to [sp+0x38] at 0x28e3b0 and restored at 0x28e5d0 because the line-442 malloc reuses r11."
+      "register_note": "r9 = frame, r4 = offsets node then reused as `original`, r7 = offsets entry, r11 = the line-442 array, r6 = the line-445 array, r5 = `unmoved`, r8 = data, r10 = frameIndex. r11 (the animation pointer) is spilled to [sp+0x38] at 0x28e3b0 and restored at 0x28e5d0 because the line-442 malloc reuses r11.",
+      "translation_source_sha256": "21c24df1b222d8c2978cb242de8946349b9e3940ffea307469edd7b2458c0c10"
     },
     {
       "name": "readSkeletonData_drawOrderFrame",
@@ -96,7 +101,8 @@
         "jsonOffsetsSize > slotsCount hands _malloc a wrapped size ((slotsCount - n) << 2); reproduced as-is and pinned by the fixture (slotsCount 2, declared 3 -> request 0xfffffffc).",
         "If slotIndex < original the run loop at 0x28e47c never terminates (the index walks away from slotIndex through the 32-bit space) and A overruns; the original has no guard and the fixture does not drive it.",
         "data->slotsCount is READ FIVE TIMES (0x28e3d0 for A's base, 0x28e3f0 for B's size, 0x28e3fc for the fill count, 0x28e4c4 and 0x28e4e0 for the tail bound). The translation keeps each read at its own site instead of caching one value, and the fixture's slots_count_reload test mutates the word inside the line-442 allocator callback to prove the difference: A is sized from 3, B from 2."
-      ]
+      ],
+      "translation_source_sha256": "21c24df1b222d8c2978cb242de8946349b9e3940ffea307469edd7b2458c0c10"
     },
     {
       "name": "readSkeletonData_attachmentNotFound",
@@ -110,7 +116,8 @@
       "semantics": "spAnimation_dispose(animation) (0x28e570) -> _spSkeletonJson_setError(parser, NULL, \"Attachment not found: \", attachmentNode->name) (0x28e574..0x28e588) -> spSkeletonData_dispose(data) (0x28da48) -> return NULL.",
       "trigger": "the ONLY edge into the block is 0x28e10c subs r8,r0,#0 ; 0x28e110 beq 0x28e55c, inside the DEFORM block: spSkin_getAttachment(skin, slotIndex, timelineNode->name) (0x28e108) returned NULL. So the block belongs to the deform family but sits in this module's address window (census §6 puts it between B15 and B15b).",
       "json_argument": "NULL, proven twice: statically, r5 = r8 at 0x28e55c and r8 can only be 0 on the single edge that reaches the block (0x28e10c subs r8,r0,#0 ; 0x28e110 beq); the fixture then shows that no Json node is disposed and parser->error still gets the formatted text. This is the NULL form (the slots family's E1 shape), not the animation-node form used by the bones/path families.",
-      "extra_string": "0x28e580 ldr r3,[r7,#0x1c] where r7 = r9 = the attachment timeline node, so the message carries the attachment NAME (its member key), not a slot name."
+      "extra_string": "0x28e580 ldr r3,[r7,#0x1c] where r7 = r9 = the attachment timeline node, so the message carries the attachment NAME (its member key), not a slot name.",
+      "translation_source_sha256": "21c24df1b222d8c2978cb242de8946349b9e3940ffea307469edd7b2458c0c10"
     }
   ],
   "layout_additions": {

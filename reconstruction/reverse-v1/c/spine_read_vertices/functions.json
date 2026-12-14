@@ -78,7 +78,9 @@
         "No equivalence claim for all malformed pointer/array/allocator alias combinations or exact fault signal/PC.",
         "VFP primitives preserve instruction kind; full FPSCR rounding/flush/default-NaN/trap matrix and hardware behavior not measured.",
         "Parent readSkeletonData is not assembled; mesh/link resolution and animations remain open."
-      ]
+      ],
+      "translation_source": "src/spine_read_vertices.c",
+      "translation_source_sha256": "39f1d66959fd9ee451a3395777f7cee12e441c8827c4d9b6113482184dfb36e0"
     }
   ],
   "layout_refinement": {
@@ -123,7 +125,11 @@
     ],
     "named_contracts_per_run": 11,
     "named_mutants_killed": 9,
-    "compile_guard_refusals": ["hard-float ABI", "software-only FP", "shifted Json array-count layout"],
+    "compile_guard_refusals": [
+      "hard-float ABI",
+      "software-only FP",
+      "shifted Json array-count layout"
+    ],
     "original_executed": false,
     "full_input_binding": "compiler -MM source/header closure + checker hashes; every linked binary SHA recorded",
     "receipt_path": "/data/data/com.termux/files/home/.hermes/reports/cally-readvertices-20261107/accepted-final/receipt.json",

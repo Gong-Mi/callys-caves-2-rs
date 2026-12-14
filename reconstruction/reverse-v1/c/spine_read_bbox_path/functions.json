@@ -11,7 +11,9 @@
       "keys": [
         "vertexCount"
       ],
-      "original_function_entry": false
+      "original_function_entry": false,
+      "translation_source": "src/spine_read_bbox_path.c",
+      "translation_source_sha256": "72db91224639fc88b81fce62cd86b0ad649dbb6403aba2a14362fd5a915ffa4e"
     },
     {
       "name": "readSkeletonData_pathAttachmentFields",
@@ -30,7 +32,9 @@
         "vertexCount",
         "lengths"
       ],
-      "original_function_entry": false
+      "original_function_entry": false,
+      "translation_source": "src/spine_read_bbox_path.c",
+      "translation_source_sha256": "72db91224639fc88b81fce62cd86b0ad649dbb6403aba2a14362fd5a915ffa4e"
     }
   ],
   "shared_helper": {

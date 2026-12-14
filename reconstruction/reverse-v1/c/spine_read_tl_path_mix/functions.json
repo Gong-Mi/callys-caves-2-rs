@@ -116,7 +116,8 @@
         "The frames array uses the DECLARED count even when the child list is shorter; declared == 0 wraps the index to frames[-3] in 32-bit arithmetic (not driven by the fixture).",
         "Both exits (skip and publish) target the same instruction 0x28e048; there is no error path and no success/failure distinction in the original. The two return codes are a reconstruction artefact.",
         "The three loop keys are materialised inside the frame-present path only (0x28e920..0x28e944 are after the 0x28e91c beq), so a frame-less node never even loads the key literals."
-      ]
+      ],
+      "translation_source_sha256": "78fd6bea397fd12ec891f1f76e6a8fc7b732fa0a70556fe2a39681c1d32a2297"
     }
   ],
   "layout_additions": {

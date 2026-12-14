@@ -15,11 +15,24 @@
         "locale_C": "0x3390a8",
         "key_skeleton": "0x357b5c"
       },
-      "calls": ["_free", "setlocale", "strdup", "Json_create", "spSkeletonData_create", "Json_getItem"],
-      "notes": "Entry segment only. Full readSkeletonData is 3261 insns (0x28b84c-0x28eb40). LC_NUMERIC=1 in bionic. Locale guard: save → force 'C' → parse → restore."
+      "calls": [
+        "_free",
+        "setlocale",
+        "strdup",
+        "Json_create",
+        "spSkeletonData_create",
+        "Json_getItem"
+      ],
+      "notes": "Entry segment only. Full readSkeletonData is 3261 insns (0x28b84c-0x28eb40). LC_NUMERIC=1 in bionic. Locale guard: save → force 'C' → parse → restore.",
+      "translation_source": "src/spine_read_entry.c",
+      "translation_source_sha256": "a87d88b6c409372f2e2d73571a414f940c57f030616bf82f65037483cf7baf2f"
     }
   ],
-  "depends_on": ["spine_json_error", "json_interface", "spine_skeleton_data"],
+  "depends_on": [
+    "spine_json_error",
+    "json_interface",
+    "spine_skeleton_data"
+  ],
   "compile": {
     "target": "armv7-none-eabi",
     "float_abi": "soft",

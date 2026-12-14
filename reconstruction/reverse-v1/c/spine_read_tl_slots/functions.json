@@ -22,12 +22,34 @@
         "return": "1 = fall through to the bones block at 0x28d640; 0 = left through an out-of-block error path (see quirks)"
       },
       "semantics": "Per slot node: slotIndex = real spSkeletonData_findSlotIndex(data, slotMap->name@+0x1c) (0x28d524..0x28d52c). slotIndex == -1 (cmn r0,#1 @0x28d530) branches to 0x28ea10 (\"Slot not found: \", outside this module). Otherwise timelineJson = slotMap->child (+0x4, 0x28d540); per timeline node the type text is timelineJson->name (+0x1c, 0x28d54c) and the dispatch is a two-step strcmp chain: \"color\" -> B8 (beq 0x28d560), else \"attachment\" -> B5 attachment branch, else bne 0x28da18 (E1). Back edges: 0x28d620 timelineJson = timelineJson->next / 0x28d62c slotMap = slotMap->next.",
-      "keys": ["color", "attachment"],
+      "keys": [
+        "color",
+        "attachment"
+      ],
       "key_literals": {
-        "color": {"va": "0x357c18", "pool_word": "0x28ca20", "add_site": "0x28d508", "also_cached_at": "0x28ca28/0x28d514 -> [sp+0x54]"},
-        "attachment": {"va": "0x330944", "pool_word": "0x28ca24", "add_site": "0x28d50c"},
-        "name": {"va": "0x330810", "pool_word": "0x28ca18", "add_site": "0x28d4f8", "role": "kept in r7 for the attachment frame read"},
-        "time": {"va": "0x34c1d4", "pool_word": "0x28ca1c", "add_site": "0x28d500", "role": "kept in r6 for the attachment frame read"}
+        "color": {
+          "va": "0x357c18",
+          "pool_word": "0x28ca20",
+          "add_site": "0x28d508",
+          "also_cached_at": "0x28ca28/0x28d514 -> [sp+0x54]"
+        },
+        "attachment": {
+          "va": "0x330944",
+          "pool_word": "0x28ca24",
+          "add_site": "0x28d50c"
+        },
+        "name": {
+          "va": "0x330810",
+          "pool_word": "0x28ca18",
+          "add_site": "0x28d4f8",
+          "role": "kept in r7 for the attachment frame read"
+        },
+        "time": {
+          "va": "0x34c1d4",
+          "pool_word": "0x28ca1c",
+          "add_site": "0x28d500",
+          "role": "kept in r6 for the attachment frame read"
+        }
       },
       "frame_index_source": {
         "finding": "B5/B8 contain no `mov r5,#0`; the dispatch reuses r5 for the strcmp result (0x28d55c and 0x28d570 `subs r5,r0,#0`) and each branch is entered only on the matching (== 0) comparison, so every frame loop starts at index 0 by construction.",
@@ -39,7 +61,8 @@
         "the slot name is read from the JSON member key (+0x1c), never from a \"name\" key: there is no Json_getString in the lookup path",
         "no allocation of any kind happens in B5 outside the timeline creators",
         "a slot node with no children skips to the next slot (0x28d544/0x28d548)"
-      ]
+      ],
+      "translation_source_sha256": "7ca46204a11df7962aecc6e9d5a96434e695a1805911332858c461800e99b5d8"
     },
     {
       "name": "readSkeletonData_attachmentTimeline",
@@ -57,7 +80,10 @@
       },
       "semantics": "timeline = spAttachmentTimeline_create(declared frame count from Json+0x0c) (0x28d578/0x28d57c); timeline->slotIndex (+0x10) = slotIndex (0x28d590); frame = timelineJson->child (0x28d580). Per frame: name_node = Json_getItem(frame,\"name\") (0x28d598..0x28d5a0), time = Json_getFloat(frame,\"time\",0) (0x28d5a4..0x28d5b4), kind = name_node->unk_08 (0x28d5b8), argument name = (kind == 2) ? NULL : name_node->string_value (0x28d5c4..0x28d5cc), spAttachmentTimeline_setFrame(timeline, frameIndex, time, name) (0x28d5d0..0x28d5d8), frame = frame->next (0x28d5dc). Loop condition is the frame child list (0x28d5e0/0x28d5e4), never the declared count.",
       "tail": "0x28d5e8..0x28d61c: count = animation->timelineCount(+0x08); duration = animation->duration(+0x04); timelines = animation->timelines(+0x0c); animation->timelineCount = count + 1; timelines[count] = timeline; last = frames[declared-1] with a ONE-float frame stride (frames at timeline+0x0c, 0x28d604 `add r3,r3,r2,lsl#2` then `vldr s15,[r3,#-4]`); animation->duration = (duration > last) ? duration : last (vcmpe.f32 + vmovgt.f32 at 0x28d610/0x28d618).",
-      "keys": ["name", "time"],
+      "keys": [
+        "name",
+        "time"
+      ],
       "field_offsets": {
         "spAttachmentTimeline+0x08": "frameCount (create argument; real creator 0x282bd8)",
         "spAttachmentTimeline+0x0c": "float* frames, one time float per frame (real creator 0x282bf8)",
@@ -71,7 +97,8 @@
         "the attachment-name discriminator is the Json node's +0x08 word compared with 2: the value 2 (the parser's 'false' kind) yields a NULL name, every other kind forwards +0x10 verbatim. This is not the stock `name ? name->valueString : 0` shape and its intent cannot be derived from this block.",
         "there is no NULL guard on the Json_getItem(frame,\"name\") result before 0x28d5b8 `ldr r3,[r10,#0x8]`: a frame without a \"name\" member faults in the original",
         "the frame loop is driven by the child list while the tail indexes frames[declared-1]; a declared count larger than the child count reads never-written slots, a declared count of 0 indexes frames[-1]"
-      ]
+      ],
+      "translation_source_sha256": "7ca46204a11df7962aecc6e9d5a96434e695a1805911332858c461800e99b5d8"
     },
     {
       "name": "readSkeletonData_colorTimeline",
@@ -91,7 +118,10 @@
       },
       "semantics": "timeline = spColorTimeline_create(declared count) (0x28d8dc/0x28d8e0); timeline->slotIndex (+0x14, NOT +0x10) = slotIndex (0x28d8f4); frame = timelineJson->child. Per frame: color = Json_getString(frame,\"color\",0) (0x28d920..0x28d92c); time = Json_getFloat(frame,\"time\",0) (0x28d930..0x28d940); r = toColor(color,0), g = toColor(color,1), b = toColor(color,2), a = toColor(color,3) in that order (0x28d944..0x28d980); spColorTimeline_setFrame(timeline, frameIndex, time, r, g, b, a) (0x28d984..0x28d9a0); readCurve(frame, timeline, frameIndex) with the same index (0x28d9a4..0x28d9b0); frame = frame->next (0x28d9b4); frameIndex++ (0x28d9b8).",
       "tail": "0x28d9d4..0x28da10: declared = Json+0x0c; duration = animation->duration; count = animation->timelineCount; timelines = animation->timelines; wordIndex = (declared-1)*5 (0x28d9e4 sub, 0x28d9f0 `add r2,r2,r2,lsl#2`); animation->timelineCount = count+1; timelines[count] = timeline; last = frames[wordIndex] (frames at +0x10, 0x28d9f8/0x28d9fc); animation->duration = (duration > last) ? duration : last (0x28da04..0x28da10). Then b 0x28d620 (0x28da14) returns to the timeline loop.",
-      "keys": ["color", "time"],
+      "keys": [
+        "color",
+        "time"
+      ],
       "hex_color_channel": {
         "shape": "the JSON \"color\" value is an EIGHT-character hex STRING read with Json_getString; there is no rgba array read anywhere in this family",
         "component_order": "toColor(value,0)=r, 1=g, 2=b, 3=a; the original calls them in that order and spills r first (vstr s0,[sp,#0x10]) then keeps g in s17 and b in s16",
@@ -108,7 +138,8 @@
         "the color and attachment timelines keep slotIndex at DIFFERENT offsets (+0x14 vs +0x10) because only the attachment record has the names table at +0x14",
         "readCurve is called with the same 0-based frame index and the same timeline pointer that setFrame received, after setFrame returns",
         "no allocation in B8/B8b outside the creator"
-      ]
+      ],
+      "translation_source_sha256": "7ca46204a11df7962aecc6e9d5a96434e695a1805911332858c461800e99b5d8"
     },
     {
       "name": "readSkeletonData_invalidTimelineTypeForSlot",
@@ -136,7 +167,8 @@
         "the offending text is the timeline node's JSON member key, not a string value",
         "the animation is disposed BEFORE the error is formatted, and the half-built skeleton data AFTER it: the order is observable through the free roster",
         "spAnimation_dispose walks the already-published timelines through spTimeline_dispose ([[self+4]+4]) before freeing the table and the record"
-      ]
+      ],
+      "translation_source_sha256": "7ca46204a11df7962aecc6e9d5a96434e695a1805911332858c461800e99b5d8"
     }
   ],
   "layout_additions": {
@@ -166,8 +198,14 @@
     }
   ],
   "depends_on": [
-    "json_interface", "skeleton_find", "spine_color", "spine_read_curve",
-    "spine_json_error", "spine_json_support", "spine_skeleton_data", "spine_alloc"
+    "json_interface",
+    "skeleton_find",
+    "spine_color",
+    "spine_read_curve",
+    "spine_json_error",
+    "spine_json_support",
+    "spine_skeleton_data",
+    "spine_alloc"
   ],
   "open": [
     "Why the attachment frame treats a node whose +0x08 word is 2 (the parser's 'false' kind) as 'no attachment name' is not derivable from B5; the branch is reconstructed literally.",

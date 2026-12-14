@@ -32,7 +32,8 @@
         "path re-entry: the B13 driver cannot resume mid-constraint, so a synthetic map/constraint wrapper restarts it at the node's next sibling; the index cell is recomputed with the same scan because a successful findPathConstraint always makes the scan hit",
         "deform/drawOrder handoffs are resolved by re-walking the same JSON list with the same lookups to get the exact failing node for E4/E6",
         "the loop never calls Json_dispose; B18 stays with the top-level loader"
-      ]
+      ],
+      "translation_source_sha256": "66c3f95fe67bf82ef2d057c6d2626d86d2f467e840b86dd0bda104edc846a392"
     },
     {
       "name": "readSkeletonData_animationsSlotNotFound",
@@ -52,14 +53,31 @@
         "0x28ea30/0x28ea34 pool 0x28eb1c + add -> 0x357e7c",
         "0x28ea38 bl _spSkeletonJson_setError",
         "0x28ea3c b 0x28da44"
-      ]
+      ],
+      "translation_source_sha256": "66c3f95fe67bf82ef2d057c6d2626d86d2f467e840b86dd0bda104edc846a392"
     }
   ],
   "handoffs": [
-    {"from": "slots (B5)", "code": "rc 0 with parser->error == 0", "to": "readSkeletonData_animationsSlotNotFound (0x28ea10)"},
-    {"from": "paths (B13)", "code": "PATH_TL_HANDOFF_MIX", "to": "readSkeletonData_pathMixTimeline (B17) then B13 resume at 0x28e048"},
-    {"from": "deform (B14)", "code": "DEFORM_TL_HANDOFF_ATTACHMENT", "to": "readSkeletonData_attachmentNotFound (E4, draworder module)"},
-    {"from": "drawOrder (B15)", "code": "DRAWORDER_TL_HANDOFF_SLOT_NOT_FOUND", "to": "readSkeletonData_drawOrderSlotNotFound (E6, deform module)"}
+    {
+      "from": "slots (B5)",
+      "code": "rc 0 with parser->error == 0",
+      "to": "readSkeletonData_animationsSlotNotFound (0x28ea10)"
+    },
+    {
+      "from": "paths (B13)",
+      "code": "PATH_TL_HANDOFF_MIX",
+      "to": "readSkeletonData_pathMixTimeline (B17) then B13 resume at 0x28e048"
+    },
+    {
+      "from": "deform (B14)",
+      "code": "DEFORM_TL_HANDOFF_ATTACHMENT",
+      "to": "readSkeletonData_attachmentNotFound (E4, draworder module)"
+    },
+    {
+      "from": "drawOrder (B15)",
+      "code": "DRAWORDER_TL_HANDOFF_SLOT_NOT_FOUND",
+      "to": "readSkeletonData_drawOrderSlotNotFound (E6, deform module)"
+    }
   ],
   "open": [
     "README/assembly note: this module owns no new timeline bytes; the only new recovered block is 0x28ea10",
@@ -71,9 +89,20 @@
   "acceptance": {
     "checker": "tools/check_animations_loop.py",
     "receipt_schema": "cally-animations-loop-check/1",
-    "configs": ["O0", "O2", "O3", "ubsan"],
+    "configs": [
+      "O0",
+      "O2",
+      "O3",
+      "ubsan"
+    ],
     "declared_tests": 17,
     "teeth": 12,
-    "compile_guards": ["missing-loop-body", "missing-tl-slots", "missing-tl-bones", "missing-tl-event", "missing-read-curve"]
+    "compile_guards": [
+      "missing-loop-body",
+      "missing-tl-slots",
+      "missing-tl-bones",
+      "missing-tl-event",
+      "missing-read-curve"
+    ]
   }
 }
