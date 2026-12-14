@@ -20,7 +20,7 @@ Original chain (all from recovered GML and bytecode IR evidence):
     - `hitpickup.type == 4` (`obj_XPorb`): `global.experience += 1`, plays `snd_coin`, destroys orb.
     - `hitpickup.type == 5` (`obj_health`): `if (global.health1 < global.maxhp) global.health1 += 1`, destroys health pickup.
 
-Verification in `crates/client/tests/enemy_death_drops_ir.rs`:
+Verification in `rust/crates/client/tests/enemy_death_drops_ir.rs`:
 1. Warp into `rm_level1` where `obj_knifebandit` is materialized and active.
 2. Lethal damage (`hpknife = 0`):
    - Tick 1: Step CODE 56 detects `hpknife <= 0` and primes `alarm[0] = 1`.

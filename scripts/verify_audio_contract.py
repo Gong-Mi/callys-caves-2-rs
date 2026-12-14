@@ -7,7 +7,7 @@ REQUIRED_AUDIO_IDS with wrong volumes, or the music id base is wrong.
 Run locally any time; wired into the reverse-code workflow."""
 import json, re, sys
 
-JAVA = "android-build/src/com/gongmi/callyscaves2/MainActivity.java"
+JAVA = "rust/android-build/src/com/gongmi/callyscaves2/MainActivity.java"
 rows = json.load(open("reconstruction/contracts/audio-sond.json"))
 src = open(JAVA).read()
 

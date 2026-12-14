@@ -55,14 +55,11 @@ jobs:
           # test leg depends on (see ci-mold-linker contract).
           filters: |
             code:
-              - 'crates/**'
-              - 'android-build/**'
+              - 'rust/crates/**'
               - 'assets/**'
               - 'scripts/**'
               - 'reconstruction/contracts/**'
-              - 'Cargo.toml'
-              - 'Cargo.lock'
-              - '.cargo/**'
+              - 'rust/**'
               - '.github/workflows/**'
       - name: Docs-only change
         if: steps.scope.outputs.code != 'true'
@@ -97,6 +94,8 @@ jobs:
           # the rest report up-to-date.
           add-job-id-key: false
           cache-on-failure: true
+          # The Rust workspace lives in rust/ (the repo root is the C reconstruction).
+          workspaces: rust
           # Cache-key note for the mold linker (.cargo/config.toml):
           # rust-cache hashes .cargo/config.toml and the RUST* env vars into
           # cacheKey (add-rust-environment-hash-key defaults to true) but not
@@ -110,9 +109,11 @@ jobs:
           tool: cargo-nextest
       - name: Build Workspace
         if: steps.scope.outputs.code == 'true'
+        working-directory: rust
         run: cargo build --workspace --verbose --release
       - name: Build Desktop Client
         if: steps.scope.outputs.code == 'true'
+        working-directory: rust
         run: cargo build -p callys-client --features desktop --verbose --release
       - name: Test physical pointer release queue
         run: python3 scripts/test_pointer_release_java.py
@@ -131,9 +132,11 @@ jobs:
       # slower unoptimized (see PR #78 for the measurements).
       - name: Run Tests (shard ${{ matrix.shard }}/4)
         if: steps.scope.outputs.code == 'true'
+        working-directory: rust
         run: cargo nextest run --workspace --cargo-profile ci-test --partition count:${{ matrix.shard }}/4
       - name: Prove the test binaries were linked by mold
         if: steps.scope.outputs.code == 'true'
+        working-directory: rust
         run: |
           # mold stamps "mold <version> (compatible with GNU ld)" into the
           # linked output, so this observes the linker that actually ran
@@ -155,4 +158,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: callys-client-linux-x86_64
-          path: target/release/callys-client
+          path: rust/target/release/callys-client

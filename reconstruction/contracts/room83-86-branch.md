@@ -23,6 +23,6 @@
 
 ## 测试与边界
 
-`crates/core/tests/room83_86_branch_ir.rs` 是本批唯一拓扑/卡司测试入口，覆盖门 CODE 970-977、四房完整关键卡司、asset84 的 bombgun 动态 beacon 与正向/反向落点。
+`rust/crates/core/tests/room83_86_branch_ir.rs` 是本批唯一拓扑/卡司测试入口，覆盖门 CODE 970-977、四房完整关键卡司、asset84 的 bombgun 动态 beacon 与正向/反向落点。
 
 本批不把卡司存在升级成敌人行为已恢复：skeleton、firehulk、hulkingbandit、room83 shooter1、ghost、bat、fireslime 仍需各自行为契约；Bombgun 弹道也不在本批（拾取链已由 `weapons4-pickup-chain.md` 覆盖）。仍未做真机/GPU 视觉验收。

@@ -22,7 +22,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 C_BIN = ROOT / "c-recon/build/state_dump"
-IR = ROOT / "crates/core/src/generated/full_ir.json"
+IR = ROOT / "rust/crates/core/src/generated/full_ir.json"
 
 
 def run(cmd: list[str], cwd: Path) -> subprocess.CompletedProcess:
@@ -78,7 +78,7 @@ def main() -> int:
     if p.returncode != 0:
         print("C side failed:\n" + p.stdout, file=sys.stderr)
         return 2
-    p = run(["cargo", "run", "-q", "--profile", "ci-test", "-p", "callys-core",
+    p = run(["cargo", "run", "-q", "--manifest-path", "rust/Cargo.toml", "--profile", "ci-test", "-p", "callys-core",
              "--example", "ir_state_dump", "--",
              "--ir", str(IR), "--state", str(fixture), "--out", str(r_out)], ROOT)
     if p.returncode != 0:

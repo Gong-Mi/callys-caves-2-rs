@@ -26,7 +26,7 @@ if (flashing == 1) {
 | 普通敌人 (14 族) | 14..24, 31..33 | 48, 57, 68, 79, 90, 99, 111, 122, 134, 144, 153, 243, 255, 267 | `16777215` | 纯白 (`c_white`, `0x00FFFFFF`) | 纯同构 39 指令体 |
 | Boss (6 族) | 25..30 | 162, 170, 186, 198, 214, 231 | `16777215` | 纯白 (`c_white`, `0x00FFFFFF`) | 纯同构 39 指令体 |
 
-### 引擎宿主还原（crates/core/src/ir_scene.rs）
+### 引擎宿主还原（rust/crates/core/src/ir_scene.rs）
 - **移出无操作桩**: 原实现中 `d3d_set_fog` 曾被归入平台 SDK 空桩列表返回静态 0；现接入真实 4 参数分发（`enable = a[0] >= 0.5`，`color = int(a[1])`）。
 - **着色写入 DrawCommand**: `Scene::draw` 在 `self.fog_enabled == true` 时，将当前 `fog_color` 覆盖写入 `DrawCommand.color`（受击红/白闪烁直达命令流）。
 - **帧边界重置**: `draw_view` 每帧开始重置 `fog_enabled = false`，防止上一帧异常残留；每个 CODE 体在 `draw_self` 后立即调用 `d3d_set_fog(false, 0, 0, 0)` 关闭雾效，并在末尾将 `flashing` 消费归零。
@@ -61,12 +61,12 @@ if (flashing == 1) {
 
 ## 测试套件
 
-1. `crates/core/tests/entity_flashing_ir.rs`（4 项通过）:
+1. `rust/crates/core/tests/entity_flashing_ir.rs`（4 项通过）:
    - `player_damage_flash_emits_red_fog_and_resets_flashing`: 玩家受击闪红（`color=255`）、`mask_index=29` 保持、Draw 后 `flashing=0` 自动归零、下一帧恢复无雾效绘制。
    - `enemies_damage_flash_emits_white_fog_and_resets_flashing`: 普通敌人（mooks 抽样）受击闪白（`color=16777215`）、`flashing` 消费归零。
    - `bosses_damage_flash_emits_white_fog_and_resets_flashing`: Boss 族（Trex、Boss3、FinalBoss）受击闪白与自复位。
    - `non_flashing_entities_emit_normal_blend_without_fog`: 无伤状态下不产生雾效着色（`color != 255`）。
-2. `crates/core/tests/enemy_intro_banners_ir.rs`（4 项通过）:
+2. `rust/crates/core/tests/enemy_intro_banners_ir.rs`（4 项通过）:
    - `triggerintro_trips_banner_and_sets_touched_latch`: 玩家接近 (<=32px) 触发横幅、`beartouched` 锁存防重发。
    - `intro_banner_draw_renders_enemy_name_from_string_table`: Bear Cub、Mama Bear、Herbert 等 20 族字符串表真名称及固定布局坐标渲染。
    - `banner_plays_fanfare_and_respects_soundmute`: 开局 fanfare 播放及 `soundmute` 静音门控。

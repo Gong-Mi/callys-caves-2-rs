@@ -1,6 +1,6 @@
 # 全游戏连续通关（H 线连续性套件）
 
-套件：`crates/client/tests/full_playthrough.rs`（1 项，dev 档本机 ~100s，
+套件：`rust/crates/client/tests/full_playthrough.rs`（1 项，dev 档本机 ~100s，
 收集器 240s 超时档）。六个分段套件（first_chapter、mines/depths/core/lab/lair
 trunks、boss_kill_chains）各自用 `transition_to_room` 播种入场；本套件不新增
 分段证明，只补它们都缺的**连续性**：一次 `boot_like_android` 帧循环，从冷启动
@@ -102,7 +102,7 @@ client 侧返回从未被跑过；本批把它接进同一连续环。
   把上述 6 tick 现场逐条钉住：它是**碰撞域修复的 canary**——把前相换成录制框后
   第一条断言必红，届时须按新碰撞语义**重铸**夹具，而不是重播旧夹具。
 - **边界**：碰撞域生产修复点 = `bounds_for_instance`/`instance_place` 的整矩形
-  前相 → 录制框/掩码（`crates/core/src`），由 feat/precise-collision-masks 线持有；
+  前相 → 录制框/掩码（`rust/crates/core/src`），由 feat/precise-collision-masks 线持有；
   本批不动 core、不删死亡派发、不补血。
 
 ## pending-view guard 的正反边界

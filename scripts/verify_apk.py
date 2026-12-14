@@ -16,7 +16,7 @@ invariant):
                     check and SIG-aborted System.loadLibrary on device).
   3. 16kb pages   - every PT_LOAD is 16 KB aligned, and the stored (not
                     compressed) .so entry is 16 KB aligned inside the zip.
-  4. dex classes  - every host class under android-build/src is in classes.dex
+  4. dex classes  - every host class under rust/android-build/src is in classes.dex
                     (a class missing from the dex is a missing JNI host).
   5. signature    - apksigner verify, when apksigner is on PATH (skipped, not
                     silently passed, when it is not).
@@ -51,7 +51,7 @@ LEGACY_DEX_CLASSES = [
     "com/gongmi/callyscaves2/PointerReleaseQueue",
 ]
 DEFAULT_SOURCE_ROOT = os.path.join(
-    os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "android-build", "src"
+    os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "rust/android-build", "src"
 )
 
 

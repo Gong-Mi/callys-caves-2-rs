@@ -19,7 +19,7 @@
 
 ## 测试
 
-`crates/core/tests/room60_63_branch_ir.rs` 4 项：逐房全量卡司+双门+unlocked；第 4 项 asset61→60→59→58 返程三站落点逐一钉死。探针实测后固化，探针已删。
+`rust/crates/core/tests/room60_63_branch_ir.rs` 4 项：逐房全量卡司+双门+unlocked；第 4 项 asset61→60→59→58 返程三站落点逐一钉死。探针实测后固化，探针已删。
 
 ## 边界
 

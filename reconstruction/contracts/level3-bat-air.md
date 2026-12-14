@@ -49,7 +49,7 @@ obj_treasurechest×6。
    `instance_activate_region(player ±400)` 再激活路径，a0 闹钟随即派发
    CODE 241 完成击杀——与原版巡逻半径内死亡必然可见的行为一致。
 
-## 测试（`crates/core/tests/level3_bat_air_ir.rs`）
+## 测试（`rust/crates/core/tests/level3_bat_air_ir.rs`）
 
 | 用例 | 断言 |
 | --- | --- |

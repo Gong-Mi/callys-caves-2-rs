@@ -71,17 +71,17 @@ below); only the bodies the harness uses are checked in.
 
 ```sh
 # regenerate C for every body
-python3 scripts/ir_to_c.py --ir crates/core/src/generated/full_ir.json \
+python3 scripts/ir_to_c.py --ir rust/crates/core/src/generated/full_ir.json \
     --all --outdir c-recon/gen
 
 # regenerate the object table and the dispatch switch
-python3 scripts/gen_object_table.py --ir crates/core/src/generated/full_ir.json \
+python3 scripts/gen_object_table.py --ir rust/crates/core/src/generated/full_ir.json \
     --out c-recon/gen/objects_data.c
 python3 scripts/gen_registry.py --gen c-recon/gen --out c-recon/gen/registry.c
 
 # regenerate every ROOM placement, RoomCC binding and view default
 cargo run -q -p callys-asset --example dump_rooms_c -- \
-    assets/game.droid crates/core/src/generated/full_ir.json c-recon/gen/rooms_data.c
+    assets/game.droid rust/crates/core/src/generated/full_ir.json c-recon/gen/rooms_data.c
 
 # build the driver
 SRC="c-recon/src/main.c c-recon/src/host.c c-recon/src/collision.c \

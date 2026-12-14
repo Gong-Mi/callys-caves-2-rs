@@ -19,7 +19,7 @@ Original chain (all from recovered GML and bytecode IR evidence):
     - Next threshold scales by 50%: `global.pistolxptolevelup = global.pistolxptolevelup * 1.5`
     - Triggers `global.drawweaponlevelup = 1` to spawn `obj_weaponlevelup`.
 
-Verification in `crates/client/tests/player_and_weapon_levelup_ir.rs`:
+Verification in `rust/crates/client/tests/player_and_weapon_levelup_ir.rs`:
 1. Baseline: level 1 (threshold 30.0), pistol level 1 (threshold 46.0).
 2. Level 2 advance:
    - Player level advances 1 -> 2, experience resets to 1, threshold becomes 33.6 (30.0 * 1.12).

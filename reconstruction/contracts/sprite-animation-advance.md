@@ -15,12 +15,12 @@ SHA256 `9eee3f3aa6718375f2cd24fbfa33e075879a291ba9d43214441d4408994347a6`。
   - CODE 10/45/53/61 精灵切换处 `image_index = 0` 复位。
 - 帧数来自 SPRT 记录：178 精灵中 99 个多帧（spr_player 18、spr_playerrun 8、
   spr_playerslash 6、spr_playerjump 25、spr_playerfall 20、spr_knifebandit 48、
-  spr_bat 54、spr_gem 26、spr_silvercoin 9 …），由 `crates/asset` 的
+  spr_bat 54、spr_gem 26、spr_silvercoin 9 …），由 `rust/crates/asset` 的
   `SpriteData.tpag_indices` 长度携带。
 - 休眠域（obj_bg Alarm 2，CODE 361）：距玩家 ≥450px 的敌人/掉落物被
   `instance_deactivate_object` 冻结，不跑步进事件——动画同样必须冻结。
 
-## Rust 实现（`crates/core/src/ir_scene.rs`）
+## Rust 实现（`rust/crates/core/src/ir_scene.rs`）
 
 1. `SpriteBounds.frames`：SPRT 帧数，0 = 无动画数据（永不推进）。
 2. `Scene::tick` 运动积分段第 5 步：`image_index += image_speed`；
@@ -29,11 +29,11 @@ SHA256 `9eee3f3aa6718375f2cd24fbfa33e075879a291ba9d43214441d4408994347a6`。
    - 仅 `alive && active && !external` 实例参与（与移动积分同一谓词）。
 3. `self_field` 新增只读 `image_number`/`image_single`：按实例当前
    `sprite_index` 查 `sprite_bounds`，无数据返回 0（未初始化读 0 纪律不变）。
-4. 客户端接入（`crates/client/src/lib.rs` enable_ir_gameplay）：帧数以
+4. 客户端接入（`rust/crates/client/src/lib.rs` enable_ir_gameplay）：帧数以
    `tpag_indices.len().max(1)` 填充；既有 fixture 无帧数据精灵填 `frames: 1.0`
    保持定格首帧旧行为，不制造隐式动画。
 
-## 测试（`crates/core/tests/sprite_animation_advance_ir.rs`）
+## 测试（`rust/crates/core/tests/sprite_animation_advance_ir.rs`）
 
 | 用例 | 断言 |
 | --- | --- |

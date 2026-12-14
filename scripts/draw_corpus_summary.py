@@ -58,7 +58,7 @@ def abort_reason(text: str) -> str:
 
 
 def summarize(work: Path) -> dict:
-    bundle = json.loads((ROOT / "crates/core/src/generated/full_ir.json").read_text())
+    bundle = json.loads((ROOT / "rust/crates/core/src/generated/full_ir.json").read_text())
     ids = sorted({code for obj in bundle["objects"] for event in obj["events"]
                   if event["event_type"] == 8 for code in event["codes"]})
     expected_files = {f"{code}.v0.txt" for code in ids}

@@ -29,7 +29,7 @@ obj_wall(4)×130、obj_wall_2(5)×151、obj_boulder(6)×251、obj_platform(7)×1
 
 ## 测试
 
-`crates/core/tests/room43_45_branch_ir.rs`，3 项：room43→room44 前置链与全量卡司、room44→room45 全量卡司、room45→room46 门卡延续。
+`rust/crates/core/tests/room43_45_branch_ir.rs`，3 项：room43→room44 前置链与全量卡司、room44→room45 全量卡司、room45→room46 门卡延续。
 
 ## 边界
 

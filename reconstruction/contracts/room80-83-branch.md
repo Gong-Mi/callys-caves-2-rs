@@ -19,7 +19,7 @@
 
 ## 测试
 
-`crates/core/tests/room80_83_branch_ir.rs` 1 项复合集成测试：
+`rust/crates/core/tests/room80_83_branch_ir.rs` 1 项复合集成测试：
 
 - 通过 asset78→79→80→81→82 的真实门链进入；
 - 四个房间逐房断言尺寸对应的完整关键卡司、门目标、落点与 `unlocked=1`；

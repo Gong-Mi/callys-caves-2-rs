@@ -7,7 +7,7 @@ an explicit original_gap, or the build fails.
 
 Usage:
   python3 scripts/build_behavior_db.py \
-      --ir crates/core/src/generated/full_ir.json \
+      --ir rust/crates/core/src/generated/full_ir.json \
       --cards reconstruction/db/cards \
       --schema reconstruction/db/schema.sql \
       --out reconstruction/db/cally.db
@@ -190,7 +190,7 @@ def report(conn, ncodes, ncalls, nrooms, ncards, nfiles):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--ir", default="crates/core/src/generated/full_ir.json")
+    ap.add_argument("--ir", default="rust/crates/core/src/generated/full_ir.json")
     ap.add_argument("--cards", default="reconstruction/db/cards")
     ap.add_argument("--schema", default="reconstruction/db/schema.sql")
     ap.add_argument("--out", default="reconstruction/db/cally.db")

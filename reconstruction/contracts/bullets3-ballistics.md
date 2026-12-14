@@ -33,7 +33,7 @@
 
 ## 测试
 
-`crates/core/tests/bullets3_ballistics_ir.rs` 12 项：iceball 双向 Create、命中冻结域全量断言（含 alarm[6] 必须为 −1 的反断言）、poison 归属反证（286 无站点、294 有）、撞墙 spark(7 帧)；spike 双向+镜像+type2+240 帧超时逐帧、命中 stun/自毁钉、撞普通墙清零速度但存活；rocket 四锁存位+引信、单发锁、boulderblock 一次性、27 tick 全生命周期（逐帧 x/sprite、爆炸 swap、销毁音唯一性）。
+`rust/crates/core/tests/bullets3_ballistics_ir.rs` 12 项：iceball 双向 Create、命中冻结域全量断言（含 alarm[6] 必须为 −1 的反断言）、poison 归属反证（286 无站点、294 有）、撞墙 spark(7 帧)；spike 双向+镜像+type2+240 帧超时逐帧、命中 stun/自毁钉、撞普通墙清零速度但存活；rocket 四锁存位+引信、单发锁、boulderblock 一次性、27 tick 全生命周期（逐帧 x/sprite、爆炸 swap、销毁音唯一性）。
 
 夹具纪律新增证据：`Scene::select` 过滤 alive+active —— 弹体 Create 前玩家不得 park（RED `read has no receiver for selector 0` 实证）；受害者同样不得 park（park 后全部 instance_place 落空，伤害 0）。直派 Step（不经 tick）故无需每帧重钉速度。
 

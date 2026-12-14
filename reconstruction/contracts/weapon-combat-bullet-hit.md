@@ -30,7 +30,7 @@ Original chain (all from recovered GML and bytecode IR evidence):
     `laserdamage` (3.0), `icegundamage` (1.0), `bowdamage` (2.0), `flamethrowerdamage` (0.3),
     `bladegundamage` (3.0), `boomerangdamage` (2.0), `spikegundamage` (3.0), `bombgundamage` (4.0).
 
-Verification in `crates/client/tests/bullet_combat_hit_ir.rs`:
+Verification in `rust/crates/client/tests/bullet_combat_hit_ir.rs`:
 1. Player pistol shot in `rm_level1`:
    - Bullet 39 spawned at (1510, 590), `hspeed = 25.0`, `snd_fire` (sound 10) emitted.
 2. In-flight motion:

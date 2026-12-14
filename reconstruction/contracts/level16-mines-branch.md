@@ -48,7 +48,7 @@ room24 是 800x1600 的竖井房，返程门落点 `(1760,1164)` 贴 room23 的 
 
 ## 测试
 
-`crates/core/tests/level16_mines_branch_ir.rs`，2 项：
+`rust/crates/core/tests/level16_mines_branch_ir.rs`，2 项：
 
 - `level16_room_and_forward_branch_are_asset_exact`
 - `reverse_branch_returns_to_level16_spawn`

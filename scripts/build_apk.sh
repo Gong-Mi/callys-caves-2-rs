@@ -15,7 +15,7 @@ set -euo pipefail
 #
 # Environment knobs (all optional):
 #   CALLY_ROOT        repo root (default: parent of this script)
-#   CALLY_BUILD_DIR   output/work dir (default: $ROOT/android-build)
+#   CALLY_BUILD_DIR   output/work dir (default: $ROOT/rust/android-build)
 #   ANDROID_SDK_ROOT | ANDROID_SDK | ANDROID_HOME   SDK location
 #   ANDROID_NDK_HOME  NDK location (also used to locate clang on CI)
 #   CALLY_TARGET      cargo --target triple ('' = host build)
@@ -29,7 +29,7 @@ set -euo pipefail
 #       device install; the device key stays out of CI.
 
 ROOT="${CALLY_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
-BUILD="${CALLY_BUILD_DIR:-$ROOT/android-build}"
+BUILD="${CALLY_BUILD_DIR:-$ROOT/rust/android-build}"
 SDK="${ANDROID_SDK_ROOT:-${ANDROID_SDK:-${ANDROID_HOME:-/data/data/com.termux/files/home/android-sdk}}}"
 PLATFORM_API=36
 ANDROID_JAR="$SDK/platforms/android-$PLATFORM_API/android.jar"
@@ -79,11 +79,11 @@ if [ -n "$TARGET" ]; then
     fi
 fi
 
-cd "$ROOT"
+cd "$ROOT/rust"  # the Rust workspace lives in rust/
 # shellcheck disable=SC2086
 cargo build --release -p callys-client --features android ${TARGET:+--target "$TARGET"}
 
-SO_SRC="${CALLY_SO_SRC:-$ROOT/target/${TARGET:+$TARGET/}release/libcallys_client.so}"
+SO_SRC="${CALLY_SO_SRC:-$ROOT/rust/target/${TARGET:+$TARGET/}release/libcallys_client.so}"
 if [ ! -f "$SO_SRC" ]; then
     echo "ERROR: built cdylib not found: $SO_SRC" >&2
     exit 1
@@ -192,7 +192,7 @@ python3 - <<'PY'
 import zipfile, os
 
 root = os.environ.get("ROOT", "/data/data/com.termux/files/usr/tmp/cally-code-reverse")
-build = os.environ.get("BUILD", os.path.join(root, "android-build"))
+build = os.environ.get("BUILD", os.path.join(root, "rust/android-build"))
 apk = os.path.join(build, "base.apk")
 target_so = os.environ["SO_SRC"]
 asset_root = os.path.join(root, "assets")
@@ -206,7 +206,7 @@ with zipfile.ZipFile(apk, "a") as z:
     with open(target_so, "rb") as fh:
         z.writestr(zipfile.ZipInfo("lib/arm64-v8a/libcallys_client.so", date_time=(2026, 1, 1, 0, 0, 0)), fh.read(),
                    compress_type=zipfile.ZIP_STORED)
-    full_ir = os.path.join(root, "crates/core/src/generated/full_ir.json")
+    full_ir = os.path.join(root, "rust/crates/core/src/generated/full_ir.json")
     if os.path.exists(full_ir):
         # The 53MB IR JSON is highly compressible plain text; ZIP_STORED
         # (zipfile's default) shipped it raw and tripled the APK. Deflate it:

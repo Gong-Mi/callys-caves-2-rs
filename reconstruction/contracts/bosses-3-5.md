@@ -1,6 +1,6 @@
 # Boss 3/4/5 战斗契约（obj_boss3 / obj_boss4 / obj_boss5 + 双投射物）
 
-room50（rm_boss3）/room64（rm_boss4）/room80（rm_boss5）三个竞技场契约登记的"boss 战本体批次处理"欠账闭环；boss1(trex)/boss2 已有先例契约，本批后 boss 名册到 boss5 全建（finalboss(30) 仍欠）。全部断言先经 scratch 探针实测再固化进 `crates/core/tests/bosses_3_5_ir.rs`（8 项）；探针已删。
+room50（rm_boss3）/room64（rm_boss4）/room80（rm_boss5）三个竞技场契约登记的"boss 战本体批次处理"欠账闭环；boss1(trex)/boss2 已有先例契约，本批后 boss 名册到 boss5 全建（finalboss(30) 仍欠）。全部断言先经 scratch 探针实测再固化进 `rust/crates/core/tests/bosses_3_5_ir.rs`（8 项）；探针已删。
 
 ## 比较字解码（本批新增的静态工具）
 
@@ -54,7 +54,7 @@ room50（rm_boss3）/room64（rm_boss4）/room80（rm_boss5）三个竞技场契
 
 ## 测试
 
-`crates/core/tests/bosses_3_5_ir.rs` 11 项：boss3 4（阶梯+三拍+镜像、真实调度 90 tick 弹幕首抽 60°、召唤双守卫 0→2→挡、死亡清场含残弹清扫+10XP/20币+snd50）、boss4 2（阶梯+追击唤醒 ≤100+挥砍双火弹、死亡 snd49+掉落）、boss5 2（阶梯+慢速逼近+定向连发 point_direction 358°/speed 8、死亡 boss5dead+10XP）、**梯子环 2**（boss5 八连发接力 A1→A2→A3→A4→(跳A5)→A6→A7→A8→A9→a1=30 自续、boss3 七槽环 A1→…→A8→a1=30，均经真实调度逐拍实测：10 tick 槽位在同 tick 减一后落拍 t=99/108/…；boss3 从活动 x−50 出弹、boss5 按 facing 侧 x±50）、**vestigial 槽 1**（A5 清晕、A10 毒续：直派+计时自触发）。boss3projectile 命中链（击退侧选、等距不击退、a4/a7/a8=10/22/25、health1−1、剑格挡 parry 火花）在 boss3 测试内覆盖。
+`rust/crates/core/tests/bosses_3_5_ir.rs` 11 项：boss3 4（阶梯+三拍+镜像、真实调度 90 tick 弹幕首抽 60°、召唤双守卫 0→2→挡、死亡清场含残弹清扫+10XP/20币+snd50）、boss4 2（阶梯+追击唤醒 ≤100+挥砍双火弹、死亡 snd49+掉落）、boss5 2（阶梯+慢速逼近+定向连发 point_direction 358°/speed 8、死亡 boss5dead+10XP）、**梯子环 2**（boss5 八连发接力 A1→A2→A3→A4→(跳A5)→A6→A7→A8→A9→a1=30 自续、boss3 七槽环 A1→…→A8→a1=30，均经真实调度逐拍实测：10 tick 槽位在同 tick 减一后落拍 t=99/108/…；boss3 从活动 x−50 出弹、boss5 按 facing 侧 x±50）、**vestigial 槽 1**（A5 清晕、A10 毒续：直派+计时自触发）。boss3projectile 命中链（击退侧选、等距不击退、a4/a7/a8=10/22/25、health1−1、剑格挡 parry 火花）在 boss3 测试内覆盖。
 
 ## 边界
 

@@ -97,7 +97,7 @@
     协议          reconstruction/contracts/opcode-diff-protocol.md（JSONL 逐行）
     用例          diff/gen_cases.py，种子 0xCA11，22 op × 200 = 4,400
     C 侧          diff/c/vm_ref.c，tier: host_authored，语义按卡
-    Rust 侧       crates/core/examples/op_eval.rs，走真 VM（code_vm），不改库以迁就对比
+    Rust 侧       rust/crates/core/examples/op_eval.rs，走真 VM（code_vm），不改库以迁就对比
     判据          ok / sp / result.bytes / result.tag / error 逐字段相等
     禁止          为了对齐而伪造 tag、用 ×16 换算 sp（已实测 −4 会变 −256）、
                   把"两边都能跑"当成等价

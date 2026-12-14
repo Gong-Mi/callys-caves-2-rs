@@ -323,7 +323,7 @@ audio-call-table.json 的 524 条 global.* 守卫按 live 值求值）→ 882 �
 
 ## 16. 重建侧逐 tick 音频时间线（IR 仿真）——并暴露一处语义缺陷
 
-驱动: `crates/core/examples/audio_timeline.rs`（asset+IR 载入 → rm_town →
+驱动: `rust/crates/core/examples/audio_timeline.rs`（asset+IR 载入 → rm_town →
 逐 tick `Scene::tick` + `drain_audio()`），输出 `tools/rebuild_timeline_town.txt`
 （900 tick / 900 条命令）。
 

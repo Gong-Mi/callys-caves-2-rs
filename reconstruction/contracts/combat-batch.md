@@ -7,7 +7,7 @@ completion percentage. The baseline is PR 33 at
 
 | ID | Open category | Evidence / closure condition |
 |---|---|---|
-| P1 | Restored callbacks are not wired into the legacy game loop | `crates/core/src/lib.rs` legacy `GameWorld::update`; module inclusion/tests are not event dispatch integration. |
+| P1 | Restored callbacks are not wired into the legacy game loop | `rust/crates/core/src/lib.rs` legacy `GameWorld::update`; module inclusion/tests are not event dispatch integration. |
 | P2 | Combat Alarm 0/1 and synchronous spawn dependencies | Original CODE 11/10; this batch restores complete event methods and direct Create methods. Physical-world integration remains separate. |
 | P3 | Original initialization, inheritance and scheduling | A host trait does not supply Create defaults, object selector semantics, inherited event lookup, timer decrement/order or global initialization. |
 | P4 | Unsupported ROOM object classes are silently ignored | `GameWorld::load_room` ends its object-name match with `_ => {}`. Geometry errors have diagnostics, unsupported types do not. |
@@ -64,7 +64,7 @@ No foreground device interaction or save changes are part of this batch.
 This table is implementation status, separate from the reproducible source-only
 JSON export. Every row is exercised by a Rust method test; all twelve objects
 are additionally exercised through Alarm -> synchronous real Create calls in
-`crates/core/tests/original_combat_chain.rs`. The host in that test is synthetic,
+`rust/crates/core/tests/original_combat_chain.rs`. The host in that test is synthetic,
 not a production instance registry, original runner, or physics implementation.
 
 | Original CODE | Method | Rust entry / dispatch | Important preserved behavior |

@@ -63,9 +63,9 @@ class CensusTests(unittest.TestCase):
 
     def census(self, tmp, rows, *, contract="", test="", src=""):
         write(os.path.join(tmp, "reconstruction", "contracts", "fixture.md"), contract)
-        write(os.path.join(tmp, "crates", "core", "tests", "fixture.rs"), test)
-        write(os.path.join(tmp, "crates", "core", "src", "fixture.rs"), src)
-        os.makedirs(os.path.join(tmp, "crates", "client", "tests"), exist_ok=True)
+        write(os.path.join(tmp, "rust", "crates", "core", "tests", "fixture.rs"), test)
+        write(os.path.join(tmp, "rust", "crates", "core", "src", "fixture.rs"), src)
+        os.makedirs(os.path.join(tmp, "rust", "crates", "client", "tests"), exist_ok=True)
         ledger = os.path.join(tmp, "progress.tsv")
         write(ledger, ledger_text(rows))
         return build_census(tmp, ledger)
@@ -127,8 +127,8 @@ class CensusTests(unittest.TestCase):
     def test_uncited_bodies_are_split_by_container(self):
         """RoomCC room-creation code and object events are different work."""
         with tempfile.TemporaryDirectory() as tmp:
-            os.makedirs(os.path.join(tmp, "crates", "core", "tests"), exist_ok=True)
-            os.makedirs(os.path.join(tmp, "crates", "core", "src"), exist_ok=True)
+            os.makedirs(os.path.join(tmp, "rust", "crates", "core", "tests"), exist_ok=True)
+            os.makedirs(os.path.join(tmp, "rust", "crates", "core", "src"), exist_ok=True)
             os.makedirs(os.path.join(tmp, "reconstruction", "contracts"), exist_ok=True)
             ledger = os.path.join(tmp, "progress.tsv")
             write(ledger, ledger_text([row(80, "gml_RoomCC_rm_town_1_Create"),
@@ -176,8 +176,8 @@ class ExecutionEvidenceTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as _:
             pass
         os.makedirs(os.path.join(tmp, "reconstruction", "contracts"), exist_ok=True)
-        os.makedirs(os.path.join(tmp, "crates", "core", "tests"), exist_ok=True)
-        os.makedirs(os.path.join(tmp, "crates", "core", "src"), exist_ok=True)
+        os.makedirs(os.path.join(tmp, "rust", "crates", "core", "tests"), exist_ok=True)
+        os.makedirs(os.path.join(tmp, "rust", "crates", "core", "src"), exist_ok=True)
         ledger = os.path.join(tmp, "progress.tsv")
         write(ledger, ledger_text([row(70, "gml_Object_obj_ran_Step_0"),
                                    row(71, "gml_Object_obj_quiet_Step_0")]))
@@ -232,8 +232,8 @@ class SelfReferenceTests(unittest.TestCase):
 
     def test_generated_report_is_skipped(self):
         with tempfile.TemporaryDirectory() as tmp:
-            os.makedirs(os.path.join(tmp, "crates", "core", "tests"), exist_ok=True)
-            os.makedirs(os.path.join(tmp, "crates", "core", "src"), exist_ok=True)
+            os.makedirs(os.path.join(tmp, "rust", "crates", "core", "tests"), exist_ok=True)
+            os.makedirs(os.path.join(tmp, "rust", "crates", "core", "src"), exist_ok=True)
             contracts = os.path.join(tmp, "reconstruction", "contracts")
             os.makedirs(contracts, exist_ok=True)
             # A hand-written contract names the object: that is evidence.
@@ -270,8 +270,8 @@ class NameTests(unittest.TestCase):
 
     def test_room_bodies_are_counted_separately_from_objects(self):
         with tempfile.TemporaryDirectory() as tmp:
-            os.makedirs(os.path.join(tmp, "crates", "core", "tests"), exist_ok=True)
-            os.makedirs(os.path.join(tmp, "crates", "core", "src"), exist_ok=True)
+            os.makedirs(os.path.join(tmp, "rust", "crates", "core", "tests"), exist_ok=True)
+            os.makedirs(os.path.join(tmp, "rust", "crates", "core", "src"), exist_ok=True)
             os.makedirs(os.path.join(tmp, "reconstruction", "contracts"), exist_ok=True)
             ledger = os.path.join(tmp, "progress.tsv")
             write(ledger, ledger_text([row(30, "gml_Object_obj_a_Step_0"),

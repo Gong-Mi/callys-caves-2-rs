@@ -48,7 +48,7 @@ Draw 的视角几何（rm_level1 / view 0，逐字）：底板 `spr_pause` 帧 1
 落在 `(+150, +200)`。面板文字两行固定在 `(+100, +50)` 与 `(+100, +70)`
 （view 3/4 用 font4 与 (+130,+80)/(+130,+100)），面板 1/2/3 各自两组文案。
 
-## 测试（`crates/core/tests/lloyd_tutorial_ir.rs`）
+## 测试（`rust/crates/core/tests/lloyd_tutorial_ir.rs`）
 
 | 用例 | 断言 |
 | --- | --- |

@@ -59,7 +59,7 @@
 
 ## 测试套件
 
-`crates/core/tests/ending_and_menus_draw_ir.rs`（4 项测试全部通过）:
+`rust/crates/core/tests/ending_and_menus_draw_ir.rs`（4 项测试全部通过）:
 1. `firstpause_draws_lloyd_tip_and_suppresses_under_confirmation`: 验证 Lloyd's Tip 渲染，及在 `obj_areyousure` 对话框存在时的自动抑制逻辑。
 2. `iap_store_and_restore_purchases_overlays`: 验证 IAP 菜单底板、IAP 按钮、礼包价格与购买恢复 "Purchases Restored!" 文本切换。
 3. `ending_credits_sequence_plays_music_and_rolls_staff_pages`: 验证 credits 音乐播放、50/400/700/1000 帧职员表滚动及 Alarm 11 派发生成 `obj_final`。

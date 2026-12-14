@@ -1,5 +1,5 @@
 /* tier: host_authored
- * provenance: 重建实现，逐行移植自 crates/core/src/ir_scene.rs（下方给出行号）。
+ * provenance: 重建实现，逐行移植自 rust/crates/core/src/ir_scene.rs（下方给出行号）。
  * original_gap: 原版 libyoyo 的碰撞 builtin 实现未逐指令取证；本文件里的 8 个 @0x
  *               锚点只标到少量已知常量，不代表整文件已锚定。
  *
@@ -7,13 +7,13 @@
  *
  * Everything here is a line-by-line port of the Rust oracle, not a redesign:
  *
- *   crates/core/src/ir_scene.rs:769-772   bounds_for_instance (half-open view)
- *   crates/core/src/ir_scene.rs:782-794   compute_bounding_box_for_instance
- *   crates/core/src/ir_scene.rs:800-872   compute_bounding_box_at
- *   crates/core/src/parts/host_impl.rs:11-30   select
- *   crates/core/src/parts/host_impl.rs:285-313 instance_place
- *   crates/core/src/parts/host_impl.rs:499-505 place_meeting
- *   crates/core/src/parts/host_impl.rs:468-498 distance_to_object
+ *   rust/crates/core/src/ir_scene.rs:769-772   bounds_for_instance (half-open view)
+ *   rust/crates/core/src/ir_scene.rs:782-794   compute_bounding_box_for_instance
+ *   rust/crates/core/src/ir_scene.rs:800-872   compute_bounding_box_at
+ *   rust/crates/core/src/parts/host_impl.rs:11-30   select
+ *   rust/crates/core/src/parts/host_impl.rs:285-313 instance_place
+ *   rust/crates/core/src/parts/host_impl.rs:499-505 place_meeting
+ *   rust/crates/core/src/parts/host_impl.rs:468-498 distance_to_object
  *
  * The arithmetic stays in f32 exactly where the Rust casts to f32: the runner's
  * lrint path rounds the LOW edge first and then adds the scaled width, so the

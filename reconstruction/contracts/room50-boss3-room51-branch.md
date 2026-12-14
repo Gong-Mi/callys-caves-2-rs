@@ -27,7 +27,7 @@ obj_wall(4)×201、obj_wall_2(5)×318、obj_boulder(6)×179、obj_platform(7)×2
 
 ## 测试
 
-`crates/core/tests/room50_52_branch_ir.rs`，3 项：room50 全量卡司+双门、rm_boss3 Boss 竞技场卡司（boss3×1、bossboulder×18、triggerintro×1、无 coin/chest 负断言）、room51 firehulk/iceblock 卡司与门卡延续。
+`rust/crates/core/tests/room50_52_branch_ir.rs`，3 项：room50 全量卡司+双门、rm_boss3 Boss 竞技场卡司（boss3×1、bossboulder×18、triggerintro×1、无 coin/chest 负断言）、room51 firehulk/iceblock 卡司与门卡延续。
 
 ## 边界
 

@@ -53,7 +53,7 @@ rm_level11a（room 15）是 Mines 段第一个史莱姆房，也是**新模具 o
 7. **CODE 245 Destroy**：`global.greenslimeskilled += 1`、
    `global.enemieskilled += 1`、生成 `obj_smallpuff`。
 
-## 三、测试（`crates/core/tests/mines_slime_ir.rs`）
+## 三、测试（`rust/crates/core/tests/mines_slime_ir.rs`）
 
 | 用例 | 断言 |
 | --- | --- |

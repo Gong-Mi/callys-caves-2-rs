@@ -2,7 +2,7 @@
 """Emit the object table the C host needs to create instances.
 
 The C reconstruction runs shipped bytecode lowered to C, so it must answer the
-same questions `crates/core` answers from `Bundle::objects`:
+same questions `rust/crates/core` answers from `Bundle::objects`:
 
   * what sprite does object N start with            (id -> sprite)
   * does N have a Create body, and which CODE is it (id -> Create code)
@@ -24,7 +24,7 @@ flattened into one int32 array; each row carries its own (start, count) window
 into it, so `dispatch` can walk ancestors without a second lookup table.
 
     python3 scripts/gen_object_table.py \
-        --ir crates/core/src/generated/full_ir.json \
+        --ir rust/crates/core/src/generated/full_ir.json \
         --out c-recon/gen/objects_data.c
 """
 from __future__ import annotations
@@ -285,7 +285,7 @@ def emit(ir_path: Path, ir: dict, rows, parents, events) -> str:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--ir", type=Path, default=Path("crates/core/src/generated/full_ir.json"))
+    ap.add_argument("--ir", type=Path, default=Path("rust/crates/core/src/generated/full_ir.json"))
     ap.add_argument("--asset", type=Path, default=Path("assets/game.droid"))
     ap.add_argument("--out", type=Path, default=Path("c-recon/gen/objects_data.c"))
     a = ap.parse_args()

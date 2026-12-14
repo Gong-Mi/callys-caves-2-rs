@@ -66,7 +66,7 @@ rm_level8 侧回门 819→7/(1888,140)、820→9/(128,1132)——Mines 入口在
 - **rm_town 的水面填充穿透**（见 level6 契约）：`case rm_town` 无 break，
   最终落在 spr_waterfill。
 
-## 测试（`crates/core/tests/level7_shooter_squad_ir.rs`）
+## 测试（`rust/crates/core/tests/level7_shooter_squad_ir.rs`）
 
 | 用例 | 断言 |
 | --- | --- |

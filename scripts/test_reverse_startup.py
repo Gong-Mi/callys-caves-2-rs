@@ -47,7 +47,7 @@ class StartupBindingTests(unittest.TestCase):
         self.assertTrue(all(o['parent_id']==-100 for o in self.contract['spawn_objects']))
         from generate_player_startup import translate
         source = next(b['gml'] for b in self.contract['bindings'] if b['code_id']==17)
-        self.assertEqual(translate(source.encode()), (ROOT/'crates/core/src/original_player_startup.rs').read_text())
+        self.assertEqual(translate(source.encode()), (ROOT/'rust/crates/core/src/original_player_startup.rs').read_text())
     def test_missing_transitive_phone_rejected(self):
         c=copy.deepcopy(self.contract);c['spawn_objects']=[o for o in c['spawn_objects'] if o['object_name']!='obj_phone']
         with self.assertRaises(KeyError):verify(c,self.raw)

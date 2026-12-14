@@ -37,7 +37,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-IR = ROOT / "crates/core/src/generated/full_ir.json"
+IR = ROOT / "rust/crates/core/src/generated/full_ir.json"
 ASSET = ROOT / "assets/game.droid"
 FIXTURES = ROOT / "c-recon/fixtures/env"
 
@@ -78,12 +78,12 @@ def rust_binary(explicit: str) -> Path:
     # Always let cargo rebuild the current example; only an explicit --rust-bin
     # opts into a caller-managed binary. Relative CARGO_TARGET_DIR follows
     # cargo's own cwd (the repository root).
-    target = Path(os.environ.get("CARGO_TARGET_DIR", str(ROOT / "target"))).expanduser()
+    target = Path(os.environ.get("CARGO_TARGET_DIR", str(ROOT / "rust" / "target"))).expanduser()
     if not target.is_absolute():
         target = ROOT / target
     env = dict(os.environ, CARGO_TARGET_DIR=str(target))
     subprocess.run(["cargo", "build", "-q", "--profile", "ci-test", "-p", "callys-core",
-                    "--example", "ir_state_dump"], cwd=ROOT, env=env, check=True)
+                    "--example", "ir_state_dump"], cwd=ROOT / "rust", env=env, check=True)
     built = target / "ci-test/examples/ir_state_dump"
     if not built.is_file():
         raise SystemExit(f"cargo build did not produce {built}")

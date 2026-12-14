@@ -19,7 +19,7 @@
    结果没进任何账。
 3. **机器状态比问题描述更危险、也更脏**：`HEAD` 是 **detached b3ac80e**，无分支，
    `origin/main..HEAD` 是 **131 个提交**（不是 19——19 是今天的量）。`git status` 除 14 个被
-   跟踪产物外，还有未跟踪的 `android-build/classes.dex`、5 个 `.class`，以及
+   跟踪产物外，还有未跟踪的 `rust/android-build/classes.dex`、5 个 `.class`，以及
    `build-prague.log / nextest-prague.log / test-prague.log / test-prague2.log` 四个日志——
    `.gitignore` 只挡了 `*.apk`/`*.so`，不挡 `.idsig`、`classes/`、`compiled/`、`*.log`。
 
@@ -37,14 +37,14 @@
 
 **最小第一批**：
 
-- `git rm --cached android-build/aligned.apk.idsig android-build/classes/classes.dex
-  android-build/classes/com/gongmi/callyscaves2/MainActivity.class
-  android-build/compiled/res.flat.zip`（`res/drawable/icon.png`、manifest、`res/values`、
+- `git rm --cached rust/android-build/aligned.apk.idsig rust/android-build/classes/classes.dex
+  rust/android-build/classes/com/gongmi/callyscaves2/MainActivity.class
+  rust/android-build/compiled/res.flat.zip`（`res/drawable/icon.png`、manifest、`res/values`、
   `src/`、`tests/` 保留跟踪——它们是输入）。
-- `.gitignore` 追加 `android-build/classes/`、`android-build/compiled/`、
-  `android-build/*.idsig`、`*.log`。
+- `.gitignore` 追加 `rust/android-build/classes/`、`rust/android-build/compiled/`、
+  `rust/android-build/*.idsig`、`*.log`。
 - **验收**：`bash scripts/build_apk.sh` 跑完后再 `git status --short`，除 `src` 外 **0 项**；
-  再 `git ls-files android-build | wc -l` 应从 14 降到 9。
+  再 `git ls-files rust/android-build | wc -l` 应从 14 降到 9。
 
 ### #6 双机平行 + 本地 131 提交无分支
 

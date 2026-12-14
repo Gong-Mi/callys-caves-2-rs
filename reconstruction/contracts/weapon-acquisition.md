@@ -46,7 +46,7 @@ CODE 380 `alarm[0] = 30`；CODE 381 每 30 帧重挂，且
 | 408 | Draw | 按 `view_current` 铺 `spr_pause`(123) 底板；按**当前生效武器**（`global.shotgun == 1` 等）叠该武器贴图与标题，view 0 为 `spr_gunshotgun` 于 `(+220,+120)`、缩放 7，标题 "You have found the Shotgun!" 于 `(+80,+30)`，"Tap to Continue" 于 `(+150,+200)` |
 | 405 | Destroy | `global.musicmute == 0` 时 `audio_resume_all()`、`instance_activate_all()` |
 
-## 测试（`crates/core/tests/weapon_acquisition_ir.rs`）
+## 测试（`rust/crates/core/tests/weapon_acquisition_ir.rs`）
 
 | 用例 | 断言 |
 | --- | --- |

@@ -30,8 +30,8 @@ CODE 370（obj_UI Draw）/693（obj_maptile Draw）/536（obj_coinadd Draw）/54
 
 ## 测试
 
-- `crates/core/tests/hud_draw_ir.rs` 7 项：Boss 血条几何+50%/25%、等级/分数文本（含反表字面量断言：level 12→"12"、score 1370→"1370" 而非 `spr_set3wall`、level 9 走另一 x 支）、XP 条几何+25%/100%、贴片 "39" + 迷雾门负对照、金币弹字 "+100"/"+7" + sprite 位置、死亡界面扣币文本（对 coindeduct 实测值）+ taplock 开关、"3" 而非 `flashing`。
-- `crates/core/tests/weapon_overlay_ir.rs` 4 项：手枪四档 frame × 左右朝向（含单次绘制计数）、四族偏移表 + spikegun 三档（5/7/10 → frame 1/2/3）、枪口火焰用 obj_muting.frame 且 Step 递增/6 回绕、swing/firing 门 + rm_ending 整段关闭（含同状态在普通房的阳性对照）。
+- `rust/crates/core/tests/hud_draw_ir.rs` 7 项：Boss 血条几何+50%/25%、等级/分数文本（含反表字面量断言：level 12→"12"、score 1370→"1370" 而非 `spr_set3wall`、level 9 走另一 x 支）、XP 条几何+25%/100%、贴片 "39" + 迷雾门负对照、金币弹字 "+100"/"+7" + sprite 位置、死亡界面扣币文本（对 coindeduct 实测值）+ taplock 开关、"3" 而非 `flashing`。
+- `rust/crates/core/tests/weapon_overlay_ir.rs` 4 项：手枪四档 frame × 左右朝向（含单次绘制计数）、四族偏移表 + spikegun 三档（5/7/10 → frame 1/2/3）、枪口火焰用 obj_muting.frame 且 Step 递增/6 回绕、swing/firing 门 + rm_ending 整段关闭（含同状态在普通房的阳性对照）。
 
 ## 边界
 

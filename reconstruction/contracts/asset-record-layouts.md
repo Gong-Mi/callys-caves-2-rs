@@ -4,9 +4,9 @@ Definitions, not narration: the field order and width of every record family the
 runtime reads out of the original data file, plus the words the readers
 deliberately drop and the survey counts that make dropping them safe.
 
-Standing proof for all of it is `crates/core/tests/sprite_and_tile_layout_ir.rs`
+Standing proof for all of it is `rust/crates/core/tests/sprite_and_tile_layout_ir.rs`
 (field-by-field against the bytes **and** an invariant a shifted read cannot
-satisfy) and `crates/core/tests/object_depth_metadata_ir.rs` (the
+satisfy) and `rust/crates/core/tests/object_depth_metadata_ir.rs` (the
 generator/parser/bytes differential). A layout that passes bounds checks but
 fails containment, resolution or a fixed-shape invariant is wrong; the tests
 exist so the next silent misread fails on the commit that introduces it.
@@ -258,7 +258,7 @@ carry `-1` (UTMT throws otherwise).
 
 Guard: `the_variable_record_list_runs_to_the_end_and_classifies_every_scope`;
 the parser side is pinned by
-`crates/asset/src/lib.rs::the_variable_reference_map_covers_the_whole_vari_record_list`.
+`rust/crates/asset/src/lib.rs::the_variable_reference_map_covers_the_whole_vari_record_list`.
 
 ## FUNC (99 records, 12 bytes each + the code-locals tail)
 

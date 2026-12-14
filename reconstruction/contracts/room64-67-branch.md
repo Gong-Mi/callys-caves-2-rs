@@ -21,7 +21,7 @@
 
 ## 测试
 
-`crates/core/tests/room64_67_branch_ir.rs` 5 项：逐房全量卡司 + 双门 + unlocked 断言；第 5 项把 asset66→65→64→63→62 整段返程走通并逐站钉落点。探针实测后固化为断言，探针文件已删。
+`rust/crates/core/tests/room64_67_branch_ir.rs` 5 项：逐房全量卡司 + 双门 + unlocked 断言；第 5 项把 asset66→65→64→63→62 整段返程走通并逐站钉落点。探针实测后固化为断言，探针文件已删。
 
 ## 边界
 

@@ -38,7 +38,7 @@
  * ── 实测核对（assets/game.droid 的 GEN8 块）────────────────────────
  *   GEN8 块体在 0x10（"GEN8"+size 之后）：byte[+0x00] = 1（debugger）、byte[+0x01] = 16（bytecode version）。
  *   ⇒ 16 >= 14，走 0x1b5c10 档：count = struct+0x80 = 114，数据在 struct+0x84 起，114 个值 = 0,1,2,…,113。
- *   与 crates/asset（ROOM_ORDER_OFFSET = 128、断言恒等排列）以及 apk/identity.md 的 114 ROOM 三方一致。
+ *   与 rust/crates/asset（ROOM_ORDER_OFFSET = 128、断言恒等排列）以及 apk/identity.md 的 114 ROOM 三方一致。
  *
  * ── 三条出口 ────────────────────────────────────────────────────
  *   ① count == 0（0x1b5bc4）：旧表非空则 Free，count 与 array 两格都清 0，返回 true。

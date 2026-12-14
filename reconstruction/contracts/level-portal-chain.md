@@ -17,7 +17,7 @@ SHA256 `9eee3f3aa6718375f2cd24fbfa33e075879a291ba9d43214441d4408994347a6`。
      `obj_player.x/y := other.warpx/warpy`、清零速度、`haskey -= 1`、`unlocked = 1`；
    - `haskey == 0 && other.unlocked == 0` → `global.warplock = 1`（不切关）；
    - `other.unlocked == 1` → 直接 `room_goto(other.warproom)` + 重定位。
-4. **客户端泵送**（`crates/client/src/lib.rs` step 循环）：`room_goto` 内置函数
+4. **客户端泵送**（`rust/crates/client/src/lib.rs` step 循环）：`room_goto` 内置函数
    置 `Scene::target_room_warp`，主循环 `take()` 后调用
    `transition_to_room`（Room End → 持久实例保留 → 加载新房间 → Room Start）。
    测试用 `pump_transition` 镜像该消费序列。
@@ -25,7 +25,7 @@ SHA256 `9eee3f3aa6718375f2cd24fbfa33e075879a291ba9d43214441d4408994347a6`。
    `distance_to_object(obj_spikes) <= 1` → `global.health1 = 1; playerhp = 1`，
    下一 tick 生成 obj_youhavedied（134）、`playerdied += 1`、snd_youhavedied（26）。
 
-## 测试（`crates/core/tests/level_portal_chain_ir.rs`）
+## 测试（`rust/crates/core/tests/level_portal_chain_ir.rs`）
 
 | 用例 | 断言 |
 | --- | --- |

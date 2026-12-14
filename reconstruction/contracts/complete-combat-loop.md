@@ -20,7 +20,7 @@ Original chain (all from recovered GML and bytecode IR evidence):
    - Resets `global.pistolxp` to 1.
    - Scales next threshold by 50% (`global.pistolxptolevelup = 46.0 -> 69.0`).
 
-Verification in `crates/client/tests/complete_combat_loop_ir.rs`:
+Verification in `rust/crates/client/tests/complete_combat_loop_ir.rs`:
 - End-to-end execution of steps 1 through 7 in `rm_level1` with real room geometry,
   instantiation, physical motion integration, collision dispatch, and progression scaling.
 - All state changes confirmed with exact zero-tolerance numeric assertions.

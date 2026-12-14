@@ -14,7 +14,7 @@ CODE 687 (Create) / 688 (Step) / 689 (Collision 35 = obj_flame) 三条全部经�
 
 ## 测试
 
-`crates/core/tests/iceblock_melting_ir.rs` 4 项：Create 原值+死字段、活 tick 点火、tick 1..10 衰减链逐帧 IEEE 精确断言（含火焰死亡窗口 t>=9），tick 11 near-zero 值按 DoSet K=3 容差触发销毁，以及未融化负对照 30 tick。夹具按纪律：玩家保持 active 到火焰 Create（CODE 268 读 obj_player.facing 走选择器过滤 alive+active）后 park。
+`rust/crates/core/tests/iceblock_melting_ir.rs` 4 项：Create 原值+死字段、活 tick 点火、tick 1..10 衰减链逐帧 IEEE 精确断言（含火焰死亡窗口 t>=9），tick 11 near-zero 值按 DoSet K=3 容差触发销毁，以及未融化负对照 30 tick。夹具按纪律：玩家保持 active 到火焰 Create（CODE 268 读 obj_player.facing 走选择器过滤 alive+active）后 park。
 
 ## 边界
 

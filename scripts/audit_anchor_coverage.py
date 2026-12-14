@@ -6,7 +6,7 @@ only question that matters for that claim: does every shipped instruction have
 exactly one anchor, in every body?
 
     python3 scripts/audit_anchor_coverage.py \
-        --ir crates/core/src/generated/full_ir.json --gen c-recon/gen
+        --ir rust/crates/core/src/generated/full_ir.json --gen c-recon/gen
 
 Exit codes: 0 = coverage is exactly 100% for every body, 1 = mismatch.
 """
@@ -28,7 +28,7 @@ def sha256(path: Path) -> str:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--ir", default="crates/core/src/generated/full_ir.json")
+    ap.add_argument("--ir", default="rust/crates/core/src/generated/full_ir.json")
     ap.add_argument("--gen", default="c-recon/gen")
     ap.add_argument("--verbose", action="store_true", help="list every body that differs")
     a = ap.parse_args()

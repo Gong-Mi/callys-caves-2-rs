@@ -90,10 +90,10 @@
 6. **EGL 丢失恢复**（#97 语义在命令后端下）：门树清零 + 页纹理重传。
 7. **运行时回退开关**：✅ 开关机制已施工（WL18，2026-10-16）；**命令后端接入待切片①/④**。
    - **单一选择点**：`draw_frame` / `draw_frame_cached` → `draw_frame_inner`
-     （`crates/client/src/lib.rs`）解析后端一次并 dispatch。软件臂就是把原 `draw_frame_inner`
+     （`rust/crates/client/src/lib.rs`）解析后端一次并 dispatch。软件臂就是把原 `draw_frame_inner`
      全体改名为 `draw_frame_software`（函数体零改动），所以这个 match 是切片⑦在默认路径上的
      唯一调度改动。父代理以 Git blob 校验：改名前后从软件合成函数起的源码尾部逐字节一致。
-   - **模块**：`crates/client/src/parts/render_backend.rs`（`include!` 进 lib.rs，与
+   - **模块**：`rust/crates/client/src/parts/render_backend.rs`（`include!` 进 lib.rs，与
      `parts/view_cull.rs` 同款）。`RenderBackend = Software | GpuCommands`。
      优先级：`set_render_backend(Some(..))`（线程作用域覆盖；进程内 A/B 与运行时回退的杠杆）
      > `CALLY_RENDER_BACKEND`（进程级，首次解析后缓存；大小写不敏感、裁剪空白、空值=未设；
@@ -108,7 +108,7 @@
      无分配、无共享原子，默认关闭；`CALLY_RENDER_COST=1` 或 `set_frame_cost_recording(true)` 打开）。
      命中 `RasterInputs` 缓存的帧样本≈0，读表时场景须一致（perf 测试走非缓存帧）。
      切片④接入后，同场景 A/B = **一行 env 之差**：`CALLY_RENDER_BACKEND=gpu-commands` 跑
-     `crates/client/tests/render_backend_switch_perf.rs` 即成 A/B（该文件无需改动），
+     `rust/crates/client/tests/render_backend_switch_perf.rs` 即成 A/B（该文件无需改动），
      该变量未设时同一文件退化为 A/A。
    - **等价门（默认路径逐字节不变）**：7394f1f 基线 release draw_hash 400 帧
      `sha256 2b24681a656763633945375a55a47ec954c4556748dd9b2b8ed5b50817aafc65`
@@ -129,7 +129,7 @@
      原始日志 `~/cally-work/wl18/perf3.log`（含逐房表）／`perf2.log`／`perf.log`。
    - **Android 平台边界（本轮未跑前台 app）**：app 进程由 zygote fork，shell/Termux 设的环境变量
      **不进入** app 进程 ⇒ 设备侧 A/B 走 `set_render_backend`（或切片④在 host 侧加系统属性读取，
-     那需要 android-build/ 配合，不在本切片）。env 杠杆对 host／桌面／headless／操作员直接启动的
+     那需要 rust/android-build/ 配合，不在本切片）。env 杠杆对 host／桌面／headless／操作员直接启动的
      进程有效（已用 release example 实测：`CALLY_RENDER_BACKEND=gpu-commands` → exit 101 +
      完整诊断；`=metal` → exit 101 + 可接受取值清单）。
 

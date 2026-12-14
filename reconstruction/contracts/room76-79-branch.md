@@ -19,11 +19,11 @@
 
 ## 测试
 
-`crates/core/tests/room76_79_branch_ir.rs` 4 项：逐房全量卡司 + 双门 + unlocked 断言；第 4 项 asset78→77→76→75→74 整段返程逐站钉落点（(1152,204)/(1920,108)/(1344,1100)/(320,1420)）。探针实测后固化为断言，探针文件已删。
+`rust/crates/core/tests/room76_79_branch_ir.rs` 4 项：逐房全量卡司 + 双门 + unlocked 断言；第 4 项 asset78→77→76→75→74 整段返程逐站钉落点（(1152,204)/(1920,108)/(1344,1100)/(320,1420)）。探针实测后固化为断言，探针文件已删。
 
 ## 边界
 
 - asset79（room80）房体未进本批（CODE 962/963 门卡待读，下段延续）。
-- **obj_laser(80) 拾取链已由 `laser-pickup-chain.md` 与 `crates/core/tests/laser_pickup_ir.rs` 覆盖；obj_bladegun/obj_flamethrower/obj_bombgun/obj_boomerang 的拾取链已由后续 `weapons4-pickup-chain.md` 配对闭环。**
+- **obj_laser(80) 拾取链已由 `laser-pickup-chain.md` 与 `rust/crates/core/tests/laser_pickup_ir.rs` 覆盖；obj_bladegun/obj_flamethrower/obj_bombgun/obj_boomerang 的拾取链已由后续 `weapons4-pickup-chain.md` 配对闭环。**
 - hulkingbandit(21)/firehulk(18) 行为契约仍欠；obj_flamethrower(77) 的拾取链已建，但火焰弹道仍欠。
 - 引擎统一包围盒碰撞近似（全批同口径）；真机/GPU 视觉层未验收。

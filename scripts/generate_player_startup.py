@@ -14,7 +14,7 @@ import unittest
 
 GML_SHA256 = 'dc640893db3b07c6fe5ce278157d039c7223acea70e4d40133aaf8b83569a23b'
 CODE_SHA256 = '4b1f25be1bf7916fd002ea1747e5d5a92e545da6625ad9a290ce0d0f2384da75'
-OUTPUT = Path(__file__).resolve().parents[1] / 'crates/core/src/original_player_startup.rs'
+OUTPUT = Path(__file__).resolve().parents[1] / 'rust/crates/core/src/original_player_startup.rs'
 NUM = r'[0-9]+(?:\.[0-9]+)?'
 NAME = r'[A-Za-z_][A-Za-z_0-9]*'
 STR = r'"[A-Za-z_0-9.]*"'

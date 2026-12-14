@@ -25,7 +25,7 @@ SHA256 `9eee3f3aa6718375f2cd24fbfa33e075879a291ba9d43214441d4408994347a6`。
 5. **CODE 410 Destroy**：musicmute 门外 `audio_resume_all()` +
    `instance_activate_all()`——整世界解冻，巡逻物理当场恢复。
 
-## 测试（`crates/core/tests/weaponchange_overlay_ir.rs`）
+## 测试（`rust/crates/core/tests/weaponchange_overlay_ir.rs`）
 
 `weaponchange_overlay_freezes_the_world_then_tap_restores_it`：
 - 真门闩触发（drawchange 消费、latch 清零）+ 覆盖层实例化；

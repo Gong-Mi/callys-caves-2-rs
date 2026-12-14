@@ -12,8 +12,8 @@ import re
 import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = 'crates/client/src/lib.rs'
-FRAGMENT = 'crates/client/src/parts/font.rs'
+SOURCE = 'rust/crates/client/src/lib.rs'
+FRAGMENT = 'rust/crates/client/src/parts/font.rs'
 MARKER = b'include!("parts/font.rs");\n'
 FONT = re.compile(rb'^const FONT_5X7: \[\[u8; 5\]; 95\] = \[\n.*?^\];\n', re.M | re.S)
 

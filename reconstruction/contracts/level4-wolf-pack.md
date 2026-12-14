@@ -26,7 +26,7 @@ obj_wolf 与 obj_enemy2 同一字节码模具、狼型几何：
    <20 档位、instance_destroy。
 5. **CODE 361 休眠域**：远处狼群 deactivate，测试取最近狼。
 
-## 测试（`crates/core/tests/level4_wolf_pack_ir.rs`）
+## 测试（`rust/crates/core/tests/level4_wolf_pack_ir.rs`）
 
 | 用例 | 断言 |
 | --- | --- |

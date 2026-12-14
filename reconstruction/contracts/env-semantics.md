@@ -21,7 +21,7 @@ inspection of the recovered GML for the top-pending CODEs:
 
 ## Runtime semantics — pinned at the VM layer
 
-`crates/core/tests/env_semantics_ir.rs` hand-builds IR bodies and pins the
+`rust/crates/core/tests/env_semantics_ir.rs` hand-builds IR bodies and pins the
 four behaviours against the numeric VM:
 
 - instance-id selector (`>= 100000`) writes only the addressed instance;
@@ -47,7 +47,7 @@ four behaviours against the numeric VM:
 
 The four behaviours above were argued by eye over the top-pending CODEs. The
 population is now mechanical and falsifiable in
-`crates/core/tests/env_with_sites_ir.rs`:
+`rust/crates/core/tests/env_with_sites_ir.rs`:
 
 - the 2,494 sites are counted from the lowered IR, per CODE, and reconciled
   against the CFG-phase ledger's `environment_ops_pending` column - a column

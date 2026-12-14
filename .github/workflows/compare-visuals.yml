@@ -193,6 +193,8 @@ jobs:
           echo "using NDK $NDK_VER"
           export ANDROID_NDK_HOME=$ANDROID_HOME/ndk/$NDK_VER
           rustup target add aarch64-linux-android x86_64-linux-android
+          # The Rust workspace lives in rust/; cargo reads rust/.cargo from there.
+          cd rust
           mkdir -p .cargo
           cat > .cargo/config.toml <<'CFG'
           [target.aarch64-linux-android]
@@ -210,7 +212,7 @@ jobs:
           # cannot be installed on the arm64 emulator).
           # --features android is NOT optional: the entire JNI surface
           # (nativeInit et al.) sits under #[cfg(all(target_os = "android",
-          # feature = "android"))] in crates/client/src/lib.rs:2187. Without
+          # feature = "android"))] in rust/crates/client/src/lib.rs:2187. Without
           # the feature the cdylib loads but exports zero Java_* symbols —
           # run 36511069214 died exactly there (UnsatisfiedLinkError: No
           # implementation found for nativeInit). build_apk.sh:21 has always
@@ -258,7 +260,7 @@ jobs:
           BT=$(ls $ANDROID_HOME/build-tools/ | sort -V | tail -1)
           export PATH="$ANDROID_HOME/build-tools/$BT:$PATH"
           export ANDROID_JAR=$ANDROID_HOME/platforms/android-36/android.jar
-          cd android-build
+          cd rust/android-build
           aapt2 compile --dir res -o compiled/res.flat.zip
           aapt2 link -I "$ANDROID_JAR" --manifest AndroidManifest.xml -o base.apk compiled/res.flat.zip
           mkdir -p classes
@@ -267,13 +269,13 @@ jobs:
           python3 - <<'PY'
           import zipfile, os
           root = os.environ.get("GITHUB_WORKSPACE")
-          so = os.path.join(root, "target/aarch64-linux-android/release/libcallys_client.so")
-          full_ir = os.path.join(root, "crates/core/src/generated/full_ir.json")
+          so = os.path.join(root, "rust/target/aarch64-linux-android/release/libcallys_client.so")
+          full_ir = os.path.join(root, "rust/crates/core/src/generated/full_ir.json")
           asset_root = os.path.join(root, "assets")
           with zipfile.ZipFile("base.apk", "a") as z:
               z.write("classes.dex", "classes.dex")
               z.write(so, "lib/arm64-v8a/libcallys_client.so")
-              xso = os.path.join(root, "target/x86_64-linux-android/release/libcallys_client.so")
+              xso = os.path.join(root, "rust/target/x86_64-linux-android/release/libcallys_client.so")
               z.write(xso, "lib/x86_64/libcallys_client.so")
               with open(full_ir, "rb") as f:
                   data = f.read()
@@ -307,7 +309,7 @@ jobs:
           # (remake runs FIRST — see note above)
           export PATH="$ANDROID_HOME/platform-tools:$PATH"
           adb uninstall com.gongmi.callyscaves2 || true
-          adb install -r android-build/CallysCaves2_64bit_Rust.apk || { echo "APK install failed"; exit 1; }
+          adb install -r rust/android-build/CallysCaves2_64bit_Rust.apk || { echo "APK install failed"; exit 1; }
           nohup adb logcat -v threadtime > remake_logcat.txt 2>&1 &
           LOG_PID=$!
           # -W gives the real component + launch status instead of the

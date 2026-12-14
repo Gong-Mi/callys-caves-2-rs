@@ -16,7 +16,7 @@ echo "== repo =="
 say "path" "$ROOT"
 say "branch" "$(git rev-parse --abbrev-ref HEAD 2>/dev/null)"
 say "head" "$(git log -1 --format='%h %cs %s' 2>/dev/null | cut -c1-70)"
-say "dirty(src)" "$(git status --porcelain 2>/dev/null | grep -vcE 'android-build|\.log$' )"
+say "dirty(src)" "$(git status --porcelain 2>/dev/null | grep -vcE 'rust/android-build|\.log$' )"
 
 echo "== rust =="
 have cargo && say "cargo" "$(cargo --version 2>/dev/null)" || miss cargo

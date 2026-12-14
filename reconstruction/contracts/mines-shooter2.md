@@ -16,7 +16,7 @@ if (!collision_line(x, y, obj_player.x, obj_player.y, par_wall, true, true))
 `collision_line: expected 5 args, got 7` 并在 alarm 相位抛错——即进入
 rm_level10 后该枪手一开火就进错误边界。
 
-修复（`crates/core/src/ir_scene.rs`）：
+修复（`rust/crates/core/src/ir_scene.rs`）：
 
 1. `expected_argc` 由 5 改为 **7**（GMS 签名 `collision_line(x1,y1,x2,y2,obj,prec,notme)`）；
 2. 实现里解析 `a[5]`(prec) 与 `a[6]`(notme)：`notme` 真实生效（决定调用者自身
@@ -70,7 +70,7 @@ CODE 里只有两处会生成敌弹**（CODE 65 / CODE 108），且两处都只�
 rm_level10 卡司：`obj_shooter2`×4 + `obj_wolf`×4 + `obj_knifebandit`×2 +
 `obj_bat`×1（**全房无 obj_shooter1**）；rm_level11 则换回 `obj_shooter1`×1。
 
-## 测试（`crates/core/tests/mines_shooter2_ir.rs`）
+## 测试（`rust/crates/core/tests/mines_shooter2_ir.rs`）
 
 | 用例 | 断言 |
 | --- | --- |
@@ -106,7 +106,7 @@ rm_level10 卡司：`obj_shooter2`×4 + `obj_wolf`×4 + `obj_knifebandit`×2 +
 
 1. 从恢复字节码里读出**每条 `call` 指令自己记录的 `argc`**（GMS 字节码在
    call 上直接带参数个数，无需推断栈深度）；
-2. 用行级解析从 `crates/core/src/ir_scene.rs` 的 `expected_argc` match 块提取
+2. 用行级解析从 `rust/crates/core/src/ir_scene.rs` 的 `expected_argc` match 块提取
    「名字 → Some(N)/None」表；
 3. 逐名比对，报 `MISMATCH`（表里 N 与原版实参不符）与 `UNSUPPORTED`
    （原版调用但表里没有的名字），任一非空即 exit 1。
@@ -118,11 +118,11 @@ rm_level10 卡司：`obj_shooter2`×4 + `obj_wolf`×4 + `obj_knifebandit`×2 +
 
 CI 挂载：`.github/workflows/reverse-code.yml` 在既有名字审计之后新增
 `Audit original builtin call arities against VM dispatch` 步骤，并把
-`scripts/audit_builtin_arity.py`、`crates/core/src/ir_scene.rs`、
-`crates/core/src/generated/full_ir.json` 加入 path 过滤——以后改引擎分发表
+`scripts/audit_builtin_arity.py`、`rust/crates/core/src/ir_scene.rs`、
+`rust/crates/core/src/generated/full_ir.json` 加入 path 过滤——以后改引擎分发表
 或重生成 IR 都会自动跑这条审计。
 
-同时修正既有夹具 `crates/core/tests/physics_and_motion_ir.rs`：它此前按旧的
+同时修正既有夹具 `rust/crates/core/tests/physics_and_motion_ir.rs`：它此前按旧的
 5 参形式调用 `collision_line`，在签名修正后会假红；现按真实 7 参签名调用，
 并补齐 `notme` 双向断言（`notme = 1` 排除调用者自身、`notme = 0` 允许命中
 自身）。

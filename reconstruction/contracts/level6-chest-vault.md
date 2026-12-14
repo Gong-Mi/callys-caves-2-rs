@@ -63,7 +63,7 @@ rm_level5 的三张卡 813/814/815 = 回 L4 / 本房 / →L7，所以本批是 L
 → break。于是 rm_town 最终拿到的是**水面**贴图。测试按字节码断言：
 room 0 → 103（穿透）、room 6 → 103、room 28（room31 熔岩区）→ 100。
 
-## 测试（`crates/core/tests/level6_chest_vault_ir.rs`）
+## 测试（`rust/crates/core/tests/level6_chest_vault_ir.rs`）
 
 | 用例 | 断言 |
 | --- | --- |

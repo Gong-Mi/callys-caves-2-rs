@@ -43,7 +43,7 @@ obj_spider/obj_bearcub 不是实体（仅 intro 演出对象），bat/wolf 在�
   health1 不被 CODE 12 扣除（3.0 vs 4.0 差异根因是接触分支先扣血），
   远程决斗断言「扣血为 0」必须建立在原版自身无敌机制上，不伪造标志位。
 
-## 测试（`crates/core/tests/level1_enemy_cast_ir.rs`）
+## 测试（`rust/crates/core/tests/level1_enemy_cast_ir.rs`）
 
 | 用例 | 断言 |
 | --- | --- |

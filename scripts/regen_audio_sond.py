@@ -1,7 +1,7 @@
 """Regenerate reconstruction/contracts/audio-sond.json with the correct
 SOND field layout: name_ptr(+0) flags(+4) type(+8) file_ptr(+12)
 effects(+16) volume_f32(+20) pitch_f32(+24) ?(+28) audio_id(+32).
-Matches crates/asset/src/lib.rs: name word then 7 skipped words, audio_id
+Matches rust/crates/asset/src/lib.rs: name word then 7 skipped words, audio_id
 at +32 (RECORD_SIZE=36). The previous revision misread +24 (pitch) as
 audio_id, emitting zeros."""
 import struct, json

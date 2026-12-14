@@ -17,8 +17,8 @@ import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-DEFAULT_IR = ROOT / 'crates/core/src/generated/full_ir.json'
-DEFAULT_ENGINE = ROOT / 'crates/core/src/ir_scene.rs'
+DEFAULT_IR = ROOT / 'rust/crates/core/src/generated/full_ir.json'
+DEFAULT_ENGINE = ROOT / 'rust/crates/core/src/ir_scene.rs'
 
 NAME_RE = re.compile(r'"([A-Za-z0-9_]+)"')
 

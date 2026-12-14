@@ -2,7 +2,7 @@
  *
  * Reads a line-oriented state file, runs one lowered CODE function, writes the
  * resulting state in the same format. The Rust side
- * (crates/core/examples/ir_state_dump.rs) speaks the same protocol, so the two
+ * (rust/crates/core/examples/ir_state_dump.rs) speaks the same protocol, so the two
  * implementations can be diffed byte for byte:
  *
  *     CODE    <id>

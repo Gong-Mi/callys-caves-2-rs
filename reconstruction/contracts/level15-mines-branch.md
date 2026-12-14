@@ -44,7 +44,7 @@
 
 ## 测试
 
-`crates/core/tests/level15_mines_branch_ir.rs`，2 项：
+`rust/crates/core/tests/level15_mines_branch_ir.rs`，2 项：
 
 - `level15_room_and_forward_branch_are_asset_exact`
 - `reverse_branch_returns_to_level15_spawn`

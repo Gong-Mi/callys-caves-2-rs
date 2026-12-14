@@ -17,12 +17,12 @@ GPU 只被当上传目标用（真机观测 GPU 130 MHz 空闲），因此每帧
 
     MainActivity.RenderLoop（单线程）
       nativeStep(now)
-        FrameClock::step_at      -> 逻辑步进          (crates/client/src/parts/jni.rs:231)
+        FrameClock::step_at      -> 逻辑步进          (rust/crates/client/src/parts/jni.rs:231)
         draw_frame(&mut s.fb)    -> 整帧 CPU 软件光栅化 (jni.rs:302, lib.rs:1178)
       nativeBlitToIntArray(int[])
         逐像素 ABGR->ARGB 重排 (727,040 次标量循环)     (jni.rs:410)
         SetIntArrayRegion -> 2.91 MB 拷进 Java 堆数组  (jni.rs:421)
-      GlesPresenter.present(int[])                      (android-build/src/.../GlesPresenter.java:148)
+      GlesPresenter.present(int[])                      (rust/android-build/src/.../GlesPresenter.java:148)
         IntBuffer.wrap(堆数组) -> glTexSubImage2D 全帧上传 2.91 MB
         glDrawArrays(1 quad) + eglSwapBuffers(vsync)
 

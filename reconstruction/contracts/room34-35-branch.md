@@ -30,7 +30,7 @@ weaponswap(126)×1、UI 族各×1、obj_bg(65)×1、obj_UI(66)×30、obj_muting(
 
 ## 测试
 
-`crates/core/tests/room34_35_branch_ir.rs`，3 项：
+`rust/crates/core/tests/room34_35_branch_ir.rs`，3 项：
 
 - `room34_cast_matches_asset_and_doors_are_unlocked`： CODE 864 进入 room34 的落点 (128,204)、全量卡司、双门值。
 - `room34_to_room35_forward_chain_is_asset_exact`： CODE 865 → room35 落点 (128,268)、全量卡司（含水域瓦片）、双门值。

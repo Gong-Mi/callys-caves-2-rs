@@ -27,7 +27,7 @@ import init_table_extract as X   # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 CARDS = ROOT / "reconstruction/reverse-v1/cards"
 ASM = ROOT / "reconstruction/reverse-v1/asm"
-IR = ROOT / "crates/core/src/generated/full_ir.json"
+IR = ROOT / "rust/crates/core/src/generated/full_ir.json"
 
 GROUPS = {
     "InitTables_Core.c": [

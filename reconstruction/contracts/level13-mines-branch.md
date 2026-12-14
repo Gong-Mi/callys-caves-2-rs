@@ -23,7 +23,7 @@ knifebandit×5、chest×5、platform×10、watersurface×56、waterfill×1、coi
 
 reverse_branch 用例先 CODE 838 进 13a，再 CODE 840 回 13，断言落点 (864, 1164) 与回房后卡司重新物化（bat×2、slime×2）。
 
-## 测试（`crates/core/tests/level13_mines_branch_ir.rs`，2 项）
+## 测试（`rust/crates/core/tests/level13_mines_branch_ir.rs`，2 项）
 
 | 用例 | 断言 |
 | --- | --- |

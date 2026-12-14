@@ -27,7 +27,7 @@ SHA256 `9eee3f3aa6718375f2cd24fbfa33e075879a291ba9d43214441d4408994347a6`。
    定格，`damage` 按当前 global 武器标志写成 STRG 标签 id（Pistol=843、
    Shotgun=844，顺序 if 链——后命中的选中武器覆写标签）。
 
-## 测试（`crates/core/tests/weaponswap_rotation_ir.rs`）
+## 测试（`rust/crates/core/tests/weaponswap_rotation_ir.rs`）
 
 合成输入仅限设备释放事件（touch_devices 是引擎既有输入面，非伪造状态）：
 

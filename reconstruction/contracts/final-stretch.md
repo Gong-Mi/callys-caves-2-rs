@@ -1,6 +1,6 @@
 # 最终段：room87-103 门链、rm_boss6、挑战链与结局触发契约
 
-编号房门链（room31-86 各段）之后的最后一段：**room87→103 全链、rm_boss6 竞技场、rm_challenge1-5 挑战链、结局入口**。全部断言先经 scratch 探针/静态解码实测再固化进 `crates/core/tests/final_stretch_ir.rs`（2 项）；探针已删。
+编号房门链（room31-86 各段）之后的最后一段：**room87→103 全链、rm_boss6 竞技场、rm_challenge1-5 挑战链、结局入口**。全部断言先经 scratch 探针/静态解码实测再固化进 `rust/crates/core/tests/final_stretch_ir.rs`（2 项）；探针已删。
 
 ## 门链图（CODE 977-1021 静态全解 + 活实例核验）
 
@@ -28,7 +28,7 @@
 
 ## 测试
 
-`crates/core/tests/final_stretch_ir.rs` 2 项：
+`rust/crates/core/tests/final_stretch_ir.rs` 2 项：
 
 1. `room87_to_room103_branch_and_boss6_challenges_are_asset_exact`——从 rm_level1 起沿**真实传送链**走 5→86→87→…→103→boss6（25+ 次真实 warp），逐房断言 current_room、双门存在、unlocked=1 全体；boss6 断言落点 (128,140) 与回程门钉 (103,1408,364)；五个挑战房直载核验回程/前进门钉（CODE 1013-1021 全表）。
 2. `killing_the_final_boss_opens_the_ending`——finalboss hp=0 → 死亡拍 → finalbosspuff 生成（三段烟雾环拍 10/20/30 + 129 硬寿命实测）→ Destroy → `target_room_warp == Some(110)`。

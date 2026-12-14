@@ -51,7 +51,7 @@ nativePresent();                       // Rust presenter：上传+绘制+swap，
 背靠背循环里实际 dt ≈ 0.1 ms，几乎不触发逻辑 tick —— 测得的是「空转帧」，
 rm_town 一度跑出 8191 fps（显然是假象）。真实时钟口径只保留作边界探针。
 
-### 1.3 两场景的构造（都在真引擎里、用引擎自己的存档机制，不改 crates/）
+### 1.3 两场景的构造（都在真引擎里、用引擎自己的存档机制，不改 rust/crates/）
 
 - `town`：`work/files-fps/town/`（`game.droid`/`full_ir.json`/`textures`/`sfx` 符号链接到
   `work/files/`，每轮删除 `save-v2.json` 保证冷启动路径逐轮一致）。boot 300 帧，
@@ -60,7 +60,7 @@ rm_town 一度跑出 8191 fps（显然是假象）。真实时钟口径只保留
   `active=147`，无 halt。
 - `level17`：`work/files-fps/level17/save-v2.json`（v2 快照，`current_room=25`，
   `checkpoint.room_index=25`）。IR v2 存档是**序章交接后**才 load 房间的
-  （`crates/client/src/lib.rs:643-649`），所以**同样**要在 boot 里点掉序章：
+  （`rust/crates/client/src/lib.rs:643-649`），所以**同样**要在 boot 里点掉序章：
   实测 tick 128 起 `room=25 roomstart=false active=797`，直到 tick 1200 全程
   room=25、`halted=false`（每轮日志的 IR checkpoint 就是房间证据）。
 - 两场景都不用 `HOLD_RIGHT`/输入来造活动（见 §7.1 的观察）。
@@ -95,7 +95,7 @@ rm_town/rm_level17 的变帧节奏是**严格每 3 个 tick 一次**（30 Hz tic
 | 装置 | 2407FRK8EC，Android 16（SDK 36），内核平台 mt6989，8 核（cpu0 小核 ≤2.0 GHz，cpu7 大核 ≤3.4 GHz），governor `sugov_ext`，Mali（`13000000.mali`） |
 | 引擎 .so | `libcallys_client.so` sha256 `829312fdb0c2324d7e7f1d5d39ac5fd08709f094c2cbbc7a10b49293f048397f`（前缀 `829312fd`），`readelf -W --dyn-syms \| grep -c Java_` = **13**；javm64-build 工作树 `f75a702` + EGL 丢失修复，与 `egl-context-loss-recovery.md` 记录的同一产物；`patchelf --remove-rpath` 后落 `work/libs` |
 | 承载 dex | pass1 `gmfps.dex` sha256 `48907b5c618a…`；pass2 `be7a741d902a…`（仅多整进程 CPU 计数，被测代码/引擎未变） |
-| harness | `gmfps64-v1` = `src/com/gongmi/callyscaves2/Gmfps64.java` + `run_fps_endtoend.sh` + `fps_build_gmbench.sh`（javac --release 17 + r8.jar D8，min-api 24，源集与 `build_gmbench.sh` 相同：harness `src/` + `android-build/src`） |
+| harness | `gmfps64-v1` = `src/com/gongmi/callyscaves2/Gmfps64.java` + `run_fps_endtoend.sh` + `fps_build_gmbench.sh`（javac --release 17 + r8.jar D8，min-api 24，源集与 `build_gmbench.sh` 相同：harness `src/` + `rust/android-build/src`） |
 | 运行容器 | `app_process64 -Djava.class.path=gmfps.dex -Djava.library.path=work/libs`，无 Activity/窗口/`Surface`；呈现目标是 `ImageReader(w,h,RGBA_8888,4)` 的 Surface（真 BufferQueue） |
 | 数据 | `work/files-fps/{town,level17}`；画布 1136×640（`nativeGetWidth/Height`） |
 | 负载 | 全程 loadavg(1m) **18.98–24.71**；常态基线是 4 个 python3 观察进程（各 10–14%）；期间兄弟工作线在编译，`rustc`/`javac`/`cargo`/`gh` 峰值 85–331% —— 每轮 `top_cpu` 已记进日志，§4 逐轮标注 |
@@ -277,7 +277,7 @@ rm_level17 / native / 变帧（pass2 r1）：
    跨轮差异无法在外部进一步分解成 DVFS 与调度两部分。
 8. **输入驱动的活动场景未成立**：见 §7.1，所以「活动」口径实际来自房间自带的动画/敌人活动。
 
-## 7. 观测登记（不是缺陷结论；本线不改 crates/，交父代理判定）
+## 7. 观测登记（不是缺陷结论；本线不改 rust/crates/，交父代理判定）
 
 ### 7.1 存档交接后的 rm_level17：按住「右」只带来 26/300 变帧
 
@@ -290,7 +290,7 @@ rm_level17 / native / 变帧（pass2 r1）：
 - 影响：本线的 fps 数字不依赖它（活动口径用自然活动）；但**输入驱动的"每次绘制都变"
   场景无法在当前壳里造出来**，这是本线的一条测量边界。
 - 需要什么才能定性：引擎侧的玩家坐标/速度读数（生产侧仪表），或一次真实门链进 25 房
-  （`crates/client/tests/full_playthrough.rs:241` 断言真门进来时的 pin 是 (128,204)，
+  （`rust/crates/client/tests/full_playthrough.rs:241` 断言真门进来时的 pin 是 (128,204)，
   本壳的存档交接路径没有把它复现出来）——**是否算缺陷取决于「v2 存档交接是否应该
   把玩家放到目标房自己的 pin」这个产品问题**，本线只登记事实。
 
@@ -306,7 +306,7 @@ rm_level17 / native / 变帧（pass2 r1）：
   或该路径在这两条房/这条调用路上没有被走到。确认需要命中/未命中计数器
   （生产侧仪表，不在本线所有权）。
 - 价值：若真能把静止帧的光栅化整段省掉，rm_town 一帧可省 ≈4–6 ms（10.5 → 约 5 ms 级），
-  也就是本线测到的最大单块余量。**本线只登记，不动 crates/**。
+  也就是本线测到的最大单块余量。**本线只登记，不动 rust/crates/**。
 
 ### 7.3 变帧节奏是严格 10 Hz
 

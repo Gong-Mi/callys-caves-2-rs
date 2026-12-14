@@ -1,6 +1,6 @@
 # 五族敌人行为契约（hulkingbandit / firehulk / skeleton / ghost / fireslime）
 
-六个房间分支契约反复登记的行为欠账（room52-55/56-59/60-63/64-67/68-71/72-75/76-79/83-86 的卡司密度主角）在本批闭环。全部断言先经 scratch 探针在 IR 宿主实测再固化进 `crates/core/tests/enemies2_batch_ir.rs`（12 项）；探针已删。敌人受击侧（武器弹体的 20 族探测分支）已由 ballistics-closure 覆盖，本批是敌人**自身**的生命周期。
+六个房间分支契约反复登记的行为欠账（room52-55/56-59/60-63/64-67/68-71/72-75/76-79/83-86 的卡司密度主角）在本批闭环。全部断言先经 scratch 探针在 IR 宿主实测再固化进 `rust/crates/core/tests/enemies2_batch_ir.rs`（12 项）；探针已删。敌人受击侧（武器弹体的 20 族探测分支）已由 ballistics-closure 覆盖，本批是敌人**自身**的生命周期。
 
 ## 对象与 CODE（full_ir.json 锚定）
 
@@ -73,7 +73,7 @@ Create 同时掷 `coindrop=choose(5,4,3,2,1)`、`hpdrop=choose(...)`（firehulk/
 
 ## 测试
 
-`crates/core/tests/enemies2_batch_ir.rs` 12 项：hulkingbandit 4（阶梯全表+节拍、死亡掉落链+计数、真实调度 30 tick 开火+45 重装+冻结钳制、恢复族 A2-A6 全清）；firehulk 2（阶梯+火舌 A1/A6/A7、死亡掉落计数）；skeleton 2（60 拍投骨+姿势循环+真实调度、poison 槽）；ghost 2（220 唤醒带 mp_potential_step 3px/步 + 远距不动、死亡+poison）；fireslime 2（方向掷值+起跳/落地真实几何+调度、alarm[2] 死亡链）。
+`rust/crates/core/tests/enemies2_batch_ir.rs` 12 项：hulkingbandit 4（阶梯全表+节拍、死亡掉落链+计数、真实调度 30 tick 开火+45 重装+冻结钳制、恢复族 A2-A6 全清）；firehulk 2（阶梯+火舌 A1/A6/A7、死亡掉落计数）；skeleton 2（60 拍投骨+姿势循环+真实调度、poison 槽）；ghost 2（220 唤醒带 mp_potential_step 3px/步 + 远距不动、死亡+poison）；fireslime 2（方向掷值+起跳/落地真实几何+调度、alarm[2] 死亡链）。
 
 ## 边界
 

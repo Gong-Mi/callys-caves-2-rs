@@ -1,6 +1,6 @@
 # 地图系统契约（obj_maptile + obj_mapmenu + 迷雾/传送/三缩放）
 
-rm_map(111)/rm_mapview3(112)/rm_mapview0(113) 的 90+ 房间绑定（obj_maptile 160，CODE 1024-1352）与 obj_mapmenu(111, CODE 476/477) 在本批闭环。全部断言经静态解码 + 活实例探针实测后固化进 `crates/core/tests/map_system_ir.rs`（3 项）；探针已删。
+rm_map(111)/rm_mapview3(112)/rm_mapview0(113) 的 90+ 房间绑定（obj_maptile 160，CODE 1024-1352）与 obj_mapmenu(111, CODE 476/477) 在本批闭环。全部断言经静态解码 + 活实例探针实测后固化进 `rust/crates/core/tests/map_system_ir.rs`（3 项）；探针已删。
 
 ## 全量贴片表（静态解码 109 个不同贴片 ×3 房 = 327 绑定）
 
@@ -31,7 +31,7 @@ rm_map(111)/rm_mapview3(112)/rm_mapview0(113) 的 90+ 房间绑定（obj_maptile
 
 `roomcamefrom` 由 obj_player Create（CODE 0）种子 + **Room End（Other_5, CODE 15）每换房重钉**——高亮跟随真实所在房。`startx/starty` 由玩家站位写入（地图外流程），点击贴片后回写。
 
-**卡片结构全枚举（`crates/core/tests/roomcc_cards_ir.rs`，本批）**：551 张 RoomCC 卡一次扫齐——218 门卡（`obj_warpanywhere`；除 CODE 803 镇→rm_level16 的**唯一未解锁暗门**外全部 `unlocked=1`）+ 330 贴片卡（`obj_maptile`）+ rm_ending 两枚布景绑（CODE 1022/1023）+ 唯一空卡 CODE 866（room34，0 指令仍进 VM）。期望表直接从字节码提取（constant→store），不按房名猜。RED 实录钉出一条**同构语义修正**：贴片卡的 `bf` 落点**就在 `store goto` 上**——真实结构是 `if (!visited) instance_destroy(); goto = N;`，即 **goto 无条件写、销毁路径也带值**（死实例字段仍可读）；首版按"死分支不存 goto"断言，实测 `Some(94.0)` 反证。原"血泪"注里的 `instance_exists(obj_store)` 同款分支表达到此有了一致读法。
+**卡片结构全枚举（`rust/crates/core/tests/roomcc_cards_ir.rs`，本批）**：551 张 RoomCC 卡一次扫齐——218 门卡（`obj_warpanywhere`；除 CODE 803 镇→rm_level16 的**唯一未解锁暗门**外全部 `unlocked=1`）+ 330 贴片卡（`obj_maptile`）+ rm_ending 两枚布景绑（CODE 1022/1023）+ 唯一空卡 CODE 866（room34，0 指令仍进 VM）。期望表直接从字节码提取（constant→store），不按房名猜。RED 实录钉出一条**同构语义修正**：贴片卡的 `bf` 落点**就在 `store goto` 上**——真实结构是 `if (!visited) instance_destroy(); goto = N;`，即 **goto 无条件写、销毁路径也带值**（死实例字段仍可读）；首版按"死分支不存 goto"断言，实测 `Some(94.0)` 反证。原"血泪"注里的 `instance_exists(obj_store)` 同款分支表达到此有了一致读法。
 
 ## 夹具事实（本批血泪）
 
@@ -55,7 +55,7 @@ canary 转红即须按新碰撞语义重铸夹具。
 
 ## 测试
 
-`crates/core/tests/map_system_ir.rs` 3 项：迷雾门（无 visited 全灭 + 三 visited 精确保 3 贴片 + 三缩放房同表）；点击传送链（Step 高亮 255 + sprite 171 邻接 + tap 后 warpfrommap=1/target_room_warp=goto/玩家回钉 startx/starty）；CODE 476 的 **14 个显式分辨率分支**逐项经 IR 调度验证，并确认未列出的分辨率不触发地图跳转（其中四组分辨率此前有 live probe；全矩阵测试证明字节码分支，不等于原版 runner 全量实测）。
+`rust/crates/core/tests/map_system_ir.rs` 3 项：迷雾门（无 visited 全灭 + 三 visited 精确保 3 贴片 + 三缩放房同表）；点击传送链（Step 高亮 255 + sprite 171 邻接 + tap 后 warpfrommap=1/target_room_warp=goto/玩家回钉 startx/starty）；CODE 476 的 **14 个显式分辨率分支**逐项经 IR 调度验证，并确认未列出的分辨率不触发地图跳转（其中四组分辨率此前有 live probe；全矩阵测试证明字节码分支，不等于原版 runner 全量实测）。
 
 ## 边界
 

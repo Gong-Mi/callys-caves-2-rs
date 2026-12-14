@@ -32,7 +32,7 @@ room37 无宝箱/无 weaponswap 之外的可拾取物；spikes 首次进入后�
 
 ## 测试
 
-`crates/core/tests/room36_37_branch_ir.rs`，3 项：
+`rust/crates/core/tests/room36_37_branch_ir.rs`，3 项：
 
 - `room36_cast_matches_asset_and_doors_are_unlocked`：CODE 869 进入的落点 (160,204)、全量卡司、双门值。
 - `room36_to_room37_forward_chain_is_asset_exact`：CODE 870 → room37 落点 (128,1932)、全量卡司（竖井房+spikes）、双门值。

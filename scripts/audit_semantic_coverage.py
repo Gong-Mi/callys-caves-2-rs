@@ -15,8 +15,8 @@ equivalence - never report a citation as "verified"):
   env_classified the ledger marks it environment_ops_pending, i.e. the with()
                  sites that reconstruction/contracts/env-semantics.md classifies
   cited_contract its numeric CODE id appears in reconstruction/contracts/*.md
-  cited_test     its numeric CODE id appears in crates/*/tests/*.rs
-  cited_src      its numeric CODE id appears in crates/*/src/**
+  cited_test     its numeric CODE id appears in rust/crates/*/tests/*.rs
+  cited_src      its numeric CODE id appears in rust/crates/*/src/**
 
 Inputs:
   --ledger PATH  progress.tsv (default: $CALLY_CFG_LEDGER or the newest
@@ -112,8 +112,8 @@ def scan_citations(root: str) -> dict:
     """Numeric CODE ids and object names cited per evidence area."""
     areas = {
         "contract": sorted(glob.glob(os.path.join(root, "reconstruction", "contracts", "*.md"))),
-        "test": sorted(glob.glob(os.path.join(root, "crates", "*", "tests", "*.rs"))),
-        "src": sorted(glob.glob(os.path.join(root, "crates", "*", "src", "**", "*.rs"), recursive=True)),
+        "test": sorted(glob.glob(os.path.join(root, "rust", "crates", "*", "tests", "*.rs"))),
+        "src": sorted(glob.glob(os.path.join(root, "rust", "crates", "*", "src", "**", "*.rs"), recursive=True)),
     }
     citations = {}
     for area, files in areas.items():
@@ -331,11 +331,11 @@ def render_markdown(census: dict) -> str:
         meaning = {
             "structural": "indexed + disassembled + structural CFG (ledger)",
             "env_classified": "the with()/environment semantics contract classifies its pending sites",
-            "cited_src": "numeric CODE id cited in crates/*/src",
-            "cited_test": "numeric CODE id cited in crates/*/tests",
+            "cited_src": "numeric CODE id cited in rust/crates/*/src",
+            "cited_test": "numeric CODE id cited in rust/crates/*/tests",
             "cited_contract": "numeric CODE id cited in reconstruction/contracts",
-            "object_cited_src": "only its object name is cited in crates/*/src",
-            "object_cited_test": "only its object name is cited in crates/*/tests",
+            "object_cited_src": "only its object name is cited in rust/crates/*/src",
+            "object_cited_test": "only its object name is cited in rust/crates/*/tests",
             "object_cited_contract": "only its object name is cited in reconstruction/contracts",
             "cited_id_not_in_ledger": "a cited id with no ledger row: a text-parse artefact, NOT a CODE body",
         }[tier]

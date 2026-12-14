@@ -70,17 +70,17 @@ jobs:
         run: bash scripts/build_apk.sh
 
       - name: Verify the APK (pages, RUNPATH, dex, manifest, signature)
-        run: python3 scripts/verify_apk.py android-build/CallysCaves2_64bit_Rust.apk
+        run: python3 scripts/verify_apk.py rust/android-build/CallysCaves2_64bit_Rust.apk
 
       - name: Record the artifact hash
         run: |
-          sha256sum android-build/CallysCaves2_64bit_Rust.apk | tee android-build/apk.sha256
-          unzip -l android-build/CallysCaves2_64bit_Rust.apk | tail -20
+          sha256sum rust/android-build/CallysCaves2_64bit_Rust.apk | tee rust/android-build/apk.sha256
+          unzip -l rust/android-build/CallysCaves2_64bit_Rust.apk | tail -20
 
       - name: Upload the APK
         uses: actions/upload-artifact@v4
         with:
           name: callys-caves-2-arm64-apk
           path: |
-            android-build/CallysCaves2_64bit_Rust.apk
-            android-build/apk.sha256
+            rust/android-build/CallysCaves2_64bit_Rust.apk
+            rust/android-build/apk.sha256

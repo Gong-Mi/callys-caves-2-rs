@@ -1,6 +1,6 @@
 # 地图出口与结局入口契约（obj_backtogame + rm_ending 布景）
 
-地图系统批（map-system.md）的收尾：**backtogame 出口按钮**补全地图往返闭环，**rm_ending 房内布景**经真实 loader 落地。静态解码 + 活实例实测后固化进 `crates/core/tests/map_exit_ending_ir.rs`（3 项，一次全绿）；探针已删。
+地图系统批（map-system.md）的收尾：**backtogame 出口按钮**补全地图往返闭环，**rm_ending 房内布景**经真实 loader 落地。静态解码 + 活实例实测后固化进 `rust/crates/core/tests/map_exit_ending_ir.rs`（3 项，一次全绿）；探针已删。
 
 ## obj_backtogame（108，sprite 153）
 
@@ -30,13 +30,13 @@
 
 进/出对称：都从 `startx/starty` 恢复站位，都做同款 15 对象 UI 清扫。`roomcamefrom` 由玩家 Create 种子 + Room End（CODE 15）每换房重钉（map-system.md 已钉）。
 
-**商店中缝（`crates/core/tests/store_pause_round_trip_ir.rs`，本批新增）**：#90 钉了 firstpause 的 **mapmenu** 分支，这里补它的 **store** 分支并串完商店中缝——firstpause view0 分支激活 obj_store → 点店（CODE 474 在 backtogame 处建 obj_pause）→ pause Create `storemenu=1` + 再次 deactivate_all(true)（keep-self=pause）+ 建九件货架 → **真购买**走货架件自己的 Mouse_0（swordupgrade 价 3000，live score 扣到 0、sword=1、swordupgradebought=1——门控矩阵归 store_sweep，本处只证"在活页面上可点着"）→ backtogame **ELSE 分支**（CODE 470，地图房路径已由本契约上方测）清扫整张菜单（pause/store/firstpause/货架件全消）+ `instance_activate_all` 唤醒冻结玩家 + pause Destroy 清 storemenu；HUD pausebutton 不在 teardown 名单故存活（负断言钉住清扫边界）。
+**商店中缝（`rust/crates/core/tests/store_pause_round_trip_ir.rs`，本批新增）**：#90 钉了 firstpause 的 **mapmenu** 分支，这里补它的 **store** 分支并串完商店中缝——firstpause view0 分支激活 obj_store → 点店（CODE 474 在 backtogame 处建 obj_pause）→ pause Create `storemenu=1` + 再次 deactivate_all(true)（keep-self=pause）+ 建九件货架 → **真购买**走货架件自己的 Mouse_0（swordupgrade 价 3000，live score 扣到 0、sword=1、swordupgradebought=1——门控矩阵归 store_sweep，本处只证"在活页面上可点着"）→ backtogame **ELSE 分支**（CODE 470，地图房路径已由本契约上方测）清扫整张菜单（pause/store/firstpause/货架件全消）+ `instance_activate_all` 唤醒冻结玩家 + pause Destroy 清 storemenu；HUD pausebutton 不在 teardown 名单故存活（负断言钉住清扫边界）。
 
-**连续往返（`crates/core/tests/map_pause_round_trip_ir.rs`）**：首项保留 rm_mapview0（1136×640）链路；新增第二项在同一 `Scene`/持久玩家中，依次走 CODE 476 的三组代表分支：1136×640→rm_mapview0(113)、1024×768→rm_mapview3(112)、960×640→rm_map(111)。每站均经 pausebutton→firstpause→mapmenu、visited fog tile→CODE 692、返回原房 pin/玩家唤醒；三个地图室的当前访问标记相同，故各只保留 goto==5 一块。这里通过 `Scene::transition_to_room` 消费房间切换，是 core/IR 连续场景证据，不是客户端帧循环或地图像素验收。全 client-loop 扩展另受 rm_mapview3 的无可见 ROOM view 阻塞：改宽高后实跑 client `step` 在 room112 报 `no visible view for gameplay room 112`；未据此改引擎，因为该变体需先厘清原 runner 的 no-view 绘制语义。夹具先把玩家走离 pin（2000,700），回钉才可观测。
+**连续往返（`rust/crates/core/tests/map_pause_round_trip_ir.rs`）**：首项保留 rm_mapview0（1136×640）链路；新增第二项在同一 `Scene`/持久玩家中，依次走 CODE 476 的三组代表分支：1136×640→rm_mapview0(113)、1024×768→rm_mapview3(112)、960×640→rm_map(111)。每站均经 pausebutton→firstpause→mapmenu、visited fog tile→CODE 692、返回原房 pin/玩家唤醒；三个地图室的当前访问标记相同，故各只保留 goto==5 一块。这里通过 `Scene::transition_to_room` 消费房间切换，是 core/IR 连续场景证据，不是客户端帧循环或地图像素验收。全 client-loop 扩展另受 rm_mapview3 的无可见 ROOM view 阻塞：改宽高后实跑 client `step` 在 room112 报 `no visible view for gameplay room 112`；未据此改引擎，因为该变体需先厘清原 runner 的 no-view 绘制语义。夹具先把玩家走离 pin（2000,700），回钉才可观测。
 
 ## 测试
 
-`crates/core/tests/map_exit_ending_ir.rs` 3 项：backtogame 在 rm_map 内释放（warp 39 + 玩家 4242/1717 回钉）、房外释放（不 warp 负断言）、rm_ending 布景（玩家 sprite 30 + 敌站桩 + 真实 loader 可载）。
+`rust/crates/core/tests/map_exit_ending_ir.rs` 3 项：backtogame 在 rm_map 内释放（warp 39 + 玩家 4242/1717 回钉）、房外释放（不 warp 负断言）、rm_ending 布景（玩家 sprite 30 + 敌站桩 + 真实 loader 可载）。
 
 ## 边界
 

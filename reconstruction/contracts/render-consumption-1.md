@@ -5,7 +5,7 @@
 ## 机制 1：SPRT origin 锚点与朝向镜像
 
 - **原版语义**：`draw_sprite_ext` / `draw_self` 的 `(x, y)` 是**精灵原点**落点，实例几何一律以原点展开；20 族敌人与玩家的朝向用 `image_xscale = 1 / -1` 表达（`0047__gml_Object_obj_enemy_Step_0.gml:23,28`、`obj_knifebandit` / `obj_shooter1` / `obj_skeleton` / `obj_shooter2` / `obj_hulkingbandit` 同构）。
-- **核心侧早已按原点建模**：`crates/core/src/lib.rs:111-116` 与 `ir_scene.rs` 的 `collision_point` / `instance_place` 都是 `x - origin_x * image_xscale` 展开碰撞盒，所以渲染必须与命中盒用同一套锚点，否则画面与判定会错位。
+- **核心侧早已按原点建模**：`rust/crates/core/src/lib.rs:111-116` 与 `ir_scene.rs` 的 `collision_point` / `instance_place` 都是 `x - origin_x * image_xscale` 展开碰撞盒，所以渲染必须与命中盒用同一套锚点，否则画面与判定会错位。
 - **客户端**：`Framebuffer::blit_sprite_gm` 以 `dst_origin = instance - camera` 为原点落点，`scale` 允许为负；镜像按连续空间关于原点翻转（`obj` 帧落在 `[AT±...]`，见测试断言"镜像盒是原盒关于原点的精确反射"）。
 
 ## 机制 2：`image_angle` 绕原点旋转
@@ -39,7 +39,7 @@
 
 ## 测试套件
 
-`crates/client/tests/draw_field_consumption.rs`（4 项测试，全部在真实 `assets/game.droid` 上跑 `draw_frame`）：
+`rust/crates/client/tests/draw_field_consumption.rs`（4 项测试，全部在真实 `assets/game.droid` 上跑 `draw_frame`）：
 1. `sprite_origin_anchors_and_negative_scale_mirrors_on_the_axis`：SPRT origin 锚点、镜像盒关于原点的精确反射、镜像不改变覆盖像素数。
 2. `image_angle_rotates_the_frame_about_the_sprite_origin`：90° 旋转的包围盒交换与逆时针方向（帧左边落到屏幕下边）。
 3. `image_blend_multiplies_and_fog_floods_the_frame`：c_white / `-1` 为恒等，c_blue 只留蓝通道，−65535 解码为 (1,0,255)，fog 用 c_red / c_white 整体覆盖。
@@ -47,6 +47,6 @@
 
 夹具纪律：期望几何全部来自**独立读取 atlas**（帧的不透明包围盒、首个不透明像素），不是被测代码的复述；夹具自带前置断言（origin 非零、x 不对称、无与清屏色相同的像素、摆放不越界），不满足就 panic 而不是静默跳过。
 
-RED 证据：把 `crates/client/src/lib.rs` 单独回退到上一版光栅器后，上述 4 项测试全部失败（`0 passed; 4 failed`），其中健康条实测得到 `(30,240,40)`——旧的自造红→绿渐变；恢复本批后 4/4 通过。
+RED 证据：把 `rust/crates/client/src/lib.rs` 单独回退到上一版光栅器后，上述 4 项测试全部失败（`0 passed; 4 failed`），其中健康条实测得到 `(30,240,40)`——旧的自造红→绿渐变；恢复本批后 4/4 通过。
 
-同时修掉一条**假信号**：`crates/client/tests/ir_scene_gameplay.rs` 原先用"非零字节数 ≥ 房间渲染非零字节数"来验证健康条，这个度量只靠旧渐变的非零灰字节成立；原版 `c_black` 背景合法地是零值字节，改为与"同一帧但不含血条"的 A/B 像素差（`changed >= 1000`）来隔离血条贡献。
+同时修掉一条**假信号**：`rust/crates/client/tests/ir_scene_gameplay.rs` 原先用"非零字节数 ≥ 房间渲染非零字节数"来验证健康条，这个度量只靠旧渐变的非零灰字节成立；原版 `c_black` 背景合法地是零值字节，改为与"同一帧但不含血条"的 A/B 像素差（`changed >= 1000`）来隔离血条贡献。

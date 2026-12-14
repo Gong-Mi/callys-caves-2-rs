@@ -1,6 +1,6 @@
 # Client IR error boundary (H regression line)
 
-Scope: `crates/client/src/lib.rs`; no original bytecode/builtin semantics changed.
+Scope: `rust/crates/client/src/lib.rs`; no original bytecode/builtin semantics changed.
 
 ## Execution contract
 
@@ -27,7 +27,7 @@ Successful execution order is unchanged: intro tick -> intro Draw -> intro audio
 | Subsequent `step` calls | First diagnostic and failed scene stay unchanged | `first_error_is_retained_and_failed_scene_is_not_retried` (all four tick/Draw cases) |
 | Real success path | Town 15 frames, transition + level1 60 frames; every frame has no diagnostic | `real_town_to_level1_frames_remain_error_free` |
 
-All named tests are in `crates/client/tests/ir_error_propagation.rs`. Error
+All named tests are in `rust/crates/client/tests/ir_error_propagation.rs`. Error
 fixtures use deliberately missing CODE bodies through the real Scene scheduler,
 not mocked Result values. The first three regression tests were run against the
 old implementation and failed for the expected panic/frame-count reasons.
@@ -54,9 +54,9 @@ failure stops before target geometry is loaded; Room Start failure leaves the
 already-loaded target state and stops, without claiming rollback. Successful
 ordering and instance retention are unchanged.
 
-`crates/core/tests/room_lifecycle_errors.rs`: two failing-event regressions
+`rust/crates/core/tests/room_lifecycle_errors.rs`: two failing-event regressions
 (RED on swallowed errors), plus a valid-callback preservation test.
-`crates/client/tests/room_lifecycle_error_boundary.rs`: actual town -> level1
+`rust/crates/client/tests/room_lifecycle_error_boundary.rs`: actual town -> level1
 transition with separately fault-injected player RoomEnd/RoomStart bindings;
 both regressions were RED before the fix and now reach runtime_diagnostic without
 incrementing completed frames or successful visits. This is error transport

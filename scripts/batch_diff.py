@@ -81,7 +81,7 @@ def build_c(work: Path) -> Path:
     gen, obj = work / "gen", work / "obj"
     gen.mkdir(parents=True, exist_ok=True)
     obj.mkdir(parents=True, exist_ok=True)
-    bundle = "crates/core/src/generated/full_ir.json"
+    bundle = "rust/crates/core/src/generated/full_ir.json"
     subprocess.run([sys.executable, "scripts/ir_to_c.py", "--ir", bundle,
                     "--all", "--outdir", str(gen)], check=True)
     subprocess.run([sys.executable, "scripts/gen_registry.py", "--gen", str(gen),
@@ -110,7 +110,7 @@ def build_c(work: Path) -> Path:
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--ir", default="crates/core/src/generated/full_ir.json")
+    ap.add_argument("--ir", default="rust/crates/core/src/generated/full_ir.json")
     ap.add_argument("--asset", default="assets/game.droid")
     ap.add_argument("--c-bin", default="c-recon/build/state_dump")
     ap.add_argument("--build-c", action="store_true",
@@ -270,10 +270,10 @@ def main():
         for (c, p) in fixtures:
             f.write(f"{c} {p}\n")
 
-    env = dict(os.environ, CARGO_TARGET_DIR=os.path.expanduser("~/callys-caves-2-rs/target"))
+    env = dict(os.environ, CARGO_TARGET_DIR=os.path.expanduser("~/callys-caves-2-rs/rust/target"))
     print(f"[batch] {len(codes)} bodies, {len(missing_owner)} without an owning object", flush=True)
     base = ([args.rust_bin] if args.rust_bin else
-            ["cargo", "run", "-q", "--profile", "ci-test", "-p", "callys-core",
+            ["cargo", "run", "-q", "--manifest-path", "rust/Cargo.toml", "--profile", "ci-test", "-p", "callys-core",
              "--example", "ir_state_dump", "--"])
     r = subprocess.run(
         base + ["--ir", args.ir, "--codes", str(work / "codes.txt"),

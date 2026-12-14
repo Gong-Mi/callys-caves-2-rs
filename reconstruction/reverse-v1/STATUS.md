@@ -1,5 +1,11 @@
 ## 当前断点：Graphics::SetRenderState@0x17fd24 与跨 ABI 对拍（ARMv7 五函数生产链已闭合）
 
+2026-12-14 更新：本线已整体并入 main（Rust 引擎移至 `rust/` 子项目）。`Graphics::SetRenderState` 候选
+（`c/texture_npot/graphics_render_state.c`）以 **WIP** 提交：单元门 `wl72_grs_a_check.py` 3 档 × 790 例通过；
+父级对拍 `graphics_render_state_diff.py` 正向 0 mismatch，但 **4/4 源码突变负控（NC1–NC4）全部未检出**，
+对拍门尚不具区分力，不能算闭合。疑点在负控探针（`overrides` 写入 `RSM_VA+0x1E0` 的槽位可能未让 Flush
+进入被突变的分支），待修。
+
 2026-12-13 推进（本地提交，未推送）：`RenderStateManager::SetSamplerState@0x167ef4`（152B）与 `RenderStateManager::Flush@0x168134`（352B）已完成语义 C 恢复（`c/texture_npot/render_state_flush.c`），并通过两层父级对拍（`render-state-flush-receipt.json`）：
 - **Layer 1（RSM 双函数）**：27 例 × 3 档（含 slot=80..89 越界别名），2,048 字节对象全镜像 0 mismatch；
 - **Layer 2（五函数全链真链接）**：`rsm_flush → set_sampler_state → update_settings → settings → GL hooks` 对拍原件 `0x168134 → 0x1804b0 → 0x180ed4 → 0x180b28`，10 例 × 3 档事件流 + 对象镜像 + 采样表 0 mismatch，4/4 源码突变负控检出。

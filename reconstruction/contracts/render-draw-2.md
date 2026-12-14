@@ -43,8 +43,8 @@ CODE 522（obj_jumpbutton）/525（obj_shootbutton）/527（obj_swordbutton）/5
 
 ## 测试
 
-- `crates/core/tests/touch_controls_ir.rs` 6 项：五按钮 view-0 idle 几何表 + 自钉位置、逐按钮 pressed 帧/alpha/alarm 槽（左·右按住态，jump·shoot·sword 边沿态）、left 释放回 idle（alpha 1）+ `hsp=0` 与"盒外按住清 hsp 且无第二帧"、shoot 仅在 `assaultrifle==1` 时按住连发（含阴性）、盒外按下全员 idle 且警报未动、view 1 布局表与 view 2 全空。
-- `crates/core/tests/swap_widget_ir.rs` 3 项：挂件图标 + pistol/shotgun 逐档图标与偏移（含 ≥10 位移）、XP 条与等级文本（level 10 隐条留字）、未购武器与未拥有族不画（只 1 图标 + 1 条 + 1 文本）。
+- `rust/crates/core/tests/touch_controls_ir.rs` 6 项：五按钮 view-0 idle 几何表 + 自钉位置、逐按钮 pressed 帧/alpha/alarm 槽（左·右按住态，jump·shoot·sword 边沿态）、left 释放回 idle（alpha 1）+ `hsp=0` 与"盒外按住清 hsp 且无第二帧"、shoot 仅在 `assaultrifle==1` 时按住连发（含阴性）、盒外按下全员 idle 且警报未动、view 1 布局表与 view 2 全空。
+- `rust/crates/core/tests/swap_widget_ir.rs` 3 项：挂件图标 + pistol/shotgun 逐档图标与偏移（含 ≥10 位移）、XP 条与等级文本（level 10 隐条留字）、未购武器与未拥有族不画（只 1 图标 + 1 条 + 1 文本）。
 
 ## 边界
 

@@ -31,7 +31,7 @@ Original culling interaction:
 - Gems further than 400 pixels from the player are deactivated by `obj_bg`, while
   gems within 400 pixels remain active and simulate full physics.
 
-Verification in `crates/client/tests/gem_pickup_ir.rs`:
+Verification in `rust/crates/client/tests/gem_pickup_ir.rs`:
 1. Static placement pickup:
    - Real `rm_town` gem 100045 (at 480, 64) is overlapped by player.
    - One real Step CODE 12 tick destroys the gem, awards 100 * coinmultiply to `score`

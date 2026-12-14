@@ -20,7 +20,7 @@ Original chain (all from recovered GML and bytecode IR evidence):
   - The instantiated `obj_youhavedied` controller manages the 70-tick lockout,
     coin penalty deduction (30..99 coins), and tap-to-restart loop (proven in `death_release_ir.rs`).
 
-Verification in `crates/client/tests/water_hazard_and_dissolution_ir.rs`:
+Verification in `rust/crates/client/tests/water_hazard_and_dissolution_ir.rs`:
 1. Loot dissolution:
    - `obj_gem` (59) and `obj_silvercoin` (60) spawned at water surface in `rm_level1` (1600, 704).
    - In 1 tick, Step CODE 343 & 346 detect water contact and destroy both instances.

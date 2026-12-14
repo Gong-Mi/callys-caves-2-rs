@@ -8,7 +8,7 @@
 
 ## 流程验收
 
-`crates/core/tests/first_chapter_flow_ir.rs` 的单项测试逐个查找当前房间中由原始 creation code 写入的 `warproom`，把玩家写到门实例位置，执行原始 CODE 13 碰撞事件，再消费 `target_room_warp` 完成客户端等价换房。
+`rust/crates/core/tests/first_chapter_flow_ir.rs` 的单项测试逐个查找当前房间中由原始 creation code 写入的 `warproom`，把玩家写到门实例位置，执行原始 CODE 13 碰撞事件，再消费 `target_room_warp` 完成客户端等价换房。
 
 逐段断言：
 

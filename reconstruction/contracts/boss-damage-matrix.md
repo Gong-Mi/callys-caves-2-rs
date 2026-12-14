@@ -52,7 +52,7 @@ Two invariants fall out and are pinned as tests:
 
 ## Regression
 
-`crates/core/tests/boss_damage_matrix_ir.rs` recomputes the variable map and
+`rust/crates/core/tests/boss_damage_matrix_ir.rs` recomputes the variable map and
 both alarm tables from `full_ir.json` and compares against the pinned
 expectations, so an IR regeneration that changes weapon coverage fails loudly.
 

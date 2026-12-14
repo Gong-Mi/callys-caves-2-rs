@@ -57,7 +57,7 @@
 
 ## 测试套件
 
-`crates/core/tests/store_upgrades_ir.rs`（5 项测试通过）:
+`rust/crates/core/tests/store_upgrades_ir.rs`（5 项测试通过）:
 1. `foundweapon_overlay_draws_backdrop_tap_prompt_and_weapon_showcase`: 验证幕布 (123)、7x 放大枪械贴图、"You have found the Shotgun!" 横幅及 `taplock` 门控提示。
 2. `upgrade_pedestals_draw_prices_and_overlay_soldout_when_bought`: 验证台座 (154)、价格标签与已购售罄印章 (148) 叠加。
 3. `health_refill_swaps_price_for_health_full_banner`: 验证正常标价与满血状态下的 "HEALTH FULL!" 叠加绘制。

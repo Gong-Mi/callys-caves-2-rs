@@ -19,11 +19,11 @@ reconstruction/live-mem/trace/cally-code-trace-full-ledger.txt
 c-recon/tools/oracle/__pycache__/
 
 # build outputs (untracked by decision 2026-10-25)
-android-build/classes/
-android-build/compiled/
-android-build/*.idsig
+rust/android-build/classes/
+rust/android-build/compiled/
+rust/android-build/*.idsig
 *.log
-android-build/classes.dex
+rust/android-build/classes.dex
 
 # generated behaviour DB (rebuild with scripts/build_behavior_db.py)
 reconstruction/db/cally.db

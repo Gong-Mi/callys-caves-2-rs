@@ -17,8 +17,8 @@ import sys
 import tempfile
 
 root = pathlib.Path(__file__).resolve().parents[1]
-source = root / 'android-build/src/com/gongmi/callyscaves2'
-tests = root / 'android-build/tests'
+source = root / 'rust/android-build/src/com/gongmi/callyscaves2'
+tests = root / 'rust/android-build/tests'
 
 
 def parse(out):
@@ -46,7 +46,7 @@ def java_table():
 
 
 def rust_table():
-    result = subprocess.run(['cargo', 'run', '--quiet', '-p', 'callys-client',
+    result = subprocess.run(['cargo', 'run', '--quiet', '--manifest-path', 'rust/Cargo.toml', '-p', 'callys-client',
                              '--example', 'pointer_mapping_table'],
                             cwd=root, check=True, capture_output=True, text=True)
     return parse(result.stdout)

@@ -1,6 +1,6 @@
 # 最终 Boss 契约（obj_finalboss + finalbosslaser + finalbossgrenade）
 
-boss 名册收官：boss1(trex)/boss2/boss3/4/5 之后，finalboss(30) 及其两个投射物 obj_finalbosslaser(49)、obj_finalbossgrenade(50) 在本批闭环。全部断言先经 scratch 探针实测再固化进 `crates/core/tests/final_boss_ir.rs`（7 项，一次全绿）；探针已删。
+boss 名册收官：boss1(trex)/boss2/boss3/4/5 之后，finalboss(30) 及其两个投射物 obj_finalbosslaser(49)、obj_finalbossgrenade(50) 在本批闭环。全部断言先经 scratch 探针实测再固化进 `rust/crates/core/tests/final_boss_ir.rs`（7 项，一次全绿）；探针已删。
 
 ## 对象与 CODE
 
@@ -47,7 +47,7 @@ boss 名册收官：boss1(trex)/boss2/boss3/4/5 之后，finalboss(30) 及其两
 
 ## 测试
 
-`crates/core/tests/final_boss_ir.rs` 7 项：finalboss 4（阶梯+四种子+开场漂移、三槽自续直派实测、六激光扇面 45..270 + 四手雷 90/135/180/225 齐射、六段移动相位中继环逐段断言、死亡 snd49+finalbosspuff）；laser 2（speed 10/snd 15/命中不死+canhit 锁存+下一 tick 死+击退侧选、格挡 parry+撞墙 spark13）；grenade 1（gravity 0.6 引信 45/寿命 63/接触危险锁存/引信爆炸贴图换装 snd8/A1 硬杀）。
+`rust/crates/core/tests/final_boss_ir.rs` 7 项：finalboss 4（阶梯+四种子+开场漂移、三槽自续直派实测、六激光扇面 45..270 + 四手雷 90/135/180/225 齐射、六段移动相位中继环逐段断言、死亡 snd49+finalbosspuff）；laser 2（speed 10/snd 15/命中不死+canhit 锁存+下一 tick 死+击退侧选、格挡 parry+撞墙 spark13）；grenade 1（gravity 0.6 引信 45/寿命 63/接触危险锁存/引信爆炸贴图换装 snd8/A1 硬杀）。
 
 ## 边界
 

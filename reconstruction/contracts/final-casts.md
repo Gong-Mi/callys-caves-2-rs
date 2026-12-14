@@ -1,6 +1,6 @@
 # 终段卡司表与 boss4 状态机轮转契约（room87-103 + challenge1-5）
 
-final-stretch 门链批登记的"卡司表待补"欠账闭环：17 个编号房 + 5 个挑战房的逐房卡司经**全新场景真实 loader** 实测固化；boss4 的歇息/追击/锁向中继（bosses-3-5 边界登记项）经直派实测。固化进 `crates/core/tests/final_casts_ir.rs`（2 项）；探针已删。
+final-stretch 门链批登记的"卡司表待补"欠账闭环：17 个编号房 + 5 个挑战房的逐房卡司经**全新场景真实 loader** 实测固化；boss4 的歇息/追击/锁向中继（bosses-3-5 边界登记项）经直派实测。固化进 `rust/crates/core/tests/final_casts_ir.rs`（2 项）；探针已删。
 
 ## 夹具关键修正（本批血泪）
 
@@ -46,7 +46,7 @@ final-stretch 门链批登记的"卡司表待补"欠账闭环：17 个编号房 
 
 ## 测试
 
-`crates/core/tests/final_casts_ir.rs` 2 项：22 房逐房卡司（fresh 直载 + 底盘/门钉）；boss4 四 Alarm 轮转直派。
+`rust/crates/core/tests/final_casts_ir.rs` 2 项：22 房逐房卡司（fresh 直载 + 底盘/门钉）；boss4 四 Alarm 轮转直派。
 
 ## 边界
 

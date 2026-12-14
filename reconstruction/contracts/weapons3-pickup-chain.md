@@ -24,7 +24,7 @@
 
 ## 测试
 
-`crates/core/tests/weapons3_pickups_ir.rs` 4 项：三武器各自"beacon 偏移 + 互斥行翻转 + banner 落点"，外加"已购冰枪重进房双消失且不动互斥行"。夹具教训：注入 `bought=1` 时不得同时注入 active=1，fresh-start 互斥行只有 pistol。
+`rust/crates/core/tests/weapons3_pickups_ir.rs` 4 项：三武器各自"beacon 偏移 + 互斥行翻转 + banner 落点"，外加"已购冰枪重进房双消失且不动互斥行"。夹具教训：注入 `bought=1` 时不得同时注入 active=1，fresh-start 互斥行只有 pistol。
 
 ## 边界
 

@@ -149,7 +149,7 @@ GML 侧读取（builtin → 表）：
 
 - **壳内输入注入线**（`reconstruction/live-mem/shell32/`）：`work/cmd.txt` 的 `touch <action> <id> <x> <y>`
   必须遵守上面 1.3 的两条（id=0 + DOWN/UP 分帧），否则永远推不动剧情。
-- **重建侧帧边界**：`android-build/src/com/gongmi/callyscaves2/PointerReleaseQueue.java` + core
+- **重建侧帧边界**：`rust/android-build/src/com/gongmi/callyscaves2/PointerReleaseQueue.java` + core
   `ir_scene.rs::end_frame`（"帧输入边界"契约）与这里的 `IO_Start_Step→IO_Update→IO_UpdateM→GML`
   是同一语义的两种实现——重建侧必须在 end_frame 之后才 retire `pressed/released`，否则同样丢跳变。
 - **差分测试**：未来"注入→逐帧状态比对"的输入记录格式可对齐 `g_localInputEvents`（20B/槽：
@@ -275,7 +275,7 @@ void GR_Window_View_Define(
 
 ### 2.5 下游用途
 
-- 重建侧 `crates/client/tests/view_projection_consumption.rs`（视口/投影消费断言）与
+- 重建侧 `rust/crates/client/tests/view_projection_consumption.rs`（视口/投影消费断言）与
   `reconstruction/contracts/live-oracle.md §2 视图/相机` 的字段语义——本登记补上
   "端口为 float（GR_Window 侧）/ int（GML 侧）两份 + 换算公式 + 显示缩放来源"。
 - 地图/相机回归（`full-playthrough.md`、`map-system.md`）的视口真实性判据。

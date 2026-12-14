@@ -44,7 +44,7 @@ def rust_dispatch(path):
 def main():
     root = Path(__file__).resolve().parents[1]
     asset = root / "assets/game.droid"
-    source = root / "crates/core/src/ir_scene.rs"
+    source = root / "rust/crates/core/src/ir_scene.rs"
     names = original_funcs(asset.read_bytes())
     supported = rust_dispatch(source)
     unsupported = sorted(names - supported)

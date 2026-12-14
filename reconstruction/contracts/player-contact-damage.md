@@ -8,7 +8,7 @@
 
 - CODE 12 = `gml_Object_obj_player_Step_0`，start `3770532`，6163 条指令。
 - 本相位：指令流 `[430..600]`（`constant 15; cast; instance_exists` 起，到该家族
-  `bf` 落点 `3774392` 为止）。逐条读自 `crates/core/src/generated/full_ir.json`；
+  `bf` 落点 `3774392` 为止）。逐条读自 `rust/crates/core/src/generated/full_ir.json`；
   恢复 GML `0012__gml_Object_obj_player_Step_0.gml` 仅作导航。
 
 ## 闸门树（两个 facing 各一棵，形状相同）
@@ -45,7 +45,7 @@ rebuff == 1
 
 ## 验收
 
-套件：`crates/core/tests/player_contact_damage_ir.rs`（7 个测试）
+套件：`rust/crates/core/tests/player_contact_damage_ir.rs`（7 个测试）
 
 - `the_block_carries_the_shipped_constants_the_matrix_asserts`：从活 bundle 的
   指令流重提 object id / alarm 三元组 / 音效 id / `par_wall` / dodge 生成点，

@@ -6,12 +6,12 @@ instead of only the four suites traced by hand before.
 Each VM entry appends its CODE id (append-only, write_all under a lock in
 code_vm::coverage), so parallel binaries share the ledger safely.
 
-Usage: run_exec_ledger.py [target/release/deps] [ledger_out]
+Usage: run_exec_ledger.py [rust/target/release/deps] [ledger_out]
 Skips binaries that crash or time out (still keeping whatever they appended).
 """
 import os, subprocess, sys, glob, tempfile, time
 
-DEPS = sys.argv[1] if len(sys.argv) > 1 else "target/release/deps"
+DEPS = sys.argv[1] if len(sys.argv) > 1 else "rust/target/release/deps"
 LEDGER = sys.argv[2] if len(sys.argv) > 2 else "reconstruction/live-mem/trace/cally-code-trace-full-ledger.txt"
 os.makedirs(os.path.dirname(LEDGER), exist_ok=True)
 open(LEDGER, "w").close()  # fresh ledger per full run
@@ -30,7 +30,7 @@ FIXTURE_SUITES = ("env_semantics_ir", "code_execution_coverage_ir",
 
 patterns = [f"{DEPS}/*-*"]
 # newer cargo in this tree places test executables under build/<hash>/out
-patterns += glob.glob("target/release/build/*/*/out/*-*")
+patterns += glob.glob("rust/target/release/build/*/*/out/*-*")
 binaries = sorted({p for pat in patterns for p in glob.glob(pat)
                    if os.path.isfile(p) and os.access(p, os.X_OK)
                    and not p.endswith((".d", ".o", ".rlib", ".so"))

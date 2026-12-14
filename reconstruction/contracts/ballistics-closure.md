@@ -1,6 +1,6 @@
 # 五武器弹道收口契约（laserbeam / flame / blade / bomb / arrow / boomerangthrow / energywave）
 
-`bullets3-ballistics.md`（iceball/spike/rocket）登记的五条弹道欠账在本批全部闭环；连同手枪（`weapon-combat-bullet-hit.md`）与冰/钉/火箭，**武器弹道本体 12/12 建立**（拾取链 12/12 已在前批）。全部断言先经 scratch 探针在本引擎宿主实测，再固化进 `crates/core/tests/ballistics_closure_ir.rs`（24 项）；探针文件已删除。
+`bullets3-ballistics.md`（iceball/spike/rocket）登记的五条弹道欠账在本批全部闭环；连同手枪（`weapon-combat-bullet-hit.md`）与冰/钉/火箭，**武器弹道本体 12/12 建立**（拾取链 12/12 已在前批）。全部断言先经 scratch 探针在本引擎宿主实测，再固化进 `rust/crates/core/tests/ballistics_closure_ir.rs`（24 项）；探针文件已删除。
 
 ## 对象与 CODE（full_ir.json 锚定）
 
@@ -68,7 +68,7 @@
 
 ## 测试
 
-`crates/core/tests/ballistics_closure_ir.rs` 24 项：laserbeam 4（双向 Create+引信、门控伤害/门外 stun、poison 槽、120 tick 引信+无墙分支反断言）；flame 3（双向+膨胀+9 tick 寿命、room110 冻结仍膨胀、逐 Step 灼烧+音频去重+无 stun）；blade 3（woodblock 双杀、par_wall spark+自毁、无锁存穿透+40 tick 超时）；bomb 4（Create 锁存+引信、弹墙+gravity、单次命中锁、双引信时序（30/47 与撞击次日爆）+爆炸精灵链）；arrow 3（抛物线+gravity 0.3、<16 近玩家存活边界（16 死/15.9 活）、命中 stun+穿透）；boomerang 3（Create 阶梯+30 tick 返程、回旋接住、命中穿透）；energywave 4（Create+常量 3、单波锁存+alarm[0] 标记、12 tick+Destroy 音、墙只换精灵不死）。
+`rust/crates/core/tests/ballistics_closure_ir.rs` 24 项：laserbeam 4（双向 Create+引信、门控伤害/门外 stun、poison 槽、120 tick 引信+无墙分支反断言）；flame 3（双向+膨胀+9 tick 寿命、room110 冻结仍膨胀、逐 Step 灼烧+音频去重+无 stun）；blade 3（woodblock 双杀、par_wall spark+自毁、无锁存穿透+40 tick 超时）；bomb 4（Create 锁存+引信、弹墙+gravity、单次命中锁、双引信时序（30/47 与撞击次日爆）+爆炸精灵链）；arrow 3（抛物线+gravity 0.3、<16 近玩家存活边界（16 死/15.9 活）、命中 stun+穿透）；boomerang 3（Create 阶梯+30 tick 返程、回旋接住、命中穿透）；energywave 4（Create+常量 3、单波锁存+alarm[0] 标记、12 tick+Destroy 音、墙只换精灵不死）。
 
 ## 边界
 

@@ -7,12 +7,12 @@ from pathlib import Path
 import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = 'crates/client/src/lib.rs'
+SOURCE = 'rust/crates/client/src/lib.rs'
 PARTS = [
-    ('crates/client/src/parts/save.rs', 'include!("parts/save.rs");\n'),
-    ('crates/client/src/parts/audio.rs', 'include!("parts/audio.rs");\n'),
-    ('crates/client/src/parts/framebuffer.rs', 'include!("parts/framebuffer.rs");\n'),
-    ('crates/client/src/parts/jni.rs', 'include!("parts/jni.rs");\n'),
+    ('rust/crates/client/src/parts/save.rs', 'include!("parts/save.rs");\n'),
+    ('rust/crates/client/src/parts/audio.rs', 'include!("parts/audio.rs");\n'),
+    ('rust/crates/client/src/parts/framebuffer.rs', 'include!("parts/framebuffer.rs");\n'),
+    ('rust/crates/client/src/parts/jni.rs', 'include!("parts/jni.rs");\n'),
 ]
 
 def verify(baseline):

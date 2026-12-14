@@ -35,7 +35,7 @@ def main() -> int:
     # are isolated by run_exec_ledger.py; anything outside the bundle's code set
     # is still reported and kept out of the dedup rather than counted as an
     # execution of some body.
-    with open(os.path.join(ROOT, "crates/core/src/generated/full_ir.json"),
+    with open(os.path.join(ROOT, "rust/crates/core/src/generated/full_ir.json"),
               encoding="utf-8") as fh:
         bundle_ids = {int(c["id"]) for c in json.load(fh)["codes"]}
     strays = sorted(i for i in ids if i not in bundle_ids)

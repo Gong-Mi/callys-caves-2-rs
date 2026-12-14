@@ -33,7 +33,7 @@ beacon 是 Create CODE 动态生成的 `obj_pickupflare(70)`，不计入 ROOM �
 
 ## 测试
 
-`crates/core/tests/weapons4_pickups_ir.rs` 4 项：每项覆盖一个真实宿主房间的 beacon 偏移、近身交接、bought 标志、11 项互斥清零、banner 落点，以及已购重载的双消失路径。
+`rust/crates/core/tests/weapons4_pickups_ir.rs` 4 项：每项覆盖一个真实宿主房间的 beacon 偏移、近身交接、bought 标志、11 项互斥清零、banner 落点，以及已购重载的双消失路径。
 
 ## 边界
 

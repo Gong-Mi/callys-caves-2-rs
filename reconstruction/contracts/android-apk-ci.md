@@ -64,7 +64,7 @@ python3 scripts/verify_apk.py      -> 10 项不变量断言
   较早的工作树（那里只有 GlesPresenter/MainActivity/PointerReleaseQueue），
   照搬后 CI 立刻 RED：`InputViewport.java`（main 上第四个宿主类，指针映射的
   唯一实现）没被编译，8 个 `cannot find symbol`。修法：`find src -name '*.java'`
-  全量编译；`verify_apk.py` 的 dex 断言同样改为**从 `android-build/src` 派生**
+  全量编译；`verify_apk.py` 的 dex 断言同样改为**从 `rust/android-build/src` 派生**
   期望类名（新增宿主类漏进 dex 会被守护抓出），不再维护手写清单。
 - **同名文件可能来自不同工作树**：本批第一次本地构建是在旧工作树上做的，
   只证明旧树的 Java 源可编译，不能替代 main 基线的验证；已在 main 基线的

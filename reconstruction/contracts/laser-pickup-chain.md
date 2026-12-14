@@ -21,7 +21,7 @@ asset room 76（gml room77，+1 偏移，第十五段门链卡司内）：2048x4
 
 ## 测试
 
-`crates/core/tests/laser_pickup_ir.rs` 2 项：「beacon 偏移 + 互斥行翻转 + 横幅落点」与「已购激光再进房双消失且不动互斥行」。夹具沿用 weapons3 约定：`bought=1` 不叠加 `active=1`，fresh-start 互斥行只有 pistol。
+`rust/crates/core/tests/laser_pickup_ir.rs` 2 项：「beacon 偏移 + 互斥行翻转 + 横幅落点」与「已购激光再进房双消失且不动互斥行」。夹具沿用 weapons3 约定：`bought=1` 不叠加 `active=1`，fresh-start 互斥行只有 pistol。
 
 ## 边界
 

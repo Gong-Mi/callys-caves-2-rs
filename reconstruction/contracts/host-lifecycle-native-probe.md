@@ -33,7 +33,7 @@ GPU、无前台窗口）逐相位驱动 Java 宿主实际执行的私有 native 
 
 ## 1. 相位序列设计（对照 MainActivity，只读）
 
-`android-build/src/com/gongmi/callyscaves2/MainActivity.java`：
+`rust/android-build/src/com/gongmi/callyscaves2/MainActivity.java`：
 
 | # | 真机 Android 事件 | MainActivity 行 | native 调用序列 | 壳内腿 |
 |---|---|---|---|---|
@@ -150,7 +150,7 @@ leg=egldead presenter=rust attach=true pre_live=3/10 terminate=true display_reco
 
 `parts/jni.rs` 125-198：nativeInit 构造**全新** `GameState`（`GameState::new_persistent`）
 并整体替换 slot 里的 `AndroidState`（新 `Framebuffer(1136,640)`、新 `FrameClock`，
-`crates/client/src/lib.rs` 197-198 重建 `sound_queue`/`haptic_queue`）。后果（实测）：
+`rust/crates/client/src/lib.rs` 197-198 重建 `sound_queue`/`haptic_queue`）。后果（实测）：
 
 - **未取音频事件随旧 GameState 一起丢**：`cycle` 腿每轮把 5 条事件留在队列里过相位边界
   → 恢复后立刻 drain = **0**；10 帧后只出现新会话自身的序章音乐 `[31]`（java/rust 一致，
@@ -216,7 +216,7 @@ leg=egldead presenter=rust attach=true pre_live=3/10 terminate=true display_reco
 与原版契约冲突：`audio-catalog.md` §4 记录原版有 86 处 `audio_is_playing` 防叠 gate，
 `obj_music` 对 25 首 `mus_*` 各 2 处构成 9 层嵌套「任何 BGM 在放就不放新」链。两条待
 定位路径：(i) IR/VM 侧 gate 或 AudioVoice 账本未参与判定 → 根在 IR 语义；(ii) 宿主
-`handleMusicCommand` 缺少「同一 BGM 已在播放则跳过」守卫。**本任务禁改 crates/ 与
+`handleMusicCommand` 缺少「同一 BGM 已在播放则跳过」守卫。**本任务禁改 rust/crates/ 与
 android-app 源，故只登记**。
 
 ## 5. 缺口清单与未验层（逐项边界）

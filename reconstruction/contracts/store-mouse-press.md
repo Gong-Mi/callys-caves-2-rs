@@ -29,7 +29,7 @@ Implementation:
 3. `GameState::pointer_pressed`: accepts viewport coordinates (0..960, 0..540), offsets by active camera
    视口 (`view_xview`, `view_yview`), and enqueues to `scene.left_presses`.
 
-Verification in `crates/client/tests/store_mouse_press_ir.rs`:
+Verification in `rust/crates/client/tests/store_mouse_press_ir.rs`:
 - Materialize store menu via `obj_pause` (122).
 - Press `obj_powerupgrade`: score deducted 5000 (10000 -> 5000), `global.pwr` upgraded to 2.
 - Duplicate press: rejected, score unchanged.

@@ -113,7 +113,7 @@ if python3 c-recon/tools/oracle/base_probe.py 2>/dev/null | tail -3; then :; els
 fi
 
 step "8/8 Rust precise-collision suite (nextest)"
-out=$(cargo nextest run -p callys-core --test precise_collision_masks_ir \
+out=$(cargo nextest run --manifest-path rust/Cargo.toml -p callys-core --test precise_collision_masks_ir \
         --cargo-profile ci-test --no-fail-fast 2>&1); rc=$?
 printf '%s\n' "$out" | grep -E "^ *Summary"
 nsummary=$(printf '%s\n' "$out" | grep -cE '^ *Summary .*6 tests run: 6 passed, 0 skipped')
@@ -176,7 +176,7 @@ if [ "${1:-}" = "--deep" ]; then
   fi
 
   step "deep: all 118 Draw bodies C<->VM command census"
-  python3 -c 'import json,sys; b=json.load(open("crates/core/src/generated/full_ir.json")); ids=sorted({c for o in b["objects"] for e in o["events"] if e["event_type"]==8 for c in e["codes"]}); open(sys.argv[1],"w").write("\n".join(map(str,ids))+"\n")' \
+  python3 -c 'import json,sys; b=json.load(open("rust/crates/core/src/generated/full_ir.json")); ids=sorted({c for o in b["objects"] for e in o["events"] if e["event_type"]==8 for c in e["codes"]}); open(sys.argv[1],"w").write("\n".join(map(str,ids))+"\n")' \
     "$TMP/draw_code_ids.txt"
   out=$(python3 scripts/batch_diff.py --c-bin "$TMP/deep_boss/state_dump" \
           --sequence --all-objects --code-file "$TMP/draw_code_ids.txt" \

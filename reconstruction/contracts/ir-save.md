@@ -88,18 +88,18 @@ constant, never onto a stored position:
 Conclusion (branch (a) of the WL10 directive): **not writing player coordinates is the
 original semantic, and "room start on resume" is what the original itself does.** The
 rewrite matches: the IR autosave writes `Checkpoint { room_index: room, x: 0.0, y: 0.0 }`
-(crates/client/src/lib.rs 319-331) and `restore_ir_snapshot` (292-308) hands the scene only
+(rust/crates/client/src/lib.rs 319-331) and `restore_ir_snapshot` (292-308) hands the scene only
 room/globals/score/collected, so player placement comes from the room record
 (`ir_scene::load_room_from_data` materializes obj_player at its recorded x/y, skipped when the
 persistent instance is already alive). The legacy path does store a `checkpoint` (save.rs
-13/85) and does apply it (crates/core/src/lib.rs 410-412), but its value is the room placement
+13/85) and does apply it (rust/crates/core/src/lib.rs 410-412), but its value is the room placement
 (lib.rs 465-469) or a warp arrival point (lib.rs 847-851) — an entry point either way, never a
 live mid-room position.
 
 So WL4's registered item "往返不续帧" is a fidelity property, not a defect: no coordinate
 field is to be added. The room pin (`current_room`) stays as the rewritten schema's own
 addition, with no original counterpart to reconcile. Pinned by
-`crates/client/tests/ir_save_roundtrip.rs::ir_autosave_persists_no_player_coordinates_and_restore_lands_at_room_start`
+`rust/crates/client/tests/ir_save_roundtrip.rs::ir_autosave_persists_no_player_coordinates_and_restore_lands_at_room_start`
 (file keeps the placeholder checkpoint while the live player stands elsewhere; a cold restore
 leaves the player on rm_town's recorded obj_player placement, 416/492).
 

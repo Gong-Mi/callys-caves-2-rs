@@ -1,7 +1,7 @@
 # Draw-stream frame fingerprint (render batch: visual verification without pixels)
 
-Suites: `crates/client/tests/draw_stream_frame_fingerprint.rs` and
-`crates/client/tests/draw_stream_sensitivities.rs` (callys-client; identical
+Suites: `rust/crates/client/tests/draw_stream_frame_fingerprint.rs` and
+`rust/crates/client/tests/draw_stream_sensitivities.rs` (callys-client; identical
 FNV algorithm, digests mutually comparable).
 
 ## Contract

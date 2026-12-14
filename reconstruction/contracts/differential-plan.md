@@ -1,7 +1,7 @@
 # 行为差分方案（离线，不碰原版 app）
 
 前提：原版只作**静态字节来源**。运行期对照只在我们自己的两个实现之间做——
-Rust VM（`crates/core`）与按逆向卡写的 C 参考实现。两边都在我们手里，可复现、可重跑。
+Rust VM（`rust/crates/core`）与按逆向卡写的 C 参考实现。两边都在我们手里，可复现、可重跑。
 
 > **2026-10-28 决定：ART / javam 的动态语义分析延后。**
 > 静态逆向与语义化框架都还没收口，先补这两块；动态分析在它们完成之后再开。
@@ -23,7 +23,7 @@ Rust VM（`crates/core`）与按逆向卡写的 C 参考实现。两边都在我
     输入生成   RValue 生成器覆盖 16 个字节 + tag 0..14 的组合（含 0x00FFFFFF 占位、
                NaN/±Inf/±0、空串/超长串、int32/int64 边界、数组/指针）
     每个 opcode 1000 组，固定种子（默认 0xCA11）
-    被测 A      Rust：crates/core 的对应操作
+    被测 A      Rust：rust/crates/core 的对应操作
     被测 B      C：按 cards/Do*.c 的语义写的参考实现（host_authored 明确标注）
     判据        栈顶内容逐字节相等 + 新 sp 相等 + 出错时错误串相等
     失败处理    落最小复现（输入三元组 + 两边输出），进 reconstruction/diff/failures/
@@ -33,7 +33,7 @@ Rust VM（`crates/core`）与按逆向卡写的 C 参考实现。两边都在我
 
 ## 里程碑 2：整段字节码轨迹差分
 
-    夹具       从 shipped 游戏数据里取 CODE 体（crates/core/src/generated/full_ir.json 已有 1354 个）
+    夹具       从 shipped 游戏数据里取 CODE 体（rust/crates/core/src/generated/full_ir.json 已有 1354 个）
     执行       两边都从同一初态跑同一 CODE 体，逐指令记录 (pc, opcode, sp, 栈顶 8 个 RValue)
     判据       轨迹逐条相同；出现第一条分叉时报 (指令序号, 偏移, 两边状态)
     范围       先跑 draw 与 prologue 两条链，再扩到全量 1354 体

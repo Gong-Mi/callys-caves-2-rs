@@ -63,12 +63,12 @@ stopBgm + new MediaPlayer + prepare + start ⇒ BGM 每帧重启。
 全部恒假 ⇒ obj_music 24 层链每帧放行一首新曲。
 
 **修复语义**：`Scene::sound_durations` 默认值改为仓内生成的
-`crates/core/src/sond_durations.rs`（源=audio-durations.json，regen 命令在文件头；
-一致性由 `crates/core/tests/sond_durations_guard.rs` 钉住）。已知时长的非循环
+`rust/crates/core/src/sond_durations.rs`（源=audio-durations.json，regen 命令在文件头；
+一致性由 `rust/crates/core/tests/sond_durations_guard.rs` 钉住）。已知时长的非循环
 voice 活到真实时长，`audio_is_playing` gate 按原版语义工作；未知时长仍走
 legacy drain 退役（未登记的声不会永久关门）。`set_sound_duration` 保留单条覆盖。
 
-**验证**：`crates/client/tests/gameplay_music_gate.rs` 3 项——gameplay 不重发 BGM
+**验证**：`rust/crates/client/tests/gameplay_music_gate.rs` 3 项——gameplay 不重发 BGM
 （序章 track 的唯一条初始发行除外，且 gate 因它在放而保持）；track 真实时长
 结束后链重开、恰好发一首新 theme 且随后保持静默；换房（rm_boss1）音乐变更
 恰好一条循环命令到达宿主。

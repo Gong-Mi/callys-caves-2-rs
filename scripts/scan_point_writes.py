@@ -28,7 +28,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_IR = ROOT / "crates/core/src/generated/full_ir.json"
+DEFAULT_IR = ROOT / "rust/crates/core/src/generated/full_ir.json"
 
 
 def point_writes(ir_path):

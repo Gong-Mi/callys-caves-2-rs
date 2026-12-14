@@ -24,7 +24,7 @@ room 5 实际有三张门卡（813 回 L4 / 814→L6 / 815→L7），Mines 支�
    450px 门限影响持续巡逻——sweep 距离判定按实例计算，父链选择器只决定
    谁在遍历集内。
 
-## 测试（`crates/core/tests/level5_mixed_pack_ir.rs`）
+## 测试（`rust/crates/core/tests/level5_mixed_pack_ir.rs`）
 
 | 用例 | 断言 |
 | --- | --- |

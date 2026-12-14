@@ -211,7 +211,7 @@ const char* gm_arg_text(GmVM* vm, Val value, char* number_buf, size_t buf_len);
 void  gm_fmt_num(char* buf, size_t buf_len, double value);
 void  gm_strings_free(GmVM* vm);
 
-/* geometry: emitted by crates/asset/examples/dump_sprites_c.rs */
+/* geometry: emitted by rust/crates/asset/examples/dump_sprites_c.rs */
 typedef struct {
     int32_t id, width, height, origin_x, origin_y;
     int32_t has_bbox, l, r, t, b;   /* recorded manual SPRT box when has_bbox */

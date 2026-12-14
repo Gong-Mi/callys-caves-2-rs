@@ -22,7 +22,7 @@ CODE 684（Create）/685（Destroy）/686（Collision 36 = obj_blade）与 obj_l
 
 ## 测试
 
-`crates/core/tests/woodblock_shattering_ir.rs` 6 项：Create 死字段+无刀片负对照 5 tick、刀片 Step 双杀+六偏移逐项（偏移集排序比对，非遗漏任一）+choose 值域（direction ∈{70,110}、sprite ∈{167,168}、scale ∈{1,−1}）+snd_explode 恰一次、facing 镜像投掷、logparts 31 tick 寿命逐帧报警递减断言、刀片 40 tick 超时、soundmute 分支。
+`rust/crates/core/tests/woodblock_shattering_ir.rs` 6 项：Create 死字段+无刀片负对照 5 tick、刀片 Step 双杀+六偏移逐项（偏移集排序比对，非遗漏任一）+choose 值域（direction ∈{70,110}、sprite ∈{167,168}、scale ∈{1,−1}）+snd_explode 恰一次、facing 镜像投掷、logparts 31 tick 寿命逐帧报警递减断言、刀片 40 tick 超时、soundmute 分支。
 
 ## 边界
 

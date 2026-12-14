@@ -4,7 +4,7 @@
 `boss1_trex_kill_chain_ir.rs`）推进到**出货客户端帧循环层**：`GameState::new` +
 `obj_introduction` 序幕场景 + `enable_ir_gameplay` + `step` + `pointer_released` +
 `draw_frame`，即 Android APK 真实走的入口。测试入口
-`crates/client/tests/first_chapter_playthrough.rs`（4 项）。
+`rust/crates/client/tests/first_chapter_playthrough.rs`（4 项）。
 
 ## 本批修复的真实缺陷：输入边沿在 Draw 之前被清除
 
@@ -45,7 +45,7 @@ RED 实测（客户端路径，修复前）：
    `device_mouse_check_button_released(0, mb_left)` 看见（教学面板、
    obj_weaponswap），而不再只认左下移动区。
 
-## 测试覆盖（`crates/client/tests/first_chapter_playthrough.rs`）
+## 测试覆盖（`rust/crates/client/tests/first_chapter_playthrough.rs`）
 
 | 用例 | 断言 |
 | --- | --- |

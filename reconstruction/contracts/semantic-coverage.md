@@ -25,12 +25,12 @@ Frozen columns observed in the ledger: `stack_semantics` = {'unknown': 1354}, `b
 | tier | meaning |
 | --- | --- |
 | `structural` | indexed + disassembled + structural CFG (ledger) |
-| `object_cited_src` | only its object name is cited in crates/*/src |
-| `object_cited_test` | only its object name is cited in crates/*/tests |
+| `object_cited_src` | only its object name is cited in rust/crates/*/src |
+| `object_cited_test` | only its object name is cited in rust/crates/*/tests |
 | `object_cited_contract` | only its object name is cited in reconstruction/contracts |
 | `env_classified` | the with()/environment semantics contract classifies its pending sites |
-| `cited_src` | numeric CODE id cited in crates/*/src |
-| `cited_test` | numeric CODE id cited in crates/*/tests |
+| `cited_src` | numeric CODE id cited in rust/crates/*/src |
+| `cited_test` | numeric CODE id cited in rust/crates/*/tests |
 | `cited_contract` | numeric CODE id cited in reconstruction/contracts |
 | `cited_id_not_in_ledger` | a cited id with no ledger row: a text-parse artefact, NOT a CODE body |
 

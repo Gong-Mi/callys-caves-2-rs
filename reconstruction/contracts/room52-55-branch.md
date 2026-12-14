@@ -32,7 +32,7 @@ gem=59、spikegun=72、icegun=81。
 
 ## 测试
 
-`crates/core/tests/room52_55_branch_ir.rs`，4 项：逐房全量卡司 + 双门断言，链尾 room55→asset54 门卡延续。
+`rust/crates/core/tests/room52_55_branch_ir.rs`，4 项：逐房全量卡司 + 双门断言，链尾 room55→asset54 门卡延续。
 
 ## 边界
 

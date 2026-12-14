@@ -26,7 +26,7 @@ SHA256 `9eee3f3aa6718375f2cd24fbfa33e075879a291ba9d43214441d4408994347a6`。
 6. **动画周期联动**（sprite-animation-advance.md）：Boss 行走精灵
    （spr_bear 56）在巡逻中帧号持续推进且有界。
 
-## 测试（`crates/core/tests/boss1_trex_kill_chain_ir.rs`）
+## 测试（`rust/crates/core/tests/boss1_trex_kill_chain_ir.rs`）
 
 | 用例 | 断言 |
 | --- | --- |

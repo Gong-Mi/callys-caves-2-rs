@@ -41,7 +41,7 @@
 
 ## 测试
 
-`crates/core/tests/boss2_room_ir.rs`，3 项：
+`rust/crates/core/tests/boss2_room_ir.rs`，3 项：
 
 - `boss2_room_and_doors_are_asset_exact`
 - `boss2_create_initializes_original_state_for_power_one`

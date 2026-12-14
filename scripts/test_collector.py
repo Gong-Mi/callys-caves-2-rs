@@ -210,9 +210,9 @@ def collect_all(quick=False):
     # Task executor list: (task_type, name, cmd_args)
     tasks = []
     for t in client_tests:
-        tasks.append(("cargo", f"callys-client::{t}", ["cargo", "test", "--offline", "-p", "callys-client", "--test", t, "--", "--nocapture"]))
+        tasks.append(("cargo", f"callys-client::{t}", ["cargo", "test", "--offline", "--manifest-path", "rust/Cargo.toml", "-p", "callys-client", "--test", t, "--", "--nocapture"]))
 
-    tasks.append(("cargo", "callys-asset", ["cargo", "test", "--offline", "-p", "callys-asset", "--test", "room_views", "--test", "font_chunk"]))
+    tasks.append(("cargo", "callys-asset", ["cargo", "test", "--offline", "--manifest-path", "rust/Cargo.toml", "-p", "callys-asset", "--test", "room_views", "--test", "font_chunk"]))
 
     core_tests = [
         "code_vm",
@@ -247,7 +247,7 @@ def collect_all(quick=False):
         "last_two_bodies_ir",
     ]
     for t in core_tests:
-        tasks.append(("cargo", f"callys-core::{t}", ["cargo", "test", "--offline", "-p", "callys-core", "--test", t]))
+        tasks.append(("cargo", f"callys-core::{t}", ["cargo", "test", "--offline", "--manifest-path", "rust/Cargo.toml", "-p", "callys-core", "--test", t]))
 
     py_scripts = [
         "scripts/test_reverse_code.py",

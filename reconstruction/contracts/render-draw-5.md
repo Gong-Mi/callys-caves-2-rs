@@ -78,7 +78,7 @@
 
 ## 测试套件
 
-`crates/core/tests/pause_and_floaters_draw_ir.rs`（5 项测试):
+`rust/crates/core/tests/pause_and_floaters_draw_ir.rs`（5 项测试):
 1. `levelup_and_weapon_levelup_draw_badges_and_particles`: 验证 spr_levelup (35) 与 spr_weaponlevelup (34) 绘制、粒子发射、40 帧粒子关闭、90 帧与 94 帧生命周期销毁。
 2. `combat_floaters_draw_damage_and_dodged_with_alpha_fade`: 验证伤害飘字与 "Dodged!" (856) 绘制、0.04 逐帧衰减，第 25 帧 near-zero 残值在 DoSet 容差内仍存活、第 26 帧越过有效阈值后自毁。
 3. `audio_toggles_render_on_and_off_labels`: 验证音效/音乐开关分别渲染 "Sounds: ON/OFF" 与 "Music: ON/OFF" 标签。

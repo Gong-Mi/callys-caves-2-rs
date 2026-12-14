@@ -38,7 +38,7 @@ obj_enemy2（id 22，spr_enemy2 12 帧，parent par_enemy(11)）——rm_level2 
   把 hspeed 归零，vspeed 继续抛物——两轮发射（launches≥2）+ 中间回落行走精灵
   （walk_gap）才是完整循环证据。
 
-## 测试（`crates/core/tests/level2_enemy2_jump_ir.rs`）
+## 测试（`rust/crates/core/tests/level2_enemy2_jump_ir.rs`）
 
 | 用例 | 断言 |
 | --- | --- |

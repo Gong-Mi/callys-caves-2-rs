@@ -23,7 +23,7 @@
 
 ## 测试
 
-`crates/core/tests/room31_branch_ir.rs`，2 项：
+`rust/crates/core/tests/room31_branch_ir.rs`，2 项：
 
 - `room31_through_room33_forward_chain_is_asset_exact`：27→28→29→30 正向链路的落点、门卡目标与逐房卡司。
 - `reverse_branch_returns_to_boss2_spawn_with_cast_respawn`：30→29→28→27 返程链路，断言返程落点与 zombie/bat/chest/boss2/bossboulder 卡司重新物化。

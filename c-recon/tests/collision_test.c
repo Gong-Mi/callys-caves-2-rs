@@ -3,7 +3,7 @@
  * Every expected value is hand-computed from the Rust formula named in the
  * comment next to it; the arithmetic is spelled out. Three kinds of evidence:
  *
- *   1. pinned fixtures lifted from crates/core/tests/distance_bbox_ir.rs,
+ *   1. pinned fixtures lifted from rust/crates/core/tests/distance_bbox_ir.rs,
  *      whose numbers were probed on the original libyoyo ARM
  *      Compute_BoundingBox (@0x192340) -- independent of this port;
  *   2. edge probes: distance_to_object from a sprite-less point to the box

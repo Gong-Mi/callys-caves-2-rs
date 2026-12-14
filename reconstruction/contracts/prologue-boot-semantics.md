@@ -88,7 +88,7 @@
   （l.1540）**，序章播放期间 global 已是档里那一份；`obj_introduction` Create 的
   `instance_deactivate_all(true)`（l.12）把「已恢复的城镇」冻在 film 后面，Destroy 的
   `instance_activate_all()`（`0549` l.1）把它唤醒 ⇒ 原版次序是**先恢复态、后放片**。
-- 重写端次序相反：boot 时把快照压在 `pending_ir_restore`（`crates/client/src/lib.rs` 349-360
+- 重写端次序相反：boot 时把快照压在 `pending_ir_restore`（`rust/crates/client/src/lib.rs` 349-360
   `queue_boot_ir_restore`），直到序章 Destroy 后的 handover 才 `restore_ir_snapshot`（同文件
   646-650）。**可见结果等价由「冻结」保证**（film 期间房间不 step/draw），`game-start-p0.md`
   §What changed 第 2/3/5 条已把它写成设计契约。

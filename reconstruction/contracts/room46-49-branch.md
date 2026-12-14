@@ -30,7 +30,7 @@ obj_wall(4)×43、obj_wall_2(5)×10、obj_boulder(6)×170、obj_watersurface(9)�
 
 ## 测试
 
-`crates/core/tests/room46_49_branch_ir.rs`，4 项：room45→room46 前置链与 Lloyd 房卡司、room46→room47 卡司与双门、room47→room48 卡司（含水/尖刺/火箭）、room48→room49 卡司与门卡延续。
+`rust/crates/core/tests/room46_49_branch_ir.rs`，4 项：room45→room46 前置链与 Lloyd 房卡司、room46→room47 卡司与双门、room47→room48 卡司（含水/尖刺/火箭）、room48→room49 卡司与门卡延续。
 
 ## 边界
 

@@ -45,7 +45,7 @@
 
 `reverse_branch_returns_to_level14_spawn` 先由 CODE 842 进入 rm_level14a，再由 CODE 844 返回 rm_level14，断言回房落点 `(512,1420)` 与 bat/boulder 卡司重新物化。
 
-## 测试（`crates/core/tests/level14_mines_branch_ir.rs`，2 项）
+## 测试（`rust/crates/core/tests/level14_mines_branch_ir.rs`，2 项）
 
 | 用例 | 断言 |
 | --- | --- |

@@ -6,7 +6,7 @@
 
 ## 1. 框源（唯一实现，两域共享）
 
-`Scene::bounds_for_instance`（`crates/core/src/ir_scene.rs`）现在返回
+`Scene::bounds_for_instance`（`rust/crates/core/src/ir_scene.rs`）现在返回
 Compute_BoundingBox 的半开形式 `[left,right+1)×[top,bottom+1)`（SPRT 字段序
 left/right/bottom/top，asset/src/lib.rs:1470 核实）：
 

@@ -5,8 +5,8 @@ import subprocess
 import tempfile
 
 root = pathlib.Path(__file__).resolve().parents[1]
-source = root / 'android-build/src/com/gongmi/callyscaves2'
-tests = root / 'android-build/tests'
+source = root / 'rust/android-build/src/com/gongmi/callyscaves2'
+tests = root / 'rust/android-build/tests'
 with tempfile.TemporaryDirectory(prefix='cally-pointer-') as output:
     subprocess.run(['javac', '--release', '17', '-d', output,
         str(source / 'InputViewport.java'), str(source / 'PointerReleaseQueue.java'),
