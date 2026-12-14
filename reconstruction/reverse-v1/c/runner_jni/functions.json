@@ -275,6 +275,452 @@
           "size": 4
         }
       ]
+    },
+    {
+      "entry": "0x00294518",
+      "symbols": [
+        "Java_com_yoyogames_runner_RunnerJNILib_Process"
+      ],
+      "isa": "arm",
+      "language": "C",
+      "translation_source": "runner_jni_process.c",
+      "translation_source_sha256": "84e84f77a54127be02c8cfe1430ce36e8afabe5a83a9d37e9625ddd5ebcc70e9",
+      "body_sha256": "249bd3146c62bdd349f0334572019c2e9302fd5df924435e927745b5ec765013",
+      "translation": "semantic_c_intermediate",
+      "semantics": "local_contract_recovered",
+      "tier": "bytecode_anchored",
+      "phase_complete": false,
+      "original_executed": false,
+      "equivalence_axis_4": "not_measured",
+      "size": 1244,
+      "calls": [
+        {
+          "addr": "0x00290614",
+          "symbol": "setJNIEnv",
+          "kind": "bl"
+        },
+        {
+          "addr": "0x00168a50",
+          "symbol": "_Z20GR_D3D_Settings_Initv",
+          "kind": "bl"
+        },
+        {
+          "addr": "0x0017fb70",
+          "symbol": "_Z20GR_D3D_Lights_Resumev",
+          "kind": "bl"
+        },
+        {
+          "addr": "0x00290274",
+          "symbol": "getJNIEnv",
+          "kind": "bl"
+        },
+        {
+          "addr": "0x000f2878",
+          "symbol": "_ZN7_JNIEnv19CallStaticIntMethodEP7_jclassP10_jmethodIDz",
+          "kind": "bl"
+        },
+        {
+          "addr": "0x000b65bc",
+          "symbol": "memcpy@plt",
+          "kind": "bl"
+        },
+        {
+          "addr": "0x00215148",
+          "symbol": "Timing_Time",
+          "kind": "bl"
+        },
+        {
+          "addr": "0x001d4778",
+          "symbol": "_Z16MainLoop_Processv",
+          "kind": "bl"
+        },
+        {
+          "addr": "0x001d1b38",
+          "symbol": "_Z11Run_EndGamev",
+          "kind": "bl"
+        },
+        {
+          "addr": "0x002a16bc",
+          "symbol": "_Z9EndOfGamev",
+          "kind": "bl"
+        },
+        {
+          "addr": "0x0028fe4c",
+          "symbol": "_Z9Terminatev",
+          "kind": "bl"
+        },
+        {
+          "addr": "0x002a27fc",
+          "symbol": "_Z4Quitv",
+          "kind": "bl"
+        },
+        {
+          "addr": "0x002a2c3c",
+          "symbol": "_Z7RunGamev",
+          "kind": "bl"
+        },
+        {
+          "addr": "0x001cba6c",
+          "symbol": "_Z19FINALIZE_Run_Globalv",
+          "kind": "bl"
+        },
+        {
+          "addr": "0x002903f8",
+          "symbol": "_Z13DoFrameTimingv",
+          "kind": "bl"
+        },
+        {
+          "addr": "0x00182d50",
+          "symbol": "_Z20ResetCurrentTexturesv",
+          "kind": "bl"
+        },
+        {
+          "addr": "0x0017daa8",
+          "symbol": "_Z22InvalidateOGLResourcesv",
+          "kind": "bl"
+        },
+        {
+          "addr": "0x0017da94",
+          "symbol": "_Z16InitOGLResourcesv",
+          "kind": "bl"
+        },
+        {
+          "addr": "0x0027d1d0",
+          "symbol": "_ZdlPv",
+          "kind": "bl"
+        },
+        {
+          "addr": "0x0027c2d0",
+          "symbol": "_ZN13MemoryManager4FreeEPKv",
+          "kind": "bl"
+        },
+        {
+          "addr": "0x00479c24",
+          "symbol": "FuncPtr_glDepthRangef",
+          "kind": "blx_indirect"
+        },
+        {
+          "addr": "0x00479c80",
+          "symbol": "FuncPtr_glDisable",
+          "kind": "blx_indirect"
+        },
+        {
+          "addr": "0x00479c20",
+          "symbol": "FuncPtr_glDepthFunc",
+          "kind": "blx_indirect"
+        },
+        {
+          "addr": "0x00479c2c",
+          "symbol": "FuncPtr_glViewport",
+          "kind": "blx_indirect"
+        },
+        {
+          "addr": "0x00479c18",
+          "symbol": "FuncPtr_glScissor",
+          "kind": "blx_indirect"
+        }
+      ],
+      "globals": [
+        {
+          "addr": "0x003f5120",
+          "got": "0x003f0bb4",
+          "symbol": "g_DisplayRefresh",
+          "section": ".data",
+          "size": 4
+        },
+        {
+          "addr": "0x007577bc",
+          "got": "0x003f1944",
+          "symbol": "g_AndroidResume",
+          "section": ".bss",
+          "size": 1
+        },
+        {
+          "addr": "0x003f26dc",
+          "got": "0x003f0410",
+          "symbol": "g_UsingGL2",
+          "section": ".data",
+          "size": 4
+        },
+        {
+          "addr": "0x00479c24",
+          "got": "0x003ed740",
+          "symbol": "FuncPtr_glDepthRangef",
+          "section": ".bss",
+          "size": 4
+        },
+        {
+          "addr": "0x00479c80",
+          "got": "0x003ed728",
+          "symbol": "FuncPtr_glDisable",
+          "section": ".bss",
+          "size": 4
+        },
+        {
+          "addr": "0x00479c20",
+          "got": "0x003ed744",
+          "symbol": "FuncPtr_glDepthFunc",
+          "section": ".bss",
+          "size": 4
+        },
+        {
+          "addr": "0x007577b8",
+          "got": "0x003f0564",
+          "symbol": "g_AndroidActivationNum",
+          "section": ".bss",
+          "size": 4
+        },
+        {
+          "addr": "0x00756d44",
+          "got": "0x003ed9ac",
+          "symbol": "g_jniClass",
+          "section": ".bss",
+          "size": 4
+        },
+        {
+          "addr": "0x00756c08",
+          "got": "0x003f1964",
+          "symbol": "g_methodHasVsyncHandler",
+          "section": ".bss",
+          "size": 4
+        },
+        {
+          "addr": "0x00484abc",
+          "got": "0x003efb3c",
+          "symbol": "g_AccelX",
+          "section": ".bss",
+          "size": 4
+        },
+        {
+          "addr": "0x00484ab4",
+          "got": "0x003efb44",
+          "symbol": "g_AccelZ",
+          "section": ".bss",
+          "size": 4
+        },
+        {
+          "addr": "0x00756bf1",
+          "got": "0x003f0bac",
+          "symbol": "g_FrameCounting",
+          "section": ".bss",
+          "size": 1
+        },
+        {
+          "addr": "0x00484aae",
+          "got": "0x003efb48",
+          "symbol": "g_fKeypadOpen",
+          "section": ".bss",
+          "size": 1
+        },
+        {
+          "addr": "0x00484ab8",
+          "got": "0x003efb40",
+          "symbol": "g_AccelY",
+          "section": ".bss",
+          "size": 4
+        },
+        {
+          "addr": "0x00756d48",
+          "got": "0x003f194c",
+          "symbol": "g_localInputEvents",
+          "section": ".bss",
+          "size": 2560
+        },
+        {
+          "addr": "0x00484ce0",
+          "got": "0x003efe74",
+          "symbol": "g_Orientation",
+          "section": ".bss",
+          "size": 4
+        },
+        {
+          "addr": "0x00533c58",
+          "got": "0x003f061c",
+          "symbol": "g_InputEvents",
+          "section": ".bss",
+          "size": 2560
+        },
+        {
+          "addr": "0x00756be0",
+          "got": null,
+          "symbol": "g_lastProcessStartTime_756be0",
+          "section": ".bss",
+          "size": 8
+        },
+        {
+          "addr": "0x00479c2c",
+          "got": "0x003ed73c",
+          "symbol": "FuncPtr_glViewport",
+          "section": ".bss",
+          "size": 4
+        },
+        {
+          "addr": "0x00479c18",
+          "got": "0x003ed748",
+          "symbol": "FuncPtr_glScissor",
+          "section": ".bss",
+          "size": 4
+        },
+        {
+          "addr": "0x003f50a8",
+          "got": "0x003f0310",
+          "symbol": "g_ClientWidth",
+          "section": ".data",
+          "size": 4
+        },
+        {
+          "addr": "0x003f26c0",
+          "got": "0x003efea4",
+          "symbol": "g_DeviceWidth",
+          "section": ".data",
+          "size": 4
+        },
+        {
+          "addr": "0x003f50a4",
+          "got": "0x003f0318",
+          "symbol": "g_ClientHeight",
+          "section": ".data",
+          "size": 4
+        },
+        {
+          "addr": "0x003f26bc",
+          "got": "0x003efea8",
+          "symbol": "g_DeviceHeight",
+          "section": ".data",
+          "size": 4
+        },
+        {
+          "addr": "0x005429e4",
+          "got": "0x003ee5b8",
+          "symbol": "g_ForceSleepTiming",
+          "section": ".bss",
+          "size": 1
+        },
+        {
+          "addr": "0x0054297a",
+          "got": "0x003f0b14",
+          "symbol": "Run_Running",
+          "section": ".bss",
+          "size": 1
+        },
+        {
+          "addr": "0x004a2108",
+          "got": "0x003f03d0",
+          "symbol": "g_totalRenderTime",
+          "section": ".bss",
+          "size": 8
+        },
+        {
+          "addr": "0x00479a31",
+          "got": "0x003f1948",
+          "symbol": "g_ReStart",
+          "section": ".data",
+          "size": 1
+        },
+        {
+          "addr": "0x004a2110",
+          "got": "0x003f02bc",
+          "symbol": "_ZN7Texture9ms_pFirstE",
+          "section": ".bss",
+          "size": 4
+        },
+        {
+          "addr": "0x0048ffb0",
+          "got": "0x003edb18",
+          "symbol": "g_surfaces",
+          "section": ".bss",
+          "size": 12
+        },
+        {
+          "addr": "0x00479a30",
+          "got": "0x003efb54",
+          "symbol": "g_FirstRun",
+          "section": ".data",
+          "size": 1
+        }
+      ]
+    },
+    {
+      "entry": "0x00292a14",
+      "symbols": [
+        "Java_com_yoyogames_runner_RunnerJNILib_getGuiWidth"
+      ],
+      "isa": "arm",
+      "language": "C",
+      "translation_source": "runner_jni_process.c",
+      "translation_source_sha256": "84e84f77a54127be02c8cfe1430ce36e8afabe5a83a9d37e9625ddd5ebcc70e9",
+      "body_sha256": "39e8f842f345b4020a6c7b6ff352c8303b216842e15c0d0b7d5494edbca87ed1",
+      "translation": "semantic_c_intermediate",
+      "semantics": "local_contract_recovered",
+      "tier": "bytecode_anchored",
+      "phase_complete": false,
+      "original_executed": false,
+      "equivalence_axis_4": "not_measured",
+      "size": 52,
+      "calls": [
+        {
+          "addr": "0x00290614",
+          "symbol": "setJNIEnv",
+          "kind": "bl"
+        }
+      ],
+      "globals": [
+        {
+          "addr": "0x003f50d0",
+          "got": "0x003efb70",
+          "symbol": "g_GUI_Width",
+          "section": ".data",
+          "size": 4
+        },
+        {
+          "addr": "0x003f26c0",
+          "got": "0x003efea4",
+          "symbol": "g_DeviceWidth",
+          "section": ".data",
+          "size": 4
+        }
+      ]
+    },
+    {
+      "entry": "0x00292a48",
+      "symbols": [
+        "Java_com_yoyogames_runner_RunnerJNILib_getGuiHeight"
+      ],
+      "isa": "arm",
+      "language": "C",
+      "translation_source": "runner_jni_process.c",
+      "translation_source_sha256": "84e84f77a54127be02c8cfe1430ce36e8afabe5a83a9d37e9625ddd5ebcc70e9",
+      "body_sha256": "0db2dda590061278397afcf2c17eaae39552d7a67d1458708c00a89a33c82f71",
+      "translation": "semantic_c_intermediate",
+      "semantics": "local_contract_recovered",
+      "tier": "bytecode_anchored",
+      "phase_complete": false,
+      "original_executed": false,
+      "equivalence_axis_4": "not_measured",
+      "size": 52,
+      "calls": [
+        {
+          "addr": "0x00290614",
+          "symbol": "setJNIEnv",
+          "kind": "bl"
+        }
+      ],
+      "globals": [
+        {
+          "addr": "0x003f50cc",
+          "got": "0x003efb7c",
+          "symbol": "g_GUI_Height",
+          "section": ".data",
+          "size": 4
+        },
+        {
+          "addr": "0x003f26bc",
+          "got": "0x003efea8",
+          "symbol": "g_DeviceHeight",
+          "section": ".data",
+          "size": 4
+        }
+      ]
     }
   ]
 }
