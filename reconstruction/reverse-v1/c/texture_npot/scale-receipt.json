@@ -1,114 +1,157 @@
 {
+ "schema": "texture-npot-scale-legacy/v1",
+ "legacy_migrated": true,
+ "original": {
+  "sha256": "3bbedd09ad0cc60f3f3cad86a257275f841d3910c11f05985bcaecc6bc0fbe3a",
+  "entries": [
+   "0x181388"
+  ]
+ },
+ "candidate": {
+  "sources": [
+   "check.py",
+   "cross.py",
+   "scale.c",
+   "scale_cross.py",
+   "scale_guest.c"
+  ],
+  "source_sha256": {
+   "scale.c": "683a01e97fed296d94ab4090c6f15851d13b4f8c223ed0e68059539eabdc9209",
+   "scale_guest.c": "e4f28c63603f50424b74357b8a61e54e54d331735f95483f05bcd3c1fe7f842d",
+   "scale_cross.py": "04c34ee9b1cd12970cdee088eb9c7cb58655c845fd8605f0c9514f1bd0c59c85",
+   "cross.py": "08f3d426bd4d853c5c1e3d7800780dadcc021158b01fe0f36e5b46a03ebc954e",
+   "check.py": "4c63bba0be355e2784af596747f4a44a88f7f5bd7f37e5281364576f127001e9"
+  }
+ },
+ "equivalence_axis_4": "not_measured",
+ "configs": [
+  {
+   "configuration": "legacy",
+   "negative_controls": [
+    {
+     "id": "ratio",
+     "detected": true
+    },
+    {
+     "id": "center",
+     "detected": true
+    }
+   ]
+  }
+ ],
+ "legacy": {
   "apk": "d608f4557ad66326de36268b9ab062afec839344e57d85afb6220405ea8cd8c9",
   "cases": 1302,
   "pixels": 18203,
   "results": {
-    "x86": {
-      "so": "b6eda9c2fc450fb5f0f6e36e028f3c4b3e38d686ae0fb7c8e4ef2111f56ff0db",
-      "qemu": "qemu-i386 version 11.1.4",
-      "unicorn": "400f15a449384c1d81582b416c2f7e3229690ff08e45c1716f340bc434de6ec6",
-      "original": {
-        "elf": "6e79d14c51532950c71acf6ca82f761c174513645eb67764093d33e2fd050dcb",
-        "output": "400f15a449384c1d81582b416c2f7e3229690ff08e45c1716f340bc434de6ec6"
-      },
-      "-O0": {
-        "elf": "602fa21e1766d39131a464cab0381bee41ebb3983d29397467c6cb4cf677aa32",
-        "output": "400f15a449384c1d81582b416c2f7e3229690ff08e45c1716f340bc434de6ec6"
-      },
-      "-O2": {
-        "elf": "4be1c6f15d00590b3755afef7f6886c7f0383353e08bbb724db8bfb454a70029",
-        "output": "400f15a449384c1d81582b416c2f7e3229690ff08e45c1716f340bc434de6ec6"
-      }
+   "x86": {
+    "so": "b6eda9c2fc450fb5f0f6e36e028f3c4b3e38d686ae0fb7c8e4ef2111f56ff0db",
+    "qemu": "qemu-i386 version 11.1.4",
+    "unicorn": "400f15a449384c1d81582b416c2f7e3229690ff08e45c1716f340bc434de6ec6",
+    "original": {
+     "elf": "6e79d14c51532950c71acf6ca82f761c174513645eb67764093d33e2fd050dcb",
+     "output": "400f15a449384c1d81582b416c2f7e3229690ff08e45c1716f340bc434de6ec6"
     },
-    "mips": {
-      "so": "9a698cc78aa680e1b00c354fad3902d83148b56ceeea83716c687d5ba5bb8880",
-      "qemu": "qemu-mipsel version 11.0.3 (v11.0.3-11-g0a3f072)",
-      "unicorn": "400f15a449384c1d81582b416c2f7e3229690ff08e45c1716f340bc434de6ec6",
-      "original": {
-        "elf": "b8a7d46bbf7ac39e4e01b502e93891d6ff6b85ef47892d9786d3c3f322db9a5f",
-        "output": "400f15a449384c1d81582b416c2f7e3229690ff08e45c1716f340bc434de6ec6"
-      },
-      "-O0": {
-        "elf": "33f1a3a5ba72a61a8123bbcfd5d790e7665b7c8e136e6b71d2918b2855cec09f",
-        "output": "400f15a449384c1d81582b416c2f7e3229690ff08e45c1716f340bc434de6ec6"
-      },
-      "-O2": {
-        "elf": "51b64aefecc4a931f351c55d43ada51cf8a0a3d8cc0625bfc848347e888ef6d5",
-        "output": "400f15a449384c1d81582b416c2f7e3229690ff08e45c1716f340bc434de6ec6"
-      }
+    "-O0": {
+     "elf": "602fa21e1766d39131a464cab0381bee41ebb3983d29397467c6cb4cf677aa32",
+     "output": "400f15a449384c1d81582b416c2f7e3229690ff08e45c1716f340bc434de6ec6"
     },
-    "armeabi": {
-      "so": "9100d734d2b7757d994d21fde8ba607cb3dc20348eb959290277aa6d494551c2",
-      "qemu": "qemu-arm version 11.1.4",
-      "unicorn": "400f15a449384c1d81582b416c2f7e3229690ff08e45c1716f340bc434de6ec6",
-      "original": {
-        "elf": "c88c572acf179c0df747dad9276daf91aca827ec4ac9b439ce85063c02f09a2d",
-        "output": "400f15a449384c1d81582b416c2f7e3229690ff08e45c1716f340bc434de6ec6"
-      },
-      "-O0": {
-        "elf": "4b984d8c594c4b3424abff129ec6ef81db393e0d059c78a9abe8104ccc1c4fee",
-        "output": "400f15a449384c1d81582b416c2f7e3229690ff08e45c1716f340bc434de6ec6"
-      },
-      "-O2": {
-        "elf": "353a3e77e262a011b62f18853caa52edfe6a12db3bd459547769a8832535fdd2",
-        "output": "400f15a449384c1d81582b416c2f7e3229690ff08e45c1716f340bc434de6ec6"
-      }
-    },
-    "armeabi-v7a": {
-      "so": "3bbedd09ad0cc60f3f3cad86a257275f841d3910c11f05985bcaecc6bc0fbe3a",
-      "qemu": "qemu-arm version 11.1.4",
-      "unicorn": "400f15a449384c1d81582b416c2f7e3229690ff08e45c1716f340bc434de6ec6",
-      "original": {
-        "elf": "15dffd377c0a2738bcc23043fecd88608214c7fdfbb1b4cf1f7d02919dbeeabf",
-        "output": "400f15a449384c1d81582b416c2f7e3229690ff08e45c1716f340bc434de6ec6"
-      },
-      "-O0": {
-        "elf": "4b984d8c594c4b3424abff129ec6ef81db393e0d059c78a9abe8104ccc1c4fee",
-        "output": "400f15a449384c1d81582b416c2f7e3229690ff08e45c1716f340bc434de6ec6"
-      },
-      "-O2": {
-        "elf": "353a3e77e262a011b62f18853caa52edfe6a12db3bd459547769a8832535fdd2",
-        "output": "400f15a449384c1d81582b416c2f7e3229690ff08e45c1716f340bc434de6ec6"
-      }
+    "-O2": {
+     "elf": "4be1c6f15d00590b3755afef7f6886c7f0383353e08bbb724db8bfb454a70029",
+     "output": "400f15a449384c1d81582b416c2f7e3229690ff08e45c1716f340bc434de6ec6"
     }
+   },
+   "mips": {
+    "so": "9a698cc78aa680e1b00c354fad3902d83148b56ceeea83716c687d5ba5bb8880",
+    "qemu": "qemu-mipsel version 11.0.3 (v11.0.3-11-g0a3f072)",
+    "unicorn": "400f15a449384c1d81582b416c2f7e3229690ff08e45c1716f340bc434de6ec6",
+    "original": {
+     "elf": "b8a7d46bbf7ac39e4e01b502e93891d6ff6b85ef47892d9786d3c3f322db9a5f",
+     "output": "400f15a449384c1d81582b416c2f7e3229690ff08e45c1716f340bc434de6ec6"
+    },
+    "-O0": {
+     "elf": "33f1a3a5ba72a61a8123bbcfd5d790e7665b7c8e136e6b71d2918b2855cec09f",
+     "output": "400f15a449384c1d81582b416c2f7e3229690ff08e45c1716f340bc434de6ec6"
+    },
+    "-O2": {
+     "elf": "51b64aefecc4a931f351c55d43ada51cf8a0a3d8cc0625bfc848347e888ef6d5",
+     "output": "400f15a449384c1d81582b416c2f7e3229690ff08e45c1716f340bc434de6ec6"
+    }
+   },
+   "armeabi": {
+    "so": "9100d734d2b7757d994d21fde8ba607cb3dc20348eb959290277aa6d494551c2",
+    "qemu": "qemu-arm version 11.1.4",
+    "unicorn": "400f15a449384c1d81582b416c2f7e3229690ff08e45c1716f340bc434de6ec6",
+    "original": {
+     "elf": "c88c572acf179c0df747dad9276daf91aca827ec4ac9b439ce85063c02f09a2d",
+     "output": "400f15a449384c1d81582b416c2f7e3229690ff08e45c1716f340bc434de6ec6"
+    },
+    "-O0": {
+     "elf": "4b984d8c594c4b3424abff129ec6ef81db393e0d059c78a9abe8104ccc1c4fee",
+     "output": "400f15a449384c1d81582b416c2f7e3229690ff08e45c1716f340bc434de6ec6"
+    },
+    "-O2": {
+     "elf": "353a3e77e262a011b62f18853caa52edfe6a12db3bd459547769a8832535fdd2",
+     "output": "400f15a449384c1d81582b416c2f7e3229690ff08e45c1716f340bc434de6ec6"
+    }
+   },
+   "armeabi-v7a": {
+    "so": "3bbedd09ad0cc60f3f3cad86a257275f841d3910c11f05985bcaecc6bc0fbe3a",
+    "qemu": "qemu-arm version 11.1.4",
+    "unicorn": "400f15a449384c1d81582b416c2f7e3229690ff08e45c1716f340bc434de6ec6",
+    "original": {
+     "elf": "15dffd377c0a2738bcc23043fecd88608214c7fdfbb1b4cf1f7d02919dbeeabf",
+     "output": "400f15a449384c1d81582b416c2f7e3229690ff08e45c1716f340bc434de6ec6"
+    },
+    "-O0": {
+     "elf": "4b984d8c594c4b3424abff129ec6ef81db393e0d059c78a9abe8104ccc1c4fee",
+     "output": "400f15a449384c1d81582b416c2f7e3229690ff08e45c1716f340bc434de6ec6"
+    },
+    "-O2": {
+     "elf": "353a3e77e262a011b62f18853caa52edfe6a12db3bd459547769a8832535fdd2",
+     "output": "400f15a449384c1d81582b416c2f7e3229690ff08e45c1716f340bc434de6ec6"
+    }
+   }
   },
   "controls": {
-    "ratio": {
-      "cases": 141,
-      "pixels": 509,
-      "first": [
-        [
-          1,
-          6,
-          1,
-          2
-        ],
-        0,
-        3
-      ]
-    },
-    "center": {
-      "cases": 1133,
-      "pixels": 9341,
-      "first": [
-        [
-          1,
-          1,
-          1,
-          2
-        ],
-        0,
-        0
-      ]
-    }
+   "ratio": {
+    "cases": 141,
+    "pixels": 509,
+    "first": [
+     [
+      1,
+      6,
+      1,
+      2
+     ],
+     0,
+     3
+    ]
+   },
+   "center": {
+    "cases": 1133,
+    "pixels": 9341,
+    "first": [
+     [
+      1,
+      1,
+      1,
+      2
+     ],
+     0,
+     0
+    ]
+   }
   },
   "unicorn": "2.1.4",
   "clang": "clang version 24.0.0git (https://github.com/llvm/llvm-project.git f119696045a45cd91fe68b0b659928f1879e21e0)",
   "sources": {
-    "scale.c": "683a01e97fed296d94ab4090c6f15851d13b4f8c223ed0e68059539eabdc9209",
-    "scale_guest.c": "e4f28c63603f50424b74357b8a61e54e54d331735f95483f05bcd3c1fe7f842d",
-    "scale_cross.py": "04c34ee9b1cd12970cdee088eb9c7cb58655c845fd8605f0c9514f1bd0c59c85",
-    "cross.py": "08f3d426bd4d853c5c1e3d7800780dadcc021158b01fe0f36e5b46a03ebc954e",
-    "check.py": "4c63bba0be355e2784af596747f4a44a88f7f5bd7f37e5281364576f127001e9"
+   "scale.c": "683a01e97fed296d94ab4090c6f15851d13b4f8c223ed0e68059539eabdc9209",
+   "scale_guest.c": "e4f28c63603f50424b74357b8a61e54e54d331735f95483f05bcd3c1fe7f842d",
+   "scale_cross.py": "04c34ee9b1cd12970cdee088eb9c7cb58655c845fd8605f0c9514f1bd0c59c85",
+   "cross.py": "08f3d426bd4d853c5c1e3d7800780dadcc021158b01fe0f36e5b46a03ebc954e",
+   "check.py": "4c63bba0be355e2784af596747f4a44a88f7f5bd7f37e5281364576f127001e9"
   }
+ },
+ "PASS": true
 }

@@ -1,80 +1,142 @@
 {
+ "schema": "texture-npot-life-legacy/v1",
+ "legacy_migrated": true,
+ "original": {
+  "sha256": "3bbedd09ad0cc60f3f3cad86a257275f841d3910c11f05985bcaecc6bc0fbe3a",
+  "entries": [
+   "0x1811bc",
+   "0x182500"
+  ]
+ },
+ "candidate": {
+  "sources": [
+   "check.py",
+   "cross.py",
+   "life.c",
+   "life.h",
+   "life_check.py",
+   "life_guest.c"
+  ],
+  "source_sha256": {
+   "life.h": "c08be2448a8267e37628bf1b4bf3523d788b5df07b464aabb8c9253a5cc7ebc2",
+   "life.c": "d6e0f2ba2004543371b77004dfe87d87f409ce84debe1f2b48f966a65a770496",
+   "life_guest.c": "80c53ca0710aaaa35578048f9594795a864f7d244a079803dd1b742e3d07e95c",
+   "life_check.py": "154c3adb431d8b2fdc3356fe66eeb09e8ee48d6cd451d8a0dcfd1c967357870d",
+   "cross.py": "08f3d426bd4d853c5c1e3d7800780dadcc021158b01fe0f36e5b46a03ebc954e",
+   "check.py": "4c63bba0be355e2784af596747f4a44a88f7f5bd7f37e5281364576f127001e9"
+  }
+ },
+ "equivalence_axis_4": "not_measured",
+ "configs": [
+  {
+   "configuration": "O0",
+   "negative_controls": [
+    {
+     "id": "mode1",
+     "detected": true
+    },
+    {
+     "id": "handle_zero",
+     "detected": true
+    },
+    {
+     "id": "gl",
+     "detected": true
+    },
+    {
+     "id": "order",
+     "detected": true
+    }
+   ],
+   "candidate_sha256": "254b9125c158a067fc9252155ae4f44bd4f82ec4739c405ba5d1e6f308358803",
+   "output_sha256": "54191113cf6dd571cc9e263697668eb1bd7b6409c42050ecf8b1729578a9fa1f"
+  },
+  {
+   "configuration": "O2",
+   "negative_controls": [],
+   "candidate_sha256": "3e12c65b9f8cd22a9ea06521867fe2c592160b5e70570d9900fea9e3987ebb69",
+   "output_sha256": "54191113cf6dd571cc9e263697668eb1bd7b6409c42050ecf8b1729578a9fa1f"
+  }
+ ],
+ "legacy": {
   "apk": "d608f4557ad66326de36268b9ab062afec839344e57d85afb6220405ea8cd8c9",
   "so": "3bbedd09ad0cc60f3f3cad86a257275f841d3910c11f05985bcaecc6bc0fbe3a",
   "runs": {
-    "original": {
-      "elf": "2d0c4416e38520fb6fdac1d96543a9b6558b006b6d99bea144bf3fbc38c0b0b3",
-      "output": "54191113cf6dd571cc9e263697668eb1bd7b6409c42050ecf8b1729578a9fa1f"
-    },
-    "-O0": {
-      "elf": "254b9125c158a067fc9252155ae4f44bd4f82ec4739c405ba5d1e6f308358803",
-      "output": "54191113cf6dd571cc9e263697668eb1bd7b6409c42050ecf8b1729578a9fa1f"
-    },
-    "-O2": {
-      "elf": "3e12c65b9f8cd22a9ea06521867fe2c592160b5e70570d9900fea9e3987ebb69",
-      "output": "54191113cf6dd571cc9e263697668eb1bd7b6409c42050ecf8b1729578a9fa1f"
-    }
+   "original": {
+    "elf": "2d0c4416e38520fb6fdac1d96543a9b6558b006b6d99bea144bf3fbc38c0b0b3",
+    "output": "54191113cf6dd571cc9e263697668eb1bd7b6409c42050ecf8b1729578a9fa1f"
+   },
+   "-O0": {
+    "elf": "254b9125c158a067fc9252155ae4f44bd4f82ec4739c405ba5d1e6f308358803",
+    "output": "54191113cf6dd571cc9e263697668eb1bd7b6409c42050ecf8b1729578a9fa1f"
+   },
+   "-O2": {
+    "elf": "3e12c65b9f8cd22a9ea06521867fe2c592160b5e70570d9900fea9e3987ebb69",
+    "output": "54191113cf6dd571cc9e263697668eb1bd7b6409c42050ecf8b1729578a9fa1f"
+   }
   },
   "controls": {
-    "mode1": {
-      "first": [
-        0,
-        96,
-        1,
-        0,
-        1,
-        1
-      ],
-      "mismatches": 384
-    },
-    "handle_zero": {
-      "first": [
-        0,
-        16,
-        1,
-        0,
-        2,
-        1
-      ],
-      "mismatches": 792
-    },
-    "gl": {
-      "first": [
-        2,
-        0,
-        2,
-        0,
-        -1,
-        1
-      ],
-      "mismatches": 1552
-    },
-    "order": {
-      "first": [
-        0,
-        0,
-        2,
-        0,
-        -1,
-        1
-      ],
-      "mismatches": 8256
-    }
+   "mode1": {
+    "first": [
+     0,
+     96,
+     1,
+     0,
+     1,
+     1
+    ],
+    "mismatches": 384
+   },
+   "handle_zero": {
+    "first": [
+     0,
+     16,
+     1,
+     0,
+     2,
+     1
+    ],
+    "mismatches": 792
+   },
+   "gl": {
+    "first": [
+     2,
+     0,
+     2,
+     0,
+     -1,
+     1
+    ],
+    "mismatches": 1552
+   },
+   "order": {
+    "first": [
+     0,
+     0,
+     2,
+     0,
+     -1,
+     1
+    ],
+    "mismatches": 8256
+   }
   },
   "cases": 15461,
   "kinds": {
-    "1": 15360,
-    "2": 96,
-    "0": 5
+   "1": 15360,
+   "2": 96,
+   "0": 5
   },
   "qemu": "qemu-arm version 11.1.4",
   "sources": {
-    "life.h": "c08be2448a8267e37628bf1b4bf3523d788b5df07b464aabb8c9253a5cc7ebc2",
-    "life.c": "d6e0f2ba2004543371b77004dfe87d87f409ce84debe1f2b48f966a65a770496",
-    "life_guest.c": "80c53ca0710aaaa35578048f9594795a864f7d244a079803dd1b742e3d07e95c",
-    "life_check.py": "154c3adb431d8b2fdc3356fe66eeb09e8ee48d6cd451d8a0dcfd1c967357870d",
-    "cross.py": "08f3d426bd4d853c5c1e3d7800780dadcc021158b01fe0f36e5b46a03ebc954e",
-    "check.py": "4c63bba0be355e2784af596747f4a44a88f7f5bd7f37e5281364576f127001e9"
+   "life.h": "c08be2448a8267e37628bf1b4bf3523d788b5df07b464aabb8c9253a5cc7ebc2",
+   "life.c": "d6e0f2ba2004543371b77004dfe87d87f409ce84debe1f2b48f966a65a770496",
+   "life_guest.c": "80c53ca0710aaaa35578048f9594795a864f7d244a079803dd1b742e3d07e95c",
+   "life_check.py": "154c3adb431d8b2fdc3356fe66eeb09e8ee48d6cd451d8a0dcfd1c967357870d",
+   "cross.py": "08f3d426bd4d853c5c1e3d7800780dadcc021158b01fe0f36e5b46a03ebc954e",
+   "check.py": "4c63bba0be355e2784af596747f4a44a88f7f5bd7f37e5281364576f127001e9"
   },
   "scope": "ARMv7; real ensure and flush, synthetic GL deletion observers and create boundary"
+ },
+ "PASS": true
 }

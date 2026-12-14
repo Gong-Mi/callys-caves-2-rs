@@ -1,31 +1,104 @@
 {
+ "schema": "texture-npot-meta-chain-legacy/v1",
+ "legacy_migrated": true,
+ "original": {
+  "sha256": "3bbedd09ad0cc60f3f3cad86a257275f841d3910c11f05985bcaecc6bc0fbe3a",
+  "entries": [
+   "0x173cdc",
+   "0x182f3c",
+   "0x182e7c"
+  ]
+ },
+ "candidate": {
+  "sources": [
+   "alloc_slot.c",
+   "alloc_slot_check.py",
+   "check.py",
+   "cross.py",
+   "file_create.c",
+   "file_create.h",
+   "gr_create.c",
+   "gr_table.h",
+   "meta_chain_check.py",
+   "png_meta.c",
+   "png_meta_check.py",
+   "route_check.py",
+   "texture_info.c",
+   "texture_info_check.py"
+  ],
+  "source_sha256": {
+   "gr_create.c": "83a4b77d3228cb3fecd0600a9923e3f63275c0d424f62c49b2f80632726650ef",
+   "file_create.c": "dccdcc1e55442252e8c399844953e6db8bb2e59793cba2d3e5cc75fe2f3c0366",
+   "texture_info.c": "5d3413a2b0a1e4aca57f814bc91935e9f408e285d9623bba55d68f81e8322b17",
+   "png_meta.c": "35e5a60b02fce0065c81252997138449fb22b21e970b9eb88084c860304201a7",
+   "alloc_slot.c": "de80f5e4727dc568a225bb518c1d6843eb6a175d88f0b60983b46c86aae1bab7",
+   "file_create.h": "96ee7ab11d9b2cc7efa26ec00588bc6894019767367d3161a487287d6d6fc6d9",
+   "gr_table.h": "f9daf6f17942a2dd4b83c75de9ef226089a8ab6cbbcba687fb9a2fc4d386a0b7",
+   "alloc_slot_check.py": "8ddfe2cfc2d5c0081e6ae114da53eee95c8d06461714f125fc6a733e61e14c34",
+   "meta_chain_check.py": "d1e869f44bd40aabccda519174932e5278f59332b2567ad4069902d266ff70e2",
+   "png_meta_check.py": "55769156fb4bee328336af9d6225e1a1cb7a945434c39e30c19e9d053371dcc9",
+   "texture_info_check.py": "3b14f37071d022d615ff53e547013d3ec4a04078133bec1632fdcc86e04c704e",
+   "cross.py": "08f3d426bd4d853c5c1e3d7800780dadcc021158b01fe0f36e5b46a03ebc954e",
+   "check.py": "4c63bba0be355e2784af596747f4a44a88f7f5bd7f37e5281364576f127001e9",
+   "route_check.py": "8af35f1339317834462078cfb390563054042c3aa5a3ace8d65ddf371fe3f8e2"
+  }
+ },
+ "equivalence_axis_4": "not_measured",
+ "configs": [
+  {
+   "configuration": "O0",
+   "negative_controls": [
+    {
+     "id": "chain",
+     "detected": true
+    },
+    {
+     "id": "dimensions",
+     "detected": true
+    },
+    {
+     "id": "reciprocal",
+     "detected": true
+    }
+   ],
+   "output_sha256": "63aa14cb31cb08e64d13b764e37ef1f6520b38547bf7cbac878f714daae11404"
+  },
+  {
+   "configuration": "O2",
+   "negative_controls": [],
+   "output_sha256": "b3c6139ea07ffdf736849e064976e054da9d4726552388cad808b072abb004e1"
+  }
+ ],
+ "legacy": {
   "so": "3bbedd09ad0cc60f3f3cad86a257275f841d3910c11f05985bcaecc6bc0fbe3a",
   "cases": 6,
   "runs": {
-    "-O0": "63aa14cb31cb08e64d13b764e37ef1f6520b38547bf7cbac878f714daae11404",
-    "-O2": "b3c6139ea07ffdf736849e064976e054da9d4726552388cad808b072abb004e1"
+   "-O0": "63aa14cb31cb08e64d13b764e37ef1f6520b38547bf7cbac878f714daae11404",
+   "-O2": "b3c6139ea07ffdf736849e064976e054da9d4726552388cad808b072abb004e1"
   },
   "trace": "d93852b950c23221aae9b42e501a5a44e3f1ebf96b95e01702c6ec03c515de76",
   "controls": {
-    "chain": 5,
-    "dimensions": 4,
-    "reciprocal": 4
+   "chain": 5,
+   "dimensions": 4,
+   "reciprocal": 4
   },
   "sources": {
-    "gr_create.c": "83a4b77d3228cb3fecd0600a9923e3f63275c0d424f62c49b2f80632726650ef",
-    "file_create.c": "dccdcc1e55442252e8c399844953e6db8bb2e59793cba2d3e5cc75fe2f3c0366",
-    "texture_info.c": "5d3413a2b0a1e4aca57f814bc91935e9f408e285d9623bba55d68f81e8322b17",
-    "png_meta.c": "35e5a60b02fce0065c81252997138449fb22b21e970b9eb88084c860304201a7",
-    "alloc_slot.c": "de80f5e4727dc568a225bb518c1d6843eb6a175d88f0b60983b46c86aae1bab7",
-    "file_create.h": "96ee7ab11d9b2cc7efa26ec00588bc6894019767367d3161a487287d6d6fc6d9",
-    "gr_table.h": "f9daf6f17942a2dd4b83c75de9ef226089a8ab6cbbcba687fb9a2fc4d386a0b7",
-    "alloc_slot_check.py": "8ddfe2cfc2d5c0081e6ae114da53eee95c8d06461714f125fc6a733e61e14c34",
-    "meta_chain_check.py": "d1e869f44bd40aabccda519174932e5278f59332b2567ad4069902d266ff70e2",
-    "png_meta_check.py": "55769156fb4bee328336af9d6225e1a1cb7a945434c39e30c19e9d053371dcc9",
-    "texture_info_check.py": "3b14f37071d022d615ff53e547013d3ec4a04078133bec1632fdcc86e04c704e",
-    "cross.py": "08f3d426bd4d853c5c1e3d7800780dadcc021158b01fe0f36e5b46a03ebc954e",
-    "check.py": "4c63bba0be355e2784af596747f4a44a88f7f5bd7f37e5281364576f127001e9",
-    "route_check.py": "8af35f1339317834462078cfb390563054042c3aa5a3ace8d65ddf371fe3f8e2"
+   "gr_create.c": "83a4b77d3228cb3fecd0600a9923e3f63275c0d424f62c49b2f80632726650ef",
+   "file_create.c": "dccdcc1e55442252e8c399844953e6db8bb2e59793cba2d3e5cc75fe2f3c0366",
+   "texture_info.c": "5d3413a2b0a1e4aca57f814bc91935e9f408e285d9623bba55d68f81e8322b17",
+   "png_meta.c": "35e5a60b02fce0065c81252997138449fb22b21e970b9eb88084c860304201a7",
+   "alloc_slot.c": "de80f5e4727dc568a225bb518c1d6843eb6a175d88f0b60983b46c86aae1bab7",
+   "file_create.h": "96ee7ab11d9b2cc7efa26ec00588bc6894019767367d3161a487287d6d6fc6d9",
+   "gr_table.h": "f9daf6f17942a2dd4b83c75de9ef226089a8ab6cbbcba687fb9a2fc4d386a0b7",
+   "alloc_slot_check.py": "8ddfe2cfc2d5c0081e6ae114da53eee95c8d06461714f125fc6a733e61e14c34",
+   "meta_chain_check.py": "d1e869f44bd40aabccda519174932e5278f59332b2567ad4069902d266ff70e2",
+   "png_meta_check.py": "55769156fb4bee328336af9d6225e1a1cb7a945434c39e30c19e9d053371dcc9",
+   "texture_info_check.py": "3b14f37071d022d615ff53e547013d3ec4a04078133bec1632fdcc86e04c704e",
+   "cross.py": "08f3d426bd4d853c5c1e3d7800780dadcc021158b01fe0f36e5b46a03ebc954e",
+   "check.py": "4c63bba0be355e2784af596747f4a44a88f7f5bd7f37e5281364576f127001e9",
+   "route_check.py": "8af35f1339317834462078cfb390563054042c3aa5a3ace8d65ddf371fe3f8e2"
   },
   "scope": "ARMv7 five real function bodies, controlled memory manager and libpng success, six sequential registrations"
+ },
+ "PASS": true
 }

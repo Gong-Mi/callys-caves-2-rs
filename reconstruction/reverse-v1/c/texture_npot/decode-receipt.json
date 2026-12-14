@@ -1,309 +1,361 @@
 {
+ "schema": "texture-npot-decode-legacy/v1",
+ "legacy_migrated": true,
+ "original": {
+  "sha256": "3bbedd09ad0cc60f3f3cad86a257275f841d3910c11f05985bcaecc6bc0fbe3a",
+  "entries": [
+   "0x18a24c",
+   "0x189f74"
+  ]
+ },
+ "candidate": {
+  "sources": [
+   "check.py",
+   "cross.py",
+   "decode_check.py",
+   "decode_probe.py",
+   "filter_ref.c",
+   "route_check.py"
+  ],
+  "source_sha256": {
+   "decode_probe.py": "a9de94e7dc2f6fdbd445ef6f25a69820ad80ddfbe5e3e1c991e5b826acc9256b",
+   "decode_check.py": "c2817dc9fb37bfac1699c6d668fa6d9cab44c553bfb21d2232250ea30e4784fc",
+   "filter_ref.c": "bbc3efb215cd5bfae33bae3f955ae6052666a03bffbca563ec01deafa4630fb4",
+   "check.py": "4c63bba0be355e2784af596747f4a44a88f7f5bd7f37e5281364576f127001e9",
+   "cross.py": "08f3d426bd4d853c5c1e3d7800780dadcc021158b01fe0f36e5b46a03ebc954e",
+   "route_check.py": "8af35f1339317834462078cfb390563054042c3aa5a3ace8d65ddf371fe3f8e2"
+  }
+ },
+ "equivalence_axis_4": "not_measured",
+ "configs": [
+  {
+   "configuration": "O0",
+   "negative_controls": [
+    {
+     "id": "alpha",
+     "detected": true
+    },
+    {
+     "id": "stride",
+     "detected": true
+    }
+   ],
+   "output_sha256": "8d46d85e24b72ebbbdbb642a49cc7c32f1b206a0c28043908104218ac906c65e"
+  },
+  {
+   "configuration": "O2",
+   "negative_controls": [],
+   "output_sha256": "8d46d85e24b72ebbbdbb642a49cc7c32f1b206a0c28043908104218ac906c65e"
+  }
+ ],
+ "legacy": {
   "apk": "d608f4557ad66326de36268b9ab062afec839344e57d85afb6220405ea8cd8c9",
   "so": "3bbedd09ad0cc60f3f3cad86a257275f841d3910c11f05985bcaecc6bc0fbe3a",
   "game": "9eee3f3aa6718375f2cd24fbfa33e075879a291ba9d43214441d4408994347a6",
   "pages": [
-    {
-      "page": 0,
-      "dims": [
-        1024,
-        1024
-      ],
-      "flag": 0,
-      "png": "2c9cb82606b0cbb8061a11f02bff1fd295e15406af302eea68dd12454b61b7be",
-      "rgba": "d95dee0e3a54470beaaa06c479c6ade4bc6a244e1a6cd20c8b00170a60026210",
-      "upload": "d95dee0e3a54470beaaa06c479c6ade4bc6a244e1a6cd20c8b00170a60026210",
-      "pillow": "d95dee0e3a54470beaaa06c479c6ade4bc6a244e1a6cd20c8b00170a60026210",
-      "filters": {
-        "0": 1024
-      },
-      "calls": {
-        "new": 1,
-        "ReadPNG": 1,
-        "memcmp": 47,
-        "malloc": 6,
-        "memset": 9,
-        "setjmp": 2,
-        "inflateInit_": 1,
-        "reader": 46,
-        "memcpy": 2096,
-        "crc32": 47,
-        "new_array": 2,
-        "png_read_image": 1,
-        "png_read_row": 1024,
-        "inflate": 1050,
-        "inflateReset": 1,
-        "FreePNG": 1,
-        "free": 6,
-        "inflateEnd": 1,
-        "delete_array": 2,
-        "delete": 1
-      },
-      "upload_calls": {
-        "new": 1,
-        "ReadPNG": 1,
-        "memcmp": 47,
-        "malloc": 6,
-        "memset": 9,
-        "setjmp": 2,
-        "inflateInit_": 1,
-        "reader": 46,
-        "memcpy": 2096,
-        "crc32": 47,
-        "new_array": 2,
-        "png_read_image": 1,
-        "png_read_row": 1024,
-        "inflate": 1050,
-        "inflateReset": 1,
-        "invalidate": 1,
-        "gen": 1,
-        "bind": 1,
-        "upload": 1,
-        "FreePNG": 1,
-        "free": 6,
-        "inflateEnd": 1,
-        "delete_array": 2,
-        "delete": 1
-      }
+   {
+    "page": 0,
+    "dims": [
+     1024,
+     1024
+    ],
+    "flag": 0,
+    "png": "2c9cb82606b0cbb8061a11f02bff1fd295e15406af302eea68dd12454b61b7be",
+    "rgba": "d95dee0e3a54470beaaa06c479c6ade4bc6a244e1a6cd20c8b00170a60026210",
+    "upload": "d95dee0e3a54470beaaa06c479c6ade4bc6a244e1a6cd20c8b00170a60026210",
+    "pillow": "d95dee0e3a54470beaaa06c479c6ade4bc6a244e1a6cd20c8b00170a60026210",
+    "filters": {
+     "0": 1024
     },
-    {
-      "page": 1,
-      "dims": [
-        2048,
-        2048
-      ],
-      "flag": 0,
-      "png": "e5120ef6f1d7bad0bd011c3b89608943d5363a6df338cd0ae1d41985365a3beb",
-      "rgba": "3a8ac33110b4cd277f98a7db971626f72ecaa57f8282f96d55a37329b957e803",
-      "upload": "3a8ac33110b4cd277f98a7db971626f72ecaa57f8282f96d55a37329b957e803",
-      "pillow": "3a8ac33110b4cd277f98a7db971626f72ecaa57f8282f96d55a37329b957e803",
-      "filters": {
-        "0": 2048
-      },
-      "calls": {
-        "new": 1,
-        "ReadPNG": 1,
-        "memcmp": 66,
-        "malloc": 6,
-        "memset": 9,
-        "setjmp": 2,
-        "inflateInit_": 1,
-        "reader": 234,
-        "memcpy": 4332,
-        "crc32": 235,
-        "new_array": 2,
-        "png_read_image": 1,
-        "png_read_row": 2048,
-        "inflate": 2223,
-        "inflateReset": 1,
-        "FreePNG": 1,
-        "free": 6,
-        "inflateEnd": 1,
-        "delete_array": 2,
-        "delete": 1
-      },
-      "upload_calls": {
-        "new": 1,
-        "ReadPNG": 1,
-        "memcmp": 66,
-        "malloc": 6,
-        "memset": 9,
-        "setjmp": 2,
-        "inflateInit_": 1,
-        "reader": 234,
-        "memcpy": 4332,
-        "crc32": 235,
-        "new_array": 2,
-        "png_read_image": 1,
-        "png_read_row": 2048,
-        "inflate": 2223,
-        "inflateReset": 1,
-        "invalidate": 1,
-        "gen": 1,
-        "bind": 1,
-        "upload": 1,
-        "FreePNG": 1,
-        "free": 6,
-        "inflateEnd": 1,
-        "delete_array": 2,
-        "delete": 1
-      }
+    "calls": {
+     "new": 1,
+     "ReadPNG": 1,
+     "memcmp": 47,
+     "malloc": 6,
+     "memset": 9,
+     "setjmp": 2,
+     "inflateInit_": 1,
+     "reader": 46,
+     "memcpy": 2096,
+     "crc32": 47,
+     "new_array": 2,
+     "png_read_image": 1,
+     "png_read_row": 1024,
+     "inflate": 1050,
+     "inflateReset": 1,
+     "FreePNG": 1,
+     "free": 6,
+     "inflateEnd": 1,
+     "delete_array": 2,
+     "delete": 1
     },
-    {
-      "page": 2,
-      "dims": [
-        1024,
-        2048
-      ],
-      "flag": 0,
-      "png": "9f8bf6642085574fa4961e5a95cc06d65ed2e0c8360eaf9071c207ef1361375b",
-      "rgba": "3a04b8aa63bd435a3df13873eaa5d6589ff22472e2ee0d3518bfe9c529ac477b",
-      "upload": "3a04b8aa63bd435a3df13873eaa5d6589ff22472e2ee0d3518bfe9c529ac477b",
-      "pillow": "3a04b8aa63bd435a3df13873eaa5d6589ff22472e2ee0d3518bfe9c529ac477b",
-      "filters": {
-        "0": 2048
-      },
-      "calls": {
-        "new": 1,
-        "ReadPNG": 1,
-        "memcmp": 47,
-        "malloc": 6,
-        "memset": 9,
-        "setjmp": 2,
-        "inflateInit_": 1,
-        "reader": 46,
-        "memcpy": 4144,
-        "crc32": 47,
-        "new_array": 2,
-        "png_read_image": 1,
-        "png_read_row": 2048,
-        "inflate": 2073,
-        "inflateReset": 1,
-        "FreePNG": 1,
-        "free": 6,
-        "inflateEnd": 1,
-        "delete_array": 2,
-        "delete": 1
-      },
-      "upload_calls": {
-        "new": 1,
-        "ReadPNG": 1,
-        "memcmp": 47,
-        "malloc": 6,
-        "memset": 9,
-        "setjmp": 2,
-        "inflateInit_": 1,
-        "reader": 46,
-        "memcpy": 4144,
-        "crc32": 47,
-        "new_array": 2,
-        "png_read_image": 1,
-        "png_read_row": 2048,
-        "inflate": 2073,
-        "inflateReset": 1,
-        "invalidate": 1,
-        "gen": 1,
-        "bind": 1,
-        "upload": 1,
-        "FreePNG": 1,
-        "free": 6,
-        "inflateEnd": 1,
-        "delete_array": 2,
-        "delete": 1
-      }
-    },
-    {
-      "page": 3,
-      "dims": [
-        128,
-        256
-      ],
-      "flag": 0,
-      "png": "42a5fd018ce2888124162722c91ffcedc51e88ceacb2a028829e6cb20a90be7b",
-      "rgba": "decb4fd67d7c83b1380c7af80ac95e06305a0e3db53bcbfc549526670a735986",
-      "upload": "decb4fd67d7c83b1380c7af80ac95e06305a0e3db53bcbfc549526670a735986",
-      "pillow": "decb4fd67d7c83b1380c7af80ac95e06305a0e3db53bcbfc549526670a735986",
-      "filters": {
-        "0": 256
-      },
-      "calls": {
-        "new": 1,
-        "ReadPNG": 1,
-        "memcmp": 44,
-        "malloc": 6,
-        "memset": 9,
-        "setjmp": 2,
-        "inflateInit_": 1,
-        "reader": 15,
-        "memcpy": 529,
-        "crc32": 16,
-        "new_array": 2,
-        "png_read_image": 1,
-        "png_read_row": 256,
-        "inflate": 257,
-        "inflateReset": 1,
-        "FreePNG": 1,
-        "free": 6,
-        "inflateEnd": 1,
-        "delete_array": 2,
-        "delete": 1
-      },
-      "upload_calls": {
-        "new": 1,
-        "ReadPNG": 1,
-        "memcmp": 44,
-        "malloc": 6,
-        "memset": 9,
-        "setjmp": 2,
-        "inflateInit_": 1,
-        "reader": 15,
-        "memcpy": 529,
-        "crc32": 16,
-        "new_array": 2,
-        "png_read_image": 1,
-        "png_read_row": 256,
-        "inflate": 257,
-        "inflateReset": 1,
-        "invalidate": 1,
-        "gen": 1,
-        "bind": 1,
-        "upload": 1,
-        "FreePNG": 1,
-        "free": 6,
-        "inflateEnd": 1,
-        "delete_array": 2,
-        "delete": 1
-      }
+    "upload_calls": {
+     "new": 1,
+     "ReadPNG": 1,
+     "memcmp": 47,
+     "malloc": 6,
+     "memset": 9,
+     "setjmp": 2,
+     "inflateInit_": 1,
+     "reader": 46,
+     "memcpy": 2096,
+     "crc32": 47,
+     "new_array": 2,
+     "png_read_image": 1,
+     "png_read_row": 1024,
+     "inflate": 1050,
+     "inflateReset": 1,
+     "invalidate": 1,
+     "gen": 1,
+     "bind": 1,
+     "upload": 1,
+     "FreePNG": 1,
+     "free": 6,
+     "inflateEnd": 1,
+     "delete_array": 2,
+     "delete": 1
     }
+   },
+   {
+    "page": 1,
+    "dims": [
+     2048,
+     2048
+    ],
+    "flag": 0,
+    "png": "e5120ef6f1d7bad0bd011c3b89608943d5363a6df338cd0ae1d41985365a3beb",
+    "rgba": "3a8ac33110b4cd277f98a7db971626f72ecaa57f8282f96d55a37329b957e803",
+    "upload": "3a8ac33110b4cd277f98a7db971626f72ecaa57f8282f96d55a37329b957e803",
+    "pillow": "3a8ac33110b4cd277f98a7db971626f72ecaa57f8282f96d55a37329b957e803",
+    "filters": {
+     "0": 2048
+    },
+    "calls": {
+     "new": 1,
+     "ReadPNG": 1,
+     "memcmp": 66,
+     "malloc": 6,
+     "memset": 9,
+     "setjmp": 2,
+     "inflateInit_": 1,
+     "reader": 234,
+     "memcpy": 4332,
+     "crc32": 235,
+     "new_array": 2,
+     "png_read_image": 1,
+     "png_read_row": 2048,
+     "inflate": 2223,
+     "inflateReset": 1,
+     "FreePNG": 1,
+     "free": 6,
+     "inflateEnd": 1,
+     "delete_array": 2,
+     "delete": 1
+    },
+    "upload_calls": {
+     "new": 1,
+     "ReadPNG": 1,
+     "memcmp": 66,
+     "malloc": 6,
+     "memset": 9,
+     "setjmp": 2,
+     "inflateInit_": 1,
+     "reader": 234,
+     "memcpy": 4332,
+     "crc32": 235,
+     "new_array": 2,
+     "png_read_image": 1,
+     "png_read_row": 2048,
+     "inflate": 2223,
+     "inflateReset": 1,
+     "invalidate": 1,
+     "gen": 1,
+     "bind": 1,
+     "upload": 1,
+     "FreePNG": 1,
+     "free": 6,
+     "inflateEnd": 1,
+     "delete_array": 2,
+     "delete": 1
+    }
+   },
+   {
+    "page": 2,
+    "dims": [
+     1024,
+     2048
+    ],
+    "flag": 0,
+    "png": "9f8bf6642085574fa4961e5a95cc06d65ed2e0c8360eaf9071c207ef1361375b",
+    "rgba": "3a04b8aa63bd435a3df13873eaa5d6589ff22472e2ee0d3518bfe9c529ac477b",
+    "upload": "3a04b8aa63bd435a3df13873eaa5d6589ff22472e2ee0d3518bfe9c529ac477b",
+    "pillow": "3a04b8aa63bd435a3df13873eaa5d6589ff22472e2ee0d3518bfe9c529ac477b",
+    "filters": {
+     "0": 2048
+    },
+    "calls": {
+     "new": 1,
+     "ReadPNG": 1,
+     "memcmp": 47,
+     "malloc": 6,
+     "memset": 9,
+     "setjmp": 2,
+     "inflateInit_": 1,
+     "reader": 46,
+     "memcpy": 4144,
+     "crc32": 47,
+     "new_array": 2,
+     "png_read_image": 1,
+     "png_read_row": 2048,
+     "inflate": 2073,
+     "inflateReset": 1,
+     "FreePNG": 1,
+     "free": 6,
+     "inflateEnd": 1,
+     "delete_array": 2,
+     "delete": 1
+    },
+    "upload_calls": {
+     "new": 1,
+     "ReadPNG": 1,
+     "memcmp": 47,
+     "malloc": 6,
+     "memset": 9,
+     "setjmp": 2,
+     "inflateInit_": 1,
+     "reader": 46,
+     "memcpy": 4144,
+     "crc32": 47,
+     "new_array": 2,
+     "png_read_image": 1,
+     "png_read_row": 2048,
+     "inflate": 2073,
+     "inflateReset": 1,
+     "invalidate": 1,
+     "gen": 1,
+     "bind": 1,
+     "upload": 1,
+     "FreePNG": 1,
+     "free": 6,
+     "inflateEnd": 1,
+     "delete_array": 2,
+     "delete": 1
+    }
+   },
+   {
+    "page": 3,
+    "dims": [
+     128,
+     256
+    ],
+    "flag": 0,
+    "png": "42a5fd018ce2888124162722c91ffcedc51e88ceacb2a028829e6cb20a90be7b",
+    "rgba": "decb4fd67d7c83b1380c7af80ac95e06305a0e3db53bcbfc549526670a735986",
+    "upload": "decb4fd67d7c83b1380c7af80ac95e06305a0e3db53bcbfc549526670a735986",
+    "pillow": "decb4fd67d7c83b1380c7af80ac95e06305a0e3db53bcbfc549526670a735986",
+    "filters": {
+     "0": 256
+    },
+    "calls": {
+     "new": 1,
+     "ReadPNG": 1,
+     "memcmp": 44,
+     "malloc": 6,
+     "memset": 9,
+     "setjmp": 2,
+     "inflateInit_": 1,
+     "reader": 15,
+     "memcpy": 529,
+     "crc32": 16,
+     "new_array": 2,
+     "png_read_image": 1,
+     "png_read_row": 256,
+     "inflate": 257,
+     "inflateReset": 1,
+     "FreePNG": 1,
+     "free": 6,
+     "inflateEnd": 1,
+     "delete_array": 2,
+     "delete": 1
+    },
+    "upload_calls": {
+     "new": 1,
+     "ReadPNG": 1,
+     "memcmp": 44,
+     "malloc": 6,
+     "memset": 9,
+     "setjmp": 2,
+     "inflateInit_": 1,
+     "reader": 15,
+     "memcpy": 529,
+     "crc32": 16,
+     "new_array": 2,
+     "png_read_image": 1,
+     "png_read_row": 256,
+     "inflate": 257,
+     "inflateReset": 1,
+     "invalidate": 1,
+     "gen": 1,
+     "bind": 1,
+     "upload": 1,
+     "FreePNG": 1,
+     "free": 6,
+     "inflateEnd": 1,
+     "delete_array": 2,
+     "delete": 1
+    }
+   }
   ],
   "pixels": 7372800,
   "rows": 5376,
   "bytes": 29491200,
   "joined": "8d46d85e24b72ebbbdbb642a49cc7c32f1b206a0c28043908104218ac906c65e",
   "runs": {
-    "-O0": "8d46d85e24b72ebbbdbb642a49cc7c32f1b206a0c28043908104218ac906c65e",
-    "-O2": "8d46d85e24b72ebbbdbb642a49cc7c32f1b206a0c28043908104218ac906c65e"
+   "-O0": "8d46d85e24b72ebbbdbb642a49cc7c32f1b206a0c28043908104218ac906c65e",
+   "-O2": "8d46d85e24b72ebbbdbb642a49cc7c32f1b206a0c28043908104218ac906c65e"
   },
   "controls": {
-    "alpha": {
-      "real_pages": [
-        0,
-        1,
-        2,
-        3
-      ],
-      "synthetic_detected": true
-    },
-    "stride": {
-      "real_pages": [],
-      "synthetic_detected": true
-    }
+   "alpha": {
+    "real_pages": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "synthetic_detected": true
+   },
+   "stride": {
+    "real_pages": [],
+    "synthetic_detected": true
+   }
   },
   "synthetic": {
-    "png": "e12088675da377adfe434f1b3bcb95afd0e3974169e190cebac4dcc6ef3bf8d0",
-    "pixels": "c0b2cb65fa108510f1d9c28720e463584016aba0101d62c68b39e57710ef9056",
-    "filters": [
-      0,
-      1,
-      2,
-      3,
-      4
-    ]
+   "png": "e12088675da377adfe434f1b3bcb95afd0e3974169e190cebac4dcc6ef3bf8d0",
+   "pixels": "c0b2cb65fa108510f1d9c28720e463584016aba0101d62c68b39e57710ef9056",
+   "filters": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
   },
   "versions": [
-    "13.0.0",
-    "2.1.4",
-    "1.4",
-    "qemu-arm version 11.1.4",
-    "clang version 24.0.0git (https://github.com/llvm/llvm-project.git f119696045a45cd91fe68b0b659928f1879e21e0)"
+   "13.0.0",
+   "2.1.4",
+   "1.4",
+   "qemu-arm version 11.1.4",
+   "clang version 24.0.0git (https://github.com/llvm/llvm-project.git f119696045a45cd91fe68b0b659928f1879e21e0)"
   ],
   "sources": {
-    "decode_probe.py": "a9de94e7dc2f6fdbd445ef6f25a69820ad80ddfbe5e3e1c991e5b826acc9256b",
-    "decode_check.py": "c2817dc9fb37bfac1699c6d668fa6d9cab44c553bfb21d2232250ea30e4784fc",
-    "filter_ref.c": "bbc3efb215cd5bfae33bae3f955ae6052666a03bffbca563ec01deafa4630fb4",
-    "check.py": "4c63bba0be355e2784af596747f4a44a88f7f5bd7f37e5281364576f127001e9",
-    "cross.py": "08f3d426bd4d853c5c1e3d7800780dadcc021158b01fe0f36e5b46a03ebc954e",
-    "route_check.py": "8af35f1339317834462078cfb390563054042c3aa5a3ace8d65ddf371fe3f8e2"
+   "decode_probe.py": "a9de94e7dc2f6fdbd445ef6f25a69820ad80ddfbe5e3e1c991e5b826acc9256b",
+   "decode_check.py": "c2817dc9fb37bfac1699c6d668fa6d9cab44c553bfb21d2232250ea30e4784fc",
+   "filter_ref.c": "bbc3efb215cd5bfae33bae3f955ae6052666a03bffbca563ec01deafa4630fb4",
+   "check.py": "4c63bba0be355e2784af596747f4a44a88f7f5bd7f37e5281364576f127001e9",
+   "cross.py": "08f3d426bd4d853c5c1e3d7800780dadcc021158b01fe0f36e5b46a03ebc954e",
+   "route_check.py": "8af35f1339317834462078cfb390563054042c3aa5a3ace8d65ddf371fe3f8e2"
   },
   "scope": "Actual ARMv7 ReadPNGFile/ReadPNG and bundled libpng. Shared host zlib, synthetic libc and GL, no GPU or Android runtime."
+ },
+ "PASS": true
 }

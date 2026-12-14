@@ -1,119 +1,136 @@
 {
+ "schema": "texture-npot-cross-legacy/v1",
+ "legacy_migrated": true,
+ "original": {
+  "sha256": "3bbedd09ad0cc60f3f3cad86a257275f841d3910c11f05985bcaecc6bc0fbe3a",
+  "entries": [
+   "0x180ad0",
+   "0x180aec"
+  ]
+ },
+ "candidate": {
+  "sources": [],
+  "source_sha256": {}
+ },
+ "equivalence_axis_4": "not_measured",
+ "configs": [],
+ "legacy": {
   "apk": "d608f4557ad66326de36268b9ab062afec839344e57d85afb6220405ea8cd8c9",
   "unicorn": "2.1.4",
   "scalar": 94,
   "texture": 324,
   "clang": "clang version 24.0.0git (https://github.com/llvm/llvm-project.git f119696045a45cd91fe68b0b659928f1879e21e0)",
   "inputs": {
-    "cross.py": "08f3d426bd4d853c5c1e3d7800780dadcc021158b01fe0f36e5b46a03ebc954e",
-    "check.py": "4c63bba0be355e2784af596747f4a44a88f7f5bd7f37e5281364576f127001e9",
-    "guest.c": "dcf630f092ad152fed91e598dd607538c931e9e328957b8cbb379f728316a066",
-    "npot.c": "4b987079ad396626203c37a4d54faade310c3f5ff46d62b744eec1691a851347"
+   "cross.py": "08f3d426bd4d853c5c1e3d7800780dadcc021158b01fe0f36e5b46a03ebc954e",
+   "check.py": "4c63bba0be355e2784af596747f4a44a88f7f5bd7f37e5281364576f127001e9",
+   "guest.c": "dcf630f092ad152fed91e598dd607538c931e9e328957b8cbb379f728316a066",
+   "npot.c": "4b987079ad396626203c37a4d54faade310c3f5ff46d62b744eec1691a851347"
   },
   "results": {
-    "x86": {
-      "so": "b6eda9c2fc450fb5f0f6e36e028f3c4b3e38d686ae0fb7c8e4ef2111f56ff0db",
-      "unicorn_raw": "d07dc83663f7b5107bc56594d4914cf04dbfd3095a51c98d9cc0d853acbce2d4",
-      "qemu": "qemu-i386 version 11.1.4",
-      "original": {
-        "guest": "c6e68e95c364ba901ac398b60e23a02de4f9face67c4bc6bd0d2194f76c61f65",
-        "raw": "d07dc83663f7b5107bc56594d4914cf04dbfd3095a51c98d9cc0d853acbce2d4",
-        "raw512": "0x101",
-        "high_nonzero": 71,
-        "texture_sha256": "544d4dbc400f5f586e0ef8037a4adf23065f1eea65e638416d7a28376c277c1d"
-      },
-      "-O0": {
-        "guest": "afc4d7f76628c1c0c11a17e3e21ab72dba84d73b898e7028e93d54b40d294a84",
-        "raw": "eb0c123e942fa14189c1fc793f86e633a0d24dc6b6648ee8fc130aaa459e988b",
-        "raw512": "0x1",
-        "high_nonzero": 0,
-        "texture_sha256": "544d4dbc400f5f586e0ef8037a4adf23065f1eea65e638416d7a28376c277c1d"
-      },
-      "-O2": {
-        "guest": "91e79bb4f346df62065abe93d62592d1fd99ea853bf7cb8c63771ad574e91e9e",
-        "raw": "eb0c123e942fa14189c1fc793f86e633a0d24dc6b6648ee8fc130aaa459e988b",
-        "raw512": "0x1",
-        "high_nonzero": 0,
-        "texture_sha256": "544d4dbc400f5f586e0ef8037a4adf23065f1eea65e638416d7a28376c277c1d"
-      }
+   "x86": {
+    "so": "b6eda9c2fc450fb5f0f6e36e028f3c4b3e38d686ae0fb7c8e4ef2111f56ff0db",
+    "unicorn_raw": "d07dc83663f7b5107bc56594d4914cf04dbfd3095a51c98d9cc0d853acbce2d4",
+    "qemu": "qemu-i386 version 11.1.4",
+    "original": {
+     "guest": "c6e68e95c364ba901ac398b60e23a02de4f9face67c4bc6bd0d2194f76c61f65",
+     "raw": "d07dc83663f7b5107bc56594d4914cf04dbfd3095a51c98d9cc0d853acbce2d4",
+     "raw512": "0x101",
+     "high_nonzero": 71,
+     "texture_sha256": "544d4dbc400f5f586e0ef8037a4adf23065f1eea65e638416d7a28376c277c1d"
     },
-    "mips": {
-      "so": "9a698cc78aa680e1b00c354fad3902d83148b56ceeea83716c687d5ba5bb8880",
-      "unicorn_raw": "eb0c123e942fa14189c1fc793f86e633a0d24dc6b6648ee8fc130aaa459e988b",
-      "qemu": "qemu-mipsel version 11.0.3 (v11.0.3-11-g0a3f072)",
-      "original": {
-        "guest": "1d4c475cc98d4a91ab729a623687482e39065caae2f3f628bac4f5a77bb87314",
-        "raw": "eb0c123e942fa14189c1fc793f86e633a0d24dc6b6648ee8fc130aaa459e988b",
-        "raw512": "0x1",
-        "high_nonzero": 0,
-        "texture_sha256": "544d4dbc400f5f586e0ef8037a4adf23065f1eea65e638416d7a28376c277c1d"
-      },
-      "-O0": {
-        "guest": "56fa730aac466b277472745b70e1144f5ee23ccb420995f7fd32d40e6b5b71d0",
-        "raw": "eb0c123e942fa14189c1fc793f86e633a0d24dc6b6648ee8fc130aaa459e988b",
-        "raw512": "0x1",
-        "high_nonzero": 0,
-        "texture_sha256": "544d4dbc400f5f586e0ef8037a4adf23065f1eea65e638416d7a28376c277c1d"
-      },
-      "-O2": {
-        "guest": "b3ef3888846055c3cfafb8b4d31b70855acc34946912e59bc662a8c56a3e66ff",
-        "raw": "eb0c123e942fa14189c1fc793f86e633a0d24dc6b6648ee8fc130aaa459e988b",
-        "raw512": "0x1",
-        "high_nonzero": 0,
-        "texture_sha256": "544d4dbc400f5f586e0ef8037a4adf23065f1eea65e638416d7a28376c277c1d"
-      }
+    "-O0": {
+     "guest": "afc4d7f76628c1c0c11a17e3e21ab72dba84d73b898e7028e93d54b40d294a84",
+     "raw": "eb0c123e942fa14189c1fc793f86e633a0d24dc6b6648ee8fc130aaa459e988b",
+     "raw512": "0x1",
+     "high_nonzero": 0,
+     "texture_sha256": "544d4dbc400f5f586e0ef8037a4adf23065f1eea65e638416d7a28376c277c1d"
     },
-    "armeabi": {
-      "so": "9100d734d2b7757d994d21fde8ba607cb3dc20348eb959290277aa6d494551c2",
-      "unicorn_raw": "eb0c123e942fa14189c1fc793f86e633a0d24dc6b6648ee8fc130aaa459e988b",
-      "qemu": "qemu-arm version 11.1.4",
-      "original": {
-        "guest": "f8baf013cf631b19bd7f75e35ad290a70310e130bc47a02b76a7e761b6fa8c8e",
-        "raw": "eb0c123e942fa14189c1fc793f86e633a0d24dc6b6648ee8fc130aaa459e988b",
-        "raw512": "0x1",
-        "high_nonzero": 0,
-        "texture_sha256": "544d4dbc400f5f586e0ef8037a4adf23065f1eea65e638416d7a28376c277c1d"
-      },
-      "-O0": {
-        "guest": "3c1e7ea6e05194666c88dd44a7d27223d01de1191c1cb527e97503bcb33aaf81",
-        "raw": "eb0c123e942fa14189c1fc793f86e633a0d24dc6b6648ee8fc130aaa459e988b",
-        "raw512": "0x1",
-        "high_nonzero": 0,
-        "texture_sha256": "544d4dbc400f5f586e0ef8037a4adf23065f1eea65e638416d7a28376c277c1d"
-      },
-      "-O2": {
-        "guest": "11f3d06b6dbba61cc1157a0ab30bfdfa4b32f95d67dd28347c1b0d061482e6ef",
-        "raw": "eb0c123e942fa14189c1fc793f86e633a0d24dc6b6648ee8fc130aaa459e988b",
-        "raw512": "0x1",
-        "high_nonzero": 0,
-        "texture_sha256": "544d4dbc400f5f586e0ef8037a4adf23065f1eea65e638416d7a28376c277c1d"
-      }
-    },
-    "armeabi-v7a": {
-      "so": "3bbedd09ad0cc60f3f3cad86a257275f841d3910c11f05985bcaecc6bc0fbe3a",
-      "unicorn_raw": "eb0c123e942fa14189c1fc793f86e633a0d24dc6b6648ee8fc130aaa459e988b",
-      "qemu": "qemu-arm version 11.1.4",
-      "original": {
-        "guest": "6738590b5080208036d16e64f848378126520f9f34186fca348d4d7294390919",
-        "raw": "eb0c123e942fa14189c1fc793f86e633a0d24dc6b6648ee8fc130aaa459e988b",
-        "raw512": "0x1",
-        "high_nonzero": 0,
-        "texture_sha256": "544d4dbc400f5f586e0ef8037a4adf23065f1eea65e638416d7a28376c277c1d"
-      },
-      "-O0": {
-        "guest": "e6069f32bd989604aada698678fc17429804646067d89d7bc6c043628348c617",
-        "raw": "eb0c123e942fa14189c1fc793f86e633a0d24dc6b6648ee8fc130aaa459e988b",
-        "raw512": "0x1",
-        "high_nonzero": 0,
-        "texture_sha256": "544d4dbc400f5f586e0ef8037a4adf23065f1eea65e638416d7a28376c277c1d"
-      },
-      "-O2": {
-        "guest": "50624bab89b650033f2de09f6a5fb734d2d87f6b28485a0e34b92ee3db47afcb",
-        "raw": "eb0c123e942fa14189c1fc793f86e633a0d24dc6b6648ee8fc130aaa459e988b",
-        "raw512": "0x1",
-        "high_nonzero": 0,
-        "texture_sha256": "544d4dbc400f5f586e0ef8037a4adf23065f1eea65e638416d7a28376c277c1d"
-      }
+    "-O2": {
+     "guest": "91e79bb4f346df62065abe93d62592d1fd99ea853bf7cb8c63771ad574e91e9e",
+     "raw": "eb0c123e942fa14189c1fc793f86e633a0d24dc6b6648ee8fc130aaa459e988b",
+     "raw512": "0x1",
+     "high_nonzero": 0,
+     "texture_sha256": "544d4dbc400f5f586e0ef8037a4adf23065f1eea65e638416d7a28376c277c1d"
     }
+   },
+   "mips": {
+    "so": "9a698cc78aa680e1b00c354fad3902d83148b56ceeea83716c687d5ba5bb8880",
+    "unicorn_raw": "eb0c123e942fa14189c1fc793f86e633a0d24dc6b6648ee8fc130aaa459e988b",
+    "qemu": "qemu-mipsel version 11.0.3 (v11.0.3-11-g0a3f072)",
+    "original": {
+     "guest": "1d4c475cc98d4a91ab729a623687482e39065caae2f3f628bac4f5a77bb87314",
+     "raw": "eb0c123e942fa14189c1fc793f86e633a0d24dc6b6648ee8fc130aaa459e988b",
+     "raw512": "0x1",
+     "high_nonzero": 0,
+     "texture_sha256": "544d4dbc400f5f586e0ef8037a4adf23065f1eea65e638416d7a28376c277c1d"
+    },
+    "-O0": {
+     "guest": "56fa730aac466b277472745b70e1144f5ee23ccb420995f7fd32d40e6b5b71d0",
+     "raw": "eb0c123e942fa14189c1fc793f86e633a0d24dc6b6648ee8fc130aaa459e988b",
+     "raw512": "0x1",
+     "high_nonzero": 0,
+     "texture_sha256": "544d4dbc400f5f586e0ef8037a4adf23065f1eea65e638416d7a28376c277c1d"
+    },
+    "-O2": {
+     "guest": "b3ef3888846055c3cfafb8b4d31b70855acc34946912e59bc662a8c56a3e66ff",
+     "raw": "eb0c123e942fa14189c1fc793f86e633a0d24dc6b6648ee8fc130aaa459e988b",
+     "raw512": "0x1",
+     "high_nonzero": 0,
+     "texture_sha256": "544d4dbc400f5f586e0ef8037a4adf23065f1eea65e638416d7a28376c277c1d"
+    }
+   },
+   "armeabi": {
+    "so": "9100d734d2b7757d994d21fde8ba607cb3dc20348eb959290277aa6d494551c2",
+    "unicorn_raw": "eb0c123e942fa14189c1fc793f86e633a0d24dc6b6648ee8fc130aaa459e988b",
+    "qemu": "qemu-arm version 11.1.4",
+    "original": {
+     "guest": "f8baf013cf631b19bd7f75e35ad290a70310e130bc47a02b76a7e761b6fa8c8e",
+     "raw": "eb0c123e942fa14189c1fc793f86e633a0d24dc6b6648ee8fc130aaa459e988b",
+     "raw512": "0x1",
+     "high_nonzero": 0,
+     "texture_sha256": "544d4dbc400f5f586e0ef8037a4adf23065f1eea65e638416d7a28376c277c1d"
+    },
+    "-O0": {
+     "guest": "3c1e7ea6e05194666c88dd44a7d27223d01de1191c1cb527e97503bcb33aaf81",
+     "raw": "eb0c123e942fa14189c1fc793f86e633a0d24dc6b6648ee8fc130aaa459e988b",
+     "raw512": "0x1",
+     "high_nonzero": 0,
+     "texture_sha256": "544d4dbc400f5f586e0ef8037a4adf23065f1eea65e638416d7a28376c277c1d"
+    },
+    "-O2": {
+     "guest": "11f3d06b6dbba61cc1157a0ab30bfdfa4b32f95d67dd28347c1b0d061482e6ef",
+     "raw": "eb0c123e942fa14189c1fc793f86e633a0d24dc6b6648ee8fc130aaa459e988b",
+     "raw512": "0x1",
+     "high_nonzero": 0,
+     "texture_sha256": "544d4dbc400f5f586e0ef8037a4adf23065f1eea65e638416d7a28376c277c1d"
+    }
+   },
+   "armeabi-v7a": {
+    "so": "3bbedd09ad0cc60f3f3cad86a257275f841d3910c11f05985bcaecc6bc0fbe3a",
+    "unicorn_raw": "eb0c123e942fa14189c1fc793f86e633a0d24dc6b6648ee8fc130aaa459e988b",
+    "qemu": "qemu-arm version 11.1.4",
+    "original": {
+     "guest": "6738590b5080208036d16e64f848378126520f9f34186fca348d4d7294390919",
+     "raw": "eb0c123e942fa14189c1fc793f86e633a0d24dc6b6648ee8fc130aaa459e988b",
+     "raw512": "0x1",
+     "high_nonzero": 0,
+     "texture_sha256": "544d4dbc400f5f586e0ef8037a4adf23065f1eea65e638416d7a28376c277c1d"
+    },
+    "-O0": {
+     "guest": "e6069f32bd989604aada698678fc17429804646067d89d7bc6c043628348c617",
+     "raw": "eb0c123e942fa14189c1fc793f86e633a0d24dc6b6648ee8fc130aaa459e988b",
+     "raw512": "0x1",
+     "high_nonzero": 0,
+     "texture_sha256": "544d4dbc400f5f586e0ef8037a4adf23065f1eea65e638416d7a28376c277c1d"
+    },
+    "-O2": {
+     "guest": "50624bab89b650033f2de09f6a5fb734d2d87f6b28485a0e34b92ee3db47afcb",
+     "raw": "eb0c123e942fa14189c1fc793f86e633a0d24dc6b6648ee8fc130aaa459e988b",
+     "raw512": "0x1",
+     "high_nonzero": 0,
+     "texture_sha256": "544d4dbc400f5f586e0ef8037a4adf23065f1eea65e638416d7a28376c277c1d"
+    }
+   }
   }
+ }
 }
