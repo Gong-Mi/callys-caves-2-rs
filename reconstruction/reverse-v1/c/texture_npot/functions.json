@@ -16,7 +16,7 @@
   "rsm_reset.h": "6caff0a8bf01ae620c65b8aa961d055bab7f8a50281962f2d4ae02622b3b05b1"
  },
  "equivalence_axis_4": "not_measured",
- "coverage_note": "Currently registers the two functions closed by parent original-execution differential and real-linked chain gates in this batch. Other C files in this directory (yesterday's texture/PNG/Surface/FBO chain) still carry per-batch *-receipt.json files and await full registry backfill.",
+ "coverage_note": "Registers the 16 functions closed by structured v1 original-execution differential receipts plus 23 backfilled semantic C files tracked for SHA/inventory integrity (pending structured v1 receipts).",
  "functions": [
   {
    "entry": "0x180b28",
@@ -480,6 +480,407 @@
     "Cross-ABI (ARM64/x86) comparison not yet run"
    ],
    "key_finding": "Calls Reset(this) and returns this."
+  },
+  {
+   "entry": "0x173944",
+   "symbols": [
+    "AllocTexture"
+   ],
+   "isa": "arm",
+   "language": "C",
+   "translation_source": "alloc_slot.c",
+   "translation_source_sha256": "de80f5e4727dc568a225bb518c1d6843eb6a175d88f0b60983b46c86aae1bab7",
+   "translation": "semantic_c_intermediate",
+   "semantics": "pending_structured_reconciliation",
+   "tier": "bytecode_anchored",
+   "phase_complete": false,
+   "original_executed": false,
+   "equivalence_axis_4": "not_measured",
+   "registry_note": "Backfilled into functions.json for SHA/inventory tracking; original_executed stays false until promoted under a structured v1 receipt."
+  },
+  {
+   "entry": "0x183000",
+   "symbols": [
+    "copy_surface"
+   ],
+   "isa": "arm",
+   "language": "C",
+   "translation_source": "copy_surface.c",
+   "translation_source_sha256": "151f21a772600250fb72d0a47aa98e8b4f589d829ca43f6e014ef7e6934b0ae2",
+   "translation": "semantic_c_intermediate",
+   "semantics": "pending_structured_reconciliation",
+   "tier": "bytecode_anchored",
+   "phase_complete": false,
+   "original_executed": false,
+   "equivalence_axis_4": "not_measured",
+   "registry_note": "Backfilled into functions.json for SHA/inventory tracking; original_executed stays false until promoted under a structured v1 receipt.",
+   "legacy_receipt": "copy-receipt.json"
+  },
+  {
+   "entry": "0x173a24",
+   "symbols": [
+    "GR_Texture_Create_Empty"
+   ],
+   "isa": "arm",
+   "language": "C",
+   "translation_source": "create_empty.c",
+   "translation_source_sha256": "0232b5338cfcb1f621954bfcdeabaf7ccfa7692d0b42e165838dd8894926181c",
+   "translation": "semantic_c_intermediate",
+   "semantics": "pending_structured_reconciliation",
+   "tier": "bytecode_anchored",
+   "phase_complete": false,
+   "original_executed": false,
+   "equivalence_axis_4": "not_measured",
+   "registry_note": "Backfilled into functions.json for SHA/inventory tracking; original_executed stays false until promoted under a structured v1 receipt."
+  },
+  {
+   "entry": "0x182f3c",
+   "symbols": [
+    "file_create"
+   ],
+   "isa": "arm",
+   "language": "C",
+   "translation_source": "file_create.c",
+   "translation_source_sha256": "dccdcc1e55442252e8c399844953e6db8bb2e59793cba2d3e5cc75fe2f3c0366",
+   "translation": "semantic_c_intermediate",
+   "semantics": "pending_structured_reconciliation",
+   "tier": "bytecode_anchored",
+   "phase_complete": false,
+   "original_executed": false,
+   "equivalence_axis_4": "not_measured",
+   "registry_note": "Backfilled into functions.json for SHA/inventory tracking; original_executed stays false until promoted under a structured v1 receipt."
+  },
+  {
+   "entry": "0x173cdc",
+   "symbols": [
+    "GR_Texture_Create"
+   ],
+   "isa": "arm",
+   "language": "C",
+   "translation_source": "gr_create.c",
+   "translation_source_sha256": "83a4b77d3228cb3fecd0600a9923e3f63275c0d424f62c49b2f80632726650ef",
+   "translation": "semantic_c_intermediate",
+   "semantics": "pending_structured_reconciliation",
+   "tier": "bytecode_anchored",
+   "phase_complete": false,
+   "original_executed": false,
+   "equivalence_axis_4": "not_measured",
+   "registry_note": "Backfilled into functions.json for SHA/inventory tracking; original_executed stays false until promoted under a structured v1 receipt."
+  },
+  {
+   "entry": "0x173e2c",
+   "symbols": [
+    "GR_Texture_Free"
+   ],
+   "isa": "arm",
+   "language": "C",
+   "translation_source": "gr_free.c",
+   "translation_source_sha256": "25770461ceb74bd0b695328fc20a48b44937fce4b01a7660852b54ac5aaed6e1",
+   "translation": "semantic_c_intermediate",
+   "semantics": "pending_structured_reconciliation",
+   "tier": "bytecode_anchored",
+   "phase_complete": false,
+   "original_executed": false,
+   "equivalence_axis_4": "not_measured",
+   "registry_note": "Backfilled into functions.json for SHA/inventory tracking; original_executed stays false until promoted under a structured v1 receipt."
+  },
+  {
+   "entry": "0x18269c",
+   "symbols": [
+    "Graphics::CreateTexture"
+   ],
+   "isa": "arm",
+   "language": "C",
+   "translation_source": "graphics_create.c",
+   "translation_source_sha256": "d8fc4e4c7142cee962e9ef6fd281e1a271c5b867b38063683bf4b797a445a535",
+   "translation": "semantic_c_intermediate",
+   "semantics": "pending_structured_reconciliation",
+   "tier": "bytecode_anchored",
+   "phase_complete": false,
+   "original_executed": false,
+   "equivalence_axis_4": "not_measured",
+   "registry_note": "Backfilled into functions.json for SHA/inventory tracking; original_executed stays false until promoted under a structured v1 receipt."
+  },
+  {
+   "entry": "0x18923c",
+   "symbols": [
+    "half_rgba"
+   ],
+   "isa": "arm",
+   "language": "C",
+   "translation_source": "half_rgba.c",
+   "translation_source_sha256": "ae3484e0740412f286d3270ed0f82b4b2b1f4671289372c97e194829c2cfd2ac",
+   "translation": "semantic_c_intermediate",
+   "semantics": "pending_structured_reconciliation",
+   "tier": "bytecode_anchored",
+   "phase_complete": false,
+   "original_executed": false,
+   "equivalence_axis_4": "not_measured",
+   "registry_note": "Backfilled into functions.json for SHA/inventory tracking; original_executed stays false until promoted under a structured v1 receipt.",
+   "legacy_receipt": "half-receipt.json"
+  },
+  {
+   "entry": "0x1811bc",
+   "symbols": [
+    "life"
+   ],
+   "isa": "arm",
+   "language": "C",
+   "translation_source": "life.c",
+   "translation_source_sha256": "d6e0f2ba2004543371b77004dfe87d87f409ce84debe1f2b48f966a65a770496",
+   "translation": "semantic_c_intermediate",
+   "semantics": "pending_structured_reconciliation",
+   "tier": "bytecode_anchored",
+   "phase_complete": false,
+   "original_executed": false,
+   "equivalence_axis_4": "not_measured",
+   "registry_note": "Backfilled into functions.json for SHA/inventory tracking; original_executed stays false until promoted under a structured v1 receipt.",
+   "legacy_receipt": "life-receipt.json"
+  },
+  {
+   "entry": "0x180ad0",
+   "symbols": [
+    "_IsPowerOfTwo"
+   ],
+   "isa": "arm",
+   "language": "C",
+   "translation_source": "npot.c",
+   "translation_source_sha256": "4b987079ad396626203c37a4d54faade310c3f5ff46d62b744eec1691a851347",
+   "translation": "semantic_c_intermediate",
+   "semantics": "pending_structured_reconciliation",
+   "tier": "bytecode_anchored",
+   "phase_complete": false,
+   "original_executed": false,
+   "equivalence_axis_4": "not_measured",
+   "registry_note": "Backfilled into functions.json for SHA/inventory tracking; original_executed stays false until promoted under a structured v1 receipt.",
+   "legacy_receipt": "receipt.json"
+  },
+  {
+   "entry": "0x189b3c",
+   "symbols": [
+    "FreePNG"
+   ],
+   "isa": "arm",
+   "language": "C",
+   "translation_source": "png_free.c",
+   "translation_source_sha256": "773587ea268286d9bd759644104ae36ade51eca3c1bbad9d1c5db92075397a6d",
+   "translation": "semantic_c_intermediate",
+   "semantics": "pending_structured_reconciliation",
+   "tier": "bytecode_anchored",
+   "phase_complete": false,
+   "original_executed": false,
+   "equivalence_axis_4": "not_measured",
+   "registry_note": "Backfilled into functions.json for SHA/inventory tracking; original_executed stays false until promoted under a structured v1 receipt."
+  },
+  {
+   "entry": "0x1828a4",
+   "symbols": [
+    "png_load"
+   ],
+   "isa": "arm",
+   "language": "C",
+   "translation_source": "png_load.c",
+   "translation_source_sha256": "7614178cb1027524f4967e6a4f243fb41d2c43ced62776bc30d600119dc82fdb",
+   "translation": "semantic_c_intermediate",
+   "semantics": "pending_structured_reconciliation",
+   "tier": "bytecode_anchored",
+   "phase_complete": false,
+   "original_executed": false,
+   "equivalence_axis_4": "not_measured",
+   "registry_note": "Backfilled into functions.json for SHA/inventory tracking; original_executed stays false until promoted under a structured v1 receipt.",
+   "legacy_receipt": "png-load-receipt.json"
+  },
+  {
+   "entry": "0x189968",
+   "symbols": [
+    "png_meta"
+   ],
+   "isa": "arm",
+   "language": "C",
+   "translation_source": "png_meta.c",
+   "translation_source_sha256": "35e5a60b02fce0065c81252997138449fb22b21e970b9eb88084c860304201a7",
+   "translation": "semantic_c_intermediate",
+   "semantics": "pending_structured_reconciliation",
+   "tier": "bytecode_anchored",
+   "phase_complete": false,
+   "original_executed": false,
+   "equivalence_axis_4": "not_measured",
+   "registry_note": "Backfilled into functions.json for SHA/inventory tracking; original_executed stays false until promoted under a structured v1 receipt.",
+   "legacy_receipt": "meta-chain-receipt.json"
+  },
+  {
+   "entry": "0x18a24c",
+   "symbols": [
+    "ReadPNGFile"
+   ],
+   "isa": "arm",
+   "language": "C",
+   "translation_source": "png_read.c",
+   "translation_source_sha256": "1c5cf0ca9f349e77573ae93c2821285d82cc03633f9248cf39dd663c214b1ca7",
+   "translation": "semantic_c_intermediate",
+   "semantics": "pending_structured_reconciliation",
+   "tier": "bytecode_anchored",
+   "phase_complete": false,
+   "original_executed": false,
+   "equivalence_axis_4": "not_measured",
+   "registry_note": "Backfilled into functions.json for SHA/inventory tracking; original_executed stays false until promoted under a structured v1 receipt.",
+   "legacy_receipt": "decode-receipt.json"
+  },
+  {
+   "entry": "0x189f74",
+   "symbols": [
+    "png_rows"
+   ],
+   "isa": "arm",
+   "language": "C",
+   "translation_source": "png_rows.c",
+   "translation_source_sha256": "058fd9b5007d3ac6f8021c1581e003e73b3ddd855c96ce45fcf2c17681bba00f",
+   "translation": "semantic_c_intermediate",
+   "semantics": "pending_structured_reconciliation",
+   "tier": "bytecode_anchored",
+   "phase_complete": false,
+   "original_executed": false,
+   "equivalence_axis_4": "not_measured",
+   "registry_note": "Backfilled into functions.json for SHA/inventory tracking; original_executed stays false until promoted under a structured v1 receipt.",
+   "legacy_receipt": "decode-receipt.json"
+  },
+  {
+   "entry": "0x181388",
+   "symbols": [
+    "ScaleTexture"
+   ],
+   "isa": "arm",
+   "language": "C",
+   "translation_source": "scale.c",
+   "translation_source_sha256": "683a01e97fed296d94ab4090c6f15851d13b4f8c223ed0e68059539eabdc9209",
+   "translation": "semantic_c_intermediate",
+   "semantics": "pending_structured_reconciliation",
+   "tier": "bytecode_anchored",
+   "phase_complete": false,
+   "original_executed": false,
+   "equivalence_axis_4": "not_measured",
+   "registry_note": "Backfilled into functions.json for SHA/inventory tracking; original_executed stays false until promoted under a structured v1 receipt.",
+   "legacy_receipt": "scale-receipt.json"
+  },
+  {
+   "entry": "0x1814a0",
+   "symbols": [
+    "setup_fbo"
+   ],
+   "isa": "arm",
+   "language": "C",
+   "translation_source": "setup_fbo.c",
+   "translation_source_sha256": "18399123683d4c94c2d6fca756a48ab01335a0526f8d1c7576bf8dafeb48d13b",
+   "translation": "semantic_c_intermediate",
+   "semantics": "pending_structured_reconciliation",
+   "tier": "bytecode_anchored",
+   "phase_complete": false,
+   "original_executed": false,
+   "equivalence_axis_4": "not_measured",
+   "registry_note": "Backfilled into functions.json for SHA/inventory tracking; original_executed stays false until promoted under a structured v1 receipt."
+  },
+  {
+   "entry": null,
+   "symbols": [
+    "GetPOW2Size"
+   ],
+   "isa": "arm",
+   "language": "C",
+   "translation_source": "size.c",
+   "translation_source_sha256": "600e6f95a4b121038c0d30ca3ec55a46cc7e5523057c4244155a898722fbf151",
+   "translation": "semantic_c_intermediate",
+   "semantics": "pending_structured_reconciliation",
+   "tier": "bytecode_anchored",
+   "phase_complete": false,
+   "original_executed": false,
+   "equivalence_axis_4": "not_measured",
+   "registry_note": "Backfilled into functions.json for SHA/inventory tracking; original_executed stays false until promoted under a structured v1 receipt.",
+   "legacy_receipt": "size-receipt.json"
+  },
+  {
+   "entry": "0x170f98",
+   "symbols": [
+    "GR_Surface_Create"
+   ],
+   "isa": "arm",
+   "language": "C",
+   "translation_source": "surface_create.c",
+   "translation_source_sha256": "15e1df7c2394b3263c1fd14edb08e8d82f65480bf6cbab3476d146878802347c",
+   "translation": "semantic_c_intermediate",
+   "semantics": "pending_structured_reconciliation",
+   "tier": "bytecode_anchored",
+   "phase_complete": false,
+   "original_executed": false,
+   "equivalence_axis_4": "not_measured",
+   "registry_note": "Backfilled into functions.json for SHA/inventory tracking; original_executed stays false until promoted under a structured v1 receipt."
+  },
+  {
+   "entry": "0x1714d4",
+   "symbols": [
+    "surface_dims"
+   ],
+   "isa": "arm",
+   "language": "C",
+   "translation_source": "surface_dims.c",
+   "translation_source_sha256": "e92db0ef193ce339f0b8e17ec58882bfc2f332b0ecdd827ed94b42bb08290def",
+   "translation": "semantic_c_intermediate",
+   "semantics": "pending_structured_reconciliation",
+   "tier": "bytecode_anchored",
+   "phase_complete": false,
+   "original_executed": false,
+   "equivalence_axis_4": "not_measured",
+   "registry_note": "Backfilled into functions.json for SHA/inventory tracking; original_executed stays false until promoted under a structured v1 receipt."
+  },
+  {
+   "entry": "0x170f48",
+   "symbols": [
+    "surface_get"
+   ],
+   "isa": "arm",
+   "language": "C",
+   "translation_source": "surface_get.c",
+   "translation_source_sha256": "2f4c0f7e45117c41c20ad3d1415d3c7ac37ecd04db486a0c25bb807720177820",
+   "translation": "semantic_c_intermediate",
+   "semantics": "pending_structured_reconciliation",
+   "tier": "bytecode_anchored",
+   "phase_complete": false,
+   "original_executed": false,
+   "equivalence_axis_4": "not_measured",
+   "registry_note": "Backfilled into functions.json for SHA/inventory tracking; original_executed stays false until promoted under a structured v1 receipt."
+  },
+  {
+   "entry": "0x171b68",
+   "symbols": [
+    "GR_Surface_Resize"
+   ],
+   "isa": "arm",
+   "language": "C",
+   "translation_source": "surface_resize.c",
+   "translation_source_sha256": "edbaad6b41f29c8d2af13725bbcfe3a8960cc9b02248ab17d6c8390b63e42ba2",
+   "translation": "semantic_c_intermediate",
+   "semantics": "pending_structured_reconciliation",
+   "tier": "bytecode_anchored",
+   "phase_complete": false,
+   "original_executed": false,
+   "equivalence_axis_4": "not_measured",
+   "registry_note": "Backfilled into functions.json for SHA/inventory tracking; original_executed stays false until promoted under a structured v1 receipt."
+  },
+  {
+   "entry": "0x182e7c",
+   "symbols": [
+    "texture_info"
+   ],
+   "isa": "arm",
+   "language": "C",
+   "translation_source": "texture_info.c",
+   "translation_source_sha256": "5d3413a2b0a1e4aca57f814bc91935e9f408e285d9623bba55d68f81e8322b17",
+   "translation": "semantic_c_intermediate",
+   "semantics": "pending_structured_reconciliation",
+   "tier": "bytecode_anchored",
+   "phase_complete": false,
+   "original_executed": false,
+   "equivalence_axis_4": "not_measured",
+   "registry_note": "Backfilled into functions.json for SHA/inventory tracking; original_executed stays false until promoted under a structured v1 receipt."
   }
  ],
  "render_state_manager_layout": {
