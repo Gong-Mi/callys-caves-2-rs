@@ -7,7 +7,7 @@
     "dynsym_matched": 46,
     "dynsym_missing": 2,
     "total_matched_bytes": 18064,
-    "in_native_evidence_db": 11,
+    "in_native_evidence_db": 46,
     "missing_methods": [
       "ExpandCompressedFile",
       "OFNotify"
@@ -21,8 +21,9 @@
       "found_in_dynsym": true,
       "entry_va": "0x292f5c",
       "size_bytes": 40,
-      "in_native_evidence_db": false,
-      "re_status": "not_started"
+      "in_native_evidence_db": true,
+      "re_status": "semantic_c_intermediate",
+      "module_path": "reconstruction/reverse-v1/c/runner_jni"
     },
     {
       "java_method": "CloudResultData",
@@ -31,8 +32,9 @@
       "found_in_dynsym": true,
       "entry_va": "0x2941a4",
       "size_bytes": 316,
-      "in_native_evidence_db": false,
-      "re_status": "not_started"
+      "in_native_evidence_db": true,
+      "re_status": "semantic_c_intermediate",
+      "module_path": "reconstruction/reverse-v1/c/runner_jni"
     },
     {
       "java_method": "CloudResultString",
@@ -41,8 +43,9 @@
       "found_in_dynsym": true,
       "entry_va": "0x2942e0",
       "size_bytes": 268,
-      "in_native_evidence_db": false,
-      "re_status": "not_started"
+      "in_native_evidence_db": true,
+      "re_status": "semantic_c_intermediate",
+      "module_path": "reconstruction/reverse-v1/c/runner_jni"
     },
     {
       "java_method": "CreateAsynEventWithDSMap",
@@ -51,8 +54,9 @@
       "found_in_dynsym": true,
       "entry_va": "0x293d40",
       "size_bytes": 32,
-      "in_native_evidence_db": false,
-      "re_status": "not_started"
+      "in_native_evidence_db": true,
+      "re_status": "semantic_c_intermediate",
+      "module_path": "reconstruction/reverse-v1/c/runner_jni"
     },
     {
       "java_method": "CreateVersionDSMap",
@@ -61,8 +65,9 @@
       "found_in_dynsym": true,
       "entry_va": "0x293778",
       "size_bytes": 1192,
-      "in_native_evidence_db": false,
-      "re_status": "not_started"
+      "in_native_evidence_db": true,
+      "re_status": "semantic_c_intermediate",
+      "module_path": "reconstruction/reverse-v1/c/runner_jni"
     },
     {
       "java_method": "DsMapAddDouble",
@@ -71,8 +76,9 @@
       "found_in_dynsym": true,
       "entry_va": "0x293c20",
       "size_bytes": 112,
-      "in_native_evidence_db": false,
-      "re_status": "not_started"
+      "in_native_evidence_db": true,
+      "re_status": "semantic_c_intermediate",
+      "module_path": "reconstruction/reverse-v1/c/runner_jni"
     },
     {
       "java_method": "DsMapAddString",
@@ -81,8 +87,9 @@
       "found_in_dynsym": true,
       "entry_va": "0x293c90",
       "size_bytes": 176,
-      "in_native_evidence_db": false,
-      "re_status": "not_started"
+      "in_native_evidence_db": true,
+      "re_status": "semantic_c_intermediate",
+      "module_path": "reconstruction/reverse-v1/c/runner_jni"
     },
     {
       "java_method": "ExpandCompressedFile",
@@ -101,8 +108,9 @@
       "found_in_dynsym": true,
       "entry_va": "0x294c4c",
       "size_bytes": 112,
-      "in_native_evidence_db": false,
-      "re_status": "not_started"
+      "in_native_evidence_db": true,
+      "re_status": "semantic_c_intermediate",
+      "module_path": "reconstruction/reverse-v1/c/runner_jni"
     },
     {
       "java_method": "GetAppID",
@@ -111,8 +119,9 @@
       "found_in_dynsym": true,
       "entry_va": "0x292614",
       "size_bytes": 44,
-      "in_native_evidence_db": false,
-      "re_status": "not_started"
+      "in_native_evidence_db": true,
+      "re_status": "semantic_c_intermediate",
+      "module_path": "reconstruction/reverse-v1/c/runner_jni"
     },
     {
       "java_method": "GetSaveFileName",
@@ -121,8 +130,9 @@
       "found_in_dynsym": true,
       "entry_va": "0x292968",
       "size_bytes": 172,
-      "in_native_evidence_db": false,
-      "re_status": "not_started"
+      "in_native_evidence_db": true,
+      "re_status": "semantic_c_intermediate",
+      "module_path": "reconstruction/reverse-v1/c/runner_jni"
     },
     {
       "java_method": "HttpProgress",
@@ -131,8 +141,9 @@
       "found_in_dynsym": true,
       "entry_va": "0x292f84",
       "size_bytes": 496,
-      "in_native_evidence_db": false,
-      "re_status": "not_started"
+      "in_native_evidence_db": true,
+      "re_status": "semantic_c_intermediate",
+      "module_path": "reconstruction/reverse-v1/c/runner_jni"
     },
     {
       "java_method": "HttpResult",
@@ -141,8 +152,9 @@
       "found_in_dynsym": true,
       "entry_va": "0x292d08",
       "size_bytes": 596,
-      "in_native_evidence_db": false,
-      "re_status": "not_started"
+      "in_native_evidence_db": true,
+      "re_status": "semantic_c_intermediate",
+      "module_path": "reconstruction/reverse-v1/c/runner_jni"
     },
     {
       "java_method": "HttpResultString",
@@ -151,8 +163,9 @@
       "found_in_dynsym": true,
       "entry_va": "0x293174",
       "size_bytes": 260,
-      "in_native_evidence_db": false,
-      "re_status": "not_started"
+      "in_native_evidence_db": true,
+      "re_status": "semantic_c_intermediate",
+      "module_path": "reconstruction/reverse-v1/c/runner_jni"
     },
     {
       "java_method": "IAPConsumeEvent",
@@ -161,8 +174,9 @@
       "found_in_dynsym": true,
       "entry_va": "0x294b88",
       "size_bytes": 88,
-      "in_native_evidence_db": false,
-      "re_status": "not_started"
+      "in_native_evidence_db": true,
+      "re_status": "semantic_c_intermediate",
+      "module_path": "reconstruction/reverse-v1/c/runner_jni"
     },
     {
       "java_method": "IAPProductDetailsReceived",
@@ -171,8 +185,9 @@
       "found_in_dynsym": true,
       "entry_va": "0x294ad8",
       "size_bytes": 88,
-      "in_native_evidence_db": false,
-      "re_status": "not_started"
+      "in_native_evidence_db": true,
+      "re_status": "semantic_c_intermediate",
+      "module_path": "reconstruction/reverse-v1/c/runner_jni"
     },
     {
       "java_method": "IAPProductPurchaseEvent",
@@ -181,8 +196,9 @@
       "found_in_dynsym": true,
       "entry_va": "0x294b30",
       "size_bytes": 88,
-      "in_native_evidence_db": false,
-      "re_status": "not_started"
+      "in_native_evidence_db": true,
+      "re_status": "semantic_c_intermediate",
+      "module_path": "reconstruction/reverse-v1/c/runner_jni"
     },
     {
       "java_method": "IAPRestoreEvent",
@@ -191,8 +207,9 @@
       "found_in_dynsym": true,
       "entry_va": "0x294be0",
       "size_bytes": 24,
-      "in_native_evidence_db": false,
-      "re_status": "not_started"
+      "in_native_evidence_db": true,
+      "re_status": "semantic_c_intermediate",
+      "module_path": "reconstruction/reverse-v1/c/runner_jni"
     },
     {
       "java_method": "IAPStoreLoadEvent",
@@ -201,8 +218,9 @@
       "found_in_dynsym": true,
       "entry_va": "0x294ac0",
       "size_bytes": 24,
-      "in_native_evidence_db": false,
-      "re_status": "not_started"
+      "in_native_evidence_db": true,
+      "re_status": "semantic_c_intermediate",
+      "module_path": "reconstruction/reverse-v1/c/runner_jni"
     },
     {
       "java_method": "InputResult",
@@ -211,8 +229,9 @@
       "found_in_dynsym": true,
       "entry_va": "0x292c58",
       "size_bytes": 176,
-      "in_native_evidence_db": false,
-      "re_status": "not_started"
+      "in_native_evidence_db": true,
+      "re_status": "semantic_c_intermediate",
+      "module_path": "reconstruction/reverse-v1/c/runner_jni"
     },
     {
       "java_method": "KeyEvent",
@@ -232,8 +251,9 @@
       "found_in_dynsym": true,
       "entry_va": "0x29401c",
       "size_bytes": 392,
-      "in_native_evidence_db": false,
-      "re_status": "not_started"
+      "in_native_evidence_db": true,
+      "re_status": "semantic_c_intermediate",
+      "module_path": "reconstruction/reverse-v1/c/runner_jni"
     },
     {
       "java_method": "LoginResult",
@@ -242,8 +262,9 @@
       "found_in_dynsym": true,
       "entry_va": "0x2949f4",
       "size_bytes": 204,
-      "in_native_evidence_db": false,
-      "re_status": "not_started"
+      "in_native_evidence_db": true,
+      "re_status": "semantic_c_intermediate",
+      "module_path": "reconstruction/reverse-v1/c/runner_jni"
     },
     {
       "java_method": "OFNotify",
@@ -262,8 +283,9 @@
       "found_in_dynsym": true,
       "entry_va": "0x293374",
       "size_bytes": 1028,
-      "in_native_evidence_db": false,
-      "re_status": "not_started"
+      "in_native_evidence_db": true,
+      "re_status": "semantic_c_intermediate",
+      "module_path": "reconstruction/reverse-v1/c/runner_jni"
     },
     {
       "java_method": "Pause",
@@ -316,8 +338,9 @@
       "found_in_dynsym": true,
       "entry_va": "0x292a7c",
       "size_bytes": 28,
-      "in_native_evidence_db": false,
-      "re_status": "not_started"
+      "in_native_evidence_db": true,
+      "re_status": "semantic_c_intermediate",
+      "module_path": "reconstruction/reverse-v1/c/runner_jni"
     },
     {
       "java_method": "SetKeyValue",
@@ -326,8 +349,9 @@
       "found_in_dynsym": true,
       "entry_va": "0x292660",
       "size_bytes": 776,
-      "in_native_evidence_db": false,
-      "re_status": "not_started"
+      "in_native_evidence_db": true,
+      "re_status": "semantic_c_intermediate",
+      "module_path": "reconstruction/reverse-v1/c/runner_jni"
     },
     {
       "java_method": "Startup",
@@ -358,8 +382,9 @@
       "found_in_dynsym": true,
       "entry_va": "0x2943ec",
       "size_bytes": 300,
-      "in_native_evidence_db": false,
-      "re_status": "not_started"
+      "in_native_evidence_db": true,
+      "re_status": "semantic_c_intermediate",
+      "module_path": "reconstruction/reverse-v1/c/runner_jni"
     },
     {
       "java_method": "canFlip",
@@ -379,8 +404,9 @@
       "found_in_dynsym": true,
       "entry_va": "0x292c38",
       "size_bytes": 32,
-      "in_native_evidence_db": false,
-      "re_status": "not_started"
+      "in_native_evidence_db": true,
+      "re_status": "semantic_c_intermediate",
+      "module_path": "reconstruction/reverse-v1/c/runner_jni"
     },
     {
       "java_method": "dsListAddString",
@@ -389,8 +415,9 @@
       "found_in_dynsym": true,
       "entry_va": "0x292bd4",
       "size_bytes": 100,
-      "in_native_evidence_db": false,
-      "re_status": "not_started"
+      "in_native_evidence_db": true,
+      "re_status": "semantic_c_intermediate",
+      "module_path": "reconstruction/reverse-v1/c/runner_jni"
     },
     {
       "java_method": "dsListCreate",
@@ -399,8 +426,9 @@
       "found_in_dynsym": true,
       "entry_va": "0x292aa8",
       "size_bytes": 16,
-      "in_native_evidence_db": false,
-      "re_status": "not_started"
+      "in_native_evidence_db": true,
+      "re_status": "semantic_c_intermediate",
+      "module_path": "reconstruction/reverse-v1/c/runner_jni"
     },
     {
       "java_method": "dsMapAddInt",
@@ -409,8 +437,9 @@
       "found_in_dynsym": true,
       "entry_va": "0x292b68",
       "size_bytes": 108,
-      "in_native_evidence_db": false,
-      "re_status": "not_started"
+      "in_native_evidence_db": true,
+      "re_status": "semantic_c_intermediate",
+      "module_path": "reconstruction/reverse-v1/c/runner_jni"
     },
     {
       "java_method": "dsMapAddString",
@@ -419,8 +448,9 @@
       "found_in_dynsym": true,
       "entry_va": "0x292ab8",
       "size_bytes": 176,
-      "in_native_evidence_db": false,
-      "re_status": "not_started"
+      "in_native_evidence_db": true,
+      "re_status": "semantic_c_intermediate",
+      "module_path": "reconstruction/reverse-v1/c/runner_jni"
     },
     {
       "java_method": "dsMapCreate",
@@ -429,8 +459,9 @@
       "found_in_dynsym": true,
       "entry_va": "0x292a98",
       "size_bytes": 16,
-      "in_native_evidence_db": false,
-      "re_status": "not_started"
+      "in_native_evidence_db": true,
+      "re_status": "semantic_c_intermediate",
+      "module_path": "reconstruction/reverse-v1/c/runner_jni"
     },
     {
       "java_method": "getGuiHeight",
@@ -461,8 +492,9 @@
       "found_in_dynsym": true,
       "entry_va": "0x294bf8",
       "size_bytes": 16,
-      "in_native_evidence_db": false,
-      "re_status": "not_started"
+      "in_native_evidence_db": true,
+      "re_status": "semantic_c_intermediate",
+      "module_path": "reconstruction/reverse-v1/c/runner_jni"
     },
     {
       "java_method": "initGLFuncs",
@@ -482,8 +514,9 @@
       "found_in_dynsym": true,
       "entry_va": "0x293d60",
       "size_bytes": 700,
-      "in_native_evidence_db": false,
-      "re_status": "not_started"
+      "in_native_evidence_db": true,
+      "re_status": "semantic_c_intermediate",
+      "module_path": "reconstruction/reverse-v1/c/runner_jni"
     },
     {
       "java_method": "onItemPurchase",
@@ -492,8 +525,9 @@
       "found_in_dynsym": true,
       "entry_va": "0x293278",
       "size_bytes": 252,
-      "in_native_evidence_db": false,
-      "re_status": "not_started"
+      "in_native_evidence_db": true,
+      "re_status": "semantic_c_intermediate",
+      "module_path": "reconstruction/reverse-v1/c/runner_jni"
     },
     {
       "java_method": "registerGamepadConnected",
@@ -502,8 +536,9 @@
       "found_in_dynsym": true,
       "entry_va": "0x294c08",
       "size_bytes": 16,
-      "in_native_evidence_db": false,
-      "re_status": "not_started"
+      "in_native_evidence_db": true,
+      "re_status": "semantic_c_intermediate",
+      "module_path": "reconstruction/reverse-v1/c/runner_jni"
     }
   ]
 }

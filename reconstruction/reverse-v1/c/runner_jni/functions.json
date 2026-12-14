@@ -785,6 +785,805 @@
         "_Z4Initv@0x002a2914",
         "zip_open@0x002a4de0"
       ]
+    },
+    {
+      "entry": "0x00292a98",
+      "size": 16,
+      "symbols": [
+        "Java_com_yoyogames_runner_RunnerJNILib_dsMapCreate"
+      ],
+      "isa": "arm",
+      "language": "C",
+      "body_sha256": "015bc0bcb0af8140b85c1e75065cc3d2261a7d4afcf7b047a66e79f285d0bcc4",
+      "translation_source": "runner_jni_ds.c",
+      "translation_source_sha256": "a196b4d45c2aed510b9ac6aea4b70f8a1c4a918e4af17bc8fafa7c49306093da",
+      "tier": "bytecode_anchored",
+      "translation": "semantic_c_intermediate",
+      "semantics": "local_contract_recovered",
+      "phase_complete": false,
+      "original_executed": false,
+      "equivalence_axis_4": "not_measured",
+      "calls": [
+        "setJNIEnv@0x00290614",
+        "dsMapCreate@0x00101818"
+      ]
+    },
+    {
+      "entry": "0x00292aa8",
+      "size": 16,
+      "symbols": [
+        "Java_com_yoyogames_runner_RunnerJNILib_dsListCreate"
+      ],
+      "isa": "arm",
+      "language": "C",
+      "body_sha256": "7ac409dbaeb126e54133a809b46f30db715f42b1c2ff6b1f63fb37ce6cbdc7c7",
+      "translation_source": "runner_jni_ds.c",
+      "translation_source_sha256": "a196b4d45c2aed510b9ac6aea4b70f8a1c4a918e4af17bc8fafa7c49306093da",
+      "tier": "bytecode_anchored",
+      "translation": "semantic_c_intermediate",
+      "semantics": "local_contract_recovered",
+      "phase_complete": false,
+      "original_executed": false,
+      "equivalence_axis_4": "not_measured",
+      "calls": [
+        "setJNIEnv@0x00290614",
+        "dsListCreate@0x00101b9c"
+      ]
+    },
+    {
+      "entry": "0x00292ab8",
+      "size": 176,
+      "symbols": [
+        "Java_com_yoyogames_runner_RunnerJNILib_dsMapAddString"
+      ],
+      "isa": "arm",
+      "language": "C",
+      "body_sha256": "8cf81225c47f396151a813665a13d9666bd8280f2a8f421a59fc4b5906859c7",
+      "translation_source": "runner_jni_ds.c",
+      "translation_source_sha256": "a196b4d45c2aed510b9ac6aea4b70f8a1c4a918e4af17bc8fafa7c49306093da",
+      "tier": "bytecode_anchored",
+      "translation": "semantic_c_intermediate",
+      "semantics": "local_contract_recovered",
+      "phase_complete": false,
+      "original_executed": false,
+      "equivalence_axis_4": "not_measured",
+      "calls": [
+        "setJNIEnv@0x00290614",
+        "dsMapAddString@0x001019f4"
+      ]
+    },
+    {
+      "entry": "0x00292b68",
+      "size": 108,
+      "symbols": [
+        "Java_com_yoyogames_runner_RunnerJNILib_dsMapAddInt"
+      ],
+      "isa": "arm",
+      "language": "C",
+      "body_sha256": "5e4d60b2b7082e993ffafd11c0d9e745f1f3df8f308683bbf3015e32f00fe0fc",
+      "translation_source": "runner_jni_ds.c",
+      "translation_source_sha256": "a196b4d45c2aed510b9ac6aea4b70f8a1c4a918e4af17bc8fafa7c49306093da",
+      "tier": "bytecode_anchored",
+      "translation": "semantic_c_intermediate",
+      "semantics": "local_contract_recovered",
+      "phase_complete": false,
+      "original_executed": false,
+      "equivalence_axis_4": "not_measured",
+      "calls": [
+        "setJNIEnv@0x00290614",
+        "dsMapAddInt@0x00101850"
+      ]
+    },
+    {
+      "entry": "0x00292bd4",
+      "size": 100,
+      "symbols": [
+        "Java_com_yoyogames_runner_RunnerJNILib_dsListAddString"
+      ],
+      "isa": "arm",
+      "language": "C",
+      "body_sha256": "5ad15d3484c361418b59620650cfd48fd1b4b94cb3f1e0f1ce082eb2d336b4d3",
+      "translation_source": "runner_jni_ds.c",
+      "translation_source_sha256": "a196b4d45c2aed510b9ac6aea4b70f8a1c4a918e4af17bc8fafa7c49306093da",
+      "tier": "bytecode_anchored",
+      "translation": "semantic_c_intermediate",
+      "semantics": "local_contract_recovered",
+      "phase_complete": false,
+      "original_executed": false,
+      "equivalence_axis_4": "not_measured",
+      "calls": [
+        "setJNIEnv@0x00290614",
+        "dsListAddString@0x00101d20"
+      ]
+    },
+    {
+      "entry": "0x00292c38",
+      "size": 32,
+      "symbols": [
+        "Java_com_yoyogames_runner_RunnerJNILib_dsListAddInt"
+      ],
+      "isa": "arm",
+      "language": "C",
+      "body_sha256": "ab852baa2ff656d4a444a7927a5880ad866d3103f5f0ff0ab1722a1689b07054",
+      "translation_source": "runner_jni_ds.c",
+      "translation_source_sha256": "a196b4d45c2aed510b9ac6aea4b70f8a1c4a918e4af17bc8fafa7c49306093da",
+      "tier": "bytecode_anchored",
+      "translation": "semantic_c_intermediate",
+      "semantics": "local_contract_recovered",
+      "phase_complete": false,
+      "original_executed": false,
+      "equivalence_axis_4": "not_measured",
+      "calls": [
+        "setJNIEnv@0x00290614",
+        "dsListAddInt@0x00101c18"
+      ]
+    },
+    {
+      "entry": "0x00293c20",
+      "size": 112,
+      "symbols": [
+        "Java_com_yoyogames_runner_RunnerJNILib_DsMapAddDouble"
+      ],
+      "isa": "arm",
+      "language": "C",
+      "body_sha256": "420f89a54e02d0d9adfd461673012ca7dc43feadeb5c18c0378a6f93bd7bd49c",
+      "translation_source": "runner_jni_ds.c",
+      "translation_source_sha256": "a196b4d45c2aed510b9ac6aea4b70f8a1c4a918e4af17bc8fafa7c49306093da",
+      "tier": "bytecode_anchored",
+      "translation": "semantic_c_intermediate",
+      "semantics": "local_contract_recovered",
+      "phase_complete": false,
+      "original_executed": false,
+      "equivalence_axis_4": "not_measured",
+      "calls": [
+        "setJNIEnv@0x00290614",
+        "_Z19F_DsMapAdd_InternaliPcd@0x00104d94"
+      ]
+    },
+    {
+      "entry": "0x00293c90",
+      "size": 176,
+      "symbols": [
+        "Java_com_yoyogames_runner_RunnerJNILib_DsMapAddString"
+      ],
+      "isa": "arm",
+      "language": "C",
+      "body_sha256": "df28456254e77a11b6b073acfd78a8f062766476bfcd2fff6d6022646a1a7b65",
+      "translation_source": "runner_jni_ds.c",
+      "translation_source_sha256": "a196b4d45c2aed510b9ac6aea4b70f8a1c4a918e4af17bc8fafa7c49306093da",
+      "tier": "bytecode_anchored",
+      "translation": "semantic_c_intermediate",
+      "semantics": "local_contract_recovered",
+      "phase_complete": false,
+      "original_executed": false,
+      "equivalence_axis_4": "not_measured",
+      "calls": [
+        "setJNIEnv@0x00290614",
+        "_Z19F_DsMapAdd_InternaliPcS_@0x00104f64"
+      ]
+    },
+    {
+      "entry": "0x00293d40",
+      "size": 32,
+      "symbols": [
+        "Java_com_yoyogames_runner_RunnerJNILib_CreateAsynEventWithDSMap"
+      ],
+      "isa": "arm",
+      "language": "C",
+      "body_sha256": "53b1e9d030baf271518730a66b04dfa43873b7e35f40c65342d76bede2b2015e",
+      "translation_source": "runner_jni_ds.c",
+      "translation_source_sha256": "a196b4d45c2aed510b9ac6aea4b70f8a1c4a918e4af17bc8fafa7c49306093da",
+      "tier": "bytecode_anchored",
+      "translation": "semantic_c_intermediate",
+      "semantics": "local_contract_recovered",
+      "phase_complete": false,
+      "original_executed": false,
+      "equivalence_axis_4": "not_measured",
+      "calls": [
+        "setJNIEnv@0x00290614",
+        "_Z24CreateAsynEventWithDSMapii@0x0018da04"
+      ]
+    },
+    {
+      "entry": "0x00293d60",
+      "size": 700,
+      "symbols": [
+        "Java_com_yoyogames_runner_RunnerJNILib_jCreateDsMap"
+      ],
+      "isa": "arm",
+      "language": "C",
+      "body_sha256": "af73f69e779348a8c2caf8337f6f6cbd55ce57a4789fd143e24067880a063792",
+      "translation_source": "runner_jni_ds.c",
+      "translation_source_sha256": "a196b4d45c2aed510b9ac6aea4b70f8a1c4a918e4af17bc8fafa7c49306093da",
+      "tier": "bytecode_anchored",
+      "translation": "semantic_c_intermediate",
+      "semantics": "local_contract_recovered",
+      "phase_complete": false,
+      "original_executed": false,
+      "equivalence_axis_4": "not_measured",
+      "calls": [
+        "setJNIEnv@0x00290614",
+        "_Z11CreateDsMapiz@0x0020bdc0",
+        "_Z19F_DsMapAdd_InternaliPcd@0x00104d94",
+        "_Z19F_DsMapAdd_InternaliPcS_@0x00104f64"
+      ]
+    },
+    {
+      "entry": "0x00293778",
+      "size": 1192,
+      "symbols": [
+        "Java_com_yoyogames_runner_RunnerJNILib_CreateVersionDSMap"
+      ],
+      "isa": "arm",
+      "language": "C",
+      "body_sha256": "29ec6207bc928317a18107bdcb259b35196eef1da2df0eb9e35bd2dafe8aff80",
+      "translation_source": "runner_jni_ds.c",
+      "translation_source_sha256": "a196b4d45c2aed510b9ac6aea4b70f8a1c4a918e4af17bc8fafa7c49306093da",
+      "tier": "bytecode_anchored",
+      "translation": "semantic_c_intermediate",
+      "semantics": "local_contract_recovered",
+      "phase_complete": false,
+      "original_executed": false,
+      "equivalence_axis_4": "not_measured",
+      "calls": [
+        "setJNIEnv@0x00290614",
+        "_Z11CreateDsMapiz@0x0020bdc0"
+      ]
+    },
+    {
+      "entry": "0x00292660",
+      "size": 776,
+      "symbols": [
+        "Java_com_yoyogames_runner_RunnerJNILib_SetKeyValue"
+      ],
+      "isa": "arm",
+      "language": "C",
+      "body_sha256": "e410fc0686a8c4cbac6c43af3da166e598f0e376fe2b6403c1767c444e1745d6",
+      "translation_source": "runner_jni_ds.c",
+      "translation_source_sha256": "a196b4d45c2aed510b9ac6aea4b70f8a1c4a918e4af17bc8fafa7c49306093da",
+      "tier": "bytecode_anchored",
+      "translation": "semantic_c_intermediate",
+      "semantics": "local_contract_recovered",
+      "phase_complete": false,
+      "original_executed": false,
+      "equivalence_axis_4": "not_measured",
+      "calls": [
+        "setJNIEnv@0x00290614",
+        "strdup@plt@0x000b6640"
+      ]
+    },
+    {
+      "entry": "0x00292d08",
+      "size": 596,
+      "symbols": [
+        "Java_com_yoyogames_runner_RunnerJNILib_HttpResult"
+      ],
+      "isa": "arm",
+      "language": "C",
+      "body_sha256": "2fc38e138bc2629c853a00fbbd82a4a0e8062530b9bcaa4299a8d2a9a6d1a40a",
+      "translation_source": "runner_jni_async.c",
+      "translation_source_sha256": "144c38addbd7b888abdee06e33051b13f1a89668047e90d4ad1bc754ae0e488e",
+      "tier": "bytecode_anchored",
+      "translation": "semantic_c_intermediate",
+      "semantics": "local_contract_recovered",
+      "phase_complete": false,
+      "original_executed": false,
+      "equivalence_axis_4": "not_measured",
+      "calls": [
+        "setJNIEnv@0x00290614",
+        "_ZN16HTTP_REQ_CONTEXT18SetResponseHeadersEPc@0x0018e2d4",
+        "_ZN13MemoryManager4FreeEPKv@0x0027c2d0",
+        "_Z8YYStrDupPKc@0x000db8c8",
+        "_ZN13MemoryManager5AllocEjPKcib@0x0027ce78"
+      ]
+    },
+    {
+      "entry": "0x00292f84",
+      "size": 496,
+      "symbols": [
+        "Java_com_yoyogames_runner_RunnerJNILib_HttpProgress"
+      ],
+      "isa": "arm",
+      "language": "C",
+      "body_sha256": "f0308d584eea9414d3e0ff40ff477317c0a4a8731068b0b7e0db349877e413f3",
+      "translation_source": "runner_jni_async.c",
+      "translation_source_sha256": "144c38addbd7b888abdee06e33051b13f1a89668047e90d4ad1bc754ae0e488e",
+      "tier": "bytecode_anchored",
+      "translation": "semantic_c_intermediate",
+      "semantics": "local_contract_recovered",
+      "phase_complete": false,
+      "original_executed": false,
+      "equivalence_axis_4": "not_measured",
+      "calls": [
+        "setJNIEnv@0x00290614",
+        "_ZN13MemoryManager5AllocEjPKcib@0x0027ce78",
+        "memcpy@plt@0x000b65bc",
+        "_ZN13MemoryManager4FreeEPKv@0x0027c2d0",
+        "_Z8YYStrDupPKc@0x000db8c8"
+      ]
+    },
+    {
+      "entry": "0x00293174",
+      "size": 260,
+      "symbols": [
+        "Java_com_yoyogames_runner_RunnerJNILib_HttpResultString"
+      ],
+      "isa": "arm",
+      "language": "C",
+      "body_sha256": "9bf937211cd983fbc2a3f0aeb94760298d1ee300d478fcac56c182a1587f84ab",
+      "translation_source": "runner_jni_async.c",
+      "translation_source_sha256": "144c38addbd7b888abdee06e33051b13f1a89668047e90d4ad1bc754ae0e488e",
+      "tier": "bytecode_anchored",
+      "translation": "semantic_c_intermediate",
+      "semantics": "local_contract_recovered",
+      "phase_complete": false,
+      "original_executed": false,
+      "equivalence_axis_4": "not_measured",
+      "calls": [
+        "setJNIEnv@0x00290614",
+        "strcpy@plt@0x000b65a4",
+        "strlen@plt@0x000b6538"
+      ]
+    },
+    {
+      "entry": "0x002941a4",
+      "size": 316,
+      "symbols": [
+        "Java_com_yoyogames_runner_RunnerJNILib_CloudResultData"
+      ],
+      "isa": "arm",
+      "language": "C",
+      "body_sha256": "495cb60b77b3cf702451cd4c74f12e59e57a323f4dd3e6cd89f230466cc18028",
+      "translation_source": "runner_jni_async.c",
+      "translation_source_sha256": "144c38addbd7b888abdee06e33051b13f1a89668047e90d4ad1bc754ae0e488e",
+      "tier": "bytecode_anchored",
+      "translation": "semantic_c_intermediate",
+      "semantics": "local_contract_recovered",
+      "phase_complete": false,
+      "original_executed": false,
+      "equivalence_axis_4": "not_measured",
+      "calls": [
+        "setJNIEnv@0x00290614",
+        "memcpy@plt@0x000b65bc",
+        "_ZN13MemoryManager4FreeEPKv@0x0027c2d0",
+        "_ZN13MemoryManager5AllocEjPKcib@0x0027ce78"
+      ]
+    },
+    {
+      "entry": "0x002942e0",
+      "size": 268,
+      "symbols": [
+        "Java_com_yoyogames_runner_RunnerJNILib_CloudResultString"
+      ],
+      "isa": "arm",
+      "language": "C",
+      "body_sha256": "8c2a2dc0fbdc43fc39ecd6e6e947083236ace85f83b109df42625e7b6393bf04",
+      "translation_source": "runner_jni_async.c",
+      "translation_source_sha256": "144c38addbd7b888abdee06e33051b13f1a89668047e90d4ad1bc754ae0e488e",
+      "tier": "bytecode_anchored",
+      "translation": "semantic_c_intermediate",
+      "semantics": "local_contract_recovered",
+      "phase_complete": false,
+      "original_executed": false,
+      "equivalence_axis_4": "not_measured",
+      "calls": [
+        "setJNIEnv@0x00290614",
+        "strlen@plt@0x000b6538",
+        "strcpy@plt@0x000b65a4",
+        "_ZN13MemoryManager4FreeEPKv@0x0027c2d0",
+        "_ZN13MemoryManager5AllocEjPKcib@0x0027ce78"
+      ]
+    },
+    {
+      "entry": "0x00292c58",
+      "size": 176,
+      "symbols": [
+        "Java_com_yoyogames_runner_RunnerJNILib_InputResult"
+      ],
+      "isa": "arm",
+      "language": "C",
+      "body_sha256": "d31394ac3bea03500bed4f0d96859a361af1a845843fa04b11780f31eaa9e4ba",
+      "translation_source": "runner_jni_async.c",
+      "translation_source_sha256": "144c38addbd7b888abdee06e33051b13f1a89668047e90d4ad1bc754ae0e488e",
+      "tier": "bytecode_anchored",
+      "translation": "semantic_c_intermediate",
+      "semantics": "local_contract_recovered",
+      "phase_complete": false,
+      "original_executed": false,
+      "equivalence_axis_4": "not_measured",
+      "calls": [
+        "setJNIEnv@0x00290614",
+        "strdup@plt@0x000b6640",
+        "_ZN10InputQuery9SetResultEiiPKc@0x000f274c"
+      ]
+    },
+    {
+      "entry": "0x002949f4",
+      "size": 204,
+      "symbols": [
+        "Java_com_yoyogames_runner_RunnerJNILib_LoginResult"
+      ],
+      "isa": "arm",
+      "language": "C",
+      "body_sha256": "9958249cb3841b91d21a7e476704d69c08a3aab4363d0e56c2434c10a3381ac7",
+      "translation_source": "runner_jni_async.c",
+      "translation_source_sha256": "144c38addbd7b888abdee06e33051b13f1a89668047e90d4ad1bc754ae0e488e",
+      "tier": "bytecode_anchored",
+      "translation": "semantic_c_intermediate",
+      "semantics": "local_contract_recovered",
+      "phase_complete": false,
+      "original_executed": false,
+      "equivalence_axis_4": "not_measured",
+      "calls": [
+        "setJNIEnv@0x00290614",
+        "strlen@plt@0x000b6538",
+        "strdup@plt@0x000b6640",
+        "_ZN10InputQuery19SetUserNamePasswordEiiPKc@0x000f27b4"
+      ]
+    },
+    {
+      "entry": "0x00293374",
+      "size": 1028,
+      "symbols": [
+        "Java_com_yoyogames_runner_RunnerJNILib_OnLoginSuccess"
+      ],
+      "isa": "arm",
+      "language": "C",
+      "body_sha256": "622275ac1505f7505958faf13688885ead8e8748f6e4c86fd93995afd363bd07",
+      "translation_source": "runner_jni_async.c",
+      "translation_source_sha256": "144c38addbd7b888abdee06e33051b13f1a89668047e90d4ad1bc754ae0e488e",
+      "tier": "bytecode_anchored",
+      "translation": "semantic_c_intermediate",
+      "semantics": "local_contract_recovered",
+      "phase_complete": false,
+      "original_executed": false,
+      "equivalence_axis_4": "not_measured",
+      "calls": [
+        "setJNIEnv@0x00290614",
+        "free@plt@0x000b655c",
+        "strdup@plt@0x000b6640",
+        "_Znwj@0x0027c524",
+        "_ZN16HTTP_REQ_CONTEXTC2EPKciPFiPS_PvPiEPFvS2_ES3_b@0x0018d834"
+      ]
+    },
+    {
+      "entry": "0x0029401c",
+      "size": 392,
+      "symbols": [
+        "Java_com_yoyogames_runner_RunnerJNILib_LoadPicForUserWithUrl"
+      ],
+      "isa": "arm",
+      "language": "C",
+      "body_sha256": "1d429f6e847ed41a5497782182c5a57ba61af7f9be97609dfcc76a6deb898bb3",
+      "translation_source": "runner_jni_async.c",
+      "translation_source_sha256": "144c38addbd7b888abdee06e33051b13f1a89668047e90d4ad1bc754ae0e488e",
+      "tier": "bytecode_anchored",
+      "translation": "semantic_c_intermediate",
+      "semantics": "local_contract_recovered",
+      "phase_complete": false,
+      "original_executed": false,
+      "equivalence_axis_4": "not_measured",
+      "calls": [
+        "setJNIEnv@0x00290614",
+        "_Z10Sprite_AddPKcibbbbii@0x001f114c",
+        "_ZN13MemoryManager5AllocEjPKcib@0x0027ce78",
+        "_Z8YYStrDupPKc@0x000db8c8",
+        "_Znwj@0x0027c524",
+        "_ZN16HTTP_REQ_CONTEXTC2EPKciPFiPS_PvPiEPFvS2_ES3_b@0x0018d834"
+      ]
+    },
+    {
+      "entry": "0x00294c4c",
+      "size": 112,
+      "symbols": [
+        "Java_com_yoyogames_runner_RunnerJNILib_GCMPushResult"
+      ],
+      "isa": "arm",
+      "language": "C",
+      "body_sha256": "ff921b70f9747b458e1e84705474d772873988268be5327176aa28680e5d432c",
+      "translation_source": "runner_jni_async.c",
+      "translation_source_sha256": "144c38addbd7b888abdee06e33051b13f1a89668047e90d4ad1bc754ae0e488e",
+      "tier": "bytecode_anchored",
+      "translation": "semantic_c_intermediate",
+      "semantics": "local_contract_recovered",
+      "phase_complete": false,
+      "original_executed": false,
+      "equivalence_axis_4": "not_measured",
+      "calls": [
+        "setJNIEnv@0x00290614",
+        "_Z14Push_SendEventb14ePushEventTypePKc@0x00155f84"
+      ]
+    },
+    {
+      "entry": "0x002943ec",
+      "size": 300,
+      "symbols": [
+        "Java_com_yoyogames_runner_RunnerJNILib_callreward"
+      ],
+      "isa": "arm",
+      "language": "C",
+      "body_sha256": "6e0312c4db709b9776f9f86e47f975c7f0f973b1481d8900bb12dad05f08b2ba",
+      "translation_source": "runner_jni_async.c",
+      "translation_source_sha256": "144c38addbd7b888abdee06e33051b13f1a89668047e90d4ad1bc754ae0e488e",
+      "tier": "bytecode_anchored",
+      "translation": "semantic_c_intermediate",
+      "semantics": "local_contract_recovered",
+      "phase_complete": false,
+      "original_executed": false,
+      "equivalence_axis_4": "not_measured",
+      "calls": [
+        "setJNIEnv@0x00290614",
+        "getJNIEnv@0x00290274",
+        "_Z11YYSetStringP6RValuePKc@0x000dc308",
+        "_Z14Script_PerformiP9CInstanceS0_iP6RValueP20DynamicArrayOfRValue@0x001e0774",
+        "_Z17Error_Show_ActionPKcb@0x000ecf70",
+        "__stack_chk_fail@plt@0x000b65d4"
+      ]
+    },
+    {
+      "entry": "0x00293278",
+      "size": 252,
+      "symbols": [
+        "Java_com_yoyogames_runner_RunnerJNILib_onItemPurchase"
+      ],
+      "isa": "arm",
+      "language": "C",
+      "body_sha256": "47f2657484c4567f232c4b6294a693f173fa889984dd57b2591a85d26f41fd02",
+      "translation_source": "runner_jni_async.c",
+      "translation_source_sha256": "144c38addbd7b888abdee06e33051b13f1a89668047e90d4ad1bc754ae0e488e",
+      "tier": "bytecode_anchored",
+      "translation": "semantic_c_intermediate",
+      "semantics": "local_contract_recovered",
+      "phase_complete": false,
+      "original_executed": false,
+      "equivalence_axis_4": "not_measured",
+      "calls": [
+        "setJNIEnv@0x00290614",
+        "_ZN13MemoryManager5AllocEjPKcib@0x0027ce78",
+        "_Z8YYStrDupPKc@0x000db8c8",
+        "_Znwj@0x0027c524",
+        "_ZN16HTTP_REQ_CONTEXTC2EPKciPFiPS_PvPiEPFvS2_ES3_b@0x0018d834"
+      ]
+    },
+    {
+      "entry": "0x00294ac0",
+      "size": 24,
+      "symbols": [
+        "Java_com_yoyogames_runner_RunnerJNILib_IAPStoreLoadEvent"
+      ],
+      "isa": "arm",
+      "language": "C",
+      "body_sha256": "6b6538028027d6b439e2e35cc45e995820632d2ab429c72cafcc9ba7a0c16fcd",
+      "translation_source": "runner_jni_misc_iap.c",
+      "translation_source_sha256": "126ef742dfabf41d75972302853e55631513b33088333e7f795b155f5c59661a",
+      "tier": "bytecode_anchored",
+      "translation": "semantic_c_intermediate",
+      "semantics": "local_contract_recovered",
+      "phase_complete": false,
+      "original_executed": false,
+      "equivalence_axis_4": "not_measured",
+      "calls": [
+        "setJNIEnv@0x00290614",
+        "_Z19YYIAPStoreLoadEventi@0x00155630"
+      ]
+    },
+    {
+      "entry": "0x00294be0",
+      "size": 24,
+      "symbols": [
+        "Java_com_yoyogames_runner_RunnerJNILib_IAPRestoreEvent"
+      ],
+      "isa": "arm",
+      "language": "C",
+      "body_sha256": "3d30a29f654ff335602052d3cfeccd880a790e10b71732287c5ea6bd31cd65bb",
+      "translation_source": "runner_jni_misc_iap.c",
+      "translation_source_sha256": "126ef742dfabf41d75972302853e55631513b33088333e7f795b155f5c59661a",
+      "tier": "bytecode_anchored",
+      "translation": "semantic_c_intermediate",
+      "semantics": "local_contract_recovered",
+      "phase_complete": false,
+      "original_executed": false,
+      "equivalence_axis_4": "not_measured",
+      "calls": [
+        "setJNIEnv@0x00290614",
+        "_Z17YYIAPRestoreEventi@0x001556a8"
+      ]
+    },
+    {
+      "entry": "0x00294b88",
+      "size": 88,
+      "symbols": [
+        "Java_com_yoyogames_runner_RunnerJNILib_IAPConsumeEvent"
+      ],
+      "isa": "arm",
+      "language": "C",
+      "body_sha256": "7a34df03eabec960e14541770826c7536eb49572ac00abdb8abc845c5a41c6b4",
+      "translation_source": "runner_jni_misc_iap.c",
+      "translation_source_sha256": "126ef742dfabf41d75972302853e55631513b33088333e7f795b155f5c59661a",
+      "tier": "bytecode_anchored",
+      "translation": "semantic_c_intermediate",
+      "semantics": "local_contract_recovered",
+      "phase_complete": false,
+      "original_executed": false,
+      "equivalence_axis_4": "not_measured",
+      "calls": [
+        "setJNIEnv@0x00290614",
+        "_Z17YYIAPConsumeEventPKc@0x0015556c"
+      ]
+    },
+    {
+      "entry": "0x00294ad8",
+      "size": 88,
+      "symbols": [
+        "Java_com_yoyogames_runner_RunnerJNILib_IAPProductDetailsReceived"
+      ],
+      "isa": "arm",
+      "language": "C",
+      "body_sha256": "c8c990b9490d16e9e8b557e89e62230ecf57e9273c74a03e190f46a06f19c2f3",
+      "translation_source": "runner_jni_misc_iap.c",
+      "translation_source_sha256": "126ef742dfabf41d75972302853e55631513b33088333e7f795b155f5c59661a",
+      "tier": "bytecode_anchored",
+      "translation": "semantic_c_intermediate",
+      "semantics": "local_contract_recovered",
+      "phase_complete": false,
+      "original_executed": false,
+      "equivalence_axis_4": "not_measured",
+      "calls": [
+        "setJNIEnv@0x00290614",
+        "_Z27YYIAPProductDetailsReceivedPKc@0x001553e8"
+      ]
+    },
+    {
+      "entry": "0x00294b30",
+      "size": 88,
+      "symbols": [
+        "Java_com_yoyogames_runner_RunnerJNILib_IAPProductPurchaseEvent"
+      ],
+      "isa": "arm",
+      "language": "C",
+      "body_sha256": "5538deea6ef33468bbb440ec36a7900588365975c6cedb98c31671db947139ac",
+      "translation_source": "runner_jni_misc_iap.c",
+      "translation_source_sha256": "126ef742dfabf41d75972302853e55631513b33088333e7f795b155f5c59661a",
+      "tier": "bytecode_anchored",
+      "translation": "semantic_c_intermediate",
+      "semantics": "local_contract_recovered",
+      "phase_complete": false,
+      "original_executed": false,
+      "equivalence_axis_4": "not_measured",
+      "calls": [
+        "setJNIEnv@0x00290614",
+        "_Z18YYIAPPurchaseEventPKc@0x001554ac"
+      ]
+    },
+    {
+      "entry": "0x00292614",
+      "size": 44,
+      "symbols": [
+        "Java_com_yoyogames_runner_RunnerJNILib_GetAppID"
+      ],
+      "isa": "arm",
+      "language": "C",
+      "body_sha256": "fc94d1057f2d2440883135400510c4a9cf3af0be98c78eaf9df8ca02861d5848",
+      "translation_source": "runner_jni_misc_iap.c",
+      "translation_source_sha256": "126ef742dfabf41d75972302853e55631513b33088333e7f795b155f5c59661a",
+      "tier": "bytecode_anchored",
+      "translation": "semantic_c_intermediate",
+      "semantics": "local_contract_recovered",
+      "phase_complete": false,
+      "original_executed": false,
+      "equivalence_axis_4": "not_measured",
+      "calls": [
+        "setJNIEnv@0x00290614"
+      ]
+    },
+    {
+      "entry": "0x00292968",
+      "size": 172,
+      "symbols": [
+        "Java_com_yoyogames_runner_RunnerJNILib_GetSaveFileName"
+      ],
+      "isa": "arm",
+      "language": "C",
+      "body_sha256": "9dd41bf8cf800832e8709cc3b6a36b2112116fc4a04a3097481da6c083d7c4f1",
+      "translation_source": "runner_jni_misc_iap.c",
+      "translation_source_sha256": "126ef742dfabf41d75972302853e55631513b33088333e7f795b155f5c59661a",
+      "tier": "bytecode_anchored",
+      "translation": "semantic_c_intermediate",
+      "semantics": "local_contract_recovered",
+      "phase_complete": false,
+      "original_executed": false,
+      "equivalence_axis_4": "not_measured",
+      "calls": [
+        "setJNIEnv@0x00290614",
+        "_ZN8LoadSave16_GetSaveFileNameEPciPKc@0x0018f964",
+        "__stack_chk_fail@plt@0x000b65d4"
+      ]
+    },
+    {
+      "entry": "0x00292a7c",
+      "size": 28,
+      "symbols": [
+        "Java_com_yoyogames_runner_RunnerJNILib_SetAchievementsAvailable"
+      ],
+      "isa": "arm",
+      "language": "C",
+      "body_sha256": "2846deed009a751c47239bab7f48baaf5733c16ea7a39b417ae9651f2d3c46e3",
+      "translation_source": "runner_jni_misc_iap.c",
+      "translation_source_sha256": "126ef742dfabf41d75972302853e55631513b33088333e7f795b155f5c59661a",
+      "tier": "bytecode_anchored",
+      "translation": "semantic_c_intermediate",
+      "semantics": "local_contract_recovered",
+      "phase_complete": false,
+      "original_executed": false,
+      "equivalence_axis_4": "not_measured",
+      "calls": [
+        "setJNIEnv@0x00290614",
+        "_Z21Set_AchievementSystemb@0x00159a60"
+      ]
+    },
+    {
+      "entry": "0x00292f5c",
+      "size": 40,
+      "symbols": [
+        "Java_com_yoyogames_runner_RunnerJNILib_BackKeyLongPressEvent"
+      ],
+      "isa": "arm",
+      "language": "C",
+      "body_sha256": "1e51f4396871d1a13fe83f6d5bb66f2b29d36654aa44b2d21a72e696ab5538e9",
+      "translation_source": "runner_jni_misc_iap.c",
+      "translation_source_sha256": "126ef742dfabf41d75972302853e55631513b33088333e7f795b155f5c59661a",
+      "tier": "bytecode_anchored",
+      "translation": "semantic_c_intermediate",
+      "semantics": "local_contract_recovered",
+      "phase_complete": false,
+      "original_executed": false,
+      "equivalence_axis_4": "not_measured",
+      "calls": [
+        "setJNIEnv@0x00290614",
+        "_Z14YYGML_game_endv@0x0010c320"
+      ]
+    },
+    {
+      "entry": "0x00294bf8",
+      "size": 16,
+      "symbols": [
+        "Java_com_yoyogames_runner_RunnerJNILib_iCadeEventDispatch"
+      ],
+      "isa": "arm",
+      "language": "C",
+      "body_sha256": "eba753db57eaab4383d207cf68c20949e6cd718b367a0846984be0e74b06f65f",
+      "translation_source": "runner_jni_misc_iap.c",
+      "translation_source_sha256": "126ef742dfabf41d75972302853e55631513b33088333e7f795b155f5c59661a",
+      "tier": "bytecode_anchored",
+      "translation": "semantic_c_intermediate",
+      "semantics": "local_contract_recovered",
+      "phase_complete": false,
+      "original_executed": false,
+      "equivalence_axis_4": "not_measured",
+      "calls": [
+        "_Z19iCadeSetButtonStateib@0x001908f0"
+      ]
+    },
+    {
+      "entry": "0x00294c08",
+      "size": 16,
+      "symbols": [
+        "Java_com_yoyogames_runner_RunnerJNILib_registerGamepadConnected"
+      ],
+      "isa": "arm",
+      "language": "C",
+      "body_sha256": "7263f1b6e0720e0fd534a4b2c4432e981bd7b1b2530ef4dc5d99a7733261bd3e",
+      "translation_source": "runner_jni_misc_iap.c",
+      "translation_source_sha256": "126ef742dfabf41d75972302853e55631513b33088333e7f795b155f5c59661a",
+      "tier": "bytecode_anchored",
+      "translation": "semantic_c_intermediate",
+      "semantics": "local_contract_recovered",
+      "phase_complete": false,
+      "original_executed": false,
+      "equivalence_axis_4": "not_measured",
+      "calls": [
+        "_Z31RegisterAndroidGamepadConnectediii@0x00190874"
+      ]
     }
   ]
 }
