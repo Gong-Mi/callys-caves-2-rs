@@ -1,0 +1,85 @@
+{
+ "schema": "rsm-ops-parent-diff/v1",
+ "original": {
+  "sha256": "3bbedd09ad0cc60f3f3cad86a257275f841d3910c11f05985bcaecc6bc0fbe3a",
+  "entries": [
+   "0x167e64",
+   "0x167f8c",
+   "0x167fa0",
+   "0x168294"
+  ]
+ },
+ "candidate": {
+  "sources": [
+   "rsm_ops.c",
+   "render_state_flush.c",
+   "graphics_render_state.c",
+   "set_sampler_state.c",
+   "update_current_settings.c",
+   "current_settings.c"
+  ],
+  "source_sha256": {
+   "rsm_ops.c": "d90a764b2e7871df252af8848609c6418f2b0d2be897290f688e553869138c31",
+   "render_state_flush.c": "af804cb9147a4a969bcb6c5367eecf68b988abaa1306621726799d5541d781d6",
+   "graphics_render_state.c": "7f239c621c1c5ee5cee75e37ef4d3edaf65fe2d9771cc0347433dd442b4660e9",
+   "set_sampler_state.c": "eab87e06ebc7014c0f9456fe4448ac8977ec85277867880f262ff222e51d043f",
+   "update_current_settings.c": "180fdb6ee103ea7fa6eae1093e278e1e278cfb4fdcbea6892c566a1030bea46b",
+   "current_settings.c": "569d21a6683933950d31dbf32a5fa760906e9041ecbd1e896fbc24829e34f13b"
+  },
+  "zero_stub_chain": true
+ },
+ "equivalence_axis_4": "not_measured",
+ "configs": [
+  {
+   "configuration": "O0",
+   "set_rs_cases": 34,
+   "get_rs_cases": 8,
+   "get_ss_cases": 25,
+   "force_cases": 4,
+   "force_events": 436,
+   "mismatches": 0,
+   "negative_controls": [],
+   "candidate_sha256": "8aebb3628d881a245e022485d0c0610805de5b90409f26e21a043271a11dcd04"
+  },
+  {
+   "configuration": "O2",
+   "set_rs_cases": 34,
+   "get_rs_cases": 8,
+   "get_ss_cases": 25,
+   "force_cases": 4,
+   "force_events": 436,
+   "mismatches": 0,
+   "negative_controls": [
+    {
+     "id": "NC1_skip_total_dirty_overwrite",
+     "detected": true
+    },
+    {
+     "id": "NC2_get_rs_off_by_one",
+     "detected": true
+    },
+    {
+     "id": "NC3_get_ss_reject_stage_7",
+     "detected": true
+    },
+    {
+     "id": "NC4_force_sampler_mask_all",
+     "detected": true
+    }
+   ],
+   "candidate_sha256": "f69317197152ece15fecc07690bf255953929821e28e91174324b71a5e2e19d5"
+  },
+  {
+   "configuration": "O2-noinline",
+   "set_rs_cases": 34,
+   "get_rs_cases": 8,
+   "get_ss_cases": 25,
+   "force_cases": 4,
+   "force_events": 436,
+   "mismatches": 0,
+   "negative_controls": [],
+   "candidate_sha256": "29e5fb256fee610b1d68ec3d45edd9001a6b32b4460fe41d3a7b66e8744673a9"
+  }
+ ],
+ "PASS": true
+}

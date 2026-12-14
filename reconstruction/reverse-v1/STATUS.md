@@ -1,4 +1,14 @@
-## 当前断点：Graphics::SetRenderState@0x17fd24 已闭合（ARMv7 六函数零桩生产链）
+## 当前断点：RenderStateManager 读写与 Force 已闭合（ARMv7 七函数零桩链）
+
+2026-12-14 推进：恢复并闭合 `RenderStateManager` 相邻四函数（`c/texture_npot/rsm_ops.c`），已全部登记入 `c/texture_npot/functions.json`（共 11 函数）并通过 `build_native_evidence_db.py --check`：
+- `SetRenderState@0x167e64`（144B）：字节基址保留 `state>=36` 越界别名，ARM 移位使 `state>=64` 掩码为 0，`total_dirty (+0x3b0)` 为直接覆盖（非 `|=`）；34 例 × 3 档 0 mismatch。
+- `GetRenderState@0x167f8c`（20B）：无符号 `state<=35` 返回 `render_state_current[state]`，否则 0；8 例 × 3 档 0 mismatch。
+- `GetSamplerState@0x167fa0`（44B）：无符号 `stage<=7 && state<=9` 返回 `sampler_current[stage*10+state]`，否则 0；25 例 × 3 档 0 mismatch。
+- `Force@0x168294`（56B）：置 `render_state_dirty` 与 `total_dirty` 为 `UINT64_MAX`，`sampler_dirty` **仅 `|= 0x3ff`（stage 0 的 10 个槽）**，然后尾调 `Flush`；七函数零桩真链接链 4 例 × 3 档、436 GL 事件/档 0 mismatch；4/4 源码突变负控检出。回执 `c/texture_npot/rsm-ops-receipt.json`（`c99ce80d33af…`）。
+
+`RenderStateManager` 剩余可闭合小函数：`SaveStates@0x167fcc`（132B）、`RestoreStates@0x168050`（228B）、`Reset@0x167c34`（540B）、`C1/C2@0x167e50`（20B）、`WriteStatesToBuffer@0x1682cc`（36B）。
+
+## 上一批：Graphics::SetRenderState@0x17fd24 已闭合（ARMv7 六函数零桩生产链）
 
 2026-12-14 更新：已修复 `c/texture_npot/graphics_render_state_diff.py` 的两类测试漏洞并重跑通过：
 - 负控探针修正为 0-based（`NC1`: `1<<9`, `NC2`: `(1<<10)|(1<<11)`, `NC3`: `1<<8`, `NC4`: `1<<1`），**4/4 源码突变负控全部检出**；
