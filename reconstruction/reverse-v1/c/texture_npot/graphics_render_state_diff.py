@@ -117,7 +117,8 @@ def main() -> int:
     defs["g_RenderTargetActive"] = next(o["va"] for o in objects if o["name"] == "g_RenderTargetActive")
     hook_slots = {item["va"] for item in function_ptrs}
 
-    def seed_all(gl2: int, rt_active: int, render_mask: int, sampler_mask: int, alpha_ref: int) -> None:
+    def seed_all(gl2: int, rt_active: int, render_mask: int, sampler_mask: int, alpha_ref: int,
+                 render_overrides: dict[int, int] | None = None) -> None:
         # Restore pristine writable image baseline before each arm so prior-run
         # global writes never leak into the next arm's initial state.
         for va, data in writable_baseline:
@@ -126,6 +127,9 @@ def main() -> int:
         for item in function_ptrs:
             vm.mem_write(item["va"], struct.pack("<I", item["hook_va"]))
         rsf.fill_rsm(vm, 5)
+        if render_overrides:
+            for idx, val in render_overrides.items():
+                vm.mem_write(rsf.RSM_VA + 0x1E0 + 4 * idx, struct.pack("<I", val & 0xFFFFFFFF))
         for i in range(80):
             vm.mem_write(rsf.RSM_VA + 0x270 + 4 * i, struct.pack("<I", i % 3))
         vm.mem_write(rsf.RSM_VA, struct.pack("<Q", render_mask))
@@ -161,8 +165,9 @@ def main() -> int:
         vm.mem_write(ucs.ACTIVE_HOOK, struct.pack("<I", 0xE12FFF1E))
 
     def run_arm(entry: int, is_orig: bool, gl2: int, rt_active: int,
-                render_mask: int, sampler_mask: int, alpha_ref: int, r1: int = 0) -> dict:
-        seed_all(gl2, rt_active, render_mask, sampler_mask, alpha_ref)
+                render_mask: int, sampler_mask: int, alpha_ref: int, r1: int = 0,
+                render_overrides: dict[int, int] | None = None) -> dict:
+        seed_all(gl2, rt_active, render_mask, sampler_mask, alpha_ref, render_overrides)
         for r in range(13):
             vm.reg_write(getattr(arm, f"UC_ARM_REG_R{r}"), 0)
         vm.reg_write(arm.UC_ARM_REG_R0, rsf.RSM_VA)
@@ -194,10 +199,60 @@ def main() -> int:
                 f"arm {entry:#x} did not return ({vm.reg_read(arm.UC_ARM_REG_PC):#x})")
         return {"events": events, "snap": snapshot(vm, objects, hook_slots)}
 
-    # All 32 RSM render-state indices (SetRenderState states 1..32) + stage0/1 sampler slots.
-    full_render_mask = (1 << 32) - 1
+    # All 36 RSM render-state indices (0..35, covering SetRenderState states 1..32 and
+    # the trailing no-op slots 33..35) + stage0/1 sampler slots.
+    full_render_mask = (1 << 36) - 1
     sampler_mask = 0x3FFFF  # slots 0..17 (stages 0 and 1)
-    cases = [(gl2, rt, 0) for gl2 in (0, 1) for rt in (0, 1, 2)] + [(0, 0, 0xFFFFFF80)]
+
+    # Build targeted state vectors so every lookup table entry, boolean polarity,
+    # cull-mode/RT polarity, and signed AlphaRef path is executed against the original.
+    def make_table_sweep(step: int) -> dict[int, int]:
+        blend = 2 + (step % 10)        # 2..11 (all 10 blend table entries)
+        cmp_op = 1 + (step % 7)        # 1..7  (all 7 comparison table entries)
+        stencil_op = 2 + (step % 7)    # 2..8  (all 7 stencil op table entries)
+        fog_mode = step % 3            # 0..2  (all 3 fog mode table entries)
+        cull_mode = step % 4           # 0..3  (off / cw / ccw / off)
+        return {
+            1: step & 1,               # ZEnable
+            3: step % 3,               # ShadeMode (1 = GL_FLAT)
+            4: step & 1,               # ZWriteEnable
+            5: step & 1,               # AlphaTestEnable
+            6: blend,                  # SrcBlend
+            7: 2 + ((step + 5) % 10),  # DestBlend
+            8: cull_mode,              # CullMode
+            9: cmp_op,                 # DepthFunc
+            10: [0, 128, 255, 0xFFFFFF80][step % 4],  # AlphaRef (writes g_AlphaRef before 11)
+            11: cmp_op,                # AlphaFunc
+            12: step & 1,              # BlendEnable
+            13: step & 1,              # FogEnable
+            15: 0x00112233 if (step & 1) == 0 else 0x00FF8040,  # FogColor
+            16: fog_mode,              # FogMode
+            17: 0x3F800000,            # FogStart = 1.0f
+            18: 0x42C80000,            # FogEnd   = 100.0f
+            21: step & 1,              # LightingEnable
+            24: (step * 5) & 0xF,      # ColourWriteEnable
+            25: step & 1,              # StencilEnable
+            26: stencil_op,            # StencilFail
+            27: 2 + ((step + 2) % 7),  # StencilZFail
+            28: 2 + ((step + 4) % 7),  # StencilPass
+            29: cmp_op,                # StencilFunc
+            30: step - 3,              # StencilRef (signed negative & positive)
+            31: 0x0F if (step & 1) == 0 else 0xFFFFFFFF,  # StencilFuncMask
+            32: 0xAA if (step & 1) == 0 else 0x55555555,  # StencilWriteMask
+        }
+
+    cases: list[tuple[int, int, int, dict[int, int] | None]] = (
+        # Out-of-range defaults (fill_rsm garbage words 0x510050xx)
+        [(gl2, rt, 0, None) for gl2 in (0, 1) for rt in (0, 1, 2)]
+        # All-zero / disable sweep
+        + [(gl2, rt, 0, {i: 0 for i in range(36)}) for gl2 in (0, 1) for rt in (0, 1, 2)]
+        # Full table sweep (10 steps covers all 10 blend, 7 cmp, 7 stencil, 3 fog, 4 cull entries)
+        + [(0, step % 3, 0, make_table_sweep(step)) for step in range(10)]
+        # GL2 mode with non-zero AlphaRef/Cull/Fog
+        + [(1, rt, 0, make_table_sweep(rt + 1)) for rt in (0, 1, 2)]
+        # Out-of-range high/low boundary probes for each table
+        + [(0, 0, 0, {6: 1, 7: 12, 9: 0, 10: 0xFFFFFF80, 11: 8, 16: 3, 26: 1, 27: 9, 28: 0, 29: 8})]
+    )
     mutants = [
         ("NC1_comparison_table_off", ("        0x0200U, 0x0201U, 0x0202U,",
                                      "        0x0201U, 0x0202U, 0x0203U,")),
@@ -215,15 +270,18 @@ def main() -> int:
             cand = compile_chain(tmpdir / f"capstone_{label}.elf", opt, C_TEXT_BASES[label], defs)
             rsf.map_c(vm, orig_pages, cand)
             ev_total = 0
-            for gl2, rt, aref in cases:
-                ref = run_arm(ORIG_FLUSH, True, gl2, rt, full_render_mask, sampler_mask, aref)
-                got = run_arm(cand["entry"], False, gl2, rt, full_render_mask, sampler_mask, aref)
+            for gl2, rt, aref, ov in cases:
+                ref = run_arm(ORIG_FLUSH, True, gl2, rt, full_render_mask, sampler_mask, aref,
+                              render_overrides=ov)
+                got = run_arm(cand["entry"], False, gl2, rt, full_render_mask, sampler_mask, aref,
+                              render_overrides=ov)
                 ev_total += len(ref["events"])
                 if ref != got:
                     first_ev = next((i for i in range(min(len(ref["events"]), len(got["events"])))
                                      if ref["events"][i] != got["events"][i]), None)
                     raise RuntimeError({
-                        "case": (gl2, rt, hex(aref)), "ev_lens": (len(ref["events"]), len(got["events"])),
+                        "case": (gl2, rt, hex(aref), ov),
+                        "ev_lens": (len(ref["events"]), len(got["events"])),
                         "first_ev_idx": first_ev,
                         "ref_ev": ref["events"][max(0, (first_ev or 1)-1):(first_ev or 1)+2],
                         "got_ev": got["events"][max(0, (first_ev or 1)-1):(first_ev or 1)+2],
@@ -236,55 +294,24 @@ def main() -> int:
                                        C_TEXT_BASES[label] + 0x20000 + m_idx * 0x10000, defs,
                                        mutant=(old, new))
                     rsf.map_c(vm, orig_pages, mc)
-                    # Targeted probe per mutant so execution enters the exact discriminating branch.
-                    probe_mask = full_render_mask
-                    overrides: dict[int, int] = {}
+                    # Targeted 0-based RSM dirty bit probe per mutant so Flush enters the exact
+                    # mutated SetRenderState(index, value) branch (index == state).
                     if nc_name == "NC1_comparison_table_off":
-                        probe_mask = 1 << 8  # SetRenderState(9): DepthFunc
-                        overrides[8] = 2
+                        probe_mask = 1 << 9             # index 9 -> DepthFunc
+                        overrides = {9: 2}
                     elif nc_name == "NC2_alpha_ref_unsigned":
-                        probe_mask = (1 << 9) | (1 << 10)  # SetRenderState(10) then (11)
-                        overrides[9] = 0xFFFFFF80
+                        probe_mask = (1 << 10) | (1 << 11)  # index 10 AlphaRef then 11 AlphaFunc
+                        overrides = {10: 0xFFFFFF80, 11: 4}
                     elif nc_name == "NC3_cull_face_polarity":
-                        probe_mask = 1 << 7  # SetRenderState(8): CullMode
-                        overrides[7] = 1
+                        probe_mask = 1 << 8             # index 8 -> CullMode
+                        overrides = {8: 1}
                     else:
-                        probe_mask = 1 << 0  # SetRenderState(1): ZEnable
-                        overrides[0] = 1
-                    aref = 0
-                    def run_probe(entry: int, is_orig: bool) -> dict:
-                        out = run_arm(entry, is_orig, 0, 0, probe_mask, 0, aref)
-                        return out
-                    # Apply overrides inside seed by running once then patching is unsafe;
-                    # instead extend seed via direct render_state_current writes before VM start:
-                    ref = run_probe(ORIG_FLUSH, True)
-                    got = run_probe(mc["entry"], False)
-                    if overrides:
-                        def run_ov(entry: int, is_orig: bool) -> dict:
-                            seed_all(0, 0, probe_mask, 0, aref)
-                            for idx, val in overrides.items():
-                                vm.mem_write(rsf.RSM_VA + 0x1E0 + 4 * idx, struct.pack("<I", val))
-                            for r in range(13):
-                                vm.reg_write(getattr(arm, f"UC_ARM_REG_R{r}"), 0)
-                            vm.reg_write(arm.UC_ARM_REG_R0, rsf.RSM_VA)
-                            vm.reg_write(arm.UC_ARM_REG_SP, oracle.STACK)
-                            vm.reg_write(arm.UC_ARM_REG_LR, oracle.STOP)
-                            evs = []
-                            def obs(cpu, pc, size, gl_name):
-                                n = gro.GL_ARITY.get(gl_name, 4)
-                                evs.append((gl_name, *(cpu.reg_read(getattr(arm, f"UC_ARM_REG_R{i}")) for i in range(min(n, 4)))))
-                                cpu.reg_write(arm.UC_ARM_REG_PC, cpu.reg_read(arm.UC_ARM_REG_LR))
-                            import unicorn as _u
-                            hs = [vm.hook_add(_u.UC_HOOK_CODE, obs, begin=va, end=va, user_data=nm)
-                                  for va, nm in hook_map.items()]
-                            try:
-                                vm.emu_start(entry, oracle.STOP, count=200000)
-                            finally:
-                                for h in hs:
-                                    vm.hook_del(h)
-                            return {"events": evs, "snap": snapshot(vm, objects, hook_slots)}
-                        ref = run_ov(ORIG_FLUSH, True)
-                        got = run_ov(mc["entry"], False)
+                        probe_mask = 1 << 1             # index 1 -> ZEnable
+                        overrides = {1: 1}
+                    ref = run_arm(ORIG_FLUSH, True, 0, 0, probe_mask, 0, 0,
+                                  render_overrides=overrides)
+                    got = run_arm(mc["entry"], False, 0, 0, probe_mask, 0, 0,
+                                  render_overrides=overrides)
                     neg.append({"id": nc_name, "detected": ref != got})
             require(all(n["detected"] for n in neg), f"negative control escaped: {neg}")
             results.append({"configuration": label, "cases": len(cases), "events_compared": ev_total,
