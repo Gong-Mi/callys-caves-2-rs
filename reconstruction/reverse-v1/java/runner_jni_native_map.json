@@ -7,7 +7,7 @@
     "dynsym_matched": 46,
     "dynsym_missing": 2,
     "total_matched_bytes": 18064,
-    "in_native_evidence_db": 9,
+    "in_native_evidence_db": 11,
     "missing_methods": [
       "ExpandCompressedFile",
       "OFNotify"
@@ -294,8 +294,9 @@
       "found_in_dynsym": true,
       "entry_va": "0x291e40",
       "size_bytes": 1864,
-      "in_native_evidence_db": false,
-      "re_status": "not_started"
+      "in_native_evidence_db": true,
+      "re_status": "semantic_c_intermediate",
+      "module_path": "reconstruction/reverse-v1/c/runner_jni"
     },
     {
       "java_method": "Resume",
@@ -335,8 +336,9 @@
       "found_in_dynsym": true,
       "entry_va": "0x29062c",
       "size_bytes": 5696,
-      "in_native_evidence_db": false,
-      "re_status": "not_started"
+      "in_native_evidence_db": true,
+      "re_status": "semantic_c_intermediate",
+      "module_path": "reconstruction/reverse-v1/c/runner_jni"
     },
     {
       "java_method": "TouchEvent",
