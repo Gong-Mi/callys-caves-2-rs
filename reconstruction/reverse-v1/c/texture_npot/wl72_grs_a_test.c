@@ -1,0 +1,50 @@
+#include <stdint.h>
+
+uint32_t g_UsingGL2;
+uint32_t g_RenderTargetActive;
+uint8_t g_ZEnable;
+uint8_t g_AlphaTestEnable;
+uint8_t g_FogState;
+uint8_t g_LightingEnable;
+uint32_t g_ColourWriteEnable;
+uint32_t g_CullMode;
+uint32_t g_AlphaRef;
+uint32_t g_SrcFIX;
+uint32_t g_DestFIX;
+uint32_t g_SrcBlend;
+uint32_t g_DestBlend;
+uint32_t g_StencilPass;
+uint32_t g_StencilFail;
+uint32_t g_StencilZFail;
+uint32_t g_StencilRef;
+uint32_t g_StencilFunc;
+uint32_t g_StencilMask;
+float g_FogStart;
+float g_FogEnd;
+float g_FogCol[4];
+
+typedef void (*gl_enum_fn)(uint32_t);
+typedef void (*gl_bool_fn)(uint32_t);
+typedef void (*gl_alpha_fn)(uint32_t, float);
+typedef void (*gl_two_enum_fn)(uint32_t, uint32_t);
+typedef void (*gl_stencil_func_fn)(uint32_t, int32_t, uint32_t);
+typedef void (*gl_stencil_op_fn)(uint32_t, uint32_t, uint32_t);
+typedef void (*gl_color_mask_fn)(uint32_t, uint32_t, uint32_t, uint32_t);
+typedef void (*gl_fogfv_fn)(uint32_t, const float *);
+typedef void (*gl_hint_fn)(uint32_t, uint32_t);
+
+gl_enum_fn FuncPtr_glEnable;
+gl_enum_fn FuncPtr_glDisable;
+gl_enum_fn FuncPtr_glShadeModel;
+gl_bool_fn FuncPtr_glDepthMask;
+gl_alpha_fn FuncPtr_glAlphaFunc;
+gl_two_enum_fn FuncPtr_glBlendFunc;
+gl_enum_fn FuncPtr_glDepthFunc;
+gl_enum_fn FuncPtr_glFrontFace;
+gl_alpha_fn FuncPtr_glFogf;
+gl_fogfv_fn FuncPtr_glFogfv;
+gl_hint_fn FuncPtr_glHint;
+gl_color_mask_fn FuncPtr_glColorMask;
+gl_stencil_func_fn FuncPtr_glStencilFunc;
+gl_stencil_op_fn FuncPtr_glStencilOp;
+gl_enum_fn FuncPtr_glStencilMask;

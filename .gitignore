@@ -31,3 +31,7 @@ reconstruction/reverse-v1/asm/instructions.jsonl
 diff/c/vm_ref
 diff/c/*.o
 diff/failures/
+
+# python byte-code anywhere
+__pycache__/
+*.pyc
