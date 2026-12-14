@@ -1,0 +1,83 @@
+{
+ "schema": "rsm-save-restore-parent-diff/v1",
+ "original": {
+  "sha256": "3bbedd09ad0cc60f3f3cad86a257275f841d3910c11f05985bcaecc6bc0fbe3a",
+  "entries": [
+   "0x167fcc",
+   "0x168050",
+   "0x1682cc"
+  ]
+ },
+ "candidate": {
+  "sources": [
+   "rsm_save_restore.c",
+   "rsm_ops.c",
+   "render_state_flush.c",
+   "graphics_render_state.c",
+   "set_sampler_state.c",
+   "update_current_settings.c",
+   "current_settings.c"
+  ],
+  "source_sha256": {
+   "rsm_save_restore.c": "c612f23b5be8fcb8da08c24457fe8a8b03e73884814bd90908f4983f6b17bc93",
+   "rsm_ops.c": "d90a764b2e7871df252af8848609c6418f2b0d2be897290f688e553869138c31",
+   "render_state_flush.c": "af804cb9147a4a969bcb6c5367eecf68b988abaa1306621726799d5541d781d6",
+   "graphics_render_state.c": "7f239c621c1c5ee5cee75e37ef4d3edaf65fe2d9771cc0347433dd442b4660e9",
+   "set_sampler_state.c": "eab87e06ebc7014c0f9456fe4448ac8977ec85277867880f262ff222e51d043f",
+   "update_current_settings.c": "180fdb6ee103ea7fa6eae1093e278e1e278cfb4fdcbea6892c566a1030bea46b",
+   "current_settings.c": "569d21a6683933950d31dbf32a5fa760906e9041ecbd1e896fbc24829e34f13b"
+  },
+  "zero_stub_rsm_chain": true
+ },
+ "equivalence_axis_4": "not_measured",
+ "configs": [
+  {
+   "configuration": "O0",
+   "save_cases": 7,
+   "restore_cases": 5,
+   "roundtrip_cases": 1,
+   "write_buf_cases": 4,
+   "mismatches": 0,
+   "negative_controls": [],
+   "candidate_sha256": "6b8d7ec693f0eae4b6463106c69f16e3d391b45d7c9d8174de828988c51119f6"
+  },
+  {
+   "configuration": "O2",
+   "save_cases": 7,
+   "restore_cases": 5,
+   "roundtrip_cases": 1,
+   "write_buf_cases": 4,
+   "mismatches": 0,
+   "negative_controls": [
+    {
+     "id": "NC1_save_overflow_off_by_one",
+     "detected": true
+    },
+    {
+     "id": "NC2_restore_return_on_underflow",
+     "detected": true
+    },
+    {
+     "id": "NC3_restore_skip_last_rs",
+     "detected": true
+    },
+    {
+     "id": "NC4_write_buf_start_at_zero",
+     "detected": true
+    }
+   ],
+   "candidate_sha256": "fcb4a4a4d90f73ded634111f3ea44d2c202117abac479ef0f038fce24ee580ca"
+  },
+  {
+   "configuration": "O2-noinline",
+   "save_cases": 7,
+   "restore_cases": 5,
+   "roundtrip_cases": 1,
+   "write_buf_cases": 4,
+   "mismatches": 0,
+   "negative_controls": [],
+   "candidate_sha256": "c529d467ec3ee49b1e603908b0bc05286a5f34f557634ff64ad0d7d5801065e3"
+  }
+ ],
+ "PASS": true
+}

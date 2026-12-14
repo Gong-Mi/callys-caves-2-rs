@@ -11,7 +11,9 @@
   "set_sampler_state.h": "6b2e589bcd1ec845d050e55c0c9ca095979baa98a459db0f1e58ffc886caeaf8",
   "render_state_flush.h": "f7e92f5404a45797059d7a806ccb9d7b7bdaae9e0adc257a534128e94a5803f0",
   "graphics_render_state.h": "2137541f2de455326593e12525ca3e4e96288178b3c09c8def28bab10a306ca3",
-  "rsm_ops.h": "86aca8ce40484e2feb2591ebc0a824325e8ae8420a3507477a7808631ff496d9"
+  "rsm_ops.h": "86aca8ce40484e2feb2591ebc0a824325e8ae8420a3507477a7808631ff496d9",
+  "rsm_save_restore.h": "bf47dd6fa523404b6a297f4a0184c06fa6c340eb7f3ec0c5b93feb28f99b70e2",
+  "rsm_reset.h": "6caff0a8bf01ae620c65b8aa961d055bab7f8a50281962f2d4ae02622b3b05b1"
  },
  "equivalence_axis_4": "not_measured",
  "coverage_note": "Currently registers the two functions closed by parent original-execution differential and real-linked chain gates in this batch. Other C files in this directory (yesterday's texture/PNG/Surface/FBO chain) still carry per-batch *-receipt.json files and await full registry backfill.",
@@ -342,6 +344,142 @@
     "Cross-ABI (ARM64/x86) comparison not yet run"
    ],
    "key_finding": "Sets render_state_dirty and total_dirty to UINT64_MAX, ORs only stage 0 (0x3ff) into sampler_dirty, then tail-calls Flush."
+  },
+  {
+   "entry": "0x167fcc",
+   "size": 132,
+   "symbols": [
+    "_ZN18RenderStateManager10SaveStatesEv"
+   ],
+   "binding": "STB_GLOBAL",
+   "body_sha256": "505c7406b67312c0d17ccc2eab2594a2107c4a9c1a3d43b7fa747933e21b129b",
+   "isa": "arm",
+   "language": "C",
+   "translation_source": "rsm_save_restore.c",
+   "translation_source_sha256": "c612f23b5be8fcb8da08c24457fe8a8b03e73884814bd90908f4983f6b17bc93",
+   "translation": "complete_compiled_candidate",
+   "semantics": "local_contract_recovered",
+   "tier": "bytecode_anchored",
+   "phase_complete": false,
+   "original_executed": true,
+   "equivalence_axis_4": "not_measured",
+   "gates": {
+    "parent_diff": "rsm_save_restore_diff.py: 7 SaveStates + 5 RestoreStates + 1 roundtrip + 4 WriteStatesToBuffer x 3 opt levels, 0 mismatch; 4/4 source mutants detected"
+   },
+   "open_boundaries": [
+    "Live GL driver / real hardware execution not measured",
+    "Cross-ABI (ARM64/x86) comparison not yet run"
+   ],
+   "key_finding": "Writes state_stack[stack_index] (+0x3b8, stride 0x1d0) before checking signed stack_index <= 31; logs via dbg_csol->vtable[3] on overflow."
+  },
+  {
+   "entry": "0x168050",
+   "size": 228,
+   "symbols": [
+    "_ZN18RenderStateManager13RestoreStatesEv"
+   ],
+   "binding": "STB_GLOBAL",
+   "body_sha256": "d322d508053891f2b26f467742468c6f547b4fb7aa90db32c17286e5560fad16",
+   "isa": "arm",
+   "language": "C",
+   "translation_source": "rsm_save_restore.c",
+   "translation_source_sha256": "c612f23b5be8fcb8da08c24457fe8a8b03e73884814bd90908f4983f6b17bc93",
+   "translation": "complete_compiled_candidate",
+   "semantics": "local_contract_recovered",
+   "tier": "bytecode_anchored",
+   "phase_complete": false,
+   "original_executed": true,
+   "equivalence_axis_4": "not_measured",
+   "gates": {
+    "parent_diff": "rsm_save_restore_diff.py: 7 SaveStates + 5 RestoreStates + 1 roundtrip + 4 WriteStatesToBuffer x 3 opt levels, 0 mismatch; 4/4 source mutants detected"
+   },
+   "open_boundaries": [
+    "Live GL driver / real hardware execution not measured",
+    "Cross-ABI (ARM64/x86) comparison not yet run"
+   ],
+   "key_finding": "On underflow (signed stack_index <= 0), logs via dbg_csol->vtable[3] and falls through to restore from the un-decremented stack_index."
+  },
+  {
+   "entry": "0x1682cc",
+   "size": 36,
+   "symbols": [
+    "_ZN18RenderStateManager19WriteStatesToBufferEP15Buffer_Standard"
+   ],
+   "binding": "STB_GLOBAL",
+   "body_sha256": "f50368e9b4ad0783ea1012864a90ced9efcf5297096678bd95ef9d603cb547f8",
+   "isa": "arm",
+   "language": "C",
+   "translation_source": "rsm_save_restore.c",
+   "translation_source_sha256": "c612f23b5be8fcb8da08c24457fe8a8b03e73884814bd90908f4983f6b17bc93",
+   "translation": "complete_compiled_candidate",
+   "semantics": "local_contract_recovered",
+   "tier": "bytecode_anchored",
+   "phase_complete": false,
+   "original_executed": true,
+   "equivalence_axis_4": "not_measured",
+   "gates": {
+    "parent_diff": "rsm_save_restore_diff.py: 7 SaveStates + 5 RestoreStates + 1 roundtrip + 4 WriteStatesToBuffer x 3 opt levels, 0 mismatch; 4/4 source mutants detected"
+   },
+   "open_boundaries": [
+    "Live GL driver / real hardware execution not measured",
+    "Cross-ABI (ARM64/x86) comparison not yet run"
+   ],
+   "key_finding": "Skips render_state_current[0]: writes 35 uint32_t words from +0x1e4 and always returns 35."
+  },
+  {
+   "entry": "0x167c34",
+   "size": 540,
+   "symbols": [
+    "_ZN18RenderStateManager5ResetEv"
+   ],
+   "binding": "STB_GLOBAL",
+   "body_sha256": "dcc3c8fdd46732ec3f820b565308f9619d629ccf1f2f63363ee18bea7858cf70",
+   "isa": "arm",
+   "language": "C",
+   "translation_source": "rsm_reset.c",
+   "translation_source_sha256": "e0444c9f4caa3ac4e213f0b086941948c7e2f313c76d42316c29d2917657af58",
+   "translation": "complete_compiled_candidate",
+   "semantics": "local_contract_recovered",
+   "tier": "bytecode_anchored",
+   "phase_complete": false,
+   "original_executed": true,
+   "equivalence_axis_4": "not_measured",
+   "gates": {
+    "parent_diff": "rsm_reset_diff.py: 3 Reset + 3 ctor cases x 3 opt levels (O0/O2/O2-noinline), 0 mismatch; 4/4 source mutants detected"
+   },
+   "open_boundaries": [
+    "Live GL driver / real hardware execution not measured",
+    "Cross-ABI (ARM64/x86) comparison not yet run"
+   ],
+   "key_finding": "Initializes 8 set_* globals + 35/36 committed render states (preserves rs[0]@+0x10!) + 8x10 sampler defaults (slot 6 = 16.0f), mirrors committed->current, clears stack_index (+0x3db8), sets dirty masks to UINT64_MAX."
+  },
+  {
+   "entry": "0x167e50",
+   "size": 20,
+   "symbols": [
+    "_ZN18RenderStateManagerC2Ev",
+    "_ZN18RenderStateManagerC1Ev"
+   ],
+   "binding": "STB_GLOBAL",
+   "body_sha256": "044dcfb59708da8626db16bac94e4b516497ce70db3efc9bcb980c256220a632",
+   "isa": "arm",
+   "language": "C",
+   "translation_source": "rsm_reset.c",
+   "translation_source_sha256": "e0444c9f4caa3ac4e213f0b086941948c7e2f313c76d42316c29d2917657af58",
+   "translation": "complete_compiled_candidate",
+   "semantics": "local_contract_recovered",
+   "tier": "bytecode_anchored",
+   "phase_complete": false,
+   "original_executed": true,
+   "equivalence_axis_4": "not_measured",
+   "gates": {
+    "parent_diff": "rsm_reset_diff.py: 3 Reset + 3 ctor cases x 3 opt levels (O0/O2/O2-noinline), 0 mismatch; 4/4 source mutants detected"
+   },
+   "open_boundaries": [
+    "Live GL driver / real hardware execution not measured",
+    "Cross-ABI (ARM64/x86) comparison not yet run"
+   ],
+   "key_finding": "Calls Reset(this) and returns this."
   }
  ],
  "render_state_manager_layout": {

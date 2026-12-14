@@ -1,0 +1,64 @@
+{
+ "schema": "rsm-reset-parent-diff/v1",
+ "original": {
+  "sha256": "3bbedd09ad0cc60f3f3cad86a257275f841d3910c11f05985bcaecc6bc0fbe3a",
+  "entries": [
+   "0x167c34",
+   "0x167e50"
+  ]
+ },
+ "candidate": {
+  "sources": [
+   "rsm_reset.c"
+  ],
+  "source_sha256": {
+   "rsm_reset.c": "e0444c9f4caa3ac4e213f0b086941948c7e2f313c76d42316c29d2917657af58"
+  },
+  "zero_stub": true
+ },
+ "equivalence_axis_4": "not_measured",
+ "configs": [
+  {
+   "configuration": "O0",
+   "reset_cases": 3,
+   "ctor_cases": 3,
+   "mismatches": 0,
+   "negative_controls": [],
+   "candidate_sha256": "031e427d88b92f1bf811246c74193cd53b4e00868861d3c349e80e3d642167be"
+  },
+  {
+   "configuration": "O2",
+   "reset_cases": 3,
+   "ctor_cases": 3,
+   "mismatches": 0,
+   "negative_controls": [
+    {
+     "id": "NC1_zero_rs0_instead_of_preserve",
+     "detected": true
+    },
+    {
+     "id": "NC2_wrong_fog_far_constant",
+     "detected": true
+    },
+    {
+     "id": "NC3_wrong_sampler_slot6_float",
+     "detected": true
+    },
+    {
+     "id": "NC4_skip_stack_index_reset",
+     "detected": true
+    }
+   ],
+   "candidate_sha256": "5c826cb86d66543917d875318428caf1039fba69181e2f6b3a7c7db127857576"
+  },
+  {
+   "configuration": "O2-noinline",
+   "reset_cases": 3,
+   "ctor_cases": 3,
+   "mismatches": 0,
+   "negative_controls": [],
+   "candidate_sha256": "706d335d6d301eb400f40bb0cce47e180c7a2991a785d662d50ee9fd6b847fea"
+  }
+ ],
+ "PASS": true
+}

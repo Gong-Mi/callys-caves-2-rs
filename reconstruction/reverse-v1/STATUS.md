@@ -1,4 +1,17 @@
-## 当前断点：RenderStateManager 读写与 Force 已闭合（ARMv7 七函数零桩链）
+## 当前断点：RenderStateManager 全类 11 个方法已全部闭合
+
+2026-12-14 推进：闭合 `RenderStateManager` 剩余 5 个方法，至此该类在 `.dynsym` 中的 **11/11 个方法**（加 `Graphics::SetRenderState` / `SetSamplerState` / `UpdateCurrentTextureSettings` / `_SetCurrentTextureSettings` / `_InvalidateTextureState`，`c/texture_npot/functions.json` 共 **16 条**）已全部恢复并经 Unicorn ARMv7 对拍通过（0 mismatch，各 4/4 负控检出）：
+- `rsm_save_restore.c`（`rsm-save-restore-receipt.json`，`9869f8e3526b…`）：
+  - `SaveStates@0x167fcc`（132B）：先写 `state_stack[stack_index]`（`+0x3b8`，步长 `0x1d0`）再判 `stack_index <= 31`，溢出时调 `dbg_csol->vtable[3]`；
+  - `RestoreStates@0x168050`（228B）：下溢（`<=0`）记日志后**仍落回用未递减下标恢复**；
+  - `WriteStatesToBuffer@0x1682cc`（36B）：跳过 `render_state_current[0]`，从 `+0x1e4` 写 35 个 `uint32_t` 并恒返回 35。
+  - 7 Save + 5 Restore + 1 roundtrip + 4 WriteBuf × 3 档 0 mismatch，4/4 负控检出（void 函数已剥离 `r0` 防假检出）。
+- `rsm_reset.c`（`rsm-reset-receipt.json`，`aefcd7b12cba…`）：
+  - `Reset@0x167c34`（540B）：初始化 8 个 `set_*` 全局变量、35/36 个渲染状态默认值（**不写 `rs[0]@+0x10`，原样保留后拷入 `current[0]`**）、8×10 采样默认值（槽 6 = `16.0f`），清零 `stack_index (+0x3db8)`，脏掩码全置 `UINT64_MAX`；
+  - `RenderStateManager::C1/C2@0x167e50`（20B）：调 `Reset(this)` 并返回 `this`。
+  - 3 Reset + 3 ctor × 3 档 0 mismatch，4/4 负控检出。
+
+## 上一批：RenderStateManager 读写与 Force 已闭合（ARMv7 七函数零桩链）
 
 2026-12-14 推进：恢复并闭合 `RenderStateManager` 相邻四函数（`c/texture_npot/rsm_ops.c`），已全部登记入 `c/texture_npot/functions.json`（共 11 函数）并通过 `build_native_evidence_db.py --check`：
 - `SetRenderState@0x167e64`（144B）：字节基址保留 `state>=36` 越界别名，ARM 移位使 `state>=64` 掩码为 0，`total_dirty (+0x3b0)` 为直接覆盖（非 `|=`）；34 例 × 3 档 0 mismatch。
